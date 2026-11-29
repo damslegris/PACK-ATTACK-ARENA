@@ -311,6 +311,9 @@ export const DECK_SEGMENTS: DeckSegment[] = [
   deck('s8_mail_pickup', 8, -1118, -1126.4, -5.43, 4.75, 3.85, .41, -3.4, 'L', true),
   deck('s8_mail_in', 8, -1126.4, -1139, -5.43, 4.75, .41, -4.75, -3.4, 'LR', true),
   {...deck('s8_dispatch_bridge', 8, -1139, -1160, 2.62, 10.8, 2.12, 2, 0, 'LR'), xEnd:-2.62},
+  // A narrow powered dispatch tongue runs diagonally across the TOP apron only.
+  // Miss the tongue and keep the continuous slower deck, not an abyss.
+  {...deck('s8_belt_aiguillage',8,-1142.2,-1159.2,-0.55,2.84,2.17,2.073,-4.35,''),xEnd:-4.62},
   {...deck('s8_mail_cross', 8, -1139, -1160, -5.43, 4.75, -4.75, -4.75, -3.4, 'LR'), xEnd:5.43},
   deck('s9_dispatch_out', 9, -1160, -1181, -2.62, 10.8, 2, 2, 0, 'L'),
   deck('s9_mail_out', 9, -1160, -1172.6, 5.43, 4.75, -4.75, -.7, -4.8, 'LR'),
@@ -343,7 +346,8 @@ export const MOVING_PLATFORMS: MovingPlatformSpec[] = [
 export const STATIC_BARRIERS: StaticBarrierSpec[] = [
   // Section 2 S-Chicane barriers
   { id: 'b_s2_1', x: -4.5, yBase: 1.65, z: -45, width: 4.6, height: 1.9, depth: 1.5, style: 'hazard' },
-  { id: 'b_s2_2', x: 4.6, yBase: 0.0, z: -72, width: 4.5, height: 1.9, depth: 1.5, style: 'hazard' },
+  // Fixed end-stop on the right discharge pocket: riding its rail is NOT a fourth lane.
+  { id:'b_s2_2', x:5.77, yBase:0, z:-106.8, width:2.65, height:1.08, depth:1.38, style:'hazard' },
   { id: 'b_s2_3', x: -3.9, yBase: 0.0, z: -96, width: 3.7, height: 1.2, depth: 1.5, style: 'emerald' },
 
   // Section 3 Conveyor low jump hurdles
@@ -435,6 +439,7 @@ export const BOOST_PADS: BoostPadSpec[] = [
   {id:'bp_Q9_sortie',x:5.65,y:-.2,z:-1174.05,width:2.48,length:2.35,slopePitchRad:.311,contactOnly:true},
   {id:'bp_X9_relance',x:6.06,y:2.04,z:-1238.8,width:2.78,length:2.75,contactOnly:true},
   {id:'bp_T5_recue',x:-5.85,y:8.47,z:-583.15,width:3.15,length:2.93,contactOnly:true},
+  {id:'bp_timbre',x:-4.65,y:4.06,z:-1322.9,width:2.6,length:2.92,contactOnly:true},
   {id:'bp_photo',x:4.95,y:4.095,z:-1329.42,width:2.83,length:2.88,contactOnly:true},
   { id:'bp_x9_tir',x:0,y:4.82,z:-1302.9,width:2.86,length:3.1,slopePitchRad:.124,contactOnly:true },
   { id: 'bp_s9_finL',  x: -5.4, y: 3.72,  z: -1308, width: 3.6, length: 5.0, slopePitchRad: 0.028 },

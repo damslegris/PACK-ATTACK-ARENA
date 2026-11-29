@@ -65,3 +65,20 @@ export function courseStationScale(x: number, z: number): number {
   const yawPerMetre = (courseYaw(z - 0.35) - courseYaw(z + 0.35)) / 0.70;
   return Math.max(0.55, 1 + x * yawPerMetre);
 }
+
+// Free-camera coordinates are Euclidean world coordinates. Project onto the
+// nearest centreline segment (not world Z). Straight extensions need no lookup.
+export function nearestCoursePoint(wx:number,wz:number) {
+  let best=Infinity, station=0;
+  const project=(ax:number,az:number,bx:number,bz:number,sa:number,sb:number)=>{
+    const dx=bx-ax,dz=bz-az;
+    const u=Math.max(0,Math.min(1,((wx-ax)*dx+(wz-az)*dz)/(dx*dx+dz*dz)));
+    const error=(wx-ax-u*dx)**2+(wz-az-u*dz)**2;
+    if(error<best){best=error;station=sa+u*(sb-sa);}
+  };
+  project(0,19,0,-42,-19,42);
+  for(let a=0;a<centerX.length-1;a+=4){const b=Math.min(a+4,centerX.length-1);
+    project(centerX[a],centerZ[a],centerX[b],centerZ[b],START_STATION+a,START_STATION+b);}
+  const f=courseFrame(-station);
+  return {z:-station,x:(wx-f.x)*Math.cos(f.yaw)-(wz-f.z)*Math.sin(f.yaw)};
+}

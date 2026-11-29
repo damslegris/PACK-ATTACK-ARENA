@@ -292,6 +292,21 @@ export class ArenaPhysics {
     return this.events;
   }
 
+  /** Single driver, no ranker, draft, finish board or competitors. Same body
+   * integration as a race. When the line is stopped both substeps sample one
+   * pose, with zero material/actuator velocity; the racer clock still ticks. */
+  public stepInspection(r: RacerPhysicsState, input: RacerInput, time: number, dt: number, stopped: boolean) {
+    this.events.length = 0;
+    const sub = dt / PHYSICS_CONFIG.substeps;
+    const drive = input.dashPressed ? {...input, dashPressed:false} : input;
+    for (let i=0;i<PHYSICS_CONFIG.substeps;i++) {
+      this.stepSingleRacer(r,drive,stopped ? time : time-dt+(i+1)*sub,sub,i===0,true,stopped);
+    }
+    r.bestProgressZ = Math.min(r.bestProgressZ,r.z);
+    r.progressMetric = r.checkpointIndex * 2000 + (18-r.z);
+    return this.events;
+  }
+
   private updateDraft(racers: RacerPhysicsState[], dt: number) {
     for (const racer of racers) {
       let wake = 0;
@@ -314,7 +329,8 @@ export class ArenaPhysics {
     raceTime: number,
     dt: number,
     firstSubstep: boolean,
-    canMove: boolean
+    canMove: boolean,
+    stopped = false
   ) {
     r.dashCooldownTimer = Math.max(0, r.dashCooldownTimer - dt);
     r.hitStunTimer = Math.max(0, r.hitStunTimer - dt);
@@ -471,7 +487,7 @@ export class ArenaPhysics {
     // Fan Wind Zones
     for (let fi = 0; fi < FANS.length; fi++) {
       const fan = FANS[fi];
-      if (fan.windRange > 0) {
+      if (!stopped && fan.windRange > 0) {
         const dz = Math.abs(r.z - fan.z);
         const dx = Math.abs(r.x - fan.x);
         if (dz < 3.6 && dx < fan.windRange && Math.abs(r.y - fan.yBase) < 4.5) {
@@ -484,8 +500,8 @@ export class ArenaPhysics {
     // Integrate candidate position + conveyor / moving platform transport
     const prevGrounded = r.grounded;
     const preSurf = sampleDeckHeightAt(r.x, r.z, raceTime, r.y + 0.42);
-    const transVx = prevGrounded && preSurf.found ? preSurf.convVx + preSurf.platVx : 0;
-    const transVz = prevGrounded && preSurf.found ? preSurf.convVz : 0;
+    const transVx = !stopped && prevGrounded && preSurf.found ? preSurf.convVx + preSurf.platVx : 0;
+    const transVz = !stopped && prevGrounded && preSurf.found ? preSurf.convVz : 0;
 
     const stationScale = courseStationScale(r.x, r.z);
     const preY = r.y;
@@ -513,7 +529,7 @@ export class ArenaPhysics {
           this.events.push({ racerIndex: r.index, kind: 'LAND', x: r.x, y: surf.y, z: r.z });
         }
         r.y = surf.y;
-        r.vy = Math.max(0, surf.platVy);
+        r.vy = stopped ? 0 : Math.max(0, surf.platVy);
         r.grounded = true;
         r.onDownhill = surf.isDownhill;
       } else if (r.y > surf.y + snapAllowance) {
@@ -531,11 +547,11 @@ export class ArenaPhysics {
     // Resolve Static & Dynamic Obstacles
     this.resolveStaticBarriers(r);
     if (r.respawnInvulnTimer <= 0) {
-      this.resolveSweepers(r, raceTime);
-      this.resolvePushers(r, raceTime);
+      this.resolveSweepers(r, raceTime, stopped);
+      this.resolvePushers(r, raceTime, stopped);
       this.resolveRollers(r);
-      this.resolveRobotArms(r, raceTime);
-      this.resolveShiftWorks(r, raceTime);
+      this.resolveRobotArms(r, raceTime, stopped);
+      this.resolveShiftWorks(r, raceTime, stopped);
     }
 
     // Triggers: Boost Pads, Eco Tokens, CITEO Sorting Portals, Checkpoints, Respawn, Finish
@@ -641,7 +657,7 @@ export class ArenaPhysics {
     this.events.push({ racerIndex: r.index, kind: 'OBSTACLE_HIT', machine, x: r.x, y: r.y, z: r.z });
   }
 
-  private resolveSweepers(r: RacerPhysicsState, raceTime: number) {
+  private resolveSweepers(r: RacerPhysicsState, raceTime: number, stopped: boolean) {
     const rad = PHYSICS_CONFIG.colliderRadius;
     for (let i = 0; i < SWEEPERS.length; i++) {
       const sw = SWEEPERS[i];
@@ -686,7 +702,7 @@ export class ArenaPhysics {
           const tangSign = Math.sign(sw.angularVel);
           const tangX = az * tangSign;
           const tangZ = -ax * tangSign;
-          const tangSpeed = Math.min(13.5, Math.abs(sw.angularVel) * proj * 1.35 + 5.5);
+          const tangSpeed = stopped ? 0 : Math.min(13.5, Math.abs(sw.angularVel) * proj * 1.35 + 5.5);
           this.applyObstacleKnockback(r, tangX * tangSpeed + nx * 4.5, tangZ * tangSpeed + nz * 4.5, 3.8, sw.id);
           break;
         }
@@ -694,7 +710,7 @@ export class ArenaPhysics {
     }
   }
 
-  private resolvePushers(r: RacerPhysicsState, raceTime: number) {
+  private resolvePushers(r: RacerPhysicsState, raceTime: number, stopped: boolean) {
     const rad = PHYSICS_CONFIG.colliderRadius;
     for (let i = 0; i < PUSHER_BLOCKS.length; i++) {
       const pb = PUSHER_BLOCKS[i];
@@ -714,7 +730,7 @@ export class ArenaPhysics {
         const nz = dist > 1e-4 ? dz / dist : 0;
         r.x = cx + nx * (rad + 0.05);
         r.z = cz + nz * (rad + 0.05);
-        this.applyObstacleKnockback(r, nx * 8.5 + pose.vx * 0.85, nz * 6.5, 2.8, pb.id);
+        this.applyObstacleKnockback(r, nx * 8.5 + (stopped ? 0 : pose.vx * 0.85), nz * 6.5, 2.8, pb.id);
       }
     }
   }
@@ -741,7 +757,7 @@ export class ArenaPhysics {
     }
   }
 
-  private resolveRobotArms(r: RacerPhysicsState, raceTime: number) {
+  private resolveRobotArms(r: RacerPhysicsState, raceTime: number, stopped: boolean) {
     const rad = PHYSICS_CONFIG.colliderRadius;
     for (let i = 0; i < ROBOT_ARMS.length; i++) {
       const rob = ROBOT_ARMS[i];
@@ -760,7 +776,7 @@ export class ArenaPhysics {
       // Articulated sweeping claw collision
       if(rob.cycle){
         const q=sorterPose(rob,raceTime);
-        readTool(rob,q,r.x,r.y,r.z,PHYSICS_CONFIG.colliderHeight,this.touchTool(r,rob.id,q.vx,q.vz,rob.cycle==='rake'?4.6:3.4));
+        readTool(rob,q,r.x,r.y,r.z,PHYSICS_CONFIG.colliderHeight,this.touchTool(r,rob.id,stopped?0:q.vx,stopped?0:q.vz,rob.cycle==='rake'?4.6:3.4));
         continue;
       }
       const claw = getRobotArmClawWorld(rob, raceTime);
@@ -798,9 +814,9 @@ export class ArenaPhysics {
     };
   }
 
-  private resolveShiftWorks(r:RacerPhysicsState,t:number){
+  private resolveShiftWorks(r:RacerPhysicsState,t:number,stopped:boolean){
     for(const m of nearbyWorks(r.z)){if(Math.abs(m.z-r.z)>m.d+.96||r.y+1.2<m.y-.05||r.y>m.y+7.5)continue;
-      const q=workPose(m,t);readBodies(m,q,r.y,PHYSICS_CONFIG.colliderHeight,this.touchTool(r,m.id,q.vx,0,m.kind==='hammer'?5.65:m.kind==='press'?2.35:3.55,inWorkFrame(m,r.x,r.z)));}
+      const q=workPose(m,t);readBodies(m,q,r.y,PHYSICS_CONFIG.colliderHeight,this.touchTool(r,m.id,stopped?0:q.vx,0,m.kind==='hammer'?5.65:m.kind==='press'?2.35:3.55,inWorkFrame(m,r.x,r.z)));}
   }
 
   private checkTriggers(r: RacerPhysicsState, raceTime: number) {

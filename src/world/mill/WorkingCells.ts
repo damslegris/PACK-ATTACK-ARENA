@@ -178,7 +178,7 @@ export function installWorks(
   const rigs: Rig[] = [];
   for (const [index, m] of WORKS.entries()) {
     const rig = new T.Group();
-    rig.name = (m.group ? "Cadence05 • " : "Poste04 • ") + m.id;
+    rig.name = (m.id.startsWith("V6_") ? "Réglage06 • " : m.group ? "Cadence05 • " : "Poste04 • ") + m.id;
     coursePoint(rig.position, 0, m.y, m.z);
     rig.rotation.y = courseYaw(m.z);
     root.add(rig);
@@ -287,6 +287,18 @@ export function installWorks(
       }
       const pistons = carriage(fingers, "Deux tiges chromées");
       pistons.position.x = m.x;
+      if (m.gauge) {
+        // Two calibrated shoes, not a solid platen. The ring gauge is open
+        // at capsule height; a racer aligned on the datum passes BETWEEN them.
+        for(const k of [-1,1]) {
+          const x=k*m.w*.36, w=m.w*.28;
+          moving.box(x,m.h/2,0,w,m.h,m.d,deep);
+          moving.box(x,.14,0,w+.008,.28,m.d+.01,orange);
+          moving.box(x,m.h*.55,m.d/2+.012,w*.7,.76,.028,C.zinc,1);
+          for(let i=0;i<6;i++) moving.box(x-k*w*.19,.57+i*.13,m.d/2+.035,i%2?w*.25:w*.42,.033,.018,boot);
+        }
+        moving.box(0,m.h-.14,0,m.w,.28,m.d,orange);
+      } else {
       moving.box(0, 0.12, 0, m.w * 0.97, 0.24, m.d * 0.98, boot, 2);
       cheek(
         moving,
@@ -324,6 +336,7 @@ export function installWorks(
           0.038,
           boot,
         );
+      }
       badge(j, print, m.x, crown + 0.02, 1.66, 4.13, tile);
       mark(m.x, m.w, m.d, 0.054);
       lampX = m.x - s * 2.05;
@@ -728,10 +741,10 @@ export function installWorks(
   }
   return {
     rigs,
-    update(t: number, station: number) {
+    update(t: number, station: number, orbit = false) {
       for (const r of rigs) {
         const gap = station - r.z;
-        r.root.visible = gap < 138 && gap > -35;
+        r.root.visible = gap < 138 && gap > (orbit ? -138 : -35);
         if (r.root.visible) r.pose(t);
       }
     },

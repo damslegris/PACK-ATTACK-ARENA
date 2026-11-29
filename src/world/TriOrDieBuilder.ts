@@ -541,12 +541,15 @@ export class TriOrDieWorld {
 
         // The shoes pass through two low bearing pockets, not through a rail.
         // A continuous high hoop still marks the same lateral track limit.
-        const port=WORKS.find(m=>m.z<=seg.zStart&&m.z>=seg.zEnd&&Math.abs(m.y-midY)<3&&((m.kind==='ram'&&m.side===side&&Math.abs(m.anchor-seg.xCenter-rx)<5)||(m.kind==='feed'&&Math.abs(seg.xCenter+rx-m.x)<m.travel+m.w/2+.14)));
-        if(port){const rail=new Jig(),x=seg.xCenter+rx,at=(z:number,h=0):[number,number,number]=>[x,seg.yStart+dy*(seg.zStart-z)/dz+h,z];
-          const a=Math.min(seg.zStart,port.z+port.d*.5+.41),b=Math.max(seg.zEnd,port.z-port.d*.5-.41);
-          if(seg.zStart>a)railing(rail,at(seg.zStart),at(a));if(b>seg.zEnd)railing(rail,at(b),at(seg.zEnd));
-          const hoop=Math.max(1.17,port.h+.21);rail.span(at(a,hoop),at(b,hoop),.14,.12,C.gold);for(const z of [a,b])rail.span(at(z,.035),at(z,hoop),.13,.14,C.gold);
-          this.root.add(rail.finish(this.millPaint,'Passage de tiges • '+port.id,true));continue;}
+        const ports=WORKS.filter(m=>m.z<=seg.zStart&&m.z>=seg.zEnd&&Math.abs(m.y-midY)<4&&m.side===side&&
+          (m.kind==='ram'||m.kind==='feed'&&Math.abs(seg.xCenter+rx-m.x)<m.travel+m.w/2+.14)).sort((a,b)=>b.z-a.z);
+        if(ports.length){const rail=new Jig(),x=seg.xCenter+rx,at=(z:number,h=0):[number,number,number]=>[x,seg.yStart+dy*(seg.zStart-z)/dz+h,z];
+          let from=seg.zStart;
+          for(const port of ports){const a=Math.min(from,port.z+port.d*.5+.41),b=Math.max(seg.zEnd,port.z-port.d*.5-.41);
+            if(from>a)railing(rail,at(from),at(a));from=b;
+            const hoop=Math.max(1.17,port.h+.23);rail.span(at(a,hoop),at(b,hoop),.14,.12,C.gold);for(const z of [a,b])rail.span(at(z,.035),at(z,hoop),.13,.14,C.gold);}
+          if(from>seg.zEnd)railing(rail,at(from),at(seg.zEnd));
+          this.root.add(rail.finish(this.millPaint,'Passages de tiges • '+seg.id,true));continue;}
         const pTop = localToWorld(rx, 1.10, 0);
         const topG = new THREE.CylinderGeometry(0.072, 0.072, slopeLen, 8, slices);
         topG.rotateX(Math.PI * 0.5);
@@ -1025,10 +1028,10 @@ export class TriOrDieWorld {
     }
   }
 
-  public update(raceTime: number, dt: number, cameraPos: THREE.Vector3, playerCollectedTokens?: Set<string>, station = cameraPos.z) {
+  public update(raceTime: number, dt: number, cameraPos: THREE.Vector3, playerCollectedTokens?: Set<string>, station = cameraPos.z, orbit = false) {
     this.skyDome.position.set(cameraPos.x, cameraPos.y * 0.35, cameraPos.z);
     this.cullDistrict(cameraPos);this.cullCampus(cameraPos);this.cullJunctions(station,cameraPos);
-    this.works.update(raceTime,station);
+    this.works.update(raceTime,station,orbit);
     for(const {tex,k} of this.reversing)tex.offset.y=(drumDrive(k,raceTime).distance/2.8)%1;
     this.driveBeds(raceTime,station);this.drivePlant(raceTime,station);this.driveReturn(raceTime,station);
     for (const {object,center,reach} of this.distanceGroups) object.visible = cameraPos.distanceToSquared(center) < reach*reach;

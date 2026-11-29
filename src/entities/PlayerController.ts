@@ -25,6 +25,13 @@ export class PlayerController {
   public onRestartRequested: (() => void) | null = null;
   public onPauseRequested: (() => void) | null = null;
   public gameplayActive = false;
+  // In inspection the desk owns all commands. This controller only provides
+  // ordinary feet/orbit input when the player's camera is attached.
+  public inspection = false;
+  public clearInput() {
+    this.keys.clear();
+    this.jumpQueued = this.dashQueued = this.isDraggingMouse = false;
+  }
 
   constructor(canvasEl: HTMLElement) {
     const gameplayPreventCodes = new Set([
@@ -40,14 +47,17 @@ export class PlayerController {
       (e) => {
         // Keep Space/arrow navigation native in the paddock and on sliders.
         // Menu key presses must not queue a jump/dash on the grid.
+        if (this.inspection && (e.metaKey || e.ctrlKey || e.altKey || e.shiftKey ||
+            !this.gameplayActive || !/^(Arrow(Up|Down|Left|Right)|Key[WAZQSD]|Space)$/.test(e.code))) return;
         if (!this.gameplayActive) {
           if (!e.repeat && (e.code === 'Escape' || e.code === 'KeyP')) this.onPauseRequested?.();
           return;
         }
+        if (this.inspection && e.repeat && !this.keys.has(e.code)) return;
         if (gameplayPreventCodes.has(e.code)) {
           e.preventDefault();
         }
-        if (!this.keys.has(e.code)) {
+        if (!this.keys.has(e.code) && !e.repeat) {
           if (e.code === 'Space') this.jumpQueued = true;
           if (e.code === 'ShiftLeft' || e.code === 'ShiftRight' || e.code === 'KeyE') {
             this.dashQueued = true;
@@ -69,8 +79,7 @@ export class PlayerController {
     });
 
     window.addEventListener('blur', () => {
-      this.keys.clear();
-      this.isDraggingMouse = false;
+      this.clearInput();
     });
 
     canvasEl.addEventListener('mousedown', (e) => {

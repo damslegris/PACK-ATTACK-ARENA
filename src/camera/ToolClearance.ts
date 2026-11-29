@@ -1,5 +1,5 @@
 import type { Vector3 } from "three";
-import { WORKS, inWorkFrame, readBodies, workPose } from "../config/shiftWorks";
+import { nearbyWorks, inWorkFrame, readBodies, workPose } from "../config/shiftWorks";
 import {
   ROBOT_ARMS,
   SORTING_PORTALS,
@@ -56,7 +56,7 @@ export function clearToolBoom(
         y < b.yBase + b.height + 0.26,
     );
   }
-  for (const m of WORKS) {
+  for (const m of nearbyWorks(az)) {
     if (Math.abs(az - m.z) > len + 2.8) continue;
     const q = workPose(m, time);
     trace((x, y, z) => {

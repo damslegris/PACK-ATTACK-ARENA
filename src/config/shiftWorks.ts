@@ -1,3 +1,4 @@
+import { FINAL_CELLS } from "./finalStations";
 import { SEQUENCE_CELLS } from "./sequenceBook";
 import { courseFrame, courseStationScale } from "./courseSpace";
 // Course-space drawings for the working line. The render rig, body solver and
@@ -21,6 +22,7 @@ export interface Work {
   group?: string;
   bed?: string;
   plate?: number;
+  gauge?: boolean; // Go/no-go head: two cheeks and an open calibrated throat.
 }
 // x is the parked shoe, press centre, journal centre or trolley mid-stroke.
 export const WORKS: Work[] = [
@@ -175,6 +177,7 @@ export const WORKS: Work[] = [
     anchor: 13.25,
   },
   ...SEQUENCE_CELLS,
+  ...FINAL_CELLS,
 ];
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 const ease = (n: number) => {
@@ -326,6 +329,11 @@ export function readBodies(
     return;
   }
   if (m.kind === "comb" && b + m.h <= m.y + 0.08) return; // flush stainless lip, like the joints in the bed
+  if (m.gauge) {
+    for (const k of [-1,1]) box(q.x+k*m.w*.36,m.z,b,b+m.h,m.w*.14,m.d/2);
+    box(q.x,m.z,b+m.h-.28,b+m.h,m.w/2,m.d/2);
+    return;
+  }
   box(q.x, m.z, b, b + m.h, m.w / 2, m.d / 2);
   if (m.kind === "ram") {
     const end = q.x + (m.side * m.w) / 2;

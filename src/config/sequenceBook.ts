@@ -4,7 +4,7 @@ import type { Work, Process } from "./shiftWorks";
 // Layout stations are in the race frame, not world Z. Height is taken from
 // the very table on which the tool operates; the mail underpass is not hit
 // by the platen upstairs. The drawing number also selects its enamel in 3D.
-function cell(
+export function cell(
   id: string,
   group: string,
   kind: Process,
@@ -160,9 +160,9 @@ export const SEQUENCE_CELLS: Work[] = [
     "G4_verrou",
     "Saut du verrou",
     "comb",
-    "s4_short_bridge",
-    362.6,
-    1.22,
+    "s4_belt_calage",
+    366.8,
+    5.87,
     1,
     1.06,
     2.47,
@@ -337,7 +337,7 @@ export const SEQUENCE_CELLS: Work[] = [
     "feed",
     "s8_mail_cross",
     1155.7,
-    5.05,
+    3.35,
     1,
     1.45,
     3.06,

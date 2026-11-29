@@ -291,7 +291,9 @@ export class RacerEntity {
     this.syncVisuals(0, 0);
   }
 
-  public syncVisuals(raceTime: number, dt: number, gridCue = 0) {
+  public setPilotMarker(show:boolean) { if(this.playerRing) this.playerRing.visible=show && this.shadowMesh.visible; }
+
+  public syncVisuals(raceTime: number, dt: number, gridCue = 0, machineTime = raceTime) {
     const s = this.state;
     const style = s.faction.animStyle;
     const horizSpeed = Math.hypot(s.vx, s.vz);
@@ -353,7 +355,7 @@ export class RacerEntity {
       this.animPivot.scale.set(scaleXZ, scaleY, scaleXZ);
     }
 
-    const surf = sampleDeckHeightAt(s.x, s.z, raceTime, s.y + 0.16);
+    const surf = sampleDeckHeightAt(s.x, s.z, machineTime, s.y + 0.16);
     if (surf.found && s.y >= surf.y - 0.5) {
       const hAbove = Math.max(0, s.y - surf.y);
       const shrink = Math.max(0.35, 1.0 - hAbove * 0.14);

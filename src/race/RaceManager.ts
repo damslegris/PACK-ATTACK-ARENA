@@ -1,5 +1,7 @@
 import {WORKS,workPose} from '../config/shiftWorks';
-import { START_GRID_ORDER, START_SLOTS } from '../config/courseData';
+import { nearestCoursePoint } from '../config/courseSpace';
+import { InspectionDesk } from '../camera/InspectionDesk';
+import { START_GRID_ORDER, START_SLOTS, CHECKPOINTS, SORTING_PORTALS, ECO_TOKENS } from '../config/courseData';
 import * as THREE from 'three';
 import { ArcadeCamera } from '../camera/ArcadeCamera';
 import { BOT_TEMPLATES, FACTIONS } from '../config/brand';
@@ -10,13 +12,17 @@ import { Engine } from '../core/Engine';
 import { BotBrain } from '../entities/BotAI';
 import { PlayerController } from '../entities/PlayerController';
 import { buildCharacterVisual, RacerEntity } from '../entities/Racer';
-import { ArenaPhysics, PhysicsEvent, RacerInput, RacerPhysicsState } from '../physics/ArenaPhysics';
+import { ArenaPhysics, sampleDeckHeightAt, PhysicsEvent, RacerInput, RacerPhysicsState } from '../physics/ArenaPhysics';
 import { UIManager } from '../ui/UIManager';
 import { ParticleSystem } from '../vfx/ParticleSystem';
 import { makeInspectionBay } from '../world/InspectionBay';
 import { TriOrDieWorld } from '../world/TriOrDieBuilder';
 
-export type GamePhase = 'TITLE' | 'GARAGE' | 'COUNTDOWN' | 'RACING' | 'PAUSED' | 'RESULTS' | 'SHOWCASE';
+export type GamePhase = 'TITLE' | 'GARAGE' | 'COUNTDOWN' | 'RACING' | 'PAUSED' | 'RESULTS' | 'SHOWCASE' | 'INSPECTION';
+
+// Stable parked starts on actual decks, beyond the previous sector boundary.
+// Not the eight photos and not the seven competitive checkpoints.
+const INSPECTION_DOCKS = [[0,10.6],[1.6,-37],[-1.3,-159],[-4.2,-299.2],[0,-435.6],[0,-605.4],[-4.6,-797.3],[0,-965.3],[-1.64,-1157.9]] as const;
 
 export class RaceManager {
   public phase: GamePhase = 'TITLE';
@@ -41,6 +47,7 @@ export class RaceManager {
   private nearSignal='';
   private playerTestBrain: BotBrain | null = null;
 
+  public desk: InspectionDesk | null = null;
   public raceTime = 0;
   public countdownTimer = 0;
   private lastCountdownBeep = 4;
@@ -66,7 +73,7 @@ export class RaceManager {
     assets: LoadedAssets,
     audio: AudioManager,
     ui: UIManager,
-    canvas: HTMLCanvasElement
+    private readonly canvas: HTMLCanvasElement
   ) {
     this.engine = engine;
     this.assets = assets;
@@ -87,6 +94,7 @@ export class RaceManager {
       this.selectedAccessoryIdx = a;
       this.rebuildGarageAvatar();
     };
+    this.ui.onInspectionClicked = () => this.startInspection();
     this.ui.onStartRaceClicked = () => this.startRace(Date.now() & 0xffff);
     this.ui.onBackToTitleClicked = () => this.enterTitle();
     this.ui.onReplayClicked = () => this.startRace((this.raceSeed + 137) & 0xffff);
@@ -136,6 +144,9 @@ export class RaceManager {
   }
 
   private clearActiveRacers() {
+    this.desk?.dispose();this.desk=null;
+    this.controller.inspection=false;this.controller.clearInput();
+    this.autoPilotPlayer=false;this.playerTestBrain=null;
     for (const ent of this.racerEntities) {
       ent.dispose(this.engine.scene);
     }
@@ -289,6 +300,66 @@ export class RaceManager {
     this.ui.showGameplayHUD(player.faction);
   }
 
+  public startInspection() {
+    this.clearActiveRacers();this.clearGarageAndShowcase();
+    this.phase='INSPECTION';this.raceTime=this.accumulator=0;this.countdownTimer=0;
+    this.controller.inspection=true;this.controller.gameplayActive=true;
+    const r=this.physics.createRacerState(0,true,'INSPECTION',this.selectedFactionIdx,this.selectedSkinIdx,this.selectedAccessoryIdx,0,10.6);
+    this.racers.push(r);this.racerEntities.push(new RacerEntity(this.assets,r,this.engine.scene));
+    this.engine.detail.cast([this.racerEntities[0].root]);this.ui.showInspection();
+    this.desk=new InspectionDesk(this.engine.camera,this.canvas,attached=>{
+      this.controller.clearInput();this.controller.gameplayActive=attached;this.accumulator=0;
+    },n=>this.inspectSector(n),()=>this.enterTitle(),()=>this.refreshDesk());
+    this.inspectSector(1);this.audio.playMusic('music_race');
+  }
+
+  public inspectSector(id:number) {
+    if(this.phase!=='INSPECTION'||!this.desk||!Number.isInteger(id)||id<1||id>9)return;
+    const [x,z]=INSPECTION_DOCKS[id-1];const floor=sampleDeckHeightAt(x,z,this.desk.time);
+    if(!floor.found)throw Error('Recette d’inspection sans plancher : '+id);
+    const r=this.getPlayerState();this.desk.setFree(false);this.controller.clearInput();this.controller.resetCameraOffsets();this.accumulator=0;
+    Object.assign(r,this.physics.createRacerState(0,true,'INSPECTION',this.selectedFactionIdx,this.selectedSkinIdx,this.selectedAccessoryIdx,x,z));
+    r.y=floor.y;r.liveRank=0;r.checkpointIndex=CHECKPOINTS.filter(c=>c.zTrigger>=z).at(-1)?.index??0;
+    r.progressMetric=r.checkpointIndex*2000+(18-z);
+    for(const g of SORTING_PORTALS)if(g.z>z)r.usedPortals.add(g.id);
+    for(const t of ECO_TOKENS)if(t.z>z)r.collectedTokens.add(t.id);
+    this.particles.clear();this.racerEntities[0].syncVisuals(this.raceTime,1/60,0,this.desk.time);
+    this.arcadeCam.snapBehindRacer(r);this.arcadeCam.updateGameplay(this.engine.camera,r,0,0,this.desk.time,false,1/60);
+    this.refreshDesk();
+  }
+
+  private refreshDesk(focusZ?:number){
+    const d=this.desk;if(!d)return;const r=this.getPlayerState(),c=this.engine.camera;
+    this.ui.readInspection(d.hidden,d.free,d.stopped,d.speed,focusZ??(d.free?nearestCoursePoint(c.position.x,c.position.z).z:r.z),r.z,r.finished);
+    this.racerEntities[0].setPilotMarker(!d.hidden);
+  }
+
+  private updateInspection(dt:number) {
+    const d=this.desk!,r=this.getPlayerState(),c=this.engine.camera,step=PHYSICS_CONFIG.fixedDt;
+    this.accumulator+=dt;
+    while(this.accumulator>=step){
+      this.accumulator-=step;if(!d.stopped)d.time+=step;
+      if(!d.free && !r.finished){
+        this.raceTime+=step;
+        const input=this.controller.sampleInput(this.arcadeCam.currentYaw,step);
+        const events=this.physics.stepInspection(r,input,d.time,step,d.stopped);
+        this.handlePhysicsEvents(events,r);
+      }
+    }
+    if(d.free)d.fly(dt);
+    else{
+      this.racerEntities[0].syncVisuals(this.raceTime,dt,0,d.time);
+      this.arcadeCam.updateGameplay(c,r,this.controller.cameraYawOffset,this.controller.cameraPitchOffset,d.time,false,dt);
+    }
+    const p=d.free ? nearestCoursePoint(c.position.x,c.position.z):r;
+    const speed=d.free||r.finished?0:Math.hypot(r.vx,r.vz);
+    this.engine.updateSunTarget(p.x,d.free?c.position.y:r.y,p.z);
+    this.world.update(d.time,d.stopped?0:dt,c.position,r.collectedTokens,p.z,d.free);
+    this.particles.update(dt);if(!d.free&&!r.finished)this.particles.updateBoost(r,this.raceTime,dt);
+    this.audio.updateSpeedWind(speed,!d.free&&r.onDownhill);
+    this.engine.setDepthOfField(d.free?'off':'race',0,speed);this.refreshDesk(p.z);this.engine.render();
+  }
+
   public getPlayerState(): RacerPhysicsState {
     return this.racers.find((r) => r.isPlayer) ?? this.racers[0];
   }
@@ -302,6 +373,7 @@ export class RaceManager {
 
     // The printed paddock is opaque; don't spend a full race frame beneath it.
     if (this.phase === 'TITLE') return;
+    if (this.phase === 'INSPECTION'){this.updateInspection(dt);return;}
 
     if (this.phase === 'GARAGE') {
       this.raceTime += dt;
@@ -596,6 +668,7 @@ export class RaceManager {
   }
 
   public fastForwardSimulation(targetSeconds: number) {
+    if(this.phase!=='RACING'&&this.phase!=='COUNTDOWN')return;
     const step = PHYSICS_CONFIG.fixedDt;
     this.phase = 'RACING';
     this.countdownTimer = 0;
