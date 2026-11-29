@@ -1,0 +1,641 @@
+{
+  "checkout": "4efa968b4f3a85f2eb16c71ec62b4a4d7092463c",
+  "browser": "131.0.6778.0",
+  "badge": "PRODUCTION 08 · d0083996",
+  "scriptURL": "http://127.0.0.1:8097/runtime/pack-attack.bundle.js?v=4759d526262051bb",
+  "executedSHA256": "4759d526262051bb5af1275034108a0660cd50a39a6a3ffee3730767939d8cf4",
+  "bundleBytes": 947681,
+  "drive": {
+    "build": {
+      "production": "08",
+      "sourceRevision": "d0083996c21bdb5955a3a54ee684136b3d8570a5"
+    },
+    "start": [
+      "COUNTDOWN",
+      10.6
+    ],
+    "end": [
+      "RACING",
+      -62.21705510607694
+    ],
+    "autopilot": false,
+    "seed": 53803,
+    "rank": 4,
+    "field": 12,
+    "quality": "PERFORMANCE",
+    "groups": 33
+  },
+  "matched": 109,
+  "bytes": 52046765,
+  "glbs": 16,
+  "files": [
+    {
+      "key": "assets/art/plant/aiguillages-03.webp",
+      "bytes": 195752,
+      "sha256": "550a627173a141a7cd62d56ebd455c46b9bca98c0844bee8b77ebc636dbb9805"
+    },
+    {
+      "key": "assets/art/plant/cadences-05.webp",
+      "bytes": 164344,
+      "sha256": "56aaef4886f674027fd84b7bc7747d87dea408d72437768bec61fc8ea0b87f64"
+    },
+    {
+      "key": "assets/art/plant/enamel-atlas.webp",
+      "bytes": 264258,
+      "sha256": "aea190f791cfec520ac82574d61cce45a854bbaae1ee680e43b47575824e33da"
+    },
+    {
+      "key": "assets/art/plant/field-indices.bin",
+      "bytes": 425240,
+      "sha256": "b43499f72ab093aa87cbd7dc538ea250b2ef7aa3f18517504620751d2cb91a18"
+    },
+    {
+      "key": "assets/art/plant/mill-finish.png",
+      "bytes": 154,
+      "sha256": "9ee6adb9f786836d227d94794283c617a4f8f4ae8e2dc21484c274463bd4db37"
+    },
+    {
+      "key": "assets/art/plant/mill-transfers.webp",
+      "bytes": 289524,
+      "sha256": "c56abc792110d3c53eeddba3a0df9bc0fc500833eebb32c17c2afee0252a215a"
+    },
+    {
+      "key": "assets/art/plant/organes-04.webp",
+      "bytes": 163648,
+      "sha256": "deb661a7feb4b4d05eb9ee34c2f58e1401aedb956396da19f325fdd48dd3cdbe"
+    },
+    {
+      "key": "assets/art/plant/valley-dome.webp",
+      "bytes": 116108,
+      "sha256": "822e0a24c41d083d66c946aa1c48b4f532a35a6d38c87279f7d454b73d9a28cb"
+    },
+    {
+      "key": "assets/art/recyclers-keyart.webp",
+      "bytes": 173244,
+      "sha256": "c6c42f50f06ff1c82f220bb9b32c8781d12fb7e47be64dc27f2d529117393cb5"
+    },
+    {
+      "key": "assets/art/roster/01.webp",
+      "bytes": 11944,
+      "sha256": "f08cff3319126fbeb3dc31026db33364a0bd5412933d425a9459dcdcc611c3fd"
+    },
+    {
+      "key": "assets/art/roster/02.webp",
+      "bytes": 9210,
+      "sha256": "53509dd244f36858880baf05b750a1e96eab6def7b022e15635ec957b49899b1"
+    },
+    {
+      "key": "assets/art/roster/03.webp",
+      "bytes": 8790,
+      "sha256": "22b33118fced499b801ef8e7903b11f6296b5dbda262445b9ba1c50b313ea761"
+    },
+    {
+      "key": "assets/art/roster/04.webp",
+      "bytes": 15330,
+      "sha256": "93a454ce9f488b135174bb1ae766b28436bf8f126cbd233a8e27b91aac5f149c"
+    },
+    {
+      "key": "assets/art/roster/05.webp",
+      "bytes": 9782,
+      "sha256": "467d62ab5124342ea3b15313f352439caacb3584371574bc09235d6203338e0e"
+    },
+    {
+      "key": "assets/art/roster/06.webp",
+      "bytes": 11852,
+      "sha256": "f47bc12b0addbcf33c13a8f235d57a9fc259e3941b3ff62fe6b5804f3aa1e3a0"
+    },
+    {
+      "key": "assets/audio/boost_pad.mp3",
+      "bytes": 10074,
+      "sha256": "5df792f261d964ba9fd1c2529136e57956c0f55170a286eebaf1abf9972520f6"
+    },
+    {
+      "key": "assets/audio/checkpoint.mp3",
+      "bytes": 7148,
+      "sha256": "789977f1c11aacca83ebdde422a69131466dbfe87af803c20cf785dc16c0ae40"
+    },
+    {
+      "key": "assets/audio/countdown_beep.mp3",
+      "bytes": 5058,
+      "sha256": "07b620129418bb539d419128e8c7492aace51e131eaa1157cfca33e71a70e0a9"
+    },
+    {
+      "key": "assets/audio/countdown_go.mp3",
+      "bytes": 11327,
+      "sha256": "1a8a852a7a9d6c27ea94b112cba7a71cf432a976c37927fa9a716f087ce33762"
+    },
+    {
+      "key": "assets/audio/dash.mp3",
+      "bytes": 5476,
+      "sha256": "431f2e7c057e11ecba2b6efab16a6ce153386254fcd4622abe8fd7e0085961af"
+    },
+    {
+      "key": "assets/audio/finish_fanfare.mp3",
+      "bytes": 26792,
+      "sha256": "5ad3897914bd744397b01286047452418f2807aad1fd5f0dc88e2bacc6667acd"
+    },
+    {
+      "key": "assets/audio/impact_alu.mp3",
+      "bytes": 6730,
+      "sha256": "b8211bdaa1e5685f29b7980ce4b9613149bde64b4d11af13a7f24265d8ff00f3"
+    },
+    {
+      "key": "assets/audio/impact_foil_bag.mp3",
+      "bytes": 5894,
+      "sha256": "d11d20fb8153e8674531347ee7123cc3171ce35adc4af9cac8357bc410068aae"
+    },
+    {
+      "key": "assets/audio/impact_glass.mp3",
+      "bytes": 7148,
+      "sha256": "69a95b9dd3b436b0855a2692522028c165651090eeccdd40264a2efb9e4adc4c"
+    },
+    {
+      "key": "assets/audio/impact_plastic.mp3",
+      "bytes": 5058,
+      "sha256": "cd0602016bcdf035183ef1bee5f2d836898624f06f93fb48945af03f8e5d6b92"
+    },
+    {
+      "key": "assets/audio/jump.mp3",
+      "bytes": 4640,
+      "sha256": "9d1f1bca187ac0e04f524008f124060fdeae4cb401331ce18b7f1ac0a1efa9fc"
+    },
+    {
+      "key": "assets/audio/land.mp3",
+      "bytes": 3804,
+      "sha256": "6fa0810350a50cc85c1e7dd6525e52cfb2e028e30572188f04e9ffbe749876b9"
+    },
+    {
+      "key": "assets/audio/music_menu.mp3",
+      "bytes": 496578,
+      "sha256": "6ec7db1af141b4bbdbb380cea1d88daca05bd0cfa50cfead4a601a426c3d265c"
+    },
+    {
+      "key": "assets/audio/music_race.mp3",
+      "bytes": 668777,
+      "sha256": "539aa139b347e8095a5675e6333ca579c52bc53d0613f6046baea7780a3809c4"
+    },
+    {
+      "key": "assets/audio/respawn.mp3",
+      "bytes": 7984,
+      "sha256": "77ac5a0b2648c66b172713d2f37544383fd0f96d068110145e90f7b798cdf531"
+    },
+    {
+      "key": "assets/audio/sort_success.mp3",
+      "bytes": 10910,
+      "sha256": "3dfac247129664b047de516faf081853cb901762af6150b12c560772d69d0182"
+    },
+    {
+      "key": "assets/audio/sort_wrong.mp3",
+      "bytes": 6730,
+      "sha256": "579c3a24d52ef5f2f666b440474c889d1984d202536204aa9a8cca0056748170"
+    },
+    {
+      "key": "assets/audio/ui_click.mp3",
+      "bytes": 2550,
+      "sha256": "828a606ee34de028642bf79886c710a86cd38cf4af1b900f17eefb5ec979862e"
+    },
+    {
+      "key": "assets/audio/ui_hover.mp3",
+      "bytes": 2132,
+      "sha256": "f14e27c657759efb2bf22da7c649d8701dd8b0c600e388ea9e494eeca0117a58"
+    },
+    {
+      "key": "assets/audio/wind_descent.mp3",
+      "bytes": 41003,
+      "sha256": "4dc6f1e8697703f311ba130685ddd248d5dc10c52c27c297d7ba2466cf381e23"
+    },
+    {
+      "key": "assets/fonts/Kanit-BlackItalic.ttf",
+      "bytes": 185464,
+      "sha256": "7fe3f1d87e33e165eae2d664e42a31faf542d24e431a2e7da36f4e4eee5f8529"
+    },
+    {
+      "key": "assets/fonts/Kanit-Bold.ttf",
+      "bytes": 176136,
+      "sha256": "5dec5b080dab13de9d2295437c0ff3ec05c9e75587dfc31358c005eb4efa5e70"
+    },
+    {
+      "key": "assets/fonts/SpaceMono-Bold.ttf",
+      "bytes": 98232,
+      "sha256": "405e73d41afb7e5906efce206a326af5c956f38e255f35421c260e861e599c59"
+    },
+    {
+      "key": "assets/models/atelier08/equipements.glb",
+      "bytes": 413552,
+      "sha256": "4fe14b5728657b402f6c47a68f435d579ea629788f5fae33881512894f73cfad"
+    },
+    {
+      "key": "assets/models/atelier08/tirage_01.glb",
+      "bytes": 793656,
+      "sha256": "0ab31c7d1cce872a02144388d9bc8d23d243668449f4e12b73121b6db55a0562"
+    },
+    {
+      "key": "assets/models/atelier08/tirage_02.glb",
+      "bytes": 174288,
+      "sha256": "ac5fec8eb5773173c0e4d6568a735c7dd631b0a89fd4218ded6dc94bd6e096c5"
+    },
+    {
+      "key": "assets/models/atelier08/tirage_03.glb",
+      "bytes": 221620,
+      "sha256": "15ec93fbaa2ac6c0b544385694886acf23d08d23c59e66f828d4c0e4b1c1e0bb"
+    },
+    {
+      "key": "assets/models/atelier08/tirage_04.glb",
+      "bytes": 773728,
+      "sha256": "9a25087dd6cc8619e809e5a494c1c47afd31336eed3ff2e818d379eede738a1c"
+    },
+    {
+      "key": "assets/models/atelier08/tirage_05.glb",
+      "bytes": 102436,
+      "sha256": "62fc6d5a7b250673f69adf7b4fdbff9081e1fc87a01a9c77eb732805d8ad5a22"
+    },
+    {
+      "key": "assets/models/atelier08/tirage_06.glb",
+      "bytes": 224816,
+      "sha256": "486a59ee810139f75df3dfa0527a1b5497c04bed8bd67a47b7e70fd2d9daa187"
+    },
+    {
+      "key": "assets/models/baler_pc02.glb",
+      "bytes": 1229344,
+      "sha256": "86fbfa27449cdcfe6f8743a4a3ec154e55d790a68b10c79b35eb8ac7520d42d3"
+    },
+    {
+      "key": "assets/models/cyclone_cy03.glb",
+      "bytes": 1288356,
+      "sha256": "02ab7246036a276f2050b54df2994e4ab7371d7ba055743620d79a5d3ffbb83c"
+    },
+    {
+      "key": "assets/models/descent_granulator.glb",
+      "bytes": 2362472,
+      "sha256": "ff086a4653bafb9c606f1ef885fdaba9bd979983c2414f2f2fd31a1307ac6b64"
+    },
+    {
+      "key": "assets/models/descent_receiving_drum.glb",
+      "bytes": 5030348,
+      "sha256": "e04133fcf7a741f3fff8a364bb0549a01d39a2aa228f610cb8f1da83b067c86e"
+    },
+    {
+      "key": "assets/models/industrial_kit.glb",
+      "bytes": 808924,
+      "sha256": "e229a51987fe1852d2cf99e1b33d532a1cc44e5d8f4d3bb243308868fc2a6a50"
+    },
+    {
+      "key": "assets/models/start06_banks.glb",
+      "bytes": 7921292,
+      "sha256": "72f8f356f3448d0ca2fa2b6bb6d9317f363e6c9dcb67b923f876954dd0795749"
+    },
+    {
+      "key": "assets/models/start08_arch.glb",
+      "bytes": 7561508,
+      "sha256": "4c1842ebb6688ee6bdda22660da777f79be6a002318b9387d147a413e718aece"
+    },
+    {
+      "key": "assets/models/start08_robots.glb",
+      "bytes": 8220640,
+      "sha256": "0e85b3530828e28ffd068a9bfd9ccc89cb1398491fb3b050ba3c9c0b59e7dcad"
+    },
+    {
+      "key": "assets/models/toolroom_02.glb",
+      "bytes": 2600988,
+      "sha256": "5c7e0d79e89da68f6e8e1d7440737d8ba5c07fd1451d5c2a3fcf27b142d73cac"
+    },
+    {
+      "key": "assets/textures/atelier08/empreintes.png",
+      "bytes": 636780,
+      "sha256": "82e5057e567029483ab0fccf2409fc2c4ec60c80f69ab7272e966c7e0ba5d623"
+    },
+    {
+      "key": "assets/textures/atelier08/film_01_0.webp",
+      "bytes": 72956,
+      "sha256": "f6a18c003ad9443a1e9bed74073611fb9da86184fabe2a99b85fff53659dec4f"
+    },
+    {
+      "key": "assets/textures/atelier08/film_01_1.webp",
+      "bytes": 108434,
+      "sha256": "ec19f1ace650fc3f23dc7609b342741966403730e36a51b29d23582f8440f081"
+    },
+    {
+      "key": "assets/textures/atelier08/film_01_2.webp",
+      "bytes": 81722,
+      "sha256": "e3200d78a284bce2cc1c2967c17dafc4e96baa534865f1b591516070966db227"
+    },
+    {
+      "key": "assets/textures/atelier08/film_01_3.webp",
+      "bytes": 68532,
+      "sha256": "d825ec1648aea6a0bc2b78c8b412ad3b7582117dd3221184dad10c05c0d6768b"
+    },
+    {
+      "key": "assets/textures/atelier08/film_02_0.webp",
+      "bytes": 89790,
+      "sha256": "f84f01e58e611a62668de6a65fd39f8e45a31ffca7558c7b26a5dab56a8a01eb"
+    },
+    {
+      "key": "assets/textures/atelier08/film_02_1.webp",
+      "bytes": 80532,
+      "sha256": "37c94899a902a617369460396893ce17ad73cf9f971c099448b6c0c1d104347d"
+    },
+    {
+      "key": "assets/textures/atelier08/film_02_2.webp",
+      "bytes": 138972,
+      "sha256": "5fabd08d113af5c8b1ff688cdb07ae8e524b0c3c51ff813bd50a670d78b2310f"
+    },
+    {
+      "key": "assets/textures/atelier08/film_02_3.webp",
+      "bytes": 77080,
+      "sha256": "f7bbcbca39f6155f17d48ebb68f35d7e6c7bfc7e9eb291c565aac5fddab3be9e"
+    },
+    {
+      "key": "assets/textures/atelier08/film_03_0.webp",
+      "bytes": 60910,
+      "sha256": "bbd07320252ed4b802b253ad453d1e6a724a2a0855df1158b8d630b0d365ef8a"
+    },
+    {
+      "key": "assets/textures/atelier08/film_03_1.webp",
+      "bytes": 92730,
+      "sha256": "39a7f4c691ac0f75d5246aafc3168ead829d8798aaf2ace9af477714ec9315c3"
+    },
+    {
+      "key": "assets/textures/atelier08/film_03_2.webp",
+      "bytes": 119016,
+      "sha256": "afc1688a88d5340092270c5ab1e2212329c463ba71c9caec4f74126cdda0e845"
+    },
+    {
+      "key": "assets/textures/atelier08/film_03_3.webp",
+      "bytes": 62554,
+      "sha256": "2006eebbaf992219e83a2cf0e9a1dabdd181bc30db9da0410e3cbde4d1a1a6fe"
+    },
+    {
+      "key": "assets/textures/atelier08/film_04_0.webp",
+      "bytes": 71246,
+      "sha256": "74a266eec9f47d28b707cd7c92ae03c4ab3cd11967ccfee7f7dd2cf93cb28849"
+    },
+    {
+      "key": "assets/textures/atelier08/film_04_1.webp",
+      "bytes": 71860,
+      "sha256": "cb55e83c34fa3addd01a0b0393df9c8d2b2aef5380dea0523cfff002984b71ba"
+    },
+    {
+      "key": "assets/textures/atelier08/film_04_2.webp",
+      "bytes": 126996,
+      "sha256": "af21520e8850398a57714dac97e28e3e2673f35797e56c6d819b771250f17a77"
+    },
+    {
+      "key": "assets/textures/atelier08/film_04_3.webp",
+      "bytes": 70438,
+      "sha256": "6dbf6d2e0423eddf0880921112926365feb66c5280699c9eefc03ccf7624fa1b"
+    },
+    {
+      "key": "assets/textures/atelier08/film_05_0.webp",
+      "bytes": 51520,
+      "sha256": "08053385829e5c8f7911d921f4526532ad155fbce429d3fdcbd011e6e24bb562"
+    },
+    {
+      "key": "assets/textures/atelier08/film_05_1.webp",
+      "bytes": 76998,
+      "sha256": "8311a7f49a600daf3da3188a18570417d0ecce2eae6e18d0038fdfce7351d618"
+    },
+    {
+      "key": "assets/textures/atelier08/film_05_2.webp",
+      "bytes": 164582,
+      "sha256": "142a752cfc21172490b547e716125d6fa3dec575c3c6bc5589efa9aa8b8df6ac"
+    },
+    {
+      "key": "assets/textures/atelier08/film_05_3.webp",
+      "bytes": 57944,
+      "sha256": "543593a3d0df6cad6ba28657e3b6caaa5740e17c6815e530a928d76c664a6698"
+    },
+    {
+      "key": "assets/textures/atelier08/film_06_0.webp",
+      "bytes": 63908,
+      "sha256": "a136b32d1d1bb84a89157da1214358b379a31341012c4e941416ad22b55e334c"
+    },
+    {
+      "key": "assets/textures/atelier08/film_06_1.webp",
+      "bytes": 103226,
+      "sha256": "71ae9c7c8e600361f7e66d6ae412e3109e21fef0e8024eef192eff7d6c4a30ba"
+    },
+    {
+      "key": "assets/textures/atelier08/film_06_2.webp",
+      "bytes": 142196,
+      "sha256": "082055d37b07044c6a25f2af2aeb8abd32b97f707fc258455f34be34296980f6"
+    },
+    {
+      "key": "assets/textures/atelier08/film_06_3.webp",
+      "bytes": 65638,
+      "sha256": "7085e379f291183b34932cf303075ac2759f8c73adce4c45aadc6dd008ae7ef2"
+    },
+    {
+      "key": "assets/textures/atelier08/moule.png",
+      "bytes": 149372,
+      "sha256": "f764154ad7633a641882f476fa5b43fc4d6e7bccd3da6a749b47d781925ea17b"
+    },
+    {
+      "key": "assets/textures/atelier08/papier.png",
+      "bytes": 146182,
+      "sha256": "d89ebc36ad2c7592dae8403d6ec2a0b7004f064c8176bbc75089b06843ffdc99"
+    },
+    {
+      "key": "assets/textures/atelier08/satin.png",
+      "bytes": 125075,
+      "sha256": "beb11819de3821fa66bbae4a0ec2967596ce03fac3201ebd43271411c03a7fc3"
+    },
+    {
+      "key": "assets/textures/env/billboard_pack_attack.png",
+      "bytes": 43460,
+      "sha256": "3c123ab9cd523b26ffd8b226c7fb9528ab7ba7dc190c7781730f97916aee35ef"
+    },
+    {
+      "key": "assets/textures/env/boost_pad.png",
+      "bytes": 3729,
+      "sha256": "b90c6bb29372cc5b8d257f0701521b51ace700a87e26bec7cd62398c2ac9320b"
+    },
+    {
+      "key": "assets/textures/env/concrete_track_norm.png",
+      "bytes": 231621,
+      "sha256": "4ce9c8fe22da1ce94a01b737cd3c9a686174fbe45387167549e6638cdfb385d1"
+    },
+    {
+      "key": "assets/textures/env/concrete_track_rough.png",
+      "bytes": 5779,
+      "sha256": "601ead93eb87fe2c64bf3b64e8afe895b417de7b0ee872d9fbfe92633de6a926"
+    },
+    {
+      "key": "assets/textures/env/concrete_wall_norm.png",
+      "bytes": 71511,
+      "sha256": "fedc1d570dfc9d2ee3bd91278c47da8cc0c2887dbdcb4c66aa0171289da4987c"
+    },
+    {
+      "key": "assets/textures/env/concrete_wall.png",
+      "bytes": 61625,
+      "sha256": "a22d0604a0474a4151ca0b4f0d6f3294de52f46fa96c324c299eb00eadc14484"
+    },
+    {
+      "key": "assets/textures/env/foil_crinkle_norm.png",
+      "bytes": 117295,
+      "sha256": "808eb8c0ab029d95f88ab073307d3c62a82f80253221bcbc032c29e943fc7fc2"
+    },
+    {
+      "key": "assets/textures/env/pass04/alloy_color.png",
+      "bytes": 66186,
+      "sha256": "ad94176c9a2851892bbba0e5d75d6e9bf6586ffce1071b454a35b90a697f6999"
+    },
+    {
+      "key": "assets/textures/env/pass04/alloy_normal.png",
+      "bytes": 21634,
+      "sha256": "1193c49858dc64c4e167e5b091c4ee2c3691e52843e319ed98ab46a52d9a8269"
+    },
+    {
+      "key": "assets/textures/env/pass04/alloy_orm.png",
+      "bytes": 46857,
+      "sha256": "d59b43579f8c4e2b6bb7d72116b5b3f782884b881e2cc29b6ca53e50042fb010"
+    },
+    {
+      "key": "assets/textures/env/pass04/powder_color.png",
+      "bytes": 180869,
+      "sha256": "226de34a1a63aad5ab8fec6056db7c80feeb3ef2bc756238e35efce967da24b1"
+    },
+    {
+      "key": "assets/textures/env/pass04/powder_normal.png",
+      "bytes": 231831,
+      "sha256": "55f67d0417413e860fdeb6b9314e272fa5c76aea946ff3c3d25251d3ac3bde75"
+    },
+    {
+      "key": "assets/textures/env/pass04/powder_orm.png",
+      "bytes": 112464,
+      "sha256": "bb5d26f38706a1c30348795685cd9956fd702d0ca1dc4d5aa924e48a9302431e"
+    },
+    {
+      "key": "assets/textures/env/pass04/precast_color.png",
+      "bytes": 530748,
+      "sha256": "cb82607e803b737dd81860df71e53f513f1b3d2c0f7678bd54a860b9d030fc96"
+    },
+    {
+      "key": "assets/textures/env/pass04/precast_normal.png",
+      "bytes": 585908,
+      "sha256": "6cd5077600495470d2c8645492e58b5106b590d5ff0477eff3bb9f5a6de7457d"
+    },
+    {
+      "key": "assets/textures/env/pass04/precast_orm.png",
+      "bytes": 615821,
+      "sha256": "022b7cab77dc48273000b8116668046004f5802370281132ac6a87dbbe5c75e0"
+    },
+    {
+      "key": "assets/textures/env/pass04/rubber_normal.png",
+      "bytes": 248050,
+      "sha256": "7a9e25f0644c10c6705034d7042f70af963d49d48c3bb20c15434fcc231b86e8"
+    },
+    {
+      "key": "assets/textures/env/pass04/rubber_orm.png",
+      "bytes": 138591,
+      "sha256": "c0f970167b8972f0d81e8d329c0f4763e35cced79aeef6e32fba01926e4679a0"
+    },
+    {
+      "key": "assets/textures/env/sign_chevrons.png",
+      "bytes": 4389,
+      "sha256": "3268fb47131dfe8e8f0a852a35c25ba1575ee066f4e712463c49ef0f5e550575"
+    },
+    {
+      "key": "assets/textures/env/start07-bounce-grid.png",
+      "bytes": 590205,
+      "sha256": "a73159af022705564277d8aa51e511da30770ea6771311889c692b8473fd49e9"
+    },
+    {
+      "key": "assets/textures/env/start07-bounce-ramp.png",
+      "bytes": 570606,
+      "sha256": "1a2f99c110a0c3a4b81b40555a489adec023a7c521474a1b0960adb6366b5199"
+    },
+    {
+      "key": "assets/textures/env/sweeper_zone_decal.png",
+      "bytes": 7892,
+      "sha256": "5e31c65225b6cdd5c8d45811b629a1279eaef6a865494324181d827793b62579"
+    },
+    {
+      "key": "assets/textures/env/window_industrial_glow.png",
+      "bytes": 4446,
+      "sha256": "bbdcd7b2ce1ef9e7a12f2ba4291e196228c4be3072a0b5a46d9262a09d3cc7ec"
+    },
+    {
+      "key": "index.html",
+      "bytes": 1534,
+      "sha256": "f3ca27bc6d92eabbf946d577b592da7b0ac860e06a044060b127c6129b802733"
+    },
+    {
+      "key": "runtime/pack-attack.bundle.js",
+      "bytes": 947681,
+      "sha256": "4759d526262051bb5af1275034108a0660cd50a39a6a3ffee3730767939d8cf4"
+    },
+    {
+      "key": "styles/main.css",
+      "bytes": 17827,
+      "sha256": "0ed97598b1956f82ea8931611906f3dfed2cbbb28115325c75096612c70fe5f4"
+    },
+    {
+      "key": "styles/paddock.css",
+      "bytes": 28224,
+      "sha256": "ad55f5c34968b586b358e8d32144cd941453ba2431389a5213e62ba223364d8d"
+    }
+  ],
+  "revalidation": [
+    {
+      "name": "index.html",
+      "status": 200,
+      "cache": "no-store",
+      "sha256": "f3ca27bc6d92eabbf946d577b592da7b0ac860e06a044060b127c6129b802733"
+    },
+    {
+      "name": "runtime/pack-attack.bundle.js",
+      "status": 200,
+      "cache": "no-store",
+      "sha256": "4759d526262051bb5af1275034108a0660cd50a39a6a3ffee3730767939d8cf4"
+    },
+    {
+      "name": "assets/art/plant/aiguillages-03.webp",
+      "status": 200,
+      "cache": "no-cache",
+      "sha256": "550a627173a141a7cd62d56ebd455c46b9bca98c0844bee8b77ebc636dbb9805"
+    },
+    {
+      "name": "assets/models/toolroom_02.glb",
+      "status": 200,
+      "cache": "no-cache",
+      "sha256": "5c7e0d79e89da68f6e8e1d7440737d8ba5c07fd1451d5c2a3fcf27b142d73cac"
+    },
+    {
+      "name": "assets/art/plant/cadences-05.webp",
+      "status": 200,
+      "cache": "no-cache",
+      "sha256": "56aaef4886f674027fd84b7bc7747d87dea408d72437768bec61fc8ea0b87f64"
+    },
+    {
+      "name": "assets/art/plant/organes-04.webp",
+      "status": 200,
+      "cache": "no-cache",
+      "sha256": "deb661a7feb4b4d05eb9ee34c2f58e1401aedb956396da19f325fdd48dd3cdbe"
+    },
+    {
+      "name": "assets/models/atelier08/tirage_01.glb",
+      "status": 200,
+      "cache": "no-cache",
+      "sha256": "0ab31c7d1cce872a02144388d9bc8d23d243668449f4e12b73121b6db55a0562"
+    },
+    {
+      "name": "assets/textures/atelier08/film_02_2.webp",
+      "status": 200,
+      "cache": "no-cache",
+      "sha256": "5fabd08d113af5c8b1ff688cdb07ae8e524b0c3c51ff813bd50a670d78b2310f"
+    },
+    {
+      "name": "assets/textures/atelier08/empreintes.png",
+      "status": 200,
+      "cache": "no-cache",
+      "sha256": "82e5057e567029483ab0fccf2409fc2c4ec60c80f69ab7272e966c7e0ba5d623"
+    },
+    {
+      "name": "styles/paddock.css",
+      "status": 200,
+      "cache": "no-cache",
+      "sha256": "ad55f5c34968b586b358e8d32144cd941453ba2431389a5213e62ba223364d8d"
+    }
+  ],
+  "errors": []
+}

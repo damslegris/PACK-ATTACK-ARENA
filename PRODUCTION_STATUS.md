@@ -1,10 +1,10 @@
-# Production 08 — atelier de finition en cours
+# PACK ATTACK — Production 08 · Matière et propulsion
 
-Base confirmée et conservée : `7c6ac195`, tag `production-07-lignes-jumelles`, PR #1 sans fusion. Jalon A : perspective avec dolly et orbite, vrai plan orthographique, zoom au curseur et échelle commune. La vitesse de vol reste sur J/K. Les jalons suivants portent sur la conduite, les six emballages et les machines ; ne pas confondre un jalon publié avec la réception finale.
+Lecteur `4efa968b`, source `d0083996`, bundle `4759d526262051bb`, **168 fichiers vérifiés**. [Jouer](README.md) · [réception 08](review/production08/README.md) · [reçu HTTP/V8 du clone sans compilation](review/production08/qa/recu-lecteur.json). Jalons A–F jouables publiés sur la branche active, [PR #1](https://github.com/damslegris/PACK-ATTACK-ARENA/pull/1) non fusionnée. G : cadrage mesuré et contrôle des épreuves. Pas de validation humaine Mac en 08.
 
-# PACK ATTACK — Production 07 · Lignes jumelles
+## Archive — Production 07 · Lignes jumelles
 
-**Édition courante.** Source `d924d034`, lecteur `b6cd001`, bundle `b5cccfc73042b1e0`. Livraison sur `arena/8ffc9ed8-pack-attack-arena`, [PR #1](https://github.com/damslegris/PACK-ATTACK-ARENA/pull/1), sans fusion. [Lancer le jeu](README.md) · [comparaisons 20–23 et films](review/production07/README.md) · [contrôles et limites](review/production07/validation.md) · [contrôle du lecteur GitHub](review/production07/qa/recu.json).
+**Checkpoint 07.** Source `d924d034`, lecteur `b6cd001`, bundle `b5cccfc73042b1e0`. Livraison sur `arena/8ffc9ed8-pack-attack-arena`, [PR #1](https://github.com/damslegris/PACK-ATTACK-ARENA/pull/1), sans fusion. [Lancer le jeu](README.md) · [comparaisons 20–23 et films](review/production07/README.md) · [contrôles et limites](review/production07/validation.md) · [contrôle du lecteur GitHub](review/production07/qa/recu.json).
 
 Trois installations ciblées (20 et 22 font face au même quai), pas de nouveau secteur. Inspection indépendante du pilote, perspective et plan 3D du campus. Pas de phase de polish ni de certification de cadence sur Mac. Le checkpoint 06 est le tag `production-06-regie-de-piste` sur `f1f1e5d5`.
 

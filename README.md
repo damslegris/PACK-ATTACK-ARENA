@@ -4,11 +4,11 @@
 
 Dans l’arène monumentale en plein air **TRI OR DIE**, **12 emballages iconiques** répartis en **6 factions officielles** s’affrontent à travers chicanes, tapis roulants, plateformes mobiles, usine de tri robotisée CITEO, ascension mécanique et descente écrasante jusqu’à la ligne d’arrivée.
 
-## Édition actuelle — Production 07 · Lignes jumelles
+## Édition actuelle — Production 08 · Matière et propulsion
 
-**Jouer** conserve le championnat à douze. **Options → MODE DEBUG / INSPECTION** conserve le tour solo sans boost manuel ni palmarès. **G** détache la *God Camera*, **O** cadre le campus entier ; **T puis O** en donne le plan vertical 3D. Glisser pour viser ou déplacer le plan ; **Espace/C** pour l’altitude, molette pour la vitesse, **H** pour une image propre, **P** pour les machines, **R** pour retrouver le pilote. [Commandes des trois modes](review/production07/commandes.md).
+**Jouer** engage un emballage et onze concurrents. Choisissez par exemple **01 / Officiel 330** : en course, comparez l’allure normale, **Maj** et la sortie d’un tri optimal. Observez la pose, le jet à la base, les bords de l’image et le retour du champ, pas seulement le compteur. **Options → Effets de caméra et de vitesse → MOUVEMENT RÉDUIT** atténue la poursuite et supprime l’obturation périphérique. Aucune commande supplémentaire pour courir.
 
-À essayer en course : les bielles sous **03 Convoyeurs**, le passage entre les deux sertisseuses avant **04 Déchargement**, puis le choix **Bac jaune / Réemploi** après les presses du dernier tri. [Les quatre vues Mac, chacune avant/après](review/production07/README.md).
+**Options → MODE DEBUG / INSPECTION** : solo sans boost manuel ni palmarès. **G/V** libère la perspective ; **O** cadre le site, **T** commute vers un vrai plan orthographique. **Molette/pavé = zoom**, **J/K = vitesse**. Glisser pour viser ou déplacer le plan, glisser au bouton droit pour orbiter en perspective, Espace/C pour monter/descendre, H pour masquer, P pour figer les machines, R pour reprendre le pilote, Échap pour sortir. **Maj n’a pas de fonction en inspection.** [Dossier de réception 08](review/production08/README.md).
 
 **Jouer depuis GitHub Desktop (Mac).** Si le dépôt n’est pas encore sur le Mac, utiliser **File → Clone Repository → URL** avec `https://github.com/damslegris/PACK-ATTACK-ARENA.git`. Dans le dépôt cloné, sélectionner `arena/8ffc9ed8-pack-attack-arena` dans **Current Branch**, puis **Fetch origin** et **Pull origin** si proposé. Dans **Repository → Open in Terminal**, depuis le dossier qui contient `index.html` :
 
@@ -18,8 +18,10 @@ python3 scripts/serve.py 8097
 
 Ouvrir **http://127.0.0.1:8097/** dans un navigateur WebGL 2 avec accélération matérielle. Laisser le terminal ouvert ; `Ctrl-C` arrête le serveur. Si ce port est occupé, changer le port dans la commande **et** dans l’adresse. Le bundle est déjà compilé : **ni npm ni Blender ne sont nécessaires pour jouer**. Ne pas double-cliquer sur le `index.html` du dépôt.
 
-**Vérifier ce qui tourne.** En bas à gauche du titre, le jeu doit afficher **`PRODUCTION 07 · d924d034`**. C’est la révision *source du programme exécuté*, pas le dernier commit de documentation. Le terminal doit annoncer la même révision et `bundle b5cccfc73042b1e0`. Une galerie à jour, seule, ne garantit pas que le bon jeu tourne. Après un Pull, arrêter l’ancien serveur (`Ctrl-C`), relancer la commande puis **recharger la page du jeu** (un onglet déjà ouvert continue son ancien programme). Aucun effacement manuel du cache n’est nécessaire avec le serveur corrigé.
+**Vérifier ce qui tourne.** En bas à gauche du titre, le jeu doit afficher **`PRODUCTION 08 · d0083996`**. C’est la révision *source du programme exécuté*, pas le dernier commit de documentation. Le terminal doit annoncer la même révision et `bundle 4759d526262051bb`. Une galerie à jour, seule, ne garantit pas que le bon jeu tourne. Après un Pull, arrêter l’ancien serveur (`Ctrl-C`), relancer la commande puis **recharger la page du jeu** (un onglet déjà ouvert continue son ancien programme). Aucun effacement manuel du cache n’est nécessaire avec le serveur corrigé.
 
+- **[Dossier 08 : propulsion, atelier et régie](review/production08/README.md)** · [film de navigation continue](review/production08/regie/navigation.mp4).
+- **Point de retour 07 :** `production-07-lignes-jumelles` → `7c6ac195`, lecteur et dossier complets.
 - **[Revue 07 : trois paires et God Camera](review/production07/README.md)** · **http://127.0.0.1:8097/review/production07/** · [film de survol](review/production07/camera-dieu.mp4) · [validation et limites](review/production07/validation.md).
 - **Point de retour 06 :** tag `production-06-regie-de-piste` → `f1f1e5d5` (lecteur et dossier complets).
 - **[Dossier 06 : huit corrections, preuves et réserves](review/production06/README.md)** · **http://127.0.0.1:8097/review/production06/** · [extraits au volant](review/production06/passages.mp4) · [démonstration de la caméra libre](review/production06/inspection.mp4).

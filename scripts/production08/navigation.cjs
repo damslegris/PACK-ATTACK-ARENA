@@ -64,7 +64,7 @@ require("../production07/atelier.cjs")(
         `(()=>{const a=w.inspectionBounds(),l=d.topDown?d.plan:c;l.updateMatrixWorld(true);return [a.min.x,a.max.x].every(x=>[a.min.z,a.max.z].every(z=>[a.min.y,a.max.y].every(y=>{const v=c.position.clone().set(x,y,z).project(l);return Math.max(Math.abs(v.x),Math.abs(v.y),Math.abs(v.z))<1})))})()`,
       );
     try {
-      if(film)await run("e.setQuality('MEDIUM')");
+      if (film) await run("e.setQuality('MEDIUM')");
       await click("btn-options");
       await click("btn-inspect");
       await frame(3);
@@ -93,15 +93,24 @@ require("../production07/atelier.cjs")(
       await wheel(-118, 11);
       await take("outil-plan");
       assert.equal(await run("c.position.y"), alt);
-      const visiblePoint=await run("(()=>{const v=c.position.clone();d.pick(0,0,v);return v.toArray()})()");
+      const visiblePoint = await run(
+        "(()=>{const v=c.position.clone();d.pick(0,0,v);return v.toArray()})()",
+      );
       let a = await uv(),
         extent = await run("d.extent");
       await press("KeyT");
       await frame(3);
       await take("outil-perspective");
       let v = await uv();
-      const projected=await run("c.position.clone().fromArray(arg).project(c).toArray()",visiblePoint);assert(Math.hypot(projected[0],projected[1])<.035,JSON.stringify({projected,a,v})); // the visible cylinder crown, not the obscured platen below it
-      assert(Math.max(Math.abs(v[0]),Math.abs(v[1]))<1.12);
+      const projected = await run(
+        "c.position.clone().fromArray(arg).project(c).toArray()",
+        visiblePoint,
+      );
+      assert(
+        Math.hypot(projected[0], projected[1]) < 0.035,
+        JSON.stringify({ projected, a, v }),
+      ); // the visible cylinder crown, not the obscured platen below it
+      assert(Math.max(Math.abs(v[0]), Math.abs(v[1])) < 1.12);
       const d0 = await run("c.position.distanceTo(d.pivot)");
       assert(
         Math.abs(d0 * 2 * Math.tan((55 * Math.PI) / 360) - extent) < 0.001,
@@ -127,7 +136,11 @@ require("../production07/atelier.cjs")(
         "w.inspectionBounds().getCenter(c.position.clone()).toArray()",
       );
       await p.mouse.move(W / 2, H / 2);
-      await wheel(126, Math.ceil(Math.log(720/(await run("d.extent")))/(.00165*126)), false);
+      await wheel(
+        126,
+        Math.ceil(Math.log(720 / (await run("d.extent"))) / (0.00165 * 126)),
+        false,
+      );
       const pix = await run(
         "c.position.clone().fromArray(arg).project(d.plan).toArray()",
         centre,

@@ -1,0 +1,73 @@
+{
+  "source": "d0083996c21bdb5955a3a54ee684136b3d8570a5",
+  "digest": "2638c881244bc514f2512096f59de60bc61738120d9fed5b9e4f5d1f383ea5d7",
+  "bundle": "4759d526262051bb5af1275034108a0660cd50a39a6a3ffee3730767939d8cf4",
+  "sameBundle": true,
+  "inventory": 168,
+  "different": [
+    "assets/art/plant/field-indices.bin",
+    "assets/models/atelier08/equipements.glb",
+    "assets/models/atelier08/tirage_02.glb",
+    "assets/models/atelier08/tirage_03.glb"
+  ],
+  "method": "Separate GitHub archive, npm ci, bpy 4.3, Pillow and NumPy masters, meshoptimizer, TypeScript, esbuild. Compared SHA-256.",
+  "geometryAudit": [
+    {
+      "file": "assets/models/atelier08/equipements.glb",
+      "primitives": 20,
+      "triangles": 13720,
+      "reorderedIndexStreams": 6,
+      "equalAttributesMaterialsNodesAndOrientedFaces": true,
+      "byteEqual": false
+    },
+    {
+      "file": "assets/models/atelier08/tirage_01.glb",
+      "primitives": 14,
+      "triangles": 26704,
+      "reorderedIndexStreams": 0,
+      "equalAttributesMaterialsNodesAndOrientedFaces": true,
+      "byteEqual": true
+    },
+    {
+      "file": "assets/models/atelier08/tirage_02.glb",
+      "primitives": 9,
+      "triangles": 6572,
+      "reorderedIndexStreams": 1,
+      "equalAttributesMaterialsNodesAndOrientedFaces": true,
+      "byteEqual": false
+    },
+    {
+      "file": "assets/models/atelier08/tirage_03.glb",
+      "primitives": 5,
+      "triangles": 8190,
+      "reorderedIndexStreams": 1,
+      "equalAttributesMaterialsNodesAndOrientedFaces": true,
+      "byteEqual": false
+    },
+    {
+      "file": "assets/models/atelier08/tirage_04.glb",
+      "primitives": 9,
+      "triangles": 36624,
+      "reorderedIndexStreams": 0,
+      "equalAttributesMaterialsNodesAndOrientedFaces": true,
+      "byteEqual": true
+    },
+    {
+      "file": "assets/models/atelier08/tirage_05.glb",
+      "primitives": 4,
+      "triangles": 3904,
+      "reorderedIndexStreams": 0,
+      "equalAttributesMaterialsNodesAndOrientedFaces": true,
+      "byteEqual": true
+    },
+    {
+      "file": "assets/models/atelier08/tirage_06.glb",
+      "primitives": 6,
+      "triangles": 9736,
+      "reorderedIndexStreams": 0,
+      "equalAttributesMaterialsNodesAndOrientedFaces": true,
+      "byteEqual": true
+    }
+  ],
+  "note": "Indépendamment du lecteur, Blender peut numéroter les faces de pièces jointes dans un autre ordre. Les attributs, matériaux, nœuds et triangles orientés des sept GLB sont identiques. Le LOD dérivé est sensible à cet ordre."
+}

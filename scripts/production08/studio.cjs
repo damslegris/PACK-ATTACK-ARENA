@@ -9,11 +9,16 @@ require("../production07/atelier.cjs")(
   async ({ run, p, shot, save, click, errors }) => {
     await click("btn-play");
     await run(
-      `e.setQuality('MEDIUM');document.querySelector('#ui-layer').style.visibility='hidden'`,
+      `e.setQuality('MEDIUM');e.scene.environmentIntensity=.53;document.querySelector('#ui-layer').style.visibility='hidden'`,
     );
     const ledger = [];
     for (let i = 0; i < 6; i++)
       for (let j = 0; j < 4; j++) {
+        if (
+          process.env.PACK_STUDIO_ONLY &&
+          process.env.PACK_STUDIO_ONLY !== `${i + 1}-${j + 1}`
+        )
+          continue;
         const acc = j === 0 ? 0 : [1, 2, 3, 4, 5, 6, 7][(i + j - 1) % 7];
         await run(
           `m.selectedFactionIdx=arg[0];m.selectedSkinIdx=arg[1];m.selectedAccessoryIdx=arg[2];m.rebuildGarageAvatar();m.updateFrame(1/60);`,
@@ -30,7 +35,14 @@ require("../production07/atelier.cjs")(
         }
       }
     assert(!errors.length);
-    await save("peaux", { build: await run("build"), ledger, errors });
+    await save("peaux", {
+      build: await run("build"),
+      light: await run(
+        "({key:e.sunLight.position.toArray(),power:e.sunLight.intensity,probe:e.scene.environmentIntensity,rotation:e.scene.environmentRotation.y,exposure:e.renderer.toneMappingExposure})",
+      ),
+      ledger,
+      errors,
+    });
   },
 ).catch((e) => {
   console.error(e);
