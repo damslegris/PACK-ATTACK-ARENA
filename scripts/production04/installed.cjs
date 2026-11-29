@@ -43,7 +43,8 @@ const { chromium } = require("playwright-core"),
       );
       assert.equal(info.phase, "RESULTS");
       assert(
-        info.align.length === 14 && info.align.every((a) => a.maxM < 0.002),
+        info.align.length === (info.build.production === "05" ? 38 : 14) &&
+          info.align.every((a) => a.maxM < 0.002),
       );
       assert.equal(
         info.blocked.length,

@@ -42,7 +42,8 @@ for (const [name, start, end, x] of routes)
       let aim = x;
       const s = -r.z,
         look = r.z - 3;
-      if (name === "G4") aim = s < 341 ? -3.35 : s < 402 ? -5.33 : -5.9;
+      if (name === "G4")
+        aim = s < 337 ? -3.35 : s < 354 ? -2.83 : s < 402 ? -5.33 : -5.9;
       if (name === "D4") aim = s > 345 && s < 360 ? 2.84 : 4.91;
       if (name.startsWith("P4"))
         aim =

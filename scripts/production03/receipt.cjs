@@ -7,7 +7,7 @@ const assert = require("node:assert/strict"),
   { execFileSync } = require("node:child_process"),
   { createHash } = require("node:crypto"),
   { chromium } = require("playwright-core");
-const [root, url, out, edition='03'] = process.argv.slice(2);
+const [root, url, out, edition = "03"] = process.argv.slice(2);
 const git = (...x) =>
     execFileSync("git", ["-C", root, ...x], { encoding: "utf8" }).trim(),
   sha = (b) => createHash("sha256").update(b).digest("hex");
@@ -140,15 +140,23 @@ const git = (...x) =>
     await Promise.all(jobs);
     assert.deepEqual(errors, []);
     const glbs = [...files.keys()].filter((f) => f.endsWith(".glb"));
-    assert.equal(glbs.length, edition==='04'?16:17);
-    if(edition==='04'){assert(files.has('assets/art/plant/organes-04.webp'));assert(!files.has('assets/models/fan_propeller.glb'));}
+    if (edition === "05")
+      assert(files.has("assets/art/plant/cadences-05.webp"));
+    assert.equal(glbs.length, ["04", "05"].includes(edition) ? 16 : 17);
+    if (["04", "05"].includes(edition)) {
+      assert(files.has("assets/art/plant/organes-04.webp"));
+      assert(!files.has("assets/models/fan_propeller.glb"));
+    }
     assert(files.has("assets/art/plant/aiguillages-03.webp"));
     for (const name of [
       "index.html",
       manifest.bundlePath,
       "assets/art/plant/aiguillages-03.webp",
       "assets/models/toolroom_02.glb",
-      ...(edition==='04'?["assets/art/plant/organes-04.webp"]:[]),
+      ...(edition === "05" ? ["assets/art/plant/cadences-05.webp"] : []),
+      ...(["04", "05"].includes(edition)
+        ? ["assets/art/plant/organes-04.webp"]
+        : []),
       "styles/paddock.css",
     ]) {
       const u =

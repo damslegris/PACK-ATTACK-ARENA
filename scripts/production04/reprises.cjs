@@ -10,12 +10,21 @@ const fs = require("fs/promises"),
   const [url, log, out] = process.argv.slice(2),
     audit = JSON.parse(await fs.readFile(log));
   await fs.mkdir(out, { recursive: true });
-  const takes = [
-    ["battant_D4", "Le battant"],
-    ["sertisseuse_04", "Sous la matrice"],
-    ["rob_s5_2", "Le préhenseur"],
-    ["transbordeur_05", "Le transbordeur"],
-  ].map(([id, title]) => {
+  const takes = (
+    audit.build.production === "05"
+      ? [
+          ["C3_allotir", "Sortie des convoyeurs"],
+          ["G4_verrou", "Le verrou dans la galerie"],
+          ["T5_mandrins", "La table des mandrins"],
+          ["F9_bascule", "Dernière levée"],
+        ]
+      : [
+          ["battant_D4", "Le battant"],
+          ["sertisseuse_04", "Sous la matrice"],
+          ["rob_s5_2", "Le préhenseur"],
+          ["transbordeur_05", "Le transbordeur"],
+        ]
+  ).map(([id, title]) => {
     const ev = audit.events.find((x) => x.machine === id);
     assert(ev, id);
     return { ...ev, title };

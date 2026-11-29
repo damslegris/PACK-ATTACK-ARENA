@@ -54,6 +54,30 @@ const yes = (b: any, id: string) =>
   assert(b.hit, `Need installed contact: ${id}, ${JSON.stringify(b)}`);
 const no = (b: any, id: string) => assert(!b.hit, `Unexpected contact: ${id}`);
 const alt: Record<string, number> = {
+  C3_carton: -5,
+  C3_cliquet: 5,
+  C3_piston_G: 4,
+  C3_piston_D: -4,
+  C3_allotir: -7,
+  G4_pied: -4,
+  G4_cloche: 4,
+  G4_verrou: -4,
+  G4_convoyage: -5.5,
+  T5_baluchon: -2.6,
+  T5_mandrins: -3.6,
+  P6_ebauche: 4,
+  P6_reprise: 5.2,
+  P6_detourage: -3,
+  B6_contrepoids: -5.4,
+  B6_volant: 3.65,
+  F8_languette: -3,
+  F8_oblitere: -1.5,
+  F8_depiler: 1.55,
+  F9_lest: 4,
+  F9_pli: -4,
+  F9_affranchir: 5.5,
+  F9_sacoche: 6.25,
+  F9_bascule: -3,
   aiguille_03: -5,
   indexeur_G4: -2.79,
   battant_D4: 2.87,
@@ -74,16 +98,18 @@ const report: any = {
   tables: [],
 };
 for (const m of WORKS) {
+  const camber = m.id === "courrier_09" ? 0.96 : 0;
   let component: { t: number; x: number; y: number; z: number } | null = null,
     minLane = Infinity;
   for (let k = 0; k < 240; k++) {
     const t = 4 * m.period + (k * m.period) / 240,
       q = workPose(m, t),
-      floor = sampleDeckHeightAt(q.x, m.z, t, m.y + 0.5);
+      floor = sampleDeckHeightAt(q.x, m.z, t, m.y + 0.5 + camber);
     if (
       !component &&
       floor.found &&
-      Math.abs(floor.y - m.y) < 0.35 &&
+      Math.abs(floor.y - m.y) < 0.35 + camber &&
+      (m.kind !== "feed" || Math.abs(q.x - m.x) < 0.55) &&
       (m.kind !== "carrier" || Math.abs(q.x) < 2) &&
       (m.kind !== "ram" || Math.abs(q.x - m.x) > m.travel * 0.75) &&
       (m.kind !== "hammer" || Math.abs(q.x - m.x) < 0.8) &&
@@ -96,8 +122,8 @@ for (const m of WORKS) {
     let run = 0,
       longest = 0;
     for (let x = -10; x <= 10; x += 0.16) {
-      const f = sampleDeckHeightAt(x, m.z, t, m.y + 0.42);
-      let blocked = !f.found || Math.abs(f.y - m.y) > 0.43;
+      const f = sampleDeckHeightAt(x, m.z, t, m.y + 0.42 + camber);
+      let blocked = !f.found || Math.abs(f.y - m.y) > 0.43 + camber;
       if (
         (m.id === "indexeur_G4" && x > -2.45) ||
         (m.id === "battant_D4" && x < 2.5) ||

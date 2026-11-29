@@ -9,7 +9,9 @@ const [url, out, record] = process.argv.slice(2);
 // Designated lanes plus unmodified race views. Recorded and restored
 // poses have the same bodies, lens, clock and HUD in both editions.
 const stops = JSON.parse(
-  require("node:fs").readFileSync(path.join(__dirname, "stations.json")),
+  require("node:fs").readFileSync(
+    process.env.PACK_STATIONS || path.join(__dirname, "stations.json"),
+  ),
 ).filter((v) => !process.env.PACK_SHOT || v[0] === process.env.PACK_SHOT);
 (async () => {
   await fs.mkdir(out, { recursive: true });

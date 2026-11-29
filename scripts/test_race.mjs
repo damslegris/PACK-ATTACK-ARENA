@@ -5,10 +5,13 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+const cellAudit=process.env.PACK_THROATS==='1';
 const test = `
+${cellAudit?"import { Throats } from './scripts/production05/throats';":''}
 import assert from 'node:assert/strict';
 import { ArenaPhysics, getPusherPose, sampleDeckHeightAt } from './src/physics/ArenaPhysics';
 import { testScissor } from './scripts/production03/overlap';
+import { RaceWatch } from './scripts/production05/raceWatch';
 import { FieldBook } from './scripts/production04/fieldBook';
 import { Traffic } from './scripts/production03/traffic';
 import { BotBrain } from './src/entities/BotAI';
@@ -45,7 +48,8 @@ for (let playerFaction = 0; playerFaction < FACTIONS.length; playerFaction++) {
     ));
   }
 
-  const book=new FieldBook(),traffic=new Traffic(), profiles=brains.map(b=>b.profile);
+  ${cellAudit?'const throats=new Throats();':''}
+  const watch=new RaceWatch(),book=new FieldBook(),traffic=new Traffic(), profiles=brains.map(b=>b.profile);
   const events = {};
   const lowerReturn=new Set();
   for (let tick = 1; tick <= raceLimit / dt && racers.some(racer => !racer.finished); tick++) {
@@ -53,7 +57,7 @@ for (let playerFaction = 0; playerFaction < FACTIONS.length; playerFaction++) {
     for(const r of racers)if(r.grounded&&r.z < -699.8&&r.z > -705&&Math.abs(r.x+6.8)<1.7&&r.y<9.35)lowerReturn.add(r.index);
     const inputs = racers.map((racer, i) => brains[i].computeInput(racer, racers, time, dt, physics));
     const contacts=physics.step(racers, inputs, time, dt, true);
-    book.sample(racers,profiles,time,contacts);
+    book.sample(racers,profiles,time,contacts);watch.sample(racers,time,contacts);${cellAudit?'throats.sample(racers,time,contacts);':''}
     traffic.sample(racers,profiles,time,contacts);
     for (const event of contacts) {
       events[event.kind] = (events[event.kind] ?? 0) + 1;
@@ -68,7 +72,7 @@ for (let playerFaction = 0; playerFaction < FACTIONS.length; playerFaction++) {
   const uniqueRanks = new Set(ranks).size;
   const botTimes = racers.filter(racer => !racer.isPlayer && racer.finished).map(racer => racer.finishTime).sort((a, b) => a - b);
   console.log(JSON.stringify({
-    seed, drive:{tables:book.tables,impacts:book.impacts,resets:book.resets,passages:book.passages,jumps:book.jumps,launches:book.launches,finishers:book.finishers}, passages:traffic.rows, simultaneous:traffic.overlaps, playerFaction: playerFaction + 1, lowerReturnUsers:lowerReturn.size, finishes: ranks.length, uniqueRanks,
+    seed, ${cellAudit?'throats:throats.rows,':''} watch:{passes:watch.passes,bands:watch.bands,checkpoints:watch.checkpoints,resets:watch.resets,supports:watch.supports}, drive:{tables:book.tables,impacts:book.impacts,resets:book.resets,passages:book.passages,jumps:book.jumps,launches:book.launches,finishers:book.finishers}, passages:traffic.rows, simultaneous:traffic.overlaps, playerFaction: playerFaction + 1, lowerReturnUsers:lowerReturn.size, finishes: ranks.length, uniqueRanks,
     botMedianSeconds: Number(botTimes[5].toFixed(2)),
     firstBotSeconds: Number(botTimes[0].toFixed(2)),
     lastFinishSeconds: Number(Math.max(...racers.map(racer => racer.finishTime)).toFixed(2)),
@@ -78,6 +82,7 @@ for (let playerFaction = 0; playerFaction < FACTIONS.length; playerFaction++) {
     ({ callsign, x, y, z, checkpointIndex }));
   assert.equal(ranks.length, 12, \`Seed \${seed} has unfinished competitors: \${JSON.stringify(unfinished)}\`);
   assert.equal(uniqueRanks, 12, \`Seed \${seed} has duplicate ranks\`);
+  for(const sequence of watch.checkpoints)assert.deepEqual(sequence,[1,2,3,4,5,6,7]);
   assert.equal(events.CHECKPOINT, 84, \`Seed \${seed} has skipped checkpoints\`);
 }
 for(const lane of ['s6_return_drum','s6_transfer_pit','s7_crown_lip','s7_stairs_left','s8_mail_in','s8_runoff'])assert((verifiedLines.get(lane)?.size??0)>=2,'Need actual returns by different profiles: '+lane);

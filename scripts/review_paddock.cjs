@@ -49,10 +49,14 @@ async function measure(page,run,report){
         const wanted = ['02-poussoir','05-balayeuse','08-matrice','11b-peigne','12-dernier-tri'];
         poses.push(...stations.rows.filter(r => wanted.includes(r.id)));
       }
+      if (process.argv.includes('--cadences')) {
+        const stations=JSON.parse(await fs.readFile(path.join(__dirname,'../review/production05/avant/observations.json')));
+        poses.push(...stations.rows.filter(r=>['02-double-effet','07-etiqueteuse','09-tandem','10-echappement','15-photo-finish'].includes(r.id)));
+      }
       if (process.argv.includes('--1080')) {
-        const source = poses.find(r => r.id === '08-matrice');
-        if (!source) throw Error('--1080 needs --postes');
-        poses.push({...source, id:'08-matrice / 1080 Haute', high1080:true});
+        const source = poses.find(r => r.id === (process.argv.includes('--cadences') ? '09-tandem' : '08-matrice'));
+        if (!source) throw Error('--1080 needs --postes or --cadences');
+        poses.push({...source, id:source.id+' / 1080 Haute', high1080:true});
       }
       report.method = 'Sequential software/hardware renderer as reported below. Sync grid: 1 warm + 3 hot draws with pixel readback; sync stations: 2 warm + 3 hot. Native callbacks measured separately (6 warm + 20). Fixed camera measurements are not display FPS.';
       report.matchedJunctions=[];
@@ -92,7 +96,7 @@ async function measure(page,run,report){
     const surveyJS=await require('esbuild').build({entryPoints:[path.join(__dirname,'survey_paddock.ts')],write:false,bundle:true,platform:'browser',format:'iife',globalName:'PackSurvey',minify:true});
     await page.addScriptTag({content:surveyJS.outputFiles[0].text});
     const site=await run('return PackSurvey.surveyPaddock(m)');await fs.writeFile(path.join(out,'site-survey.json'),JSON.stringify(site)+'\n');
-    report.clearance={installations:site.footprints.length,lines:site.lines,hits:site.hits,first:site.spotHits[0]};console.log('Installed field survey:',JSON.stringify(report.clearance));if(production02||process.argv.includes('--production03')||report.build?.production==='04')assert.equal(site.hits,0);
+    report.clearance={installations:site.footprints.length,lines:site.lines,hits:site.hits,first:site.spotHits[0]};console.log('Installed field survey:',JSON.stringify(report.clearance));if(production02||process.argv.includes('--production03')||['04','05'].includes(report.build?.production))assert.equal(site.hits,0);
     if(url.startsWith('file:')){
       const {fileURLToPath}=require('node:url');const wanted=JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(url)),'asset-sha256.json'),'utf8'));
       const proof=await page.evaluate(async wanted=>{let count=0,bytes=0;const bad=[];for(const [name,url] of __PACK_DISK_ASSETS__){const ab=await (await fetch(url)).arrayBuffer();
