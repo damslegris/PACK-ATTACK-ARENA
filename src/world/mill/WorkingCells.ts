@@ -178,7 +178,7 @@ export function installWorks(
   const rigs: Rig[] = [];
   for (const [index, m] of WORKS.entries()) {
     const rig = new T.Group();
-    rig.name = (m.id.startsWith("V6_") ? "Réglage06 • " : m.group ? "Cadence05 • " : "Poste04 • ") + m.id;
+    rig.name = (m.id.startsWith("D7_") ? "Jumeau07 • " : m.id.startsWith("V6_") ? "Réglage06 • " : m.group ? "Cadence05 • " : "Poste04 • ") + m.id;
     coursePoint(rig.position, 0, m.y, m.z);
     rig.rotation.y = courseYaw(m.z);
     root.add(rig);
@@ -741,10 +741,10 @@ export function installWorks(
   }
   return {
     rigs,
-    update(t: number, station: number, orbit = false) {
+    update(t: number, station: number, survey = false) {
       for (const r of rigs) {
         const gap = station - r.z;
-        r.root.visible = gap < 138 && gap > (orbit ? -138 : -35);
+        r.root.visible = survey || (gap < 138 && gap > -35);
         if (r.root.visible) r.pose(t);
       }
     },

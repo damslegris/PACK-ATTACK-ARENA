@@ -140,7 +140,19 @@ export class TriOrDieWorld {
   private readonly driveReturn: ReturnType<typeof installSubworks>;
   private readonly drivePlant: ReturnType<typeof installLine>;
   private readonly cullCampus: ReturnType<typeof buildCampus>;
-  private readonly cullDistrict: (camera: THREE.Vector3) => void;
+  private readonly cullDistrict: ReturnType<typeof buildFoundryDistrict>;
+  private campusBounds?: THREE.Box3;
+  // Lazily survey the installed world, including ordinarily culled branches.
+  // The valley and horizon ground are scenery, not the extents of the factory.
+  inspectionBounds() {
+    if (!this.campusBounds) {
+      this.root.updateWorldMatrix(true,true);
+      const bounds = new THREE.Box3();
+      for (const o of this.root.children) if (!o.userData.horizon) bounds.expandByObject(o);
+      this.campusBounds = bounds;
+    }
+    return this.campusBounds;
+  }
   private readonly distanceGroups: Array<{ object: THREE.Object3D; center: THREE.Vector3; reach: number }> = [];
 
   private readonly millPaint: THREE.MeshStandardMaterial;
@@ -394,6 +406,7 @@ export class TriOrDieWorld {
     });
     const outerGround = new THREE.Mesh(outerGeo, outerMat);
     outerGround.position.set(160, -12.50, -210);
+    outerGround.userData.horizon = true;
     this.root.add(outerGround);
 
     landscape(this.root,this.millPaint);
@@ -1028,13 +1041,13 @@ export class TriOrDieWorld {
     }
   }
 
-  public update(raceTime: number, dt: number, cameraPos: THREE.Vector3, playerCollectedTokens?: Set<string>, station = cameraPos.z, orbit = false) {
-    this.skyDome.position.set(cameraPos.x, cameraPos.y * 0.35, cameraPos.z);
-    this.cullDistrict(cameraPos);this.cullCampus(cameraPos);this.cullJunctions(station,cameraPos);
-    this.works.update(raceTime,station,orbit);
+  public update(raceTime: number, dt: number, cameraPos: THREE.Vector3, playerCollectedTokens?: Set<string>, station = cameraPos.z, survey = false) {
+    this.skyDome.position.set(cameraPos.x, survey ? cameraPos.y : cameraPos.y * 0.35, cameraPos.z);
+    this.cullDistrict(cameraPos,survey);this.cullCampus(cameraPos,survey);this.cullJunctions(station,cameraPos,survey);
+    this.works.update(raceTime,station,survey);
     for(const {tex,k} of this.reversing)tex.offset.y=(drumDrive(k,raceTime).distance/2.8)%1;
-    this.driveBeds(raceTime,station);this.drivePlant(raceTime,station);this.driveReturn(raceTime,station);
-    for (const {object,center,reach} of this.distanceGroups) object.visible = cameraPos.distanceToSquared(center) < reach*reach;
+    this.driveBeds(raceTime,station,survey);this.drivePlant(raceTime,station,survey);this.driveReturn(raceTime,station,survey);
+    for (const {object,center,reach} of this.distanceGroups) object.visible = survey || cameraPos.distanceToSquared(center) < reach*reach;
 
     for (const ct of this.conveyorTextures) {
       ct.tex.offset.y = (ct.speed * raceTime) % 1.0;

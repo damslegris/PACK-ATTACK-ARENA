@@ -101,7 +101,7 @@ export function buildFoundryDistrict(root:THREE.Group, assets:LoadedAssets) {
   hall(-104,-1,13.2,14,36,-.9,6.7,2,'shed'); hall(-127,1,13.4,11.5,22,-.6,4.4,2,'filter');
   hall(-178,-1,11.2,14,36,.6,7.1,3,'dispatch'); hall(-222,1,12.5,14,47,.4,8.9,13,'shed');
   hall(-259,-1,12.8,15,28,2,4.8,3,'filter');hall(-339,1,16,12,44,3.3,7.7,4,'shed');
-  hall(-396,-1,11.7,14,37,4.4,5.7,4,'dispatch');hall(-551,-1,17.7,12,34,5.1,7.9,5,'filter');
+  hall(-388.3,-1,11.7,14,37,4.4,5.7,4,'dispatch');hall(-551,-1,17.7,12,34,5.1,7.9,5,'filter');
   hall(-564,1,17.4,13,45,5.8,7.9,1,'shed');hall(-651,1,14.5,13,47,6.3,7.6,6,'shed');
   hall(-726,-1,13.8,14,34,7.4,7,6,'filter');hall(-815,1,15,12,40,7.8,7.6,7,'dispatch');
   hall(-890,-1,14.4,15,36,9.7,8.4,7,'filter');hall(-936,1,16,18,32,17,10,7,'shed');
@@ -226,7 +226,8 @@ export function buildFoundryDistrict(root:THREE.Group, assets:LoadedAssets) {
     }
     pack('Voie de retour • parc matières',new THREE.Vector3(x,0,z),yaw,430);
   }
-  siding(418,-317,169,-.22,10);siding(79,-197,147,.10,8);siding(307,-367,138,1.28,6);
+  siding(418,-317,169,-.22,10);siding(79,-197,147,.10,8);// Keep the parallel siding below the last gates outside the two hydraulic footings.
+  siding(305.57,-362.21,138,1.28,6);
   // Below-grade service road joining the loading aprons across the folds.
   const access=[[11,17],[-22,-132],[22,-270],[196,-293],[268,-167],[393,-119],[482,-195],[484,-349],[380,-418],[151,-415]];
   for(let i=1;i<access.length;i++){
@@ -236,5 +237,5 @@ export function buildFoundryDistrict(root:THREE.Group, assets:LoadedAssets) {
     for(let t=-d/2+2;t<d/2;t+=7)block(0,GRADE+.103,t,.13,.012,2.7,0xcac6ac);
     pack('Accès service',new THREE.Vector3((x+u)/2,0,(z+v)/2),Math.atan2(u-x,v-z),430);
   }
-  return (camera:THREE.Vector3)=>{for(const {g,distance} of plants)g.visible=g.position.distanceToSquared(camera)<distance*distance;};
+  return (camera:THREE.Vector3,survey=false)=>{for(const {g,distance} of plants)g.visible=survey || g.position.distanceToSquared(camera)<distance*distance;};
 }

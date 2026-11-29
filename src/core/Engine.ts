@@ -209,6 +209,14 @@ export class Engine {
     this.practical.intensity = closest.power * (1 - THREE.MathUtils.smoothstep(Math.abs(focusZ - closest.z), 21, 43));
   }
 
+  // Inspection only: distance haze intended for a chase lens would erase the
+  // plant at 500 m. Keep a trace of aerial perspective without losing the site.
+  public surveyAtmosphere(distance:number) {
+    (this.scene.fog as THREE.FogExp2).density=.18/(760+distance);
+    this.contactLighting.setClip(this.camera.near,this.camera.far);
+  }
+  public restoreSurveyLens(){this.contactLighting.setClip(this.camera.near,this.camera.far);}
+
   public handleResize() {
     const w = window.innerWidth || 1920;
     const h = window.innerHeight || 1080;

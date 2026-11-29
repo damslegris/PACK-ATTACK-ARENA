@@ -1,3 +1,4 @@
+import { BUILD } from '../core/BuildIdentity';
 import { localAsset } from '../core/LocalAssets';
 import { brandLockup, homeMarkup, icon } from './Paddock';
 import { ACCESSORIES, FACTIONS, FactionSpec } from '../config/brand';
@@ -78,22 +79,22 @@ export class UIManager {
   public showInspection() {
     this.clearRoot();this.lastReadout='';
     this.root.innerHTML=`<aside class="inspection-desk" aria-label="Console d’inspection">
-      <header><i></i> RÉGIE PISTE <b>06 / SOLO</b></header>
+      <header><i></i> RÉGIE PISTE <b>${BUILD.production} / SOLO</b></header>
       <strong id="desk-station"></strong><small id="desk-state"></small>
-      <p><kbd>V</kbd> Vue &nbsp; <kbd>R</kbd> Pilote &nbsp; <kbd>P</kbd> Machines &nbsp; <kbd>H</kbd> Masquer</p>
-      <p><kbd>1–9</kbd> Secteurs &nbsp; <kbd>Échap</kbd> Accueil</p>
+      <p><kbd>G/V</kbd> Caméra Dieu &nbsp; <kbd>R</kbd> Pilote &nbsp; <kbd>P</kbd> Machines &nbsp; <kbd>H</kbd> Masquer</p>
+      <p><kbd>T</kbd> Verticale &nbsp; <kbd>O</kbd> Cadrer le site &nbsp; <kbd>1–9</kbd> Secteurs &nbsp; <kbd>Échap</kbd> Accueil</p>
       <p id="desk-help"></p></aside>`;
     this.inspectionPanel=this.root.querySelector('.inspection-desk');
   }
-  public readInspection(hidden:boolean,free:boolean,stopped:boolean,speed:number,z:number,playerZ:number,finished:boolean) {
+  public readInspection(hidden:boolean,free:boolean,stopped:boolean,speed:number,z:number,playerZ:number,finished:boolean,top:boolean,altitude:number) {
     const panel=this.inspectionPanel;if(!panel)return;panel.hidden=hidden;if(hidden)return;
     const sector=COURSE_SECTIONS.find(s=>z<=s.zStart&&z>s.zEnd)??COURSE_SECTIONS[z<0?8:0];
     const distance=(p:number)=>Math.max(0,Math.min(-FINISH_Z,Math.round(-p)));
-    const signature=[sector.id,distance(z),distance(playerZ),free,stopped,Math.round(speed),finished].join('/');
+    const signature=[sector.id,distance(z),distance(playerZ),free,stopped,speed,finished,top,free?Math.round(altitude):0].join('/');
     if(signature===this.lastReadout)return;this.lastReadout=signature;
     panel.querySelector('#desk-station')!.textContent=`${String(sector.id).padStart(2,'0')} / 09 · ${sector.name} · ${distance(z)} m`;
-    panel.querySelector('#desk-state')!.textContent=`${free?'CAMÉRA LIBRE · '+Math.round(speed)+' m/s · PILOTE À '+distance(playerZ)+' m':finished?'ARRIVÉE · SANS CLASSEMENT':'CONDUITE SOLO'} / ${stopped?'MACHINES FIGÉES':'LIGNE EN MARCHE'}`;
-    panel.querySelector('#desk-help')!.textContent=free?'Vol : ZQSD / WASD / flèches · Espace ↑ · C ↓ · glisser : viser · molette ou J/K : vitesse':'ZQSD / WASD / flèches · Espace : saut · glisser : regarder · boost manuel coupé';
+    panel.querySelector('#desk-state')!.textContent=`${free?(top?'VERTICALE':'CAMÉRA DIEU')+' · '+speed.toLocaleString('fr-FR')+' m/s · ALT. '+Math.round(altitude)+' m · PILOTE À '+distance(playerZ)+' m':finished?'ARRIVÉE · SANS CLASSEMENT':'CONDUITE SOLO'} / ${stopped?'MACHINES FIGÉES':'LIGNE EN MARCHE'}`;
+    panel.querySelector('#desk-help')!.textContent=free?'Plan : ZQSD / WASD / flèches · Espace ↑ · C ↓ · glisser : '+(top?'déplacer':'viser')+' · molette ou J/K : vitesse':'ZQSD / WASD / flèches · Espace : saut · glisser : regarder · boost manuel coupé';
   }
 
   public showTitleScreen() {

@@ -337,6 +337,11 @@ export class ContactLighting {
     });
   }
 
+  setClip(near:number,far:number){
+    const u=(this.output.material as THREE.ShaderMaterial).uniforms;
+    u.nearClip.value=near;u.farClip.value=far;
+  }
+
   setFocusBand(near: number, far: number, radiusAt1080p: number) {
     this.focusBand.set(near, far, radiusAt1080p);
   }

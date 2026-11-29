@@ -124,7 +124,7 @@ export function installLine(root:T.Group,assets:LoadedAssets,paint:T.Material,st
 
   // 09. A working open-front loading gallery on one side, return cages and
   // numbered loading throats on the other. Long segments stay open to sun.
-  for(const [i,z] of [-1177,-1208,-1241,-1267,-1297,-1315].entries()){
+  for(const [i,z] of [-1177,-1208,-1241,-1273,-1297,-1315].entries()){
     const s=i%3===0?-1:1,x=15.3*s,y=i<3?1.9:3.39;
     fit('Quai logistique '+i,j=>{foot(j,x+s*3.09,z,y-.4,9.35,13.93);j.box(x+s*3.04,y-.15,z,9.76,.58,14.21,C.iron);
       portalShell(j,x+s*3.15,y+.04,z,7.74,5.11,8.72,7,i%2?C.blue:C.cream);j.front(x+s*3.15,y+3.89,z+4.38,5.35,1.63,14);
@@ -136,5 +136,5 @@ export function installLine(root:T.Group,assets:LoadedAssets,paint:T.Material,st
   fit('Tribune des expéditions',j=>{const z=-1390;for(const k of [-1,1]){foot(j,k*15,z,12.8,4.42,6.2);j.front(k*15,8.2,z+3.12,4.04,5.47,12);}
     chord(j,[-15,11.5,z],[15,11.5,z],3.15,5.77,C.blue);j.box(0,15.46,z,31.6,1.20,6.55,C.white);j.box(0,16.56,z,27.08,1.07,5.16,C.glass,3);j.box(0,17.28,z,33.2,.47,6.96,C.gold);j.box(0,13.17,z+3.09,13.2,2.98,.20,C.jade);j.front(0,13.17,z+3.21,12.93,2.70,7);
   });
-  return (t:number,station:number)=>{for(const m of motion)if(Math.abs(station-m.z)<185)m.run(t);};
+  return (t:number,station:number,survey=false)=>{for(const m of motion)if(survey||Math.abs(station-m.z)<185)m.run(t);};
 }

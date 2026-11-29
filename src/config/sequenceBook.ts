@@ -382,14 +382,14 @@ export const SEQUENCE_CELLS: Work[] = [
     "Portique lancé",
     "press",
     "s9_rise",
-    1260.8,
-    -2.94,
+    1262.0, // after the sector sign, ahead of both 1282 m faction gates
+    -6.85,
     -1,
     3.66,
     3.14,
     0.26,
     [5.85, 1.06, 2.49],
-    -13.29,
+    -17.20,
     13,
   ),
   cell(

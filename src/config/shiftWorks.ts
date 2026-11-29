@@ -1,5 +1,5 @@
 import { FINAL_CELLS } from "./finalStations";
-import { SEQUENCE_CELLS } from "./sequenceBook";
+import { cell, SEQUENCE_CELLS } from "./sequenceBook";
 import { courseFrame, courseStationScale } from "./courseSpace";
 // Course-space drawings for the working line. The render rig, body solver and
 // driver's look-ahead all read this clock; nothing runs on wall time or RNG.
@@ -25,7 +25,7 @@ export interface Work {
   gauge?: boolean; // Go/no-go head: two cheeks and an open calibrated throat.
 }
 // x is the parked shoe, press centre, journal centre or trolley mid-stroke.
-export const WORKS: Work[] = [
+const originals: Work[] = [
   {
     id: "aiguille_03",
     kind: "ram",
@@ -71,21 +71,22 @@ export const WORKS: Work[] = [
     d: 1.77,
     anchor: 10.2,
   },
-  {
-    id: "sertisseuse_04",
-    kind: "press",
-    x: -2,
-    y: 6.7,
-    z: -414,
-    side: -1,
-    travel: 4.65,
-    period: 3.65,
-    phase: 0.7,
-    w: 5.4,
-    h: 1.18,
-    d: 2.24,
-    anchor: -12.9,
-  },
+  // Both Mac views (394 and 399 m) face this ONE tool, before the 417 m arch.
+  cell(
+    "sertisseuse_04",
+    "",
+    "press",
+    "s4_factory_dock",
+    411.4,
+    -6.5,
+    -1,
+    4.65,
+    3.65,
+    0.18,
+    [5.4, 1.18, 2.24],
+    -17.4,
+    3,
+  ),
   {
     id: "transbordeur_05",
     kind: "carrier",
@@ -178,6 +179,40 @@ export const WORKS: Work[] = [
   },
   ...SEQUENCE_CELLS,
   ...FINAL_CELLS,
+];
+// Identical right-hand tooling. Mirror the complete cantilever reach, stroke,
+// badge and hanger geometry, not just the coloured contact head. No scaled assets.
+function opposite(
+  id: string,
+  newID: string,
+  phase: number,
+  advance = 0,
+  out = 0,
+): Work {
+  const m = originals.find((w) => w.id === id)!;
+  // Use the receiving bed's elevation at the *new* station, not a copied y.
+  return cell(
+    newID,
+    m.group!,
+    m.kind,
+    m.bed!,
+    -m.z + advance,
+    -m.x + out,
+    1,
+    m.travel,
+    m.period,
+    phase,
+    [m.w, m.h, m.d],
+    -m.anchor + out,
+    m.plate!,
+    m.angle === undefined ? undefined : -m.angle,
+  );
+}
+export const WORKS: Work[] = [
+  ...originals,
+  opposite("V6_bielle", "D7_bielle", 0.95, 1.8, 0.15),
+  opposite("sertisseuse_04", "D7_sertir", 0.7),
+  opposite("F9_affranchir", "D7_affranchir", 0.73),
 ];
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 const ease = (n: number) => {
@@ -330,8 +365,9 @@ export function readBodies(
   }
   if (m.kind === "comb" && b + m.h <= m.y + 0.08) return; // flush stainless lip, like the joints in the bed
   if (m.gauge) {
-    for (const k of [-1,1]) box(q.x+k*m.w*.36,m.z,b,b+m.h,m.w*.14,m.d/2);
-    box(q.x,m.z,b+m.h-.28,b+m.h,m.w/2,m.d/2);
+    for (const k of [-1, 1])
+      box(q.x + k * m.w * 0.36, m.z, b, b + m.h, m.w * 0.14, m.d / 2);
+    box(q.x, m.z, b + m.h - 0.28, b + m.h, m.w / 2, m.d / 2);
     return;
   }
   box(q.x, m.z, b, b + m.h, m.w / 2, m.d / 2);

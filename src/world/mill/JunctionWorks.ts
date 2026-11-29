@@ -334,7 +334,8 @@ export function buildJunctions(
       [1, -157],
       [-1, -172],
     ]) {
-      const x = s * 14.25;
+      // Recess only the starboard receiver to leave a service aisle behind the second pendulum.
+      const x = s * 14.25 + (s > 0 ? 3.3 : 0);
       sideGallery(j, d, s, x + s * 0.9, 1.08, z + 5, 3, 4.0, C.jade);
       for (const off of [-2.64, 2.64]) {
         const zz = z + off;
@@ -368,10 +369,10 @@ export function buildJunctions(
         );
       }
     }
-    interduct(j, [-15.32, 10.13, -171.7], [14.7, 10.89, -163.4], 3.68, 2.37);
-    decal(j, p, 13.85, 7.61, -151.99, 5.0, 1.89, 1);
-    j.box(15.62, 10.87, -163.4, 3.69, 3.53, 4.54, C.jade);
-    ribs(d, 15.62, 10.84, -161.07, 2.69, 2.07);
+    interduct(j, [-15.32, 10.13, -171.7], [18.0, 10.89, -163.4], 3.68, 2.37);
+    decal(j, p, 17.15, 7.61, -151.99, 5.0, 1.89, 1);
+    j.box(18.92, 10.87, -163.4, 3.69, 3.53, 4.54, C.jade);
+    ribs(d, 18.92, 10.84, -161.07, 2.69, 2.07);
   });
   // 03→04. Keep the bridge portal open. An outboard sling magazine stacks
   // real pulley blocks between its two cantilever beams; no extra race roof.
@@ -435,7 +436,7 @@ export function buildJunctions(
   // 04→05. The laboratory vestibule stops before the original intake.
   // Full glazing on the outside of the turn, short louvers on the inside.
   site("Sas métrologique", -425, (j, d, p) => {
-    sideGallery(j, d, -1, -12.32, 5.83, -405, 6, 4.55, C.jade);
+    sideGallery(j, d, -1, -12.32, 5.83, -415.0, 6, 2.9, C.jade);
     sideGallery(j, d, 1, 13.22, 6.11, -418.4, 4, 4.5, C.cream);
     for (const [i, z] of [-421.6, -428.8, -435.6].entries()) {
       const h = 15.6 + i * 0.33;
@@ -465,7 +466,7 @@ export function buildJunctions(
         }
       }
     }
-    decal(j, p, -14.96, 10.05, -404.74, 4.7, 1.56, 3);
+    decal(j, p, -14.96, 10.05, -414.74, 4.7, 1.56, 3);
   });
   // 05→06. A closed filter house collects from the press and discharges
   // into paired cyclone cones. Successive baffles reveal the first die.
@@ -920,9 +921,9 @@ export function buildJunctions(
     ] as const)
       stencil(d, id, z, 3.35, C.gold);
   });
-  return (z: number, eye: T.Vector3) => {
+  return (z: number, eye: T.Vector3, survey=false) => {
     for (const s of slots)
-      s.mesh.visible =
+      s.mesh.visible = survey ||
         Math.abs(s.z - z) < s.range ||
         eye.distanceToSquared(s.center) < s.reach;
   };

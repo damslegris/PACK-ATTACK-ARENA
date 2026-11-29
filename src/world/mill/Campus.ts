@@ -8,7 +8,7 @@ const floor=-10.43;
 export function buildCampus(root:T.Group,paint:T.Material,assets:LoadedAssets){
   const sites:Array<{m:T.Object3D;p:T.Vector3;far:number;low?:T.Object3D;near?:number}>=[];let reduced=false;
   function site(name:string,x:number,z:number,yaw:number,range:number,build:(j:Jig)=>void,lod=false){
-    const make=(lo:boolean)=>{reduced=lo;const j=new Jig();build(j);const m=j.finish(paint,'Campus02 • '+name+(lo?' / silhouette':''));m.position.set(x,0,z);m.rotation.y=yaw;m.castShadow=!lo&&name!=='Vallons';m.visible=!lo;root.add(m);return m;};
+    const make=(lo:boolean)=>{reduced=lo;const j=new Jig();build(j);const m=j.finish(paint,'Campus02 • '+name+(lo?' / silhouette':''));m.position.set(x,0,z);m.rotation.y=yaw;m.castShadow=!lo&&name!=='Vallons';m.visible=!lo;if(name==='Vallons')m.userData.horizon=true;root.add(m);return m;};
     const m=make(false),low=lod?make(true):undefined;reduced=false;sites.push({m,p:m.position,far:range,low,near:118});
   }
   function hall(j:Jig,x:number,z:number,w:number,d:number,eave:number,sheds:number,ink:number){
@@ -117,5 +117,11 @@ export function buildCampus(root:T.Group,paint:T.Material,assets:LoadedAssets){
   site('Vallons',210,-220,0,1550,j=>{const n=76,step=23,h=(x:number,z:number)=>{const dx=Math.max(0,Math.abs(x)-385),dz=Math.max(0,Math.abs(z)-360),q=Math.min(1,Math.hypot(dx,dz)/235);return -14+q*(11+4*Math.sin(x*.015+z*.01)+5*Math.cos(z*.012)+3*Math.sin((x-z)*.025));};
     for(let i=0;i<n;i++)for(let k=0;k<n;k++){const x=(i-n/2)*step,z=(k-n/2)*step;if(Math.abs(x)<345&&Math.abs(z)<325)continue;const a=h(x,z),b=h(x+step,z),c=h(x+step,z-step),d=h(x,z-step);j.quad([x,a,z],[x+step,b,z],[x+step,c,z-step],[x,d,z-step],a>15?0x81967e:a>4?0x94a086:0xa4ac92);}
   });
-  return (camera:T.Vector3)=>{for(const {m,p,far,low,near} of sites){const distance=camera.distanceToSquared(p);m.visible=distance<(low?near!:far)**2;if(low)low.visible=!m.visible&&distance<far*far;}};
+  return (camera:T.Vector3, survey=false)=>{
+    for(const {m,p,far,low,near} of sites){
+      const distance=camera.distanceToSquared(p);
+      m.visible=survey || (low ? distance < near! * near! : distance<far*far);
+      if(low)low.visible=!m.visible && distance<far*far;
+    }
+  };
 }

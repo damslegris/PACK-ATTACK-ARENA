@@ -80,5 +80,5 @@ export function installSubworks(root:T.Group,paint:T.Material,stock:Stockroom){
     const fork=k.finish(paint,'Mobile02 • Fourches de quai'),o=new T.Group();o.name='Mobile02 • Palette de quai';o.add(fork);const p=stock(i,1.80,1.1,1.51);p.position.set(0,.71,.85);o.add(p);locate(o,x,y+.58,z+1.56);jobs.push({z,drive:t=>{o.position.y=y+.78+.38*Math.sin(t*.74+i);}});
     shell('Rampe de quai '+i,g=>{g.box(x,y-.19,z+.92,3.91,.37,8.30,C.cream);for(const sx of [-1,1])g.box(x+sx*1.86,(y-10.34)/2,z+.92,.45,y+10.34,7.44,C.ink);});
   }
-  return (t:number,z:number)=>{for(const task of jobs)if(Math.abs(z-task.z)<128)task.drive(t);};
+  return (t:number,z:number,survey=false)=>{for(const task of jobs)if(survey||Math.abs(z-task.z)<128)task.drive(t);};
 }

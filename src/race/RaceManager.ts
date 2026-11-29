@@ -1,5 +1,5 @@
 import {WORKS,workPose} from '../config/shiftWorks';
-import { nearestCoursePoint } from '../config/courseSpace';
+import { coursePoint,courseYaw,nearestCoursePoint } from '../config/courseSpace';
 import { InspectionDesk } from '../camera/InspectionDesk';
 import { START_GRID_ORDER, START_SLOTS, CHECKPOINTS, SORTING_PORTALS, ECO_TOKENS } from '../config/courseData';
 import * as THREE from 'three';
@@ -144,7 +144,10 @@ export class RaceManager {
   }
 
   private clearActiveRacers() {
-    this.desk?.dispose();this.desk=null;
+    if(this.desk){
+      const d=this.desk,r=this.getPlayerState();d.dispose();this.engine.restoreSurveyLens();
+      this.world.update(d.time,0,this.engine.camera.position,r.collectedTokens,r.z);this.desk=null;
+    }
     this.controller.inspection=false;this.controller.clearInput();
     this.autoPilotPlayer=false;this.playerTestBrain=null;
     for (const ent of this.racerEntities) {
@@ -309,7 +312,7 @@ export class RaceManager {
     this.engine.detail.cast([this.racerEntities[0].root]);this.ui.showInspection();
     this.desk=new InspectionDesk(this.engine.camera,this.canvas,attached=>{
       this.controller.clearInput();this.controller.gameplayActive=attached;this.accumulator=0;
-    },n=>this.inspectSector(n),()=>this.enterTitle(),()=>this.refreshDesk());
+    },n=>this.inspectSector(n),()=>this.enterTitle(),()=>this.refreshDesk(),()=>this.world.inspectionBounds());
     this.inspectSector(1);this.audio.playMusic('music_race');
   }
 
@@ -317,7 +320,8 @@ export class RaceManager {
     if(this.phase!=='INSPECTION'||!this.desk||!Number.isInteger(id)||id<1||id>9)return;
     const [x,z]=INSPECTION_DOCKS[id-1];const floor=sampleDeckHeightAt(x,z,this.desk.time);
     if(!floor.found)throw Error('Recette d’inspection sans plancher : '+id);
-    const r=this.getPlayerState();this.desk.setFree(false);this.controller.clearInput();this.controller.resetCameraOffsets();this.accumulator=0;
+    if(this.desk.free){this.desk.dock(coursePoint(new THREE.Vector3(),x,floor.y+6,z),courseYaw(z));this.refreshDesk(z);return;}
+    const r=this.getPlayerState();this.controller.clearInput();this.controller.resetCameraOffsets();this.accumulator=0;
     Object.assign(r,this.physics.createRacerState(0,true,'INSPECTION',this.selectedFactionIdx,this.selectedSkinIdx,this.selectedAccessoryIdx,x,z));
     r.y=floor.y;r.liveRank=0;r.checkpointIndex=CHECKPOINTS.filter(c=>c.zTrigger>=z).at(-1)?.index??0;
     r.progressMetric=r.checkpointIndex*2000+(18-z);
@@ -330,7 +334,7 @@ export class RaceManager {
 
   private refreshDesk(focusZ?:number){
     const d=this.desk;if(!d)return;const r=this.getPlayerState(),c=this.engine.camera;
-    this.ui.readInspection(d.hidden,d.free,d.stopped,d.speed,focusZ??(d.free?nearestCoursePoint(c.position.x,c.position.z).z:r.z),r.z,r.finished);
+    this.ui.readInspection(d.hidden,d.free,d.stopped,d.speed,focusZ??(d.free?nearestCoursePoint(c.position.x,c.position.z).z:r.z),r.z,r.finished,d.topDown,c.position.y);
     this.racerEntities[0].setPilotMarker(!d.hidden);
   }
 
@@ -353,7 +357,9 @@ export class RaceManager {
     }
     const p=d.free ? nearestCoursePoint(c.position.x,c.position.z):r;
     const speed=d.free||r.finished?0:Math.hypot(r.vx,r.vz);
-    this.engine.updateSunTarget(p.x,d.free?c.position.y:r.y,p.z);
+    this.engine.updateSunTarget(p.x,d.free?Math.min(c.position.y,Math.max(r.y,7)):r.y,p.z);
+    if(d.free)this.engine.surveyAtmosphere(this.world.inspectionBounds().distanceToPoint(c.position));
+    else this.engine.restoreSurveyLens();
     this.world.update(d.time,d.stopped?0:dt,c.position,r.collectedTokens,p.z,d.free);
     this.particles.update(dt);if(!d.free&&!r.finished)this.particles.updateBoost(r,this.raceTime,dt);
     this.audio.updateSpeedWind(speed,!d.free&&r.onDownhill);

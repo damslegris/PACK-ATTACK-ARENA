@@ -38,5 +38,5 @@ export function installDrives(root:T.Group,finish:T.Material){
       rot.copy(yaw.setFromAxisAngle(axisY,f.yaw)).multiply(tilt.setFromAxisAngle(axisX,pitch));if(!chain){centres[idx]=pos.clone();tangents[idx]=rot.clone();}}if(!chain)rot.multiply(spin.setFromAxisAngle(lateral?axisZ:axisX, (lateral?-travel:t*vz)/r+i*1.27));
       mesh.setMatrixAt(i+row*n,mat.compose(pos,rot,one));}mesh.instanceMatrix.needsUpdate=true;};
     pose(0);mesh.computeBoundingSphere();if(mesh.boundingSphere)mesh.boundingSphere.radius+=2.9;drives.push({mid,range:len/2+72,mesh,pose});
-  }return (time:number,station:number)=>{for(const d of drives){d.mesh.visible=Math.abs(station-d.mid)<d.range;if(d.mesh.visible)d.pose(time);}};
+  }return (time:number,station:number,survey=false)=>{for(const d of drives){d.mesh.visible=survey||Math.abs(station-d.mid)<d.range;if(d.mesh.visible)d.pose(time);}};
 }
