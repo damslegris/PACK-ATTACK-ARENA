@@ -908,10 +908,10 @@ export class TriOrDieWorld {
     const boostTex = assets.envTextures.get('boost_pad')!;
     const padMat = new THREE.MeshStandardMaterial({
       map: boostTex,
-      roughness: 0.22,
+      roughness: 0.49, metalness:.10,
       emissiveMap: boostTex,
       emissive: new THREE.Color(0xffffff),
-      emissiveIntensity: 0.44,
+      emissiveIntensity: 0.26,
     });
 
     for (const bp of BOOST_PADS) {

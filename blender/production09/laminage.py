@@ -19,5 +19,5 @@ for i,(rough,metal) in enumerate([(.39,.10),(.315,.81),(.80,.015),(.85,.005),(.5
     if i==5:z=.28*noise(2,8)+.11*u
     if i==6:z=.29*u+.24*np.minimum(0,sw+.36)**2
     if i==7:z=.025*sw+.017*grain
-    dx=(np.roll(z,-1,1)-np.roll(z,1,1))*.49;dy=(np.roll(z,-1,0)-np.roll(z,1,0))*.49;inv=1/np.sqrt(1+dx**2+dy**2);tile=np.stack((.5-.5*dx*inv,.5+.5*dy*inv,np.clip(rough+sw*.042+z*.027,.14,.93),np.clip(metal+sw*.008,0,1)),axis=-1);tile=np.pad(tile,((2,2),(2,2),(0,0)),mode='wrap');atlas[(1-i//4)*192:(2-i//4)*192,i%4*192:(i%4+1)*192]=np.rint(tile*255)
+    dx=(np.roll(z,-1,1)-np.roll(z,1,1))*.31;dy=(np.roll(z,-1,0)-np.roll(z,1,0))*.31;inv=1/np.sqrt(1+dx**2+dy**2);tile=np.stack((.5-.5*dx*inv,.5+.5*dy*inv,np.clip(rough+sw*.042+z*.027,.14,.93),(.5+.5*np.clip(metal+sw*.008,0,1))),axis=-1);tile=np.pad(tile,((2,2),(2,2),(0,0)),mode='wrap');atlas[(1-i//4)*192:(2-i//4)*192,i%4*192:(i%4+1)*192]=np.rint(tile*255)
 Image.fromarray(atlas).save(out/'huit-finissages.png',optimize=True)

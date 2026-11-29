@@ -10,7 +10,7 @@ const v=(p:P)=>new T.Vector3(...p);
 const swatches=new Map<number,T.Color>();
 export function millFinish(a:LoadedAssets){
   const grain=a.envTextures.get('huit-finissages')!;grain.channel=1;grain.needsUpdate=true;
-  const m=new T.MeshStandardMaterial({name:'Manufacture 09 • huit finissages',vertexColors:true,map:a.envTextures.get('mill_transfers'),normalMap:grain,normalScale:new T.Vector2(.78,.78),metalness:1,roughness:1,envMapIntensity:1.12});
+  const m=new T.MeshStandardMaterial({name:'Manufacture 09 • huit finissages',vertexColors:true,map:a.envTextures.get('mill_transfers'),normalMap:grain,normalScale:new T.Vector2(.48,.48),metalness:1,roughness:1,envMapIntensity:1.12});
   m.onBeforeCompile=sh=>{
     sh.vertexShader='attribute float millStock; varying vec2 toolTile;\n'+sh.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
       toolTile=vec2(mod(millStock,4.),floor(millStock*.25));`);
@@ -18,7 +18,7 @@ export function millFinish(a:LoadedAssets){
       vec2 stepUV=vec2(.25,.50)*188./192.;vec2 sheet=toolTile*vec2(.25,.5)+vec2(2./768.,2./384.)+fract(vNormalMapUv)*stepUV;
       vec4 finishStock=textureGrad(normalMap,sheet,dFdx(vNormalMapUv)*stepUV,dFdy(vNormalMapUv)*stepUV);
       float roughnessFactor=finishStock.b;
-    `).replace('#include <metalnessmap_fragment>','float metalnessFactor=finishStock.a;').replace('#include <normal_fragment_maps>',`
+    `).replace('#include <metalnessmap_fragment>','float metalnessFactor=clamp(2.*finishStock.a-1.,0.,1.);').replace('#include <normal_fragment_maps>',`
       vec2 slope=(finishStock.xy*2.-1.)*normalScale;
       normal=normalize(tbn*vec3(slope,sqrt(max(.02,1.-dot(slope,slope)))));`);
   };return m;
@@ -34,7 +34,7 @@ export class Jig {
     this.col.push(color.r,color.g,color.b);
     const copper=color.r>1.42*color.b && color.r>color.g;
     this.stock.push(tile>=8&&tile<=11?3:tile>=0?0:finish>=4?finish:finish===3?7:finish===2?(copper?3:2):finish===1?(c===C.zinc?4:1):c===C.iron||c===C.ink?5:c===C.tyre?2:0);
-    if(tile<0)this.uv.push(.75+(finish+.5)/16,.125);else this.uv.push((tile%4+.006+.988*s)/4,(3-Math.floor(tile/4)+.008+.984*t)/4);
+    if(tile<0)this.uv.push(.75+(Math.min(3,finish>=4?0:finish)+.5)/16,.125);else this.uv.push((tile%4+.006+.988*s)/4,(3-Math.floor(tile/4)+.008+.984*t)/4);
     return j;
   }
   quad(a:P,b:P,c:P,d:P,color:number,f=0,tile=-1){const n=v(b).sub(v(a)).cross(v(d).sub(v(a))).normalize().toArray() as P;

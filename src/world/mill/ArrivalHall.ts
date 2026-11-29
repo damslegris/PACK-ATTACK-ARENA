@@ -8,7 +8,7 @@ import {coursePoint,courseYaw} from '../../config/courseSpace';
  * factory clock (including the inspection desk's freeze), never a new timer. */
 export function installArrival(root:T.Group,finish:T.Material,map:T.Texture,stock:Stockroom){
   const hall=new T.Group();hall.name='Manufacture 09 • gare d’expédition';coursePoint(hall.position,0,0,FINISH_Z);hall.rotation.y=courseYaw(FINISH_Z);root.add(hall);
-  const j=new Jig(),p=new Jig(),rack=new Jig(),lot:T.Mesh[]=[];
+  const j=new Jig(),p=new Jig(),lot:T.Mesh[]=[];
   const green=0x087359,lemon=0xe8ed32,cream=0xe3e2cb,iron=0x284844,shade=0x192e32;
   const print=new T.MeshStandardMaterial({name:'Émaux de la gare',map,roughness:.46,metalness:.10,emissiveMap:map,emissive:0xffffff,emissiveIntensity:.095});
   // Two split piers on each bank carry the hollow lintel. No slab is hung
@@ -42,15 +42,20 @@ export function installArrival(root:T.Group,finish:T.Material,map:T.Texture,stoc
     for(let i=0;i<3;i++){const box=stock(i,1.78,1.19,1.67);box.position.set(bx,6.12,0);hall.add(box);lot.push(box);}
   }
   // The enamel race face and photo rail are distinct from the deep triangulated spine.
+  // Lower the camera-facing photo bridge, not the side gallery roofs. This
+  // puts the type under the ranking tape on the approach at station 1309.
+  const headerBegin=j.pos.length,inkBegin=p.pos.length;
   chord(j,[-14.2,14.51,-.74],[14.2,14.51,-.74],2.64,4.25,iron,cream);
   j.pressing([[-13.73,15.29],[-12.32,17.71],[-9.25,18.05],[10.92,18.05],[13.80,17.21],[12.21,14.65],[-10.88,14.65]],[],1.54,.91,green,.12);
   p.front(0,16.43,2.13,17.72,2.91,0);j.box(0,14.59,2.05,19.25,.17,.29,lemon);j.box(0,14.19,-1.01,21.22,.29,.84,shade);
   for(const k of [-1,1]){j.box(k*8.85,13.97,-.99,1.71,.26,.9,C.zinc,1);j.box(k*8.85,13.78,-.99,1.33,.16,.69,cream);}
+  for(let i=headerBegin+1;i<j.pos.length;i+=3)j.pos[i]-=2.65;
+  for(let i=inkBegin+1;i<p.pos.length;i+=3)p.pos[i]-=2.65;
   // Raised glass control bridge and wide saw profile frame a recessed, open
   // receiving dock BEYOND z=-1385; no extensions to any simulation deck.
   j.box(0,1.84,-66.07,58.2,4.28,33.2,0xa8b2aa,6);
   for(const x of [-25.6,-8.6,8.6,25.6]){j.box(x,12.9,-60.32,1.73,18.1,1.92,cream);j.box(x,6.64,-59.56,2.38,4.78,1.55,iron);j.box(x,22.3,-65.41,1.1,5.7,15.2,C.zinc);}
-  j.box(0,12.14,-78.4,55.2,16.8,1.3,shade);j.box(0,15.2,-60.31,53.44,4.28,2.07,green);p.front(0,15.13,-59.22,18.26,3.58,1);
+  j.box(0,12.14,-78.4,55.2,16.8,1.3,shade);j.box(0,15.2,-60.31,53.44,4.28,2.07,green);p.front(0,15.13,-59.22,21.45,4.20,1);
   j.box(0,19.19,-60.94,53.57,3.92,3.46,C.glass,3);for(let k=-7;k<=7;k++)j.box(k*3.72,19.19,-59.13,.18,4.1,.21,C.zinc);
   j.box(0,21.61,-68.82,56.6,1.08,20.7,green);j.box(0,21.61,-58.39,56.8,.29,.21,lemon);
   for(let i=0;i<3;i++){
@@ -62,7 +67,7 @@ export function installArrival(root:T.Group,finish:T.Material,map:T.Texture,stoc
   for(const s of [-1,1]){for(let k=0;k<8;k++)j.box(s*9.71,4.025,-5.2-k*4.7,.36,.017,2.84,cream);j.box(s*8.65,4.024,-24.1,.115,.017,38.62,lemon);}
   hall.add(j.finish(finish,'Portique, ailes et quais'),p.finish(print,'Émaux de destination'));
   const lightMat=new T.MeshBasicMaterial({color:0xffffff,toneMapped:false});const rail=new T.InstancedMesh(new T.BoxGeometry(.63,.19,.28),lightMat,20);const matrix=new T.Matrix4(),colour=new T.Color();
-  for(let i=0;i<20;i++){rail.setMatrixAt(i,matrix.makeTranslation((i-9.5)*.925,14.25,2.23));rail.setColorAt(i,colour.setHex(0xa7c9a9));}
+  for(let i=0;i<20;i++){rail.setMatrixAt(i,matrix.makeTranslation((i-9.5)*.925,11.60,2.23));rail.setColorAt(i,colour.setHex(0xa7c9a9));}
   rail.name='Accusé de réception lumineux';hall.add(rail);let stamp=-100,lit=false;
   return {ack(t:number){stamp=t;},update(t:number,eye:T.Vector3,survey:boolean){
     hall.visible=survey||eye.distanceToSquared(hall.position)<410**2;if(!hall.visible)return;

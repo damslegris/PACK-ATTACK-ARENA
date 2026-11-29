@@ -145,8 +145,7 @@ export function installLine(root:T.Group,assets:LoadedAssets,paint:T.Material,st
       for(const zz of [z-4.1,z+.73]){j.box(xx,y+.28,zz,2.14,.16,2.02,C.cream);for(let k=0;k<4;k++)j.box(xx-.78+k*.51,y+.17,zz,.32,.20,1.95,C.orange);}
     });for(const [n,zz] of [z-4.1,z+.73].entries()){const p=stock((n+i)%3,1.95,1.27,1.84);mount(p,x-s*1.44,y+.999,zz);}
   }
-  fit('Tribune des expéditions',j=>{const z=-1390;for(const k of [-1,1]){foot(j,k*15,z,12.8,4.42,6.2);j.front(k*15,8.2,z+3.12,4.04,5.47,12);}
-    chord(j,[-15,11.5,z],[15,11.5,z],3.15,5.77,C.blue);j.box(0,15.46,z,31.6,1.20,6.55,C.white);j.box(0,16.56,z,27.08,1.07,5.16,C.glass,3);j.box(0,17.28,z,33.2,.47,6.96,C.gold);j.box(0,13.17,z+3.09,13.2,2.98,.20,C.jade);j.front(0,13.17,z+3.21,12.93,2.70,7);
-  });
+  // The downstream station is one open receiving hall (ArrivalHall), not a
+  // second disconnected 02 grandstand between the photo gate and the bays.
   return (t:number,station:number,survey=false)=>{for(const m of motion)if(survey||Math.abs(station-m.z)<185)m.run(t);};
 }

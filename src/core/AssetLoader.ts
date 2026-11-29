@@ -60,7 +60,7 @@ export class AssetLoader {
       { key: 'sweeper_zone_decal', file: 'assets/textures/env/sweeper_zone_decal.png' },
       { key: 'sky_atmosphere', file: 'assets/art/plant/valley-dome.webp', clampV: true },
       { key: 'plant_atlas', file: 'assets/art/plant/enamel-atlas.webp', clampV: true },
-      { key: 'boost_pad', file: 'assets/textures/env/boost_pad.png' },
+      { key: 'boost_pad', file: 'assets/textures/manufacture09/propulseur.webp' },
       { key: 'sign_chevrons', file: 'assets/textures/env/sign_chevrons.png' },
       { key: 'billboard_pack_attack', file: 'assets/textures/env/billboard_pack_attack.png' },
     ];
