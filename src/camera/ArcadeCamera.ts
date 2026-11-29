@@ -29,6 +29,7 @@ export class ArcadeCamera {
   private desiredPos = new THREE.Vector3();
   private safeEye = new THREE.Vector3();
   private shoulder = new THREE.Vector3();
+  private sight=new THREE.Vector3();private silhouette=new THREE.Vector3();
   private worldFocus = new THREE.Vector3();
 
   public triggerImpactShake(intensity = 0.22, duration = 0.18) {
@@ -146,6 +147,14 @@ export class ArcadeCamera {
 
     coursePoint(this.worldFocus, this.smoothFocus.x, this.smoothFocus.y, this.smoothFocus.z);
     if(reframing>0)this.worldFocus.lerp(coursePoint(this.shoulder,r.x,r.y+.91,r.z),reframing);
+    // The shorter speed boom can put the runner below frame at full orbital
+    // lock, even with no triangle in the line of sight. Limit the angular
+    // separation, not the physical position, yaw input, or allowed speed.
+    const sight=this.sight.subVectors(this.worldFocus,camera.position).normalize();
+    const hero=coursePoint(this.silhouette,r.x,r.y+.75,r.z).sub(camera.position).normalize();
+    const limit=Math.atan(Math.tan(camera.fov*Math.PI/360)*.81*Math.min(1,camera.aspect));
+    const dot=THREE.MathUtils.clamp(sight.dot(hero),-1,1);
+    if(dot<Math.cos(limit))this.worldFocus.copy(camera.position).add(sight.lerp(hero,1-limit/Math.acos(dot)).normalize());
     camera.lookAt(this.worldFocus);
     const bank = THREE.MathUtils.clamp(this.reduced?0:this.lean * -.041, -.043, .043);
     this.bank = THREE.MathUtils.damp(this.bank, bank, 5, dt);

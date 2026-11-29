@@ -5,6 +5,7 @@ require("../production07/atelier.cjs")(
   out,
   { width: 1000, height: 596 },
   async ({ p, run, shot, click, press, dt, save, errors }) => {
+    p.on("console",m=>{if(m.type()==="error")errors.push(m.text())});
     const g = await require("esbuild").build({
       entryPoints: [path.join(__dirname, "../../src/config/courseSpace.ts")],
       bundle: true,
@@ -41,6 +42,7 @@ require("../production07/atelier.cjs")(
       );
       await shot(k);
     }
+    require("node:assert/strict").deepEqual(errors,[]);
     await save("plans", { plans, build: await run("build"), errors });
   },
 ).catch((e) => {
