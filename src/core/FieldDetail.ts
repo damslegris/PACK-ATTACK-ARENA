@@ -129,9 +129,9 @@ export class FieldDetail {
     }
   }
 
-  update(camera: THREE.Camera) {
+  update(camera: THREE.Camera, plan=false) {
     for (const s of this.staticSlots) s.mesh.geometry =
-      (this.fluid && !s.hi.userData.bed) || camera.position.distanceToSquared(s.center) > s.distance ** 2 ? s.lo : s.hi;
+      !plan && ((this.fluid && !s.hi.userData.bed) || camera.position.distanceToSquared(s.center) > s.distance ** 2) ? s.lo : s.hi;
     for (const s of this.actorSlots) s.mesh.geometry = !this.portrait &&
       (this.fluid || camera.position.distanceToSquared(s.center) > s.distance ** 2) ? s.lo : s.hi;
   }

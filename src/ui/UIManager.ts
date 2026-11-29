@@ -86,15 +86,15 @@ export class UIManager {
       <p id="desk-help"></p></aside>`;
     this.inspectionPanel=this.root.querySelector('.inspection-desk');
   }
-  public readInspection(hidden:boolean,free:boolean,stopped:boolean,speed:number,z:number,playerZ:number,finished:boolean,top:boolean,altitude:number) {
+  public readInspection(hidden:boolean,free:boolean,stopped:boolean,speed:number,z:number,playerZ:number,finished:boolean,top:boolean,altitude:number,extent:number) {
     const panel=this.inspectionPanel;if(!panel)return;panel.hidden=hidden;if(hidden)return;
     const sector=COURSE_SECTIONS.find(s=>z<=s.zStart&&z>s.zEnd)??COURSE_SECTIONS[z<0?8:0];
     const distance=(p:number)=>Math.max(0,Math.min(-FINISH_Z,Math.round(-p)));
-    const signature=[sector.id,distance(z),distance(playerZ),free,stopped,speed,finished,top,free?Math.round(altitude):0].join('/');
+    const signature=[sector.id,distance(z),distance(playerZ),free,stopped,speed,finished,top,free?Math.round(altitude):0,top?extent.toFixed(1):0].join('/');
     if(signature===this.lastReadout)return;this.lastReadout=signature;
     panel.querySelector('#desk-station')!.textContent=`${String(sector.id).padStart(2,'0')} / 09 · ${sector.name} · ${distance(z)} m`;
-    panel.querySelector('#desk-state')!.textContent=`${free?(top?'VERTICALE':'CAMÉRA DIEU')+' · '+speed.toLocaleString('fr-FR')+' m/s · ALT. '+Math.round(altitude)+' m · PILOTE À '+distance(playerZ)+' m':finished?'ARRIVÉE · SANS CLASSEMENT':'CONDUITE SOLO'} / ${stopped?'MACHINES FIGÉES':'LIGNE EN MARCHE'}`;
-    panel.querySelector('#desk-help')!.textContent=free?'Plan : ZQSD / WASD / flèches · Espace ↑ · C ↓ · glisser : '+(top?'déplacer':'viser')+' · molette ou J/K : vitesse':'ZQSD / WASD / flèches · Espace : saut · glisser : regarder · boost manuel coupé';
+    panel.querySelector('#desk-state')!.textContent=`${free?(top?'PLAN ORTHO · CHAMP '+extent.toFixed(1)+' m':'CAMÉRA DIEU')+' · '+speed.toLocaleString('fr-FR')+' m/s · ALT. '+Math.round(altitude)+' m · PILOTE À '+distance(playerZ)+' m':finished?'ARRIVÉE · SANS CLASSEMENT':'CONDUITE SOLO'} / ${stopped?'MACHINES FIGÉES':'LIGNE EN MARCHE'}`;
+    panel.querySelector('#desk-help')!.textContent=free?'Molette : zoom au pointeur · J/K : vitesse · ZQSD / WASD / flèches · '+(top?'glisser : déplacer le plan':'Espace ↑ / C ↓ · glisser : viser · bouton droit : orbiter'):'ZQSD / WASD / flèches · Espace : saut · glisser : regarder · boost manuel coupé';
   }
 
   public showTitleScreen() {

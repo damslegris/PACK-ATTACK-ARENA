@@ -1,3 +1,7 @@
+# Production 08 — atelier de finition en cours
+
+Base confirmée et conservée : `7c6ac195`, tag `production-07-lignes-jumelles`, PR #1 sans fusion. Jalon A : perspective avec dolly et orbite, vrai plan orthographique, zoom au curseur et échelle commune. La vitesse de vol reste sur J/K. Les jalons suivants portent sur la conduite, les six emballages et les machines ; ne pas confondre un jalon publié avec la réception finale.
+
 # PACK ATTACK — Production 07 · Lignes jumelles
 
 **Édition courante.** Source `d924d034`, lecteur `b6cd001`, bundle `b5cccfc73042b1e0`. Livraison sur `arena/8ffc9ed8-pack-attack-arena`, [PR #1](https://github.com/damslegris/PACK-ATTACK-ARENA/pull/1), sans fusion. [Lancer le jeu](README.md) · [comparaisons 20–23 et films](review/production07/README.md) · [contrôles et limites](review/production07/validation.md) · [contrôle du lecteur GitHub](review/production07/qa/recu.json).

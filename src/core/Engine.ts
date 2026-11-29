@@ -15,6 +15,7 @@ export type QualityPreset = 'HIGH' | 'MEDIUM' | 'PERFORMANCE';
 export class Engine {
   public readonly renderer: THREE.WebGLRenderer;
   public readonly scene: THREE.Scene;
+  public surveyPlan: THREE.OrthographicCamera | null = null;
   public readonly camera: THREE.PerspectiveCamera;
   public readonly sunLight: THREE.DirectionalLight;
   public readonly rimLight: THREE.DirectionalLight;
@@ -251,6 +252,7 @@ export class Engine {
   }
 
   public render() {
+    if(this.surveyPlan){this.detail.update(this.surveyPlan,true);this.renderer.render(this.scene,this.surveyPlan);return;}
     this.detail.update(this.camera);
     if (this.quality === 'HIGH') {
       this.contactLighting.render(this.renderer, this.scene, this.camera, this.depthOfFieldEnabled);

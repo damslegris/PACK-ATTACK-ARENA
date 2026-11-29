@@ -145,7 +145,7 @@ export class RaceManager {
 
   private clearActiveRacers() {
     if(this.desk){
-      const d=this.desk,r=this.getPlayerState();d.dispose();this.engine.restoreSurveyLens();
+      const d=this.desk,r=this.getPlayerState();d.dispose();this.engine.surveyPlan=null;this.engine.restoreSurveyLens();
       this.world.update(d.time,0,this.engine.camera.position,r.collectedTokens,r.z);this.desk=null;
     }
     this.controller.inspection=false;this.controller.clearInput();
@@ -312,7 +312,7 @@ export class RaceManager {
     this.engine.detail.cast([this.racerEntities[0].root]);this.ui.showInspection();
     this.desk=new InspectionDesk(this.engine.camera,this.canvas,attached=>{
       this.controller.clearInput();this.controller.gameplayActive=attached;this.accumulator=0;
-    },n=>this.inspectSector(n),()=>this.enterTitle(),()=>this.refreshDesk(),()=>this.world.inspectionBounds());
+    },n=>this.inspectSector(n),()=>this.enterTitle(),()=>this.refreshDesk(),()=>this.world.inspectionBounds(),this.world.root);
     this.inspectSector(1);this.audio.playMusic('music_race');
   }
 
@@ -334,7 +334,7 @@ export class RaceManager {
 
   private refreshDesk(focusZ?:number){
     const d=this.desk;if(!d)return;const r=this.getPlayerState(),c=this.engine.camera;
-    this.ui.readInspection(d.hidden,d.free,d.stopped,d.speed,focusZ??(d.free?nearestCoursePoint(c.position.x,c.position.z).z:r.z),r.z,r.finished,d.topDown,c.position.y);
+    this.ui.readInspection(d.hidden,d.free,d.stopped,d.speed,focusZ??(d.free?nearestCoursePoint(c.position.x,c.position.z).z:r.z),r.z,r.finished,d.topDown,c.position.y,d.extent);
     this.racerEntities[0].setPilotMarker(!d.hidden);
   }
 
@@ -350,6 +350,7 @@ export class RaceManager {
         this.handlePhysicsEvents(events,r);
       }
     }
+    this.engine.surveyPlan=d.topDown?d.plan:null;
     if(d.free)d.fly(dt);
     else{
       this.racerEntities[0].syncVisuals(this.raceTime,dt,0,d.time);
