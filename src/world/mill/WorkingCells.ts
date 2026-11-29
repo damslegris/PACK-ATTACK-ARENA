@@ -11,6 +11,8 @@ import { C, Jig, chord, type P } from "./Fabrication";
 import type { Stockroom } from "./Stock";
 import type { LoadedAssets } from "../../core/AssetLoader";
 
+import {toolFinish} from "./Toolmaker";
+
 const orange = 0xe99827,
   deep = 0x214a4c,
   boot = 0x31403d,
@@ -52,7 +54,7 @@ function footing(
   bolts(j, x, 0.03, z, w * 0.41, d * 0.42);
 }
 function pump(j: Jig, x: number, y: number, z: number, hand: number) {
-  j.box(x, y + 0.51, z, 1.74, 1.02, 2.06, deep);
+  j.cast(x, y + 0.51, z, 1.74, 1.02, 2.06, .081,deep);
   j.box(x, y + 1.04, z, 1.9, 0.16, 2.2, C.zinc, 1);
   bolts(j, x, y + 1.12, z, 0.78, 0.94);
   j.lathe(
@@ -249,7 +251,7 @@ export function installWorks(
           C.jade,
         );
       }
-      j.box(m.x, crown, 0, 4.35, 0.87, 3.16, deep);
+      j.cast(m.x, crown, 0, 4.35, 0.87, 3.16, .11, deep);
       for (const k of [-1, 1]) {
         const x = m.x + k * m.w * 0.275;
         j.lathe(
@@ -701,6 +703,7 @@ export function installWorks(
         lift.scale.y = 7.63 - lift.position.y;
       };
     }
+    toolFinish(m,j,moving);
     j.box(lampX, lampY, lampZ, 0.87, 0.28, 0.24, boot);
     signal.box(0, 0, 0, 0.65, 0.13, 0.03, glow);
     flag.box(0, 0, 0, 0.65, 0.13, 0.03, 0x60eac0);

@@ -36,6 +36,13 @@ export function stockroom(material:T.Material){
       if(k===0){j.box(0,.488,0,.098,.010,.979,glue);for(const s of [-1,1])j.box(0,.34,s*.499,.098,.29,.007,glue);}
       else for(const x of [-.31,.31]){j.box(x,.494,0,.031,.009,.99,0x40534c);for(const s of [-1,1])j.box(x,-.002,s*.499,.031,.98,.008,0x40534c);}
     }
+    // End grain of the double wall and scored hinge catches. These are
+    // pieces of the die, not decals hanging in the racer's collision volume.
+    for(const side of [-1,1]){const x=side*.486;
+      for(let n=0;n<19;n++){const zz=-.454+n*.049; j.quad([x-.011,top+.003,zz],[x+.011,top+.003,zz+.012],[x+.011,top+.003,zz+.026],[x-.011,top+.003,zz+.015],cut,2);}
+      j.box(side*.454,(top+y)*.5,.495,.019,top-y-.035,.006,0x996a3c,2);
+      if(k===2){j.cast(side*.31,.391,.495,.069,.083,.013,.004,0xb8b9a6,1);}
+    }
     return j.finish(material,['Colis scellé','Bac à mandrins','Caisse cerclée'][k]);
   });return (k:number,w:number,h:number,d:number)=>{const mesh=templates[k%3].clone();mesh.scale.set(w,h,d);return mesh;};
 }

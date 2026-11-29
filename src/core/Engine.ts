@@ -38,13 +38,13 @@ export class Engine {
     { x: 0, y: 13.36, z: -1123.2, power: 105 },
   ] as const;
   private readonly drawingBuffer = new THREE.Vector2();
-  private readonly sunOffset = new THREE.Vector3(-43, 47, 26);
+  private readonly sunOffset = new THREE.Vector3(-49, 43, 31);
   private readonly startSunOffset = new THREE.Vector3(-34, 32, 29);
-  private readonly sunBaseColor = new THREE.Color(0xffedce);
+  private readonly sunBaseColor = new THREE.Color(0xffeac8);
   private readonly startSunColor = new THREE.Color(0xffebce);
   private readonly skyBaseColor = new THREE.Color(0xecf6ff);
   private readonly startSkyColor = new THREE.Color(0xd1e6ff);
-  private readonly bounceBaseColor = new THREE.Color(0x819687);
+  private readonly bounceBaseColor = new THREE.Color(0x94a99b);
   private readonly startBounceColor = new THREE.Color(0xbbac92);
 
   constructor(canvas: HTMLCanvasElement) {
@@ -161,7 +161,7 @@ export class Engine {
 
     const envRT = pmrem.fromScene(envScene, 0.02);
     this.scene.environment = envRT.texture;
-    this.scene.environmentIntensity = 0.53;
+    this.scene.environmentIntensity = 0.66;
 
     skyGeo.dispose();
     skyMat.dispose();
@@ -200,10 +200,10 @@ export class Engine {
     this.sunLight.position.copy(this.sunOffset).lerp(this.startSunOffset, startLight);
     this.sunLight.position.add(this.sunLight.target.position);
     this.sunLight.color.copy(this.sunBaseColor).lerp(this.startSunColor, startLight);
-    this.sunLight.intensity = THREE.MathUtils.lerp(2.76, 3.05, startLight);
+    this.sunLight.intensity = THREE.MathUtils.lerp(2.89, 3.05, startLight);
     this.hemiLight.color.copy(this.skyBaseColor).lerp(this.startSkyColor, startLight);
     // Align the existing reflection probe's bright lobe with the key light.
-    this.scene.environmentRotation.y = -1.34 * startLight;
+    this.scene.environmentRotation.y = THREE.MathUtils.lerp(-.31,-1.34,startLight);
     this.hemiLight.groundColor.copy(this.bounceBaseColor).lerp(this.startBounceColor, startLight);
     let closest = this.locations[0] as (typeof this.locations)[number];
     for (const fixture of this.locations) {

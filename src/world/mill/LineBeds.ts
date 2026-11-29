@@ -48,6 +48,8 @@ export function buildLineBed(d:DeckSegment,paint:T.Material,far=false){
       const count=Math.ceil(length/.42),pitch=length/count,r=pitch*.466;
       for(let i=0;i<count;i++){const s=(i+.5)*pitch;j.rod(at(-half+.12,s,-r),at(half-.12,s,-r),r,i%8===0?C.iron:C.zinc,r,far?6:12,1);
         if(!far&&i%5===0)for(const side of [-1,1])j.rod(at(side*(half-.38),s,-r),at(side*(half-.16),s,-r),r+.003,C.tyre,r+.003,12,2);}
+      if(!far){for(let i=1;i<count;i+=7){const s=(i+.5)*pitch;for(const side of [-1,1]){
+        const p=at(side*(half-.072),s,-r);j.box(p[0],p[1]-.037,p[2],.164,r*1.56,.34,C.jade);j.rod(at(side*(half-.15),s,-r),at(side*(half+.017),s,-r),r*.61,C.iron,r*.61,12,1);j.rod(at(side*(half+.015),s,-r),at(side*(half+.035),s,-r),r*.31,C.zinc,r*.31,6,1);}}}
     }else{
       const count=Math.ceil(w/.48),pitch=(w-.30)/count,r=pitch*.46,rows=Math.ceil(length/3.2);
       for(let i=0;i<count;i++)for(let k=0;k<rows;k++){const x=-half+.15+(i+.5)*pitch;j.rod(at(x,k*length/rows+.04,-r),at(x,(k+1)*length/rows-.04,-r),r,k%3===1?C.iron:C.zinc,r,far?6:12,1);}

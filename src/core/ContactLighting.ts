@@ -51,7 +51,7 @@ const search = /* glsl */ `
     const float rotation = 0.29;
     float occlusion = 0.0;
     float separation = mix(0.035, 0.022, startContact);
-    float radius = mix(1.22, 0.92, startContact);
+    float radius = mix(.98, 0.92, startContact);
     vec2 stride = projectionScale * radius / max(-p.z * 2.0, 0.05);
     for (int i = 0; i < 12; i++) {
       float angle = float(i) * 0.52359878 + rotation;
@@ -64,7 +64,7 @@ const search = /* glsl */ `
       float above = max(dot(normal, offset) - separation, 0.0) / max(range, 0.04);
       occlusion += above * (1.0 - smoothstep(0.13, radius, range));
     }
-    float contact = 1.0 - min(0.43, occlusion * mix(0.23, 0.28, startContact));
+    float contact = 1.0 - min(0.43, occlusion * mix(0.28, 0.28, startContact));
     contact = mix(contact, 1.0, smoothstep(65.0, 112.0, -p.z));
     contact = mix(1.0, contact, smoothstep(0.0, 0.028, vUv.y));
     gl_FragColor = vec4(contact, contact, contact, 1.0);

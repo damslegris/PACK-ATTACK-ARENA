@@ -5,6 +5,7 @@ import { Jig, P, C, chord, mix, part, railing } from './Fabrication';
 import type { Stockroom } from './Stock';
 import { assembleRobotArm } from '../RobotArmRig';
 
+import {cabinet} from './Toolmaker';
 const ground=-10.42;
 type Fit=(j:Jig)=>void;
 const point=(x:number,y:number,z:number)=>coursePoint(new T.Vector3(),x,y,z);
@@ -26,6 +27,11 @@ export function installLine(root:T.Group,assets:LoadedAssets,paint:T.Material,st
     // the aperture itself has sidewalls, belt return and real depth.
     const t=Math.min(1.05,w*.18);for(const k of [-1,1]){j.box(x+k*(w-t)/2,y+h/2,z,t,h,d,color);j.box(x+k*(w-t)/2,y+.47,z,t+.16,.52,d+.17,C.ink);}
     j.box(x,y+h-.43,z,w,.86,d,color);j.box(x,y+.11,z,w,.31,d,C.iron);j.box(x,y+h+.12,z,w+.28,.23,d+.26,C.cream);
+    for(const side of [-1,1]){const cx=x+side*(w-t)/2;
+      j.web([[cx-t*.45,y+.64],[cx+t*.45,y+.64],[cx+t*.40,y+h-.52],[cx+t*.18,y+h-.31],[cx-t*.39,y+h-.31]],z+d/2,.091,C.jade,.029);
+      for(const zz of [-1,1]){const k=z+zz*d*.31;j.box(cx,y+h+.25,k,t*1.10,.081,.12,C.zinc,1);}
+    }
+    cabinet(j,x+(w-t)*.5,y+h*.49,z+d*.5+.135,t*.73,h*.46,.22);
     j.box(x,y+h-.87,z+d/2-.36,w-2*t,.12,.36,C.cream);j.front(x,y+h-.39,z+d/2+.016,Math.min(w-1,3.7),.67,tile);
   }
   // 02. The chicane is the lower platen. Each complete pressure stand has
@@ -90,6 +96,12 @@ export function installLine(root:T.Group,assets:LoadedAssets,paint:T.Material,st
     const spec={id:'cell_'+i,xBase:x,yBase:base,zBase:z,facingYaw:Math.PI,sweepAmpYaw:.32,freq:.16+i*.014,phase:i*1.83,reachRadius:6.96,decorativeOnly:true};
     const rig=assembleRobotArm(assets.toolroom,spec,stock,i%2===1,size);mount(rig.arm,x,base,z);motion.push({z,run:t=>rig.pose(t)});
     returnStock(z-4.1,x,base+.10,[x,base+.10,z-13.91],i,i*.25);
+  }
+  // A sealed spindle and split fan wheel on the OUTBOARD return stations.
+  // Same factory clock as the gripper: P freezes both at the same phase.
+  for(const [index,x,z] of [[0,-15.4,-469],[1,15.6,-492]]){
+    const y=12.01;fit('Volute et conduit '+index,j=>{j.rod([x,y,z-.32],[x,y,z+.24],.83,C.jade,.83,28);j.rod([x,y,z+.22],[x,y,z+.31],.75,C.iron,.75,28);});
+    carriage('Roue de ventilation',x,y,z+.34,j=>{for(let n=0;n<5;n++){const a=n*Math.PI*2/5;const pt=(r:number,v:number):[number,number]=>[r*Math.cos(a+v),r*Math.sin(a+v)];j.web([pt(.19,-.25),pt(.55,-.37),pt(.68,-.21),pt(.68,.30),pt(.4,.19),pt(.19,.05)],0,.066,C.cream,.011);}j.rod([0,0,-.04],[0,0,.10],.18,C.gold,.14,18);},(o,t)=>o.rotation.z=t*2.3);
   }
   // 06. Two enormous four-post compactor dies. The running stock is the
   // anvil. Only the side rams cycle; the crown above the racer is fixed.

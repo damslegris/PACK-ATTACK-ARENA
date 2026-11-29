@@ -15,6 +15,7 @@ export class PressureWake {
     T.DynamicDrawUsage,
   );
   private ribbon: T.Mesh<T.BufferGeometry, T.ShaderMaterial>;
+  private jet: T.Mesh<T.LatheGeometry, T.ShaderMaterial>;
   private sleeve: T.Mesh<T.SphereGeometry, T.ShaderMaterial>;
   constructor(scene: T.Scene) {
     const g = new T.BufferGeometry(),
@@ -55,13 +56,44 @@ export class PressureWake {
       }),
     );
     this.sleeve.name = "Enveloppe de pression";
-    scene.add(this.ribbon, this.sleeve);
+    // A hot local exhaust at the tail, rather than a screen wash. Profile
+    // has a broad pressure throat, pinched flare and long tapered afterburn.
+    const nozzle = new T.LatheGeometry(
+      [
+        [0.02, 0],
+        [0.78, 0.012],
+        [0.91, 0.07],
+        [0.72, 0.16],
+        [0.86, 0.25],
+        [0.38, 0.46],
+        [0.49, 0.57],
+        [0.12, 0.86],
+        [0.01, 1],
+      ].map(([r, h]) => new T.Vector2(r, h)),
+      32,
+    ).rotateX(Math.PI / 2);
+    this.jet = new T.Mesh(
+      nozzle,
+      new T.ShaderMaterial({
+        transparent: true,
+        depthWrite: false,
+        side: T.DoubleSide,
+        uniforms: mat.uniforms,
+        vertexShader:
+          "varying vec2 st;void main(){st=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}",
+        fragmentShader: `uniform float time,energy;varying vec2 st;void main(){float u=st.y;float flame=pow(.5+.5*cos(6.283*(3.*st.x+.34*sin(8.*u-time*18.))),3.);float hot=1.-smoothstep(.03,.84,u);vec3 col=mix(vec3(1.,.26,.006),vec3(1.,.80,.09),hot);col=mix(col,vec3(1.,.985,.75),hot*hot+flame*.20);gl_FragColor=vec4(col,energy*(1.-smoothstep(.44,1.,u))*(.69+.30*flame));
+      #include <colorspace_fragment>
+      }`,
+      }),
+    );
+    this.jet.name = "Tuyère de photons";
+    scene.add(this.ribbon, this.jet, this.sleeve);
     this.clear();
   }
   clear() {
     this.last = -1;
     this.glow = 0;
-    this.ribbon.visible = this.sleeve.visible = false;
+    this.jet.visible = this.ribbon.visible = this.sleeve.visible = false;
   }
   update(r: RacerPhysicsState, t: number, dt: number) {
     const on = !r.finished && (r.boostTimer > 0 || r.dashTimer > 0),
@@ -89,7 +121,10 @@ export class PressureWake {
       this.last = t;
     }
     this.history[0].copy(this.p);
-    this.ribbon.visible = this.sleeve.visible = this.glow > 0.016;
+    this.jet.visible =
+      this.ribbon.visible =
+      this.sleeve.visible =
+        this.glow > 0.016;
     if (!this.ribbon.visible) return;
     this.ribbon.material.uniforms.energy.value = this.glow;
     this.ribbon.material.uniforms.time.value = t;
@@ -106,7 +141,7 @@ export class PressureWake {
           h.y +
           0.06 * Math.abs(lane) +
           u * 0.085 * Math.cos(t * 15 + s + i * 0.5);
-        const half = (lane === 0 ? 0.17 : 0.069) * (1 - u * 0.74) * this.glow;
+        const half = (lane === 0 ? 0.25 : 0.088) * (1 - u * 0.74) * this.glow;
         for (let j = 0; j < 2; j++) {
           const off = side + (j ? half : -half);
           this.pos.setXYZ(
@@ -120,6 +155,14 @@ export class PressureWake {
     this.pos.needsUpdate = true;
     this.sleeve.rotation.order = "YXZ";
     this.sleeve.rotation.set(r.onDownhill ? -0.16 : 0.1, yaw, 0, "YXZ");
+    this.jet.rotation.set(r.onDownhill ? -0.08 : 0.075, yaw, 0, "YXZ");
+    this.jet.position.copy(this.p);
+    this.jet.position.y += 0.014;
+    this.jet.scale.set(
+      radius * 0.89,
+      radius * 0.83,
+      (1.26 + speed * 0.054) * (0.43 + 0.57 * this.glow),
+    );
     this.sleeve.position.copy(this.p);
     this.sleeve.position.x -= Math.sin(yaw) * 0.28;
     this.sleeve.position.z -= Math.cos(yaw) * 0.28;

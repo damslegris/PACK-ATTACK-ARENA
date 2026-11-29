@@ -106,6 +106,9 @@ export function sortingHead(
         1,
       );
     }
+    j.lathe(0,-.27,0,[[r*.973,0],[r*1.02,.028],[r*1.02,.094],[r*.99,.11]],C.zinc,28,1);
+    j.lathe(0,.338,0,[[r*.53,0],[r*.55,.028],[r*.49,.101],[r*.36,.117],[.002,.117]],C.cream,24);
+    for(const side of [-1,1])j.cast(side*r*.90,-.08,0,.19,.22,r*.58,.037,iron);
     return j.finish(finish, "Couronne boulonnée");
   };
   const spar = (width: number) => {
@@ -122,6 +125,8 @@ export function sortingHead(
         palette,
       );
     }
+    j.hose([[-width*.82,.21,.12],[-width*1.19,.37,.23],[-width*.93,.42,.38],[-width*.65,.18,.77],[-width*.54,.11,.89]],.065,iron,7);
+    for(const z of [.18,.72]) j.cast(-width*.89,.24,z,.28,.14,.045,.018,C.zinc,1);
     for (const z of [0.11, 0.41, 0.88])
       j.box(0, 0.08, z, width * 1.66, 0.19, 0.045, iron);
     return j.finish(finish, "Bielle évidée");
@@ -171,9 +176,12 @@ export function sortingHead(
     const box = stock(spec.id.endsWith("4") ? 1 : 2, 1.59, 1.12, 1.38);
     box.position.y = -1.06;
     wrist.add(box);
-    jaw.box(0, -0.37, 0, 1.77, 0.18, 1.14, palette);
+    jaw.cast(0,-.30,0,1.82,.33,1.14,.092,palette);
+    for(const z of [-.36,.36]){jaw.rod([-.78,-.41,z],[.78,-.41,z],.078,C.zinc,.078,16,1);}
+    jaw.hose([[.07,-.09,.26],[.36,.048,.31],[.84,-.02,.25],[.83,-.36,.22]],.046,iron,7);
     for (const k of [-1, 1]) {
       jaw.box(k * 0.82, -0.8, 0, 0.108, 0.69, 1.07, C.zinc, 1);
+      for(const z of [-.34,0,.34])jaw.cast(k*.846,-.84,z,.123,.47,.12,.027,C.cream);
       jaw.box(k * 0.785, -1.08, 0, 0.14, 0.26, 0.85, iron, 2);
     }
   }

@@ -70,7 +70,7 @@ for fi, f in enumerate(FACTIONS):
                 elif fi == 5:
                     poly([(0, 0), (380, 0), (0, 510)], (85, 34, 157))
                 else:
-                    for x in [-120, 12] if fi != 1 else [-110, 26, 73]:
+                    for x in [-230, -101] if fi != 1 else [-218, -142, -76]:
                         poly(
                             [
                                 (x + 242, 0),
@@ -139,7 +139,21 @@ for fi, f in enumerate(FACTIONS):
                 )
                 poly([(855, 81), (869, 81), (721, 906), (707, 906)], accent)
             if fi != 5:
-                text(210, 138, code, 323)
+                # Condensed ink on the shallow jar / cup band, expanded
+                # vertically rather than shearing the bib across a shoulder.
+                mask = Image.new("L", (700, 390))
+                ImageDraw.Draw(mask).text(
+                    (0, 0),
+                    code,
+                    font=ft(354 if fi in [3, 4] else 323),
+                    fill=255,
+                    anchor="lt",
+                )
+                mask = mask.resize(
+                    (int(700 * [0.93, 0.92, 0.98, 0.59, 0.72][fi]), 390),
+                    Image.Resampling.LANCZOS,
+                )
+                im.paste(ink, (h + [249, 249, 239, 308, 285][fi], 135), mask)
                 draw_emblem(d, f["emblem"], h + 596, 505, 157, ink, wrap=True)
                 text(215, 686, f["tag"], 94)
                 text(216, 797, f["sub"], 45, ink, True)

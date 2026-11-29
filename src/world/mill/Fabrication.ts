@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { courseFrame } from '../../config/courseSpace';
 import type { LoadedAssets } from '../../core/AssetLoader';
 
@@ -7,7 +8,22 @@ export const C={ink:0x233c3c,iron:0x486269,jade:0x08785b,leaf:0x00aa78,white:0xe
 export const mix=(a:number,b:number,t:number)=>a+(b-a)*t;
 const v=(p:P)=>new T.Vector3(...p);
 const swatches=new Map<number,T.Color>();
-export function millFinish(a:LoadedAssets){const orm=a.envTextures.get('mill_finish')!,grain=a.envTextures.get('industrial_powder_normal')!.clone();grain.channel=1;grain.needsUpdate=true;return new T.MeshStandardMaterial({name:'Atelier 02 • émail, zinc, verre, EPDM et transferts',vertexColors:true,map:a.envTextures.get('mill_transfers'),roughnessMap:orm,metalnessMap:orm,normalMap:grain,normalScale:new T.Vector2(.45,.45),metalness:1,roughness:1,envMapIntensity:1.08});}
+export function millFinish(a:LoadedAssets){
+  const orm=a.envTextures.get('mill_finish')!,grain=a.envTextures.get('empreintes')!;
+  grain.channel=1;grain.needsUpdate=true;
+  const m=new T.MeshStandardMaterial({name:'Atelier 08 • laque, laminage, gomme, kraft',vertexColors:true,map:a.envTextures.get('mill_transfers'),roughnessMap:orm,metalnessMap:orm,normalMap:grain,normalScale:new T.Vector2(.51,.51),metalness:1,roughness:1,envMapIntensity:1.24});
+  m.onBeforeCompile=sh=>{
+    // Each Jig vertex has either a constant finish swatch or the exact corner
+    // of a printed transfer. Select once per vertex, not three texture mixes.
+    sh.vertexShader='varying vec2 toolTile;\n'+sh.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
+      float f=abs(uv.y-.125)<.00001?floor((uv.x-.75)*16.):(uv.y<.5 && uv.y>.25?3.:0.);
+      #ifdef USE_COLOR
+      if(f<2.5 && f>1.5 && color.r>1.4*color.b)f=3.;
+      #endif
+      toolTile=vec2(mod(f,2.),floor(min(3.,f)*.5));`);
+    sh.fragmentShader='varying vec2 toolTile;\n'+sh.fragmentShader.replace('#include <normal_fragment_maps>',T.ShaderChunk.normal_fragment_maps.replaceAll('texture2D( normalMap, vNormalMapUv )','textureGrad(normalMap,(toolTile+fract(vNormalMapUv)*.992+.004)*.5,dFdx(vNormalMapUv)*.496,dFdy(vNormalMapUv)*.496)'));
+  };return m;
+}
 
 /** Indexed pressings. Plain surfaces and printed transfers share the same
  * colour + finish atlas, even on moving components. One submission per jig.
@@ -23,6 +39,9 @@ export class Jig {
   quad(a:P,b:P,c:P,d:P,color:number,f=0,tile=-1){const n=v(b).sub(v(a)).cross(v(d).sub(v(a))).normalize().toArray() as P;
     const i=this.vertex(a,n,color,f,0,0,tile);this.vertex(b,n,color,f,1,0,tile);this.vertex(c,n,color,f,1,1,tile);this.vertex(d,n,color,f,0,1,tile);this.idx.push(i,i+1,i+2,i,i+2,i+3);}
   box(x:number,y:number,z:number,w:number,h:number,d:number,c:number,f=0){this.solid(new T.BoxGeometry(w,h,d).translate(x,y,z),c,f);}
+  // Broad planar faces retain their own normals; only radiused lips carry
+  // the highlight. Use on castings, not on every distant structural member.
+  cast(x:number,y:number,z:number,w:number,h:number,d:number,r:number,c:number,f=0){this.solid(new RoundedBoxGeometry(w,h,d,1,Math.min(r,w*.44,h*.44,d*.44)).translate(x,y,z),c,f);}
   /** Only the long coordinate is subdivided. Useful on bent longitudinal rails. */
   span(a:P,b:P,w:number,d:number,c:number,f=0){const start=v(a),dir=v(b).sub(start);this.solid(new T.BoxGeometry(w,dir.length(),d,1,Math.max(1,Math.ceil(Math.abs(b[2]-a[2])/5)),1).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize())).translate(...start.lerp(v(b),.5).toArray()),c,f);}
   rod(a:P,b:P,r:number,c:number,r2=r,n=16,f=0){const start=v(a),dir=v(b).sub(start);this.solid(new T.CylinderGeometry(r2,r,dir.length(),n).applyQuaternion(new T.Quaternion().setFromUnitVectors(new T.Vector3(0,1,0),dir.normalize())).translate(...start.lerp(v(b),.5).toArray()),c,f);}

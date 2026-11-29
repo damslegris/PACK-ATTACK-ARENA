@@ -158,10 +158,9 @@ export function buildCharacterVisual(
             name: src.name,
             color: 0x007431,
             roughness: 0.12,
-            transmission: 0.32,
-            thickness: 0.08,
-            attenuationColor: new THREE.Color(0x138444),
-            attenuationDistance: 0.19,
+            // Coloured container glass: a thin transparent shell over the
+            // rolled lip, no full-scene transmission rerender per frame.
+            transparent: true,opacity: .89,depthWrite: false,
             metalness: 0.02,
             clearcoat: 1.0,
             clearcoatRoughness: 0.08,
@@ -349,19 +348,22 @@ export class RacerEntity {
       const angle=[1.37,1.10,1.27,.93,1.11,1.23][s.faction.index],inv=1/Math.max(1,horizSpeed),rock=s.grounded?Math.sin(this.runCycle)*.057:0;
       const targetPitch=THREE.MathUtils.lerp(-MathUtilsClamped(fwdVel*.019,.33)+(s.onDownhill?-.1:0)+MathUtilsClamped(s.vy*.023,.14),-angle*fwdVel*inv,this.thrust);
       const targetRoll=THREE.MathUtils.lerp(-MathUtilsClamped(latVel*.037,.36)+rock, -angle*latVel*inv,this.thrust);
-      const wob = s.impactWobble * 0.36;
+      // Rigid vessels ring on their weighted heel; flexible packs absorb
+      // the hit as a twist and a short compressive fold. Visual pose only.
+      const flex=[.36,.84,.23,.17,.88,1.2][s.faction.index];
+      const wob=s.impactWobble*(.46-.12*flex);
       const wobPitch = Math.sin(raceTime * 28.0 + s.index) * wob;
       const wobRoll = Math.cos(raceTime * 25.0 + s.index) * wob;
 
-      this.animPivot.position.y += (hopY*(1-this.thrust)+s.faction.widthMeters*.48*Math.sin(Math.abs(targetPitch))+this.thrust*.08 - this.animPivot.position.y) * Math.min(1, dt * 18 + 0.25);
+      this.animPivot.position.y += (hopY*(1-this.thrust)+s.faction.widthMeters*.48*Math.sin(Math.min(Math.PI/2,Math.hypot(targetPitch,targetRoll)))+this.thrust*.08 - this.animPivot.position.y) * Math.min(1, dt * 18 + 0.25);
       this.animPivot.rotation.x += (targetPitch + wobPitch - this.animPivot.rotation.x) * Math.min(1, dt * style.tiltSharpness + 0.2);
       this.animPivot.rotation.z += (targetRoll + wobRoll - this.animPivot.rotation.z) * Math.min(1, dt * style.tiltSharpness + 0.2);
-      this.animPivot.rotation.y = 0;
+      this.animPivot.rotation.y = s.impactWobble*flex*.18*Math.sin(raceTime*23+s.index);
 
       const runSquash = s.grounded && horizSpeed > 1.0
         ? Math.cos(this.runCycle * 2.0) * style.squashAmount * 0.30 * Math.min(1, speedNorm)
         : 0;
-      const totalSquash = Math.max(-0.32, Math.min(0.34, (s.squash+this.landing*.09) * (style.squashAmount / 0.14) + runSquash));
+      const totalSquash = Math.max(-0.32, Math.min(0.34, (s.squash+this.landing*.09)*flex * (style.squashAmount / 0.14) + runSquash));
       const scaleY = 1.0 - totalSquash;
       const scaleXZ = 1.0 / Math.sqrt(Math.max(0.55, scaleY));
       this.animPivot.scale.set(scaleXZ, scaleY, scaleXZ);

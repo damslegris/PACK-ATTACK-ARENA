@@ -25,11 +25,16 @@ require("../production07/atelier.cjs")(
       ["sertir", [-1.6, 11, -404.8], [-8, 11.2, -411.4]],
       ["convoyeur", [1.5, 4, -165], [-3.2, 2.8, -173]],
       ["bielles", [1, 4.8, -148], [-3.7, 4.2, -156]],
-      ["robot", [3.7, 5.5, -503], [-4, 4.3, -513]],
-      ["carton", [-1.8, 4.6, -263], [1, 3.5, -273]],
+      ["robot", [1.8, 12.3, -475], [7.1, 11.9, -482]],
+      ["carton", [3.5, 4.6, -165.9], [6.2, 2.28, -171]],
       ["descente", [1, 36, -964], [0, 16, -1010]],
     ];
     for (const [k, a, b] of plans) {
+      if (
+        process.env.PACK_PLANS &&
+        !process.env.PACK_PLANS.split(",").includes(k)
+      )
+        continue;
       await run(
         `Chart.coursePoint(c.position,...arg[0]);c.lookAt(Chart.coursePoint(c.position.clone(),...arg[1]));c.fov=48;c.updateProjectionMatrix();w.update(d.time,0,c.position,r.collectedTokens,arg[0][2],true);e.updateSunTarget(...arg[1]);e.surveyAtmosphere(20);`,
         [a, b],

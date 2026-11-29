@@ -503,6 +503,7 @@ export class RaceManager {
       if(ahead<19&&ahead>-.8&&player.y+2>m.y&&player.y<m.y+3.4&&(!near||m.z>near.z))near=m;}
     const signal=near&&workPose(near,this.raceTime).warn?near.id:'';
     if(signal&&signal!==this.nearSignal)this.audio.workSignal(near!.kind==='press');
+    if(this.nearSignal&&near?.id===this.nearSignal&&!signal&&canMove){const dist=Math.hypot(player.z-near.z,player.x-near.x);if(dist<15)this.audio.toolStroke(near.kind==='press',1-dist/17);}
     this.nearSignal=signal;
     this.audio.updateSpeedWind(canMove ? playerSpd : 0, player.onDownhill);
     this.ui.updateHUD(this.racers, player, this.raceTime, countdownLabel);

@@ -44,7 +44,7 @@ const { chromium } = require("playwright-core"),
       assert.equal(info.phase, "RESULTS");
       assert(
         info.align.length ===
-          (info.build.production === "07"
+          (["07","08"].includes(info.build.production)
             ? 57
             : info.build.production === "06"
               ? 54

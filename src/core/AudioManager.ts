@@ -159,6 +159,9 @@ export class AudioManager {
   // upper fifth is reserved for a paid-out sort, never played by distant bots.
   public propulsion(sort:boolean){const ctx=this.ctx,bus=this.sfxGain;if(!ctx||!bus||ctx.state!=='running')return;const t=ctx.currentTime;
     for(const ratio of sort?[1,1.5]:[1]){const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(68*ratio,t);o.frequency.exponentialRampToValueAtTime((sort?287:185)*ratio,t+.14);o.frequency.exponentialRampToValueAtTime(107*ratio,t+.37);f.type='lowpass';f.Q.value=.72;f.frequency.setValueAtTime(470,t);f.frequency.exponentialRampToValueAtTime(2200,t+.09);f.frequency.exponentialRampToValueAtTime(360,t+.39);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.12/ratio,t+.026);g.gain.exponentialRampToValueAtTime(.001,t+.41);o.connect(f);f.connect(g);g.connect(bus);o.onended=()=>{o.disconnect();f.disconnect();g.disconnect()};o.start(t);o.stop(t+.42);}}
+  /** Fluid relief / sprung anvil, reserved for the nearest working stroke. */
+  public toolStroke(press:boolean,level:number){const c=this.ctx,b=this.sfxGain;if(!c||!b||c.state!=='running')return;const t=c.currentTime;
+    for(const ratio of [1,press?2.15:3.73]){const o=c.createOscillator(),g=c.createGain();o.type=press?'triangle':'sine';o.frequency.setValueAtTime((press?118:207)*ratio,t);o.frequency.exponentialRampToValueAtTime((press?39:88)*ratio,t+.16);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.002,level*.18/ratio),t+.009);g.gain.exponentialRampToValueAtTime(.0001,t+(press?.25:.37));o.connect(g);g.connect(b);o.onended=()=>{o.disconnect();g.disconnect()};o.start(t);o.stop(t+.39);}}
   public updateSpeedWind(speedMps: number, onDownhill: boolean) {
     if (!this.ctx || !this.sfxGain) return;
     const buf = this.buffers.get('wind_descent');

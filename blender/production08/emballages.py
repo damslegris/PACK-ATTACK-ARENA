@@ -86,6 +86,12 @@ def loft(name, profile, ms, n=64, p=2, depth=1, band=None, mod=None):
             y = r0 * depth * copysign(abs(s) ** (2 / p), s)
             row.append(mod(x, y, z, a, j) if mod else (x, y, z))
         rings.append(row)
+    # Cut the film by actual perimeter, not polar angle. A superellipse with
+    # an angular UV stretches type across the broad face of the pump / cup.
+    rim = rings[max(range(len(profile)), key=lambda j: profile[j][1])]
+    arc = [0.0]
+    for i in range(n):
+        arc.append(arc[-1] + math.dist(rim[i], rim[(i + 1) % n]))
     return skin(
         name,
         rings,
@@ -98,6 +104,7 @@ def loft(name, profile, ms, n=64, p=2, depth=1, band=None, mod=None):
         )
         if band
         else None,
+        (lambda i, _: arc[i] / arc[-1]) if band and p != 2 else None,
     )
 
 
@@ -514,22 +521,36 @@ def jar():
             [
                 (0.65, 0.36, 0.14),
                 (0.79, 0.48, 0.22),
-                (0.56, 0.27, 0.09),
-                (0.8, 0.57, 0.32),
+                (0.27, 0.058, 0.031),
+                (0.30, 0.285, 0.085),
             ]
         )
     ]
-    for layer in range(9):
-        for i in range(20):
-            a = (i + 0.5 * (layer % 2) + rng.uniform(-0.12, 0.12)) * tau / 20
-            r = 0.344 + rng.uniform(-0.012, 0.009)
-            h = 0.107 + layer * 0.10 + rng.uniform(-0.01, 0.01)
-            rad = rng.uniform(0.057, 0.065)
+    # Irregular mélange, with a second depth row behind the two visible
+    # glass windows. No waste of 6 concentric high-poly layers under paper.
+    for ring, layer in [(0, j) for j in [0, 1, 2, 6, 7, 8]] + [
+        (1, j) for j in [0, 1, 2, 6, 7, 8]
+    ]:
+        count = (18 + layer % 4) if not ring else 14
+        for i in range(count):
+            a = (
+                (i + layer * 0.64 + ring * 0.83 + rng.uniform(-0.23, 0.23))
+                * tau
+                / count
+            )
+            r = (0.336 if not ring else 0.252) + rng.uniform(-0.019, 0.018)
+            h = (
+                0.097
+                + layer * 0.102
+                + 0.023 * sin(3 * a + layer * 0.81)
+                + rng.uniform(-0.019, 0.019)
+            )
+            rad = rng.uniform(0.058, 0.074)
             rot = Matrix.Rotation(rng.random() * tau, 3, "Z") @ Matrix.Rotation(
                 rng.random() * pi, 3, "X"
             )
             base = len(vs)
-            tint = rng.randrange(4)
+            tint = rng.choice([0, 0, 0, 1, 1, 2, 3])
             for j in range(7):
                 ph = (j + 0.018) / 6.04 * pi
                 zz = cos(ph)
@@ -540,9 +561,19 @@ def jar():
                     split = exp(-20 * s * s) * max(0, c)
                     v = rot @ Vector(
                         (
-                            rad * (c * (1 - 0.22 * split) + 0.68 * beak**2),
+                            rad
+                            * (
+                                (1.38 * c - 0.21 * (1 - c * c))
+                                if tint == 2
+                                else c * (1 - 0.24 * split) + 0.73 * beak**2
+                            ),
                             rad * 0.78 * s,
-                            rad * (0.83 * zz + 0.22 * beak),
+                            rad
+                            * (
+                                (0.42 if tint == 3 else 0.72 if tint == 2 else 0.89)
+                                * zz
+                                + 0.22 * beak
+                            ),
                         )
                     )
                     vs.append((r * cos(a) + v.x, r * sin(a) + v.y, h + v.z))
@@ -654,14 +685,12 @@ def pouch():
             x = c * (0.543 - 0.065 * pinch) + 0.013 * sin(t * tau) * pinch
             z = 0.078 + 1.49 * t
             gus = exp(-(((abs(c) - 0.945) / 0.046) ** 2))
-            fold = sum(
-                0.034
-                * exp(-(((abs(c) - (0.41 + 0.49 * abs(t - 0.47) * 1.9)) / 0.071) ** 2))
-                for _ in [0]
+            fold = 0.066 * exp(
+                -(((abs(c) - (0.41 + 0.49 * abs(t - 0.47) * 1.9)) / 0.071) ** 2)
             )
             y = copysign(
                 (abs(s) ** 0.47) * (0.019 + 0.267 * pinch)
-                - pinch * (0.069 * gus + fold * (0.33 + abs(t - 0.5))),
+                - pinch * (0.101 * gus + fold * (0.33 + abs(t - 0.5))),
                 s,
             )
             y += 0.012 * sin(2 * a + 9 * t) * pinch
