@@ -1,7 +1,7 @@
 {
   "production": "09",
-  "sourceRevision": "7e2b2b96449b518113bf5040b6de0ccaedec9103",
-  "sourceDigest": "cb632d96dba7e2e8c06e8a12901a1f962f63e94fcd5564812bc92842bd4ffd4c",
+  "sourceRevision": "d52513ec8521610f81cd4b8dad2ac21cbf3b9ed7",
+  "sourceDigest": "1f26815dc6d6174718a6e3ef095c3e5721abc515427bde508bd4f972cd19800c",
   "bundlePath": "runtime/pack-attack.bundle.js",
   "files": {
     "assets/art/plant/aiguillages-03.webp": "550a627173a141a7cd62d56ebd455c46b9bca98c0844bee8b77ebc636dbb9805",
@@ -174,11 +174,12 @@
     "assets/textures/manufacture09/estampe_06_1.webp": "fb46078bce4d0c93fdd83471a8419756fe168bf18526183cd4e021edb762052e",
     "assets/textures/manufacture09/estampe_06_2.webp": "03792742aa2e326aec750061e46aa50d9902c8fba94f808368c39ab492981ea2",
     "assets/textures/manufacture09/estampe_06_3.webp": "7a0949a4f2ee49b582ed4938acf6938783e8370c8581a62d9499471966d4778b",
-    "assets/textures/manufacture09/huit-finissages.png": "1f51b6a59195478c0ede0342e4c3c48075e8b7240f35ab340044bef3e6ee85b1",
+    "assets/textures/manufacture09/huit-finissages.png": "e01cc86f7bb624dd0144d07bb8d2b070a5fe6645e358b30b00b3c4f69054aff5",
     "assets/textures/manufacture09/opercule_0.webp": "d4af8ca3b1c00373ec11febe4cdad01d3165522debd14e86d47670a8e5bc189b",
     "assets/textures/manufacture09/opercule_1.webp": "1f966d493ba29f082c5d9c350b7c2eb094ee0a7db032c6438a364f58f35d012d",
     "assets/textures/manufacture09/opercule_2.webp": "30df2c85b3e686d71bfbc5479fd4b08817bdfccf65e7f6a0e6dd3892238624a1",
     "assets/textures/manufacture09/opercule_3.webp": "f211ce4c542ee7528c0a777cdf870e26259c05f65eb9c3fbe339922c8e685511",
+    "assets/textures/manufacture09/propulseur.webp": "9f5de51da26b83936f10bba3276e3b3e52f9b74df60b813adaee273416534daf",
     "assets/textures/manufacture09/reception.webp": "e61ac6333bb23f6fade0727e37c0676a68172600a6a0fcedb54b209ed24b750b",
     "assets/textures/skins/skin_01_0.png": "53bb19ddb754fae59db212bb198cd4ea82fae90adbff1b0962cc157de485a9ea",
     "assets/textures/skins/skin_01_1.png": "ffc7d499e57273a87d9dd9cae996cccdd21edffa98a1b15bd140317ae3eaf075",
@@ -205,8 +206,8 @@
     "assets/textures/skins/skin_06_1.png": "52beeae1dad9ba22e693d297026dae0803c031881fd8b963604822d36a038335",
     "assets/textures/skins/skin_06_2.png": "3ad0f751794bbf9bedd65f28bcfb31c90a9db47f8b3a367b416020eed7e2cea5",
     "assets/textures/skins/skin_06_3.png": "eb9121308b52d51e27f9831da52fd82c484372645f30fb860f1221a9529f93ea",
-    "index.html": "7a1c419f7029f8470d3ef7a17f7208586b015f4e51436fb0c3a7c6ff3faf93c1",
-    "runtime/pack-attack.bundle.js": "06f953767cfc87a520ce9db6131cf0d443c86b32a8117e5fe89e9b6116a10bfb",
+    "index.html": "93a33313945d557772d478491e4df49b7288e0cec17f7e367b2e954a2fc0c885",
+    "runtime/pack-attack.bundle.js": "fd7740af08d3332e10ba9871d0205962f83529065f61d3330a5e44677c1c45b0",
     "styles/main.css": "0ed97598b1956f82ea8931611906f3dfed2cbbb28115325c75096612c70fe5f4",
     "styles/paddock.css": "00bdc1d7f5502f9f04d9d1c3200ee902c734b9896e585f80aac77e54619af0d8"
   }
