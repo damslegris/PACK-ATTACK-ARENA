@@ -104,8 +104,6 @@ assert (
 )
 assert len(read(Q / "traversees.json")["report"]) == 72
 for file in ("recu-lecteur", "recu"):
-    if file == "recu" and not (Q / "recu.json").exists():
-        continue  # first publication, before final clean HTTP receipt
     r = read(Q / f"{file}.json")
     assert (
         r["badge"] == "PRODUCTION 06 · 0e4b053d"
@@ -114,7 +112,25 @@ for file in ("recu-lecteur", "recu"):
         and r["matched"] == 105
         and r["glbs"] == 16
     )
+gallery = read(Q / "galerie.json")
+assert gallery["checkout"] == read(Q / "recu.json")["checkout"]
+assert (
+    gallery["plates"] == 24
+    and gallery["chapters"] == 7
+    and gallery["matched"] >= 41
+    and gallery["rangeOutside"] == 416
+    and not gallery["errors"]
+)
+geometry = read(Q / "intervalles.json")
+for ed in ("05", "06"):
+    u = geometry[ed]
+    assert u["source"] == (version if ed == "06" else a["build"]["sourceRevision"])
+    assert len(u["gaps"]) + 1 == u["distinctStations"] and len(u["sectors"]) == 9
+    assert u["longerThan25m"] == sum(v["length"] > 25 for v in u["gaps"])
+    assert abs(sum(v["length"] for v in u["gaps"]) - 1335) < 0.001
 for k, v in read(Q / "media.json").items():
+    play = next(m["playback"] for m in gallery["media"] if m["file"] == k + ".mp4")
+    assert v["size"] == play["size"] and abs(v["seconds"] - play["duration"]) < 0.05
     assert (
         sha(D / (k + ".mp4")) == v["sha256"]
         and v["distinct"] > 0
