@@ -1,7 +1,7 @@
 {
   "production": "09",
-  "sourceRevision": "34784765f8838f0a63fe35e5d3111a39f7a59caf",
-  "sourceDigest": "5e7cf2ead833da0cf7af3a19b67058f5ad37f5da3bf438dbbacd0abd7e0d309e",
+  "sourceRevision": "7e2b2b96449b518113bf5040b6de0ccaedec9103",
+  "sourceDigest": "cb632d96dba7e2e8c06e8a12901a1f962f63e94fcd5564812bc92842bd4ffd4c",
   "bundlePath": "runtime/pack-attack.bundle.js",
   "files": {
     "assets/art/plant/aiguillages-03.webp": "550a627173a141a7cd62d56ebd455c46b9bca98c0844bee8b77ebc636dbb9805",
@@ -74,7 +74,7 @@
     "assets/models/manufacture09/corps_03.glb": "56d3c4a7980a819c4a3e09271494421a4a6eb45f70d1c8a4314707ff35fc5270",
     "assets/models/manufacture09/corps_04.glb": "4232eb66195dbc095cdf312f3a2c105166df63ba97cd124073df9e0f574f1cc1",
     "assets/models/manufacture09/corps_05.glb": "9ddf076e30e9dc94654445037679687356f9f00c8cf8d39b8bd455af771e02fb",
-    "assets/models/manufacture09/corps_06.glb": "1ced6cc8b762d8c7d8c3b38e61101d52dd5776b79b36992e108badf06282d133",
+    "assets/models/manufacture09/corps_06.glb": "44d02b53fd9a86a768d41f0080a4cf7aff4ae92943efd2dc185489ee624c5121",
     "assets/models/manufacture09/equipements.glb": "7d31c15ab18b29a1e53ee7a3b27e8e1375e5f6c3ff867ef763f4171eef5d2451",
     "assets/models/robot_arm_sorter.glb": "80ba22cc8ff1106b54dcacb3c623ba23881685bf43b0f888287114d8caca894d",
     "assets/models/spinner_sweeper.glb": "0199cc09d55ee9dbb35f82696fd5b99a8eb6a4ad2bbb416c7a62014c79af8032",
@@ -205,8 +205,8 @@
     "assets/textures/skins/skin_06_1.png": "52beeae1dad9ba22e693d297026dae0803c031881fd8b963604822d36a038335",
     "assets/textures/skins/skin_06_2.png": "3ad0f751794bbf9bedd65f28bcfb31c90a9db47f8b3a367b416020eed7e2cea5",
     "assets/textures/skins/skin_06_3.png": "eb9121308b52d51e27f9831da52fd82c484372645f30fb860f1221a9529f93ea",
-    "index.html": "925a793307c9126ad8b588e27b5ea0ce743ea5a6f4b96ce3fc4a7867e0ec020a",
-    "runtime/pack-attack.bundle.js": "ea6a19fc513deb28f91de6a573b2eb7f3daa0d6705395a8dbe6cac03a1c6b0a1",
+    "index.html": "7a1c419f7029f8470d3ef7a17f7208586b015f4e51436fb0c3a7c6ff3faf93c1",
+    "runtime/pack-attack.bundle.js": "06f953767cfc87a520ce9db6131cf0d443c86b32a8117e5fe89e9b6116a10bfb",
     "styles/main.css": "0ed97598b1956f82ea8931611906f3dfed2cbbb28115325c75096612c70fe5f4",
     "styles/paddock.css": "00bdc1d7f5502f9f04d9d1c3200ee902c734b9896e585f80aac77e54619af0d8"
   }
