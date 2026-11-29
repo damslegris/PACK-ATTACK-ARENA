@@ -155,6 +155,10 @@ export class AudioManager {
     for(let i=0;i<(double?2:1);i++){const t=ctx.currentTime+.12*i,o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.setValueAtTime(double?480:365,t);o.frequency.exponentialRampToValueAtTime(double?380:510,t+.078);
       g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.086,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+.095);o.connect(g);g.connect(bus);o.onended=()=>{o.disconnect();g.disconnect();};o.start(t);o.stop(t+.10);}}
 
+  // Short pressure intake followed by a pitched turbine release. The glassy
+  // upper fifth is reserved for a paid-out sort, never played by distant bots.
+  public propulsion(sort:boolean){const ctx=this.ctx,bus=this.sfxGain;if(!ctx||!bus||ctx.state!=='running')return;const t=ctx.currentTime;
+    for(const ratio of sort?[1,1.5]:[1]){const o=ctx.createOscillator(),g=ctx.createGain(),f=ctx.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(68*ratio,t);o.frequency.exponentialRampToValueAtTime((sort?287:185)*ratio,t+.14);o.frequency.exponentialRampToValueAtTime(107*ratio,t+.37);f.type='lowpass';f.Q.value=.72;f.frequency.setValueAtTime(470,t);f.frequency.exponentialRampToValueAtTime(2200,t+.09);f.frequency.exponentialRampToValueAtTime(360,t+.39);g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.12/ratio,t+.026);g.gain.exponentialRampToValueAtTime(.001,t+.41);o.connect(f);f.connect(g);g.connect(bus);o.onended=()=>{o.disconnect();f.disconnect();g.disconnect()};o.start(t);o.stop(t+.42);}}
   public updateSpeedWind(speedMps: number, onDownhill: boolean) {
     if (!this.ctx || !this.sfxGain) return;
     const buf = this.buffers.get('wind_descent');

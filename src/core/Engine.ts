@@ -1,3 +1,4 @@
+import {SlipstreamLens} from '../vfx/SlipstreamLens';
 import * as THREE from 'three';
 import { coursePoint } from '../config/courseSpace';
 import { FieldDetail } from './FieldDetail';
@@ -15,6 +16,8 @@ export type QualityPreset = 'HIGH' | 'MEDIUM' | 'PERFORMANCE';
 export class Engine {
   public readonly renderer: THREE.WebGLRenderer;
   public readonly scene: THREE.Scene;
+  public readonly slipstream=new SlipstreamLens();
+  public reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   public surveyPlan: THREE.OrthographicCamera | null = null;
   public readonly camera: THREE.PerspectiveCamera;
   public readonly sunLight: THREE.DirectionalLight;
@@ -259,5 +262,6 @@ export class Engine {
     } else {
       this.renderer.render(this.scene, this.camera);
     }
+    if(!this.reducedMotion)this.slipstream.render(this.renderer,this.quality==='PERFORMANCE');
   }
 }

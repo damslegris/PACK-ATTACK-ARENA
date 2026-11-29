@@ -143,7 +143,9 @@ export class RaceManager {
     this.enterTitle();
   }
 
+  private readonly flowAim=new THREE.Vector3();
   private clearActiveRacers() {
+    this.engine.slipstream.strength=0;
     if(this.desk){
       const d=this.desk,r=this.getPlayerState();d.dispose();this.engine.surveyPlan=null;this.engine.restoreSurveyLens();
       this.world.update(d.time,0,this.engine.camera.position,r.collectedTokens,r.z);this.desk=null;
@@ -351,7 +353,7 @@ export class RaceManager {
       }
     }
     this.engine.surveyPlan=d.topDown?d.plan:null;
-    if(d.free)d.fly(dt);
+    if(d.free){d.fly(dt);this.particles.parkWake();}
     else{
       this.racerEntities[0].syncVisuals(this.raceTime,dt,0,d.time);
       this.arcadeCam.updateGameplay(c,r,this.controller.cameraYawOffset,this.controller.cameraPitchOffset,d.time,false,dt);
@@ -470,6 +472,7 @@ export class RaceManager {
     }
 
     const isPreStart = this.phase === 'COUNTDOWN' && this.countdownTimer > 1.3;
+    this.arcadeCam.reduced=this.engine.reducedMotion;
     this.arcadeCam.updateGameplay(
       this.engine.camera,
       player,
@@ -486,6 +489,12 @@ export class RaceManager {
     this.particles.updateBoost(player, this.raceTime, dt);
 
     const playerSpd = Math.hypot(player.vx, player.vz);
+    const lens=this.engine.slipstream;
+    this.engine.camera.updateMatrixWorld(true);
+    coursePoint(this.flowAim,player.x+player.vx*.47,player.y+1.15+(player.grounded?0:player.vy*.12),player.z+Math.min(-6,player.vz*.8)).project(this.engine.camera);
+    lens.target.set(THREE.MathUtils.clamp(.5+.5*this.flowAim.x,.28,.72),THREE.MathUtils.clamp(.5+.5*this.flowAim.y,.38,.67));
+    const power=canMove&&!player.finished?Math.max(player.dashTimer>0?.86:0,player.boostTimer>0?1:0,player.onDownhill?THREE.MathUtils.smoothstep(playerSpd,15,28)*.58:0):0;
+    lens.strength=THREE.MathUtils.damp(lens.strength,power,power>lens.strength?23:6,dt);lens.time=this.raceTime;
     this.engine.setDepthOfField('race', gridCue, playerSpd);
     // Use the next working throat: the specification is grouped by family,
     // not sorted in race order. Don't let a distant press mask a near warning.
@@ -531,10 +540,11 @@ export class RaceManager {
           break;
         case 'LAND':
           if (ev.racerIndex === player.index) {
-            this.audio.playSfx('land', 0.55);
+            this.audio.playSfx('land', 0.55);if(this.phase==='RACING')this.arcadeCam.touchDown();
           }
           break;
         case 'DASH':
+          if(r.isPlayer&&this.phase==='RACING'){this.arcadeCam.ignite(.83);this.audio.propulsion(false);}
           if (audible) {
             this.audio.playSfx('dash', ev.racerIndex === player.index ? 0.82 : 0.28);
             this.particles.spawnBurst(ev.x, ev.y + 0.4, ev.z, 0xf4ff00, 10, 6.5);
@@ -557,7 +567,7 @@ export class RaceManager {
           this.particles.spawnShockRing(ev.x, ev.y, ev.z, 0x00b878, 4.5);
           this.particles.spawnBurst(ev.x, ev.y + 1.0, ev.z, 0xf4ff00, 16, 8.0);
           if (ev.racerIndex === player.index) {
-            this.audio.playSfx('sort_success', 0.92);
+            this.audio.playSfx('sort_success', 0.78);if(this.phase==='RACING'){this.arcadeCam.ignite(1.18);this.audio.propulsion(true);}
             if (ev.message) this.ui.showToast(ev.message, ev.subMessage ?? '', false, 3.0);
           }
           break;
@@ -575,7 +585,7 @@ export class RaceManager {
           break;
         case 'RESPAWN':
           if (ev.racerIndex === player.index) {
-            this.audio.playSfx('respawn', 0.8);
+            this.arcadeCam.snapBehindRacer(r);this.audio.playSfx('respawn', 0.8);
             this.ui.showToast('RETOUR AU CHECKPOINT', '', true, 1.6);
           }
           break;
@@ -586,7 +596,7 @@ export class RaceManager {
             this.audio.playSfx(r.faction.materialSfx, vol, 0.92 + Math.random() * 0.16);
             this.particles.spawnBurst(ev.x, ev.y + 0.5, ev.z, r.faction.colorInt, 8, 5.5);
             if (ev.racerIndex === player.index) {
-              this.arcadeCam.triggerImpactShake(ev.kind === 'OBSTACLE_HIT' ? 0.24 : 0.11, 0.18);
+              if(ev.kind==='OBSTACLE_HIT'&&this.phase==='RACING')this.arcadeCam.triggerImpactShake(.13,.14);
             }
           }
           break;

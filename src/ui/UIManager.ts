@@ -362,7 +362,7 @@ export class UIManager {
     this.speedOverlay.classList.remove('hidden');
     this.speedOverlay.classList.toggle('boosting', boosting);
     this.speedOverlay.classList.toggle('active', intensity > 0);
-    this.speedOverlay.style.opacity = String(intensity);
+    this.speedOverlay.style.opacity = String(this.engine.reducedMotion?0:intensity*.22);
   }
 
   // =====================================================================
@@ -464,6 +464,7 @@ export class UIManager {
           ${this.audio.muted ? 'SON COUPÉ' : 'SON ACTIF'}
         </button>
       </div>
+      <div class="slider-row"><span>Effets de caméra et de vitesse</span><button class="option-chip" id="opt-motion" aria-pressed="${this.engine.reducedMotion}">${this.engine.reducedMotion?'MOUVEMENT RÉDUIT':'DYNAMIQUES'}</button></div>
       <div class="slider-row">
         <span>Qualité Graphique Temps Réel</span>
         <div style="display:flex;gap:8px;">
@@ -482,6 +483,7 @@ export class UIManager {
   }
 
   private wireAudioAndQualityControls(container: HTMLElement) {
+    const motion=container.querySelector<HTMLButtonElement>('#opt-motion');motion?.addEventListener('click',()=>{this.engine.reducedMotion=!this.engine.reducedMotion;motion.textContent=this.engine.reducedMotion?'MOUVEMENT RÉDUIT':'DYNAMIQUES';motion.setAttribute('aria-pressed',String(this.engine.reducedMotion));});
     const mIn = container.querySelector('#opt-master') as HTMLInputElement | null;
     const muIn = container.querySelector('#opt-music') as HTMLInputElement | null;
     const sfIn = container.querySelector('#opt-sfx') as HTMLInputElement | null;

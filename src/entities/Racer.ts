@@ -5,6 +5,7 @@ import { LoadedAssets } from '../core/AssetLoader';
 import { RacerPhysicsState, sampleDeckHeightAt } from '../physics/ArenaPhysics';
 
 // Garages and replays rebuild nodes, not print finishes or shader programs.
+const MathUtilsClamped=(x:number,m:number)=>THREE.MathUtils.clamp(x,-m,m);
 const printLibrary = new WeakMap<THREE.Material, Map<string,THREE.Material>>();
 let sharedShadowTex: THREE.CanvasTexture | null = null;
 let sharedPlayerRingTex: THREE.CanvasTexture | null = null;
@@ -252,6 +253,7 @@ export class RacerEntity {
   public readonly shadowMesh: THREE.Mesh;
   private playerRing: THREE.Mesh | null = null;
   private runCycle = 0;
+  private thrust=0;private landing=0;private wasGrounded=true;
 
   constructor(assets: LoadedAssets, state: RacerPhysicsState, scene: THREE.Scene) {
     this.state = state;
@@ -332,16 +334,18 @@ export class RacerEntity {
       const latVel = s.vx * cosY - s.vz * sinY;
 
       // Expressive packaging physics tilt: forward sprint lean, lateral cornering bank, dash lunge & impact wobble
-      const dashLean = s.dashTimer > 0 ? -0.14 : 0;
-      const targetPitch = -Math.max(-0.22, Math.min(0.32, fwdVel * 0.016)) + (s.onDownhill ? -0.15 : 0) + dashLean;
-      const targetRoll = -Math.max(-0.32, Math.min(0.32, latVel * 0.026)) +
-        (s.grounded && horizSpeed > 1.2 ? Math.sin(this.runCycle) * 0.082 : 0);
-
+      const powered=s.dashTimer>0||s.boostTimer>0;
+      this.thrust=THREE.MathUtils.damp(this.thrust,powered?1:0,powered?19:6.4,dt);
+      if(!this.wasGrounded&&s.grounded)this.landing=.95;else this.landing*=Math.exp(-dt*13);
+      this.wasGrounded=s.grounded;
+      const angle=[1.37,1.10,1.27,.93,1.11,1.23][s.faction.index],inv=1/Math.max(1,horizSpeed),rock=s.grounded?Math.sin(this.runCycle)*.057:0;
+      const targetPitch=THREE.MathUtils.lerp(-MathUtilsClamped(fwdVel*.019,.33)+(s.onDownhill?-.1:0)+MathUtilsClamped(s.vy*.023,.14),-angle*fwdVel*inv,this.thrust);
+      const targetRoll=THREE.MathUtils.lerp(-MathUtilsClamped(latVel*.037,.36)+rock, -angle*latVel*inv,this.thrust);
       const wob = s.impactWobble * 0.36;
       const wobPitch = Math.sin(raceTime * 28.0 + s.index) * wob;
       const wobRoll = Math.cos(raceTime * 25.0 + s.index) * wob;
 
-      this.animPivot.position.y += (hopY - this.animPivot.position.y) * Math.min(1, dt * 18 + 0.25);
+      this.animPivot.position.y += (hopY*(1-this.thrust)+s.faction.widthMeters*.48*Math.sin(Math.abs(targetPitch))+this.thrust*.08 - this.animPivot.position.y) * Math.min(1, dt * 18 + 0.25);
       this.animPivot.rotation.x += (targetPitch + wobPitch - this.animPivot.rotation.x) * Math.min(1, dt * style.tiltSharpness + 0.2);
       this.animPivot.rotation.z += (targetRoll + wobRoll - this.animPivot.rotation.z) * Math.min(1, dt * style.tiltSharpness + 0.2);
       this.animPivot.rotation.y = 0;
@@ -349,7 +353,7 @@ export class RacerEntity {
       const runSquash = s.grounded && horizSpeed > 1.0
         ? Math.cos(this.runCycle * 2.0) * style.squashAmount * 0.30 * Math.min(1, speedNorm)
         : 0;
-      const totalSquash = Math.max(-0.32, Math.min(0.34, s.squash * (style.squashAmount / 0.14) + runSquash));
+      const totalSquash = Math.max(-0.32, Math.min(0.34, (s.squash+this.landing*.09) * (style.squashAmount / 0.14) + runSquash));
       const scaleY = 1.0 - totalSquash;
       const scaleXZ = 1.0 / Math.sqrt(Math.max(0.55, scaleY));
       this.animPivot.scale.set(scaleXZ, scaleY, scaleXZ);

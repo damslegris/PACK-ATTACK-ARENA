@@ -12,6 +12,10 @@ import { coursePoint } from '../config/courseSpace';
  */
 export class ArcadeCamera {
   public currentYaw = 0;
+  public reduced=false;
+  private recoil=0;private lean=0;private priorSpeed=0;private grade=0;private landing=0;
+  public ignite(k:number){this.recoil=Math.max(this.recoil,k);}
+  public touchDown(){this.landing=.15;}
   private toolBoom=1;
   private smoothFocus = new THREE.Vector3(0, 1.6, 8);
   private smoothPos = new THREE.Vector3(0, 3.2, 17);
@@ -33,14 +37,14 @@ export class ArcadeCamera {
   }
 
   public snapStartingGrid() {
-    this.toolBoom=1;
+    this.recoil=this.lean=this.grade=this.priorSpeed=this.landing=0;this.toolBoom=1;
     this.smoothPos.set(0, 2.12, 16.36);
     this.smoothFocus.set(0, 1.14, -13);
     this.smoothFov = 50;
   }
 
   public snapBehindRacer(r: RacerPhysicsState) {
-    this.toolBoom=1;
+    this.recoil=this.lean=this.grade=this.priorSpeed=this.landing=0;this.toolBoom=1;
     this.currentYaw = 0;
     const sizeExtra = Math.max(0, r.faction.heightMeters - 1.1) * 0.65;
     this.smoothFocus.set(r.x, r.y + 1.52 + sizeExtra * 0.35, r.z - 6.4);
@@ -80,25 +84,20 @@ export class ArcadeCamera {
     this.descentBlend = THREE.MathUtils.damp(this.descentBlend, r.onDownhill || enteringDescent ? 1 : 0, 5, dt);
 
     const launch = THREE.MathUtils.smoothstep(r.z, -44, -10);
-    const targetFov = Math.min(73, THREE.MathUtils.lerp(55, 52, launch) +
-      Math.max(0, speed - 12.2) * 0.69 + this.descentBlend * 5.5 + this.boostBlend * 7.5);
-    this.smoothFov += (targetFov - this.smoothFov) * Math.min(1, dt * 7.5);
-    if (Math.abs(camera.fov - this.smoothFov) > 0.05) {
-      camera.fov = this.smoothFov;
-      camera.updateProjectionMatrix();
-    }
-
-    const dist = THREE.MathUtils.lerp(THREE.MathUtils.lerp(5.25, 4.1, launch), 5.8, this.descentBlend) +
-      sizeExtra - this.boostBlend * 0.32;
-    const height = THREE.MathUtils.lerp(THREE.MathUtils.lerp(2.44, 1.86, launch), 3.38, this.descentBlend) +
-      sizeExtra * 0.55 + pitchOffset * 3.4;
-    const lookAheadZ = -6.6 - this.descentBlend * 5.0 - this.boostBlend * 0.8;
-    const lookAheadY = THREE.MathUtils.lerp(THREE.MathUtils.lerp(1.52, 1.64, launch), -0.58, this.descentBlend) +
-      sizeExtra * 0.35;
-
-    // Subtle lateral lead into the steering vector for tactile arcade responsiveness
-    const latLead = Math.max(-0.85, Math.min(0.85, r.vx * 0.055));
-
+    const expressive=this.reduced?0:1, acceleration=THREE.MathUtils.clamp((speed-this.priorSpeed)/Math.max(dt,.001),-20,22);
+    this.priorSpeed=speed;this.recoil*=Math.exp(-dt*6.8);this.landing*=Math.exp(-dt*13);
+    const ahead=sampleDeckHeightAt(r.x,r.z-8,raceTime,r.y+3.3);
+    this.grade=THREE.MathUtils.damp(this.grade,ahead.found?THREE.MathUtils.clamp(ahead.y-r.y,-2.5,2.4):0,4.8,dt);
+    const swing=this.boostBlend*9.0+this.recoil*6.5+this.descentBlend*4.7;
+    const targetFov=THREE.MathUtils.clamp(THREE.MathUtils.lerp(53.5,51,launch)+Math.max(0,speed-11)*.48+swing*(this.reduced?.12:1),50,72.5);
+    this.smoothFov=THREE.MathUtils.damp(this.smoothFov,targetFov,this.recoil>.26?15:6.2,dt);
+    if(Math.abs(camera.fov-this.smoothFov)>.025){camera.fov=this.smoothFov;camera.updateProjectionMatrix();}
+    const dist=THREE.MathUtils.lerp(4.38,4.05,launch)+sizeExtra+.48*this.descentBlend+expressive*(.42*this.recoil-.61*this.boostBlend+acceleration*.008);
+    const height=THREE.MathUtils.lerp(1.98,1.78,launch)+this.descentBlend*.94+sizeExtra*.53+pitchOffset*3.4+expressive*(.13*this.recoil-this.landing-.17*this.boostBlend);
+    const lookAheadZ=-7.1-this.descentBlend*4.7-this.boostBlend*2.2;
+    const lookAheadY=1.35+sizeExtra*.32+this.grade*.6-this.descentBlend*.36;
+    this.lean=THREE.MathUtils.damp(this.lean,THREE.MathUtils.clamp(r.vx*.17,-1.28,1.28),5.8,dt);
+    const latLead=this.lean*(this.reduced?.45:1);
     const desiredFocus = this.desiredFocus.set(
       r.x + latLead - Math.sin(this.currentYaw) * (-lookAheadZ * 0.35),
       r.y + lookAheadY,
@@ -106,7 +105,7 @@ export class ArcadeCamera {
     );
 
     const desiredPos = this.desiredPos.set(
-      r.x + latLead * 0.35 + Math.sin(this.currentYaw) * dist,
+      r.x + latLead * -0.29 + Math.sin(this.currentYaw) * dist,
       r.y + height,
       r.z + Math.cos(this.currentYaw) * dist
     );
@@ -139,7 +138,7 @@ export class ArcadeCamera {
 
     if (this.shakeTimer > 0) {
       this.shakeTimer = Math.max(0, this.shakeTimer - dt);
-      const s = this.shakeIntensity * (this.shakeTimer / 0.18);
+      const s = this.reduced?0:this.shakeIntensity * (this.shakeTimer / 0.18)**2;
       camera.position.x += Math.sin(raceTime * 57.0) * s;
       camera.position.y += Math.cos(raceTime * 63.0) * s * 0.7;
       if (this.shakeTimer === 0) this.shakeIntensity = 0;
@@ -148,7 +147,7 @@ export class ArcadeCamera {
     coursePoint(this.worldFocus, this.smoothFocus.x, this.smoothFocus.y, this.smoothFocus.z);
     if(reframing>0)this.worldFocus.lerp(coursePoint(this.shoulder,r.x,r.y+.91,r.z),reframing);
     camera.lookAt(this.worldFocus);
-    const bank = THREE.MathUtils.clamp(r.vx * -0.0025, -0.022, 0.022);
+    const bank = THREE.MathUtils.clamp(this.reduced?0:this.lean * -.041, -.043, .043);
     this.bank = THREE.MathUtils.damp(this.bank, bank, 5, dt);
     camera.rotateZ(this.bank);
   }
