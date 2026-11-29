@@ -42,13 +42,12 @@ export class AssetLoader {
     const envFiles: Array<{ key: string; file: string; linear?: boolean; clampV?: boolean }> = [
       ...INDUSTRIAL_TEXTURE_FILES,
       ...Array.from({length:4},(_,i)=>({key:'opercule_'+i,file:`assets/textures/manufacture09/opercule_${i}.webp`,clampV:true})),
-      {key:'empreintes',file:'assets/textures/atelier08/empreintes.png',linear:true},
+      {key:'huit-finissages',file:'assets/textures/manufacture09/huit-finissages.png',linear:true},
       ...['satin','papier','moule'].map(key=>({key:'fini_'+key,file:'assets/textures/atelier08/'+key+'.png',linear:true})),
       {key:'mill_transfers',file:'assets/art/plant/mill-transfers.webp'},
       {key:'sequence_enamels',file:'assets/art/plant/cadences-05.webp',clampV:true},
       {key:'work_enamels',file:'assets/art/plant/organes-04.webp',clampV:true},
       {key:'junction_transfers',file:'assets/art/plant/aiguillages-03.webp',clampV:true},
-      {key:'mill_finish',file:'assets/art/plant/mill-finish.png',linear:true},
       { key: 'start07_bounce_grid', file: 'assets/textures/env/start07-bounce-grid.png', clampV: true },
       { key: 'start07_bounce_ramp', file: 'assets/textures/env/start07-bounce-ramp.png', clampV: true },
       { key: 'concrete_track_norm', file: 'assets/textures/env/concrete_track_norm.png', linear: true },
@@ -139,6 +138,7 @@ export class AssetLoader {
     await Promise.all(
       envFiles.map(async (ef) => {
         const tex = await this.texLoader.loadAsync(ef.file);
+        if(ef.key.startsWith('opercule_'))tex.flipY=false;
         tex.colorSpace = ef.linear ? THREE.NoColorSpace : THREE.SRGBColorSpace;
         tex.wrapS = THREE.RepeatWrapping;
         tex.wrapT = ef.clampV ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping;

@@ -72,16 +72,16 @@ for f,(width,height) in enumerate(meters):
         # Narrow glass label and squat paper band: lay the bidon horizontally,
         # rather than stretching a tall can's graphic to their short UV island.
         if f in (2,3,4):
-            nx=.405 if f!=4 else .428;ex=.635 if f!=4 else .627
+            nx=.405 if f!=4 else .428;ex=.66 if f!=4 else .684
             if s==1:nx-=.016;ex-=.009
             label(nx,.255 if f==3 else .22,code,min(.50*h,.34*w),ink if f!=4 or s!=3 else P,'display',mx=.31)
             glyph(ex,.5,.115 if f!=3 else .164,ink if f!=4 or s!=3 else P)
-            label(.497,.743,spec[f],.065*h,ink,'thin',mx=.38)
+            label(.497,.738,spec[f],.094*h,P if f==4 and s==3 else ink,'thin',mx=.38)
         elif f==5:
             poly([(.11,.40),(.26,.28),(.92,.12),(.817,.565),(.35,.744),(.099,.70)],P);poly([(.92,.12),(.817,.565),(.65,.618)],'#D5CDE2');label(.375,.30,code,.22*w,D,'display');label(.49,.429,'XXL',.35*w,D,'display',mx=.58);label(.47,.776,'GRAND FORMAT',.062*w,P,'thin');glyph(.81,.75,.059,accent)
         else:
             if s in (0,3):
-                label(.494,.172,code,min(.36*h,.327*w),ink,'display',mx=.49);glyph(.53,.584,.156,ink)
+                label(.494,.172,code,min(.39*h,.374*w),ink,'display',mx=.49);glyph(.53,.596,.171,ink)
             else:
                 glyph(.39,.283,.104,ink);label(.508,.389,code,.348*w,ink,'display',mx=.48)
             label(.478,.788,spec[f],min(h*.071,w*.06),ink,'thin',mx=.39)

@@ -11,6 +11,7 @@ import { C, Jig, chord, type P } from "./Fabrication";
 import type { Stockroom } from "./Stock";
 import type { LoadedAssets } from "../../core/AssetLoader";
 
+import {throat,transmission} from './PressShop';
 import {toolFinish} from "./Toolmaker";
 
 const orange = 0xe99827,
@@ -227,29 +228,7 @@ export function installWorks(
       pump(j, anchor + s * 1.14, 0.06, -1.23, -s);
       for (const k of [-1, 1]) {
         const z = k * 1.32;
-        cheek(
-          j,
-          [
-            [anchor - s * 0.7, 3.95],
-            [anchor + s * 0.78, 5.44],
-            [anchor + s * 0.78, crown + 0.78],
-            [m.x - s * 2.14, crown + 0.78],
-            [m.x - s * 2.57, crown + 0.18],
-            [m.x - s * 2.4, crown - 0.72],
-            [shank, crown - 0.72],
-            [anchor - s * 1.62, crown - 1.28],
-          ],
-          z,
-          0.53,
-          k === 1 ? linen : C.iron,
-        );
-        j.span(
-          [anchor, crown + 0.55, z],
-          [m.x - s * 2.06, crown + 0.55, z],
-          0.19,
-          0.65,
-          C.jade,
-        );
+        throat(j,m,z);
       }
       j.cast(m.x, crown, 0, 4.35, 0.87, 3.16, .11, deep);
       for (const k of [-1, 1]) {
@@ -703,7 +682,7 @@ export function installWorks(
         lift.scale.y = 7.63 - lift.position.y;
       };
     }
-    toolFinish(m,j,moving);
+    toolFinish(m,j,moving);transmission(m,j,moving);
     j.box(lampX, lampY, lampZ, 0.87, 0.28, 0.24, boot);
     signal.box(0, 0, 0, 0.65, 0.13, 0.03, glow);
     flag.box(0, 0, 0, 0.65, 0.13, 0.03, 0x60eac0);

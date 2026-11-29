@@ -1,3 +1,4 @@
+import {extractor} from './PressShop';
 import * as T from 'three';
 import { C, chord, Jig, P, railing } from './Fabrication';
 import type { LoadedAssets } from '../../core/AssetLoader';
@@ -71,7 +72,7 @@ export function buildCampus(root:T.Group,paint:T.Material,assets:LoadedAssets){
     ['Centrale des eaux',535,-203,.33,36,62,10,39,C.blue],['Centrale sud',398,-482,-.18,51,57,14,55,C.jade],
     ['Tour de granulation',306,-527,.26,69,62,9,52,C.blue],['Magasin de quai',124,-385,Math.PI/2,43,60,9,35,C.jade],
     ['Portique des fibres',185,-512,0,59,50,10,41,C.iron],['Batterie des matières',-111,-293,.3,48,66,9,36,C.blue]];
-  clusters.forEach(([name,x,z,yaw,w,d,y,h,ink],i)=>site(name,x,z,yaw,680,j=>{hall(j,0,0,w,d,y,5,ink);const side=i%2?1:-1,xx=side*(w/2+9.0),zz=-d*.23;
+  clusters.forEach(([name,x,z,yaw,w,d,y,h,ink],i)=>site(name,x,z,yaw,680,j=>{hall(j,0,0,w,d,y,5,ink);if([0,1,3,5,8,11].includes(i))extractor(j,w,d,y,reduced);const side=i%2?1:-1,xx=side*(w/2+9.0),zz=-d*.23;
     elevator(j,xx,zz,h,ink);gallery(j,[xx,h-.78,zz],[side*w*.22,y+4.03,d*.31],3.8,C.iron);
     for(const v of [-1,0,1])vessel(j,xx-side*.5,-d*.5-9+v*9.6,4.33,h-10.8+v*1.44,v===1?0xbacec6:C.cream);
     if(i%2===1){const px=-side*(w/2+3.2);j.rod([px,floor,zz],[px,h+5.4,zz],1.45,C.cream,.95,20);for(const h1 of [h-2.3,h+.6])j.rod([px,h1,zz],[px,h1+1.77,zz],1.04,C.orange,1.02,20);}

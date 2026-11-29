@@ -36,6 +36,13 @@ export function stockroom(material:T.Material){
       if(k===0){j.box(0,.488,0,.098,.010,.979,glue);for(const s of [-1,1])j.box(0,.34,s*.499,.098,.29,.007,glue);}
       else for(const x of [-.31,.31]){j.box(x,.494,0,.031,.009,.99,0x40534c);for(const s of [-1,1])j.box(x,-.002,s*.499,.031,.98,.008,0x40534c);}
     }
+    // Separate die-cut folded corner protectors on the heavy strapped return;
+    // no bulky second box hiding the shipping print or the free flap.
+    if(k===2)for(const s of [-1,1])for(const q of [-1,1]){
+      j.box(s*.451,.438,q*.49,.09,.104,.014,0xb78c52,2);
+      j.box(s*.49,.438,q*.451,.014,.104,.09,0xa97843,2);
+      j.box(s*.452,.486,q*.45,.095,.011,.10,0xd0ad74,2);
+    }
     // End grain of the double wall and scored hinge catches. These are
     // pieces of the die, not decals hanging in the racer's collision volume.
     for(const side of [-1,1]){const x=side*.486;

@@ -115,15 +115,11 @@ export function sortingHead(
     const j = new Jig();
     for (const k of [-1, 1]) {
       const x = k * width;
-      j.span([x, 0, 0.036], [x * 0.66, 0, 0.967], 0.17, 0.18, linen);
-      j.span([x, 0.025, 0.08], [x * 0.67, 0.36, 0.43], 0.211, 0.18, palette);
-      j.span(
-        [x * 0.67, 0.36, 0.43],
-        [x * 0.66, 0.04, 0.92],
-        0.211,
-        0.18,
-        palette,
-      );
+      // Two tapered, pierced cast cheek shells rather than three bars laid
+      // over one another. Local z=0..1 is mapped between the actual joints.
+      j.pressing([[.015,-.095],[.015,.22],[.083,.36],[.30,.49],[.49,.46],[.83,.28],[.97,.19],[.985,-.038],[.80,-.108],[.22,-.164]],
+        [[[.21,.07],[.25,.264],[.36,.315],[.63,.196],[.65,.09],[.60,.034],[.29,.014]]],x,.14,k<0?palette:linen,.019,true);
+      j.span([x,.36,.107],[x,.47,.30],.08,.064,C.zinc,1);
     }
     j.hose([[-width*.82,.21,.12],[-width*1.19,.37,.23],[-width*.93,.42,.38],[-width*.65,.18,.77],[-width*.54,.11,.89]],.065,iron,7);
     for(const z of [.18,.72]) j.cast(-width*.89,.24,z,.28,.14,.045,.018,C.zinc,1);

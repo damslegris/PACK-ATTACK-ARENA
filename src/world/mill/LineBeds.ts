@@ -46,13 +46,13 @@ export function buildLineBed(d:DeckSegment,paint:T.Material,far=false){
   }else if(family==='roller'||family==='cross'){
     if(family==='roller'){
       const count=Math.ceil(length/.42),pitch=length/count,r=pitch*.466;
-      for(let i=0;i<count;i++){const s=(i+.5)*pitch;j.rod(at(-half+.12,s,-r),at(half-.12,s,-r),r,i%8===0?C.iron:C.zinc,r,far?6:12,1);
+      for(let i=0;i<count;i++){const s=(i+.5)*pitch;j.rod(at(-half+.12,s,-r),at(half-.12,s,-r),r,i%8===0?C.iron:0xb4c3c6,r,far?6:12,1);
         if(!far&&i%5===0)for(const side of [-1,1])j.rod(at(side*(half-.38),s,-r),at(side*(half-.16),s,-r),r+.003,C.tyre,r+.003,12,2);}
       if(!far){for(let i=1;i<count;i+=7){const s=(i+.5)*pitch;for(const side of [-1,1]){
         const p=at(side*(half-.072),s,-r);j.box(p[0],p[1]-.037,p[2],.164,r*1.56,.34,C.jade);j.rod(at(side*(half-.15),s,-r),at(side*(half+.017),s,-r),r*.61,C.iron,r*.61,12,1);j.rod(at(side*(half+.015),s,-r),at(side*(half+.035),s,-r),r*.31,C.zinc,r*.31,6,1);}}}
     }else{
       const count=Math.ceil(w/.48),pitch=(w-.30)/count,r=pitch*.46,rows=Math.ceil(length/3.2);
-      for(let i=0;i<count;i++)for(let k=0;k<rows;k++){const x=-half+.15+(i+.5)*pitch;j.rod(at(x,k*length/rows+.04,-r),at(x,(k+1)*length/rows-.04,-r),r,k%3===1?C.iron:C.zinc,r,far?6:12,1);}
+      for(let i=0;i<count;i++)for(let k=0;k<rows;k++){const x=-half+.15+(i+.5)*pitch;j.rod(at(x,k*length/rows+.04,-r),at(x,(k+1)*length/rows-.04,-r),r,k%3===1?C.iron:0xb4c3c6,r,far?6:12,1);}
     }
   }else if(family==='rubber'){
     // Return belt, vulcanised splices and recessed flange. The animated top
@@ -68,6 +68,8 @@ export function buildLineBed(d:DeckSegment,paint:T.Material,far=false){
   }else if(family==='chute'){
     const n=Math.ceil(length/3.8);for(let i=0;i<n;i++){
       const a=i*length/n,b=(i+1)*length/n;plate(-half+.12,half-.12,a+.014,b-.013,-.005,.26, d.id.includes('dispatch')||d.id==='s8_runoff'?(i%4===0?0x859695:0x92a09b):i%4===0?0xaebcc2:0xc2ccce,0);
+      // Replaceable edge runners: wear insert cleats, not a reflective sheet.
+      if(!far)for(const side of [-1,1]){const x=side*(half-.44);quad(x-.115,x+.115,a+.15,b-.16,.006,0x9ba8a4,4);if(i%2===0)quad(x-.073,x+.073,a+.26,a+.40,.009,C.iron,5);}
       // Stamped glide channels, flush rivet lines, cross-lapped expansion seams.
       for(const x of [-w*.24,0,w*.24])quad(x-.032,x+.032,a+.12,b-.12,.005,0x738b8c,1);
       if(i%3===0)for(const side of [-1,1])quad(side*w*.38-.09,side*w*.38+.09,a+.26,b-.26,.01,C.jade);
@@ -80,7 +82,7 @@ export function buildLineBed(d:DeckSegment,paint:T.Material,far=false){
     for(let i=0;i<n;i++)for(let k=0;k<tracks;k++){
       const a=i*length/n,b=(i+1)*length/n,x0=-half+.16+k*p,x1=x0+p-.055;
       const coat=die?([0x617374,0x718282,0x81908b][(k+i%2)%3]):dock?([0x627472,0x87918a,0x697a7b][k%3]):scale?(k===2?0x536c6a:i%3===0?0x91a09a:0x85938d):0x798c8a;
-      plate(x0,x1,a+.034,b-.033,-.002,die?.39:.16,coat,die||scale?1:0);
+      plate(x0,x1,a+.034,b-.033,-.002,die?.39:.16,coat,die?5:scale?1:dock?6:0);
       if(dock||scale){ // Recessed shadow, then a rubbed satin lip on the joint.
         quad(x0+.065,x1-.065,b-.12,b-.046,.002,0x425657,2);quad(x0+.10,x1-.10,a+.046,a+.098,.004,0x9da9a6,1);
         if(!far && i%3===1){const side=k===0?.23:.74,xx=x0+p*side;for(let a0=0;a0<3;a0++)quad(xx+a0*.069,xx+a0*.069+.027,a+.38,b-.61-a0*.22,.005,0x76847e,1);}}
@@ -106,4 +108,6 @@ export function buildLineBed(d:DeckSegment,paint:T.Material,far=false){
 export function beltStock(){const canvas=document.createElement('canvas');canvas.width=256;canvas.height=256;const c=canvas.getContext('2d')!;
   c.fillStyle='#303c3c';c.fillRect(0,0,256,256);for(let k=-96;k<290;k+=9){c.beginPath();c.moveTo(0,k);c.lineTo(128,k+23);c.lineTo(256,k);c.lineWidth=2;c.strokeStyle='#485253';c.stroke();}
   for(const k of [-1,1]){c.beginPath();c.moveTo(128,143);c.lineTo(128+k*67,109);c.lineTo(128+k*67,123);c.lineTo(128,157);c.closePath();c.fillStyle='#75847a';c.fill();}
+  // Diagonal scarf joint with staggered belt staples. Muted at a distance.
+  for(let q=0;q<24;q++){const xx=q*11,yy=180-q*1.55;c.fillStyle='#202d2b';c.fillRect(xx,yy,11,3);if(q%2===0){c.fillStyle='#72827c';c.fillRect(xx+2,yy-2,3,7);}}
   c.fillStyle='#697575';c.fillRect(0,250,256,2);c.fillStyle='#e9c245';c.fillRect(4,6,5,47);c.fillRect(247,6,5,47);const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;return t;}

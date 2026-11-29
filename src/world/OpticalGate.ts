@@ -33,6 +33,10 @@ export function makeOpticalHeadPainter(emit:ArchitectureMesh,m:IndustrialMateria
       box(emit,m.alloy,[.69,.16,2.48],[xx,y+h*.53,z-.49],.035);
       box(emit,m.rubber,[.55,1.36,.13],[xx,y+1.29,z+.79],.055);
       for(let j=0;j<4;j++)box(emit,m.alloy,[.37,.052,.08],[xx,y+1+j*.17,z+.886]);
+      // Split sleeve at the post datum, weather lip and recessed reader.
+      box(emit,m.cladding,[.61,.55,2.38],[xx,y+h*.66,z-.51],.055);
+      box(emit,m.rubber,[.49,.27,.14],[xx,y+h*.66,z+.715],.041);
+      box(emit,m.glass,[.34,.15,.071],[xx,y+h*.66,z+.798],.031);
       box(emit,m.structure,[.53,.63,.14],[xx,y+h-.76,z+.73],.052);
       box(emit,lamp,[.11,.43,.06],[xx,y+h-.76,z+.827],.024);
     }

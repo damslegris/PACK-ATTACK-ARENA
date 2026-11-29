@@ -80,6 +80,19 @@ def jar():
                 for k in range(n):
                     u=tau*k/n;s=rr*size*(1+.06*cos(k*pi));vs.append(tuple(center+M@Vector((along*length+cos(u)*rr*.53,s*cos(u),s*sin(u)*.86))))
                     if j<8:fs.append(tuple(start+h for h in [j*n+k,j*n+(k+1)%n,(j+1)*n+(k+1)%n,(j+1)*n+k]));ids.append(c if j<4 or j==7 else 3)
+            # Fit the WHOLE rigid cut pasta inside the inner bottle profile.
+            # The shoulder gets narrower upwards; a simple polar bound at the
+            # kernel centre leaked isolated tips through the window in proof B.
+            piece=[Vector(v) for v in vs[start:]]
+            for step in range(13):
+                good=True
+                for x,y,z in piece:
+                    layers=prof[4:16];rad=next((ra+(rb-ra)*(z-za)/(zb-za) for (za,ra,*_),(zb,rb,*_) in zip(layers,layers[1:]) if za<=z<=zb),.326 if z>.98 else .351)
+                    t=max(0,min(1,(.979-z)/.172));a=math.atan2(y/(1-.06*t),x);support=rad*(1+((abs(cos(a))**3.7+abs(sin(a))**3.7)**(-1/3.7)-1)*t)-.014
+                    if math.hypot(x,y/(1-.06*t))>support:good=False;break
+                if good:break
+                off=Vector((center.x*.026,center.y*.026,0));piece=[v-off for v in piece]
+            vs[start:]=[tuple(v) for v in piece]
     mesh('Penne tricolores / coupe oblique et conduit',vs,fs,mats,ids)
 
 def cup():

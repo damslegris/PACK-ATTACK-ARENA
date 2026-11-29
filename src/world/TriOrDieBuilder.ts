@@ -813,7 +813,12 @@ export class TriOrDieWorld {
   private buildStaticBarriers(assets: LoadedAssets) {
     for (const b of STATIC_BARRIERS) {
       if(b.style==='divider') {
-        this.pushStaticGeo(new RoundedBoxGeometry(b.width,b.height,b.depth,2,.1),this.matDarkSteel,b.x,b.yBase+b.height/2,b.z);
+        // Folded-steel splitter: sloping base and replaceable wear rail,
+        // contained in the existing box envelope.
+        const j=new Jig(),h=b.height,w=b.width,d=b.depth;
+        j.web([[-w*.49,.02],[w*.49,.02],[w*.49,h*.18],[w*.34,h*.67],[w*.31,h*.94],[-w*.31,h*.94],[-w*.34,h*.67],[-w*.49,h*.18]],0,d-.025,C.iron,.015);
+        j.box(0,h*.96,0,w*.64,h*.08,d-.039,C.gold);j.box(0,h*.39,d*.5,w*.68,h*.48,.03,C.cream);
+        const m=j.finish(this.millPaint,'Séparateur • '+b.id);m.position.set(b.x,b.yBase,b.z);this.addCourseObject(m);
         continue;
       }
       const check=b.id.startsWith('b_s3_'),deflect=b.id.startsWith('b_s8_');
