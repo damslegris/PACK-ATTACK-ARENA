@@ -1,3 +1,5 @@
+import { WORKS, workPose, readBodies, inWorkFrame, drumDrive, type BodyReader } from '../config/shiftWorks';
+import { sorterPose, readTool } from '../config/sorterCycle';
 import { FACTIONS, FactionSpec } from '../config/brand';
 import {
   BOOST_PADS,
@@ -49,6 +51,7 @@ export interface PhysicsEvent {
   message?: string;
   subMessage?: string;
   pointsDelta?: number;
+  machine?: string;
 }
 
 export interface RacerPhysicsState {
@@ -125,6 +128,7 @@ export function getPusherPose(pb: typeof PUSHER_BLOCKS[number], raceTime: number
 }
 
 export function getRobotArmClawWorld(rob: typeof ROBOT_ARMS[number], raceTime: number) {
+  if(rob.cycle)return sorterPose(rob,raceTime);
   const phaseVal = raceTime * rob.freq * Math.PI * 2 + rob.phase;
   const yaw = rob.facingYaw + Math.sin(phaseVal) * rob.sweepAmpYaw;
   const dip = 0.5 + 0.5 * Math.sin(phaseVal * 2.0); // Dips down at extremes/center
@@ -170,7 +174,7 @@ export function sampleDeckHeightAt(x: number, z: number, raceTime: number, maxY 
           bestY = y;
           found = true;
           convVx = seg.conveyorVelX ?? 0;
-          convVz = seg.conveyorVelZ ?? 0;
+          convVz = seg.driveKey ? drumDrive(seg.driveKey,raceTime).speed : seg.conveyorVelZ ?? 0;
           platVx = 0;
           platVy = 0;
           isDownhill = !!seg.isDownhill;
@@ -313,6 +317,7 @@ export class ArenaPhysics {
     r.bumpCooldown = Math.max(0, r.bumpCooldown - dt);
     r.impactWobble = Math.max(0, r.impactWobble - dt * r.faction.animStyle.wobbleDecay);
     r.squash += (0 - r.squash) * Math.min(1, dt * 12.0);
+    if(Math.abs(r.squash)<.0035)r.squash=0;
 
     // Passive trickle boost recharge (0.14 seg/sec)
     if (canMove && !r.finished) {
@@ -524,6 +529,7 @@ export class ArenaPhysics {
       this.resolvePushers(r, raceTime);
       this.resolveRollers(r);
       this.resolveRobotArms(r, raceTime);
+      this.resolveShiftWorks(r, raceTime);
     }
 
     // Triggers: Boost Pads, Eco Tokens, CITEO Sorting Portals, Checkpoints, Respawn, Finish
@@ -603,7 +609,7 @@ export class ArenaPhysics {
     }
   }
 
-  private applyObstacleKnockback(r: RacerPhysicsState, impX: number, impZ: number, liftY = 3.6) {
+  private applyObstacleKnockback(r: RacerPhysicsState, impX: number, impZ: number, liftY = 3.6, machine?:string) {
     // The collider still separates on contact. Give every racer time to steer
     // out before a persistent rotor overlap can launch it again.
     if (r.obstacleRecoveryTimer > 0) return;
@@ -615,7 +621,7 @@ export class ArenaPhysics {
     r.obstacleRecoveryTimer = PHYSICS_CONFIG.hitStunDuration + 0.24;
     r.impactWobble = 1.0;
     r.squash = 0.28;
-    this.events.push({ racerIndex: r.index, kind: 'OBSTACLE_HIT', x: r.x, y: r.y, z: r.z });
+    this.events.push({ racerIndex: r.index, kind: 'OBSTACLE_HIT', machine, x: r.x, y: r.y, z: r.z });
   }
 
   private resolveSweepers(r: RacerPhysicsState, raceTime: number) {
@@ -664,7 +670,7 @@ export class ArenaPhysics {
           const tangX = az * tangSign;
           const tangZ = -ax * tangSign;
           const tangSpeed = Math.min(13.5, Math.abs(sw.angularVel) * proj * 1.35 + 5.5);
-          this.applyObstacleKnockback(r, tangX * tangSpeed + nx * 4.5, tangZ * tangSpeed + nz * 4.5, 3.8);
+          this.applyObstacleKnockback(r, tangX * tangSpeed + nx * 4.5, tangZ * tangSpeed + nz * 4.5, 3.8, sw.id);
           break;
         }
       }
@@ -691,7 +697,7 @@ export class ArenaPhysics {
         const nz = dist > 1e-4 ? dz / dist : 0;
         r.x = cx + nx * (rad + 0.05);
         r.z = cz + nz * (rad + 0.05);
-        this.applyObstacleKnockback(r, nx * 8.5 + pose.vx * 0.85, nz * 6.5, 2.8);
+        this.applyObstacleKnockback(r, nx * 8.5 + pose.vx * 0.85, nz * 6.5, 2.8, pb.id);
       }
     }
   }
@@ -712,7 +718,7 @@ export class ArenaPhysics {
           r.vy = Math.max(r.vy, 5.2);
         } else {
           r.z = rol.z + Math.max(0.4, dz / Math.max(0.01, dist)) * (minSep + 0.08);
-          this.applyObstacleKnockback(r, r.vx * 0.5, 7.5, 3.2);
+          this.applyObstacleKnockback(r, r.vx * 0.5, 7.5, 3.2, rol.id);
         }
       }
     }
@@ -723,18 +729,23 @@ export class ArenaPhysics {
     for (let i = 0; i < ROBOT_ARMS.length; i++) {
       const rob = ROBOT_ARMS[i];
       if (rob.decorativeOnly) continue;
-      if (Math.abs(r.z - rob.zBase) > rob.reachRadius + 2.0) continue;
+      if (Math.abs(r.z - rob.zBase) > rob.reachRadius + 3.0) continue;
 
       // Pedestal collision
       const bdx = r.x - rob.xBase;
       const bdz = r.z - rob.zBase;
       const bDist = Math.hypot(bdx, bdz);
-      if (bDist < 1.05 + rad && r.y < rob.yBase + 2.5 && bDist > 1e-4) {
+      if (bDist < 1.05 + rad && r.y < rob.yBase + (rob.cycle?5.4:2.5) && bDist > 1e-4) {
         r.x = rob.xBase + (bdx / bDist) * (1.05 + rad);
         r.z = rob.zBase + (bdz / bDist) * (1.05 + rad);
       }
 
       // Articulated sweeping claw collision
+      if(rob.cycle){
+        const q=sorterPose(rob,raceTime);
+        readTool(rob,q,r.x,r.y,r.z,PHYSICS_CONFIG.colliderHeight,this.touchTool(r,rob.id,q.vx,q.vz,rob.cycle==='rake'?4.6:3.4));
+        continue;
+      }
       const claw = getRobotArmClawWorld(rob, raceTime);
       if (r.y + PHYSICS_CONFIG.colliderHeight < claw.clawY - 0.55 || r.y > claw.clawY + 0.85) continue;
       const cdx = r.x - claw.clawX;
@@ -748,6 +759,31 @@ export class ArenaPhysics {
         this.applyObstacleKnockback(r, nx * 10.5, nz * 8.5, 4.0);
       }
     }
+  }
+
+  // Closest point on an occupied section of the machine. A caught platen
+  // expels towards the nearest lip; it cannot pin a capsule for its dwell.
+  // Preserve forward momentum and give steering back after the normal 220 ms.
+  private touchTool(r:RacerPhysicsState,id:string,vx:number,vz:number,lift:number,local?:ReturnType<typeof inWorkFrame>):BodyReader {
+    const rad=PHYSICS_CONFIG.colliderRadius;
+    return (cx,cz,_bottom,_top,w,d)=>{
+      const dx=(local?.x??r.x)-cx,dz=(local?.z??r.z)-cz,ex=dx-Math.max(-w,Math.min(w,dx)),ez=dz-Math.max(-d,Math.min(d,dz));
+      const sep=Math.hypot(ex,ez);if(sep>=rad)return;
+      let nx=0,nz=0,depth=rad-sep;
+      if(sep>.0001){nx=ex/sep;nz=ez/sep;}
+      else if(w-Math.abs(dx)<d-Math.abs(dz)){nx=Math.sign(dx)||Math.sign(vx)||1;depth+=w-Math.abs(dx);}
+      else{nz=Math.sign(dz)||-1;depth+=d-Math.abs(dz);}
+      if(local){local.x+=nx*(depth+.012);local.z+=nz*(depth+.012);const c=Math.cos(local.turn),s=Math.sin(local.turn);r.x+=(c*nx-s*nz)*(depth+.012);r.z+=(s*nx+c*nz)*(depth+.012)/local.scale;}
+      else{r.x+=nx*(depth+.012);r.z+=nz*(depth+.012);}
+      if(r.obstacleRecoveryTimer>0)return;
+      r.dashTimer=0;
+      this.applyObstacleKnockback(r,Math.max(-14,Math.min(14,vx*.94+nx*6.2)),Math.min(3.7,r.vz*.42+vz*.56+nz*4.9),lift,id);
+    };
+  }
+
+  private resolveShiftWorks(r:RacerPhysicsState,t:number){
+    for(const m of WORKS){if(Math.abs(m.z-r.z)>m.d+.96||r.y+1.2<m.y-.05||r.y>m.y+7.5)continue;
+      const q=workPose(m,t);readBodies(m,q,r.y,PHYSICS_CONFIG.colliderHeight,this.touchTool(r,m.id,q.vx,0,m.kind==='hammer'?5.65:m.kind==='press'?2.35:3.55,inWorkFrame(m,r.x,r.z)));}
   }
 
   private checkTriggers(r: RacerPhysicsState, raceTime: number) {

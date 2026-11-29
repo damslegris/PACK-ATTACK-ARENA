@@ -1,3 +1,6 @@
+import { sortingHead } from './mill/SortingHead';
+import { blower,installWorks } from './mill/WorkingCells';
+import { WORKS,drumDrive,type DriveKey } from '../config/shiftWorks';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -131,6 +134,8 @@ export class TriOrDieWorld {
   public readonly skyDome: THREE.Mesh;
 
   private readonly cullJunctions:ReturnType<typeof buildJunctions>;
+  private readonly works: ReturnType<typeof installWorks>;
+  private reversing:{tex:THREE.Texture;k:DriveKey}[]=[];
   private readonly driveBeds:ReturnType<typeof installDrives>;
   private readonly driveReturn: ReturnType<typeof installSubworks>;
   private readonly drivePlant: ReturnType<typeof installLine>;
@@ -203,6 +208,7 @@ export class TriOrDieWorld {
       }
     }
     this.cullJunctions=buildJunctions(this.root,this.millPaint,assets);
+    this.works=installWorks(this.root,this.millPaint,assets,this.stock);
     this.driveBeds=installDrives(this.root,this.millPaint);
     this.cullDistrict = buildFoundryDistrict(this.root,assets);
     this.cullCampus=buildCampus(this.root,this.millPaint,assets);
@@ -448,7 +454,7 @@ export class TriOrDieWorld {
     matStartRamp.lightMap = assets.envTextures.get('start07_bounce_ramp') ?? null;
 
     const treadCache=new Map<string,THREE.MeshStandardMaterial>();
-    const movingTread=(length:number,vz:number)=>{const pitch=2.8,key=`${length.toFixed(2)}:${vz}`;let m=treadCache.get(key);if(!m){const map=this.cloneTiledTexture(tread,1,length/pitch);this.conveyorTextures.push({tex:map,speed:vz/pitch});m=new THREE.MeshStandardMaterial({map,roughness:.70,metalness:.08});treadCache.set(key,m);}return m;};
+    const movingTread=(length:number,vz:number,k?:DriveKey)=>{const pitch=2.8,key=`${length.toFixed(2)}:${vz}:${k??0}`;let m=treadCache.get(key);if(!m){const map=this.cloneTiledTexture(tread,1,length/pitch);if(k)this.reversing.push({tex:map,k});else this.conveyorTextures.push({tex:map,speed:vz/pitch});m=new THREE.MeshStandardMaterial({map,roughness:.70,metalness:.08});treadCache.set(key,m);}return m;};
 
     for (const seg of DECK_SEGMENTS) {
       const dz = seg.zStart - seg.zEnd;
@@ -469,7 +475,7 @@ export class TriOrDieWorld {
         let mat:THREE.MeshStandardMaterial;
         if(seg.surface==='start_grid')mat=matStartDeck;
         else if(seg.surface==='start_ramp')mat=matStartRamp;
-        else mat=bed?movingTread(slopeLen,seg.conveyorVelZ??0):getTrackMat(slopeLen);
+        else mat=bed?movingTread(slopeLen,seg.conveyorVelZ??0,seg.driveKey):getTrackMat(slopeLen);
         const top=new THREE.PlaneGeometry(seg.width-(bed?.driven ? .29 : 0),slopeLen+(bed?0:.08),1,slices);
         top.rotateX(-Math.PI/2+pitchRad);top.translate(seg.xCenter,midY,midZ);
         if(seg.xEnd!==undefined){const p=top.getAttribute('position');for(let i=0;i<p.count;i++)p.setX(i,p.getX(i)+deckCenterAt(seg,p.getZ(i))-seg.xCenter);}
@@ -519,6 +525,14 @@ export class TriOrDieWorld {
         if ((side < 0 && !seg.hasLeftRail) || (side > 0 && !seg.hasRightRail)) continue;
         const rx = side * (seg.width * 0.5 - 0.16);
 
+        // The shoes pass through two low bearing pockets, not through a rail.
+        // A continuous high hoop still marks the same lateral track limit.
+        const port=WORKS.find(m=>m.kind==='ram'&&m.side===side&&m.z<=seg.zStart&&m.z>=seg.zEnd&&Math.abs(m.anchor-seg.xCenter-rx)<5);
+        if(port){const rail=new Jig(),x=seg.xCenter+rx,at=(z:number,h=0):[number,number,number]=>[x,seg.yStart+dy*(seg.zStart-z)/dz+h,z];
+          const a=Math.min(seg.zStart,port.z+port.d*.5+.41),b=Math.max(seg.zEnd,port.z-port.d*.5-.41);
+          if(seg.zStart>a)railing(rail,at(seg.zStart),at(a));if(b>seg.zEnd)railing(rail,at(b),at(seg.zEnd));
+          rail.span(at(a,1.17),at(b,1.17),.14,.12,C.gold);for(const z of [a,b])rail.span(at(z,.035),at(z,1.17),.13,.14,C.gold);
+          this.root.add(rail.finish(this.millPaint,'Passage de tiges • '+port.id,true));continue;}
         const pTop = localToWorld(rx, 1.10, 0);
         const topG = new THREE.CylinderGeometry(0.072, 0.072, slopeLen, 8, slices);
         topG.rotateX(Math.PI * 0.5);
@@ -842,6 +856,11 @@ export class TriOrDieWorld {
     for (const mp of MOVING_PLATFORMS) {
       const grp = new THREE.Group();
       const dz = mp.zStart - mp.zEnd;
+      const socket=new Jig(),mid=(mp.zStart+mp.zEnd)*.5,by=mp.yBase;
+      for(const k of [-1,1]){const x=mp.xBase+k*mp.width*.37;socket.box(x,(by-3.15-10.61)/2,mid,.68,by-3.15+10.61,.92,C.iron);socket.box(x,by-3.04,mid,1.18,.28,1.38,C.jade);
+        if(mp.moveAxis==='y')socket.rod([x,by-3,mid],[x,by-1.48,mid],.322,C.leaf,.322,20);
+        else socket.span([x-mp.amplitude,by-2.18,mid],[x+mp.amplitude,by-2.18,mid],.32,.35,C.zinc,1);}
+      this.root.add(socket.finish(this.millPaint,'Berceau du levage • '+mp.id,true));
       const j=new Jig(),half=mp.width/2,rows=Math.ceil(dz/1.18);
       for(let n=0;n<rows;n++){const z=-dz/2+(n+.5)*dz/rows;
         j.box(0,-.13,z,mp.width-.18,.25,dz/rows-.045,n%3===0?C.cream:C.zinc,1);
@@ -879,16 +898,17 @@ export class TriOrDieWorld {
       }
     }
 
+    const enamel=new THREE.MeshStandardMaterial({map:assets.envTextures.get('work_enamels'),roughness:.51,metalness:.15});
     for (const rob of ROBOT_ARMS) {
       if (rob.id === 'rob_start_L' || rob.id === 'rob_start_R') continue;
-      const rig = assembleRobotArm(assets.toolroom,rob,this.stock,rob.id.endsWith('_1')||rob.id.endsWith('_3'));
+      const rig = rob.cycle?sortingHead(assets.toolroom,rob,this.stock,this.millPaint,enamel):assembleRobotArm(assets.toolroom,rob,this.stock,rob.id.endsWith('_1')||rob.id.endsWith('_3'));
       this.addCourseObject(rig.arm);
       this.animatedRobots.push(rig);
     }
 
     for (const fan of FANS) {
       const isDescentTurbine = fan.z < -970 && fan.z > -1140 && fan.windRange === 0;
-      const clone = isDescentTurbine ? buildExtractionTurbine() : assets.fanTemplate.clone(true);
+      const clone = isDescentTurbine ? buildExtractionTurbine() : blower(fan,this.millPaint,enamel);
       clone.traverse((c) => {
         if ((c as THREE.Mesh).isMesh) {
           c.castShadow = true;
@@ -899,8 +919,10 @@ export class TriOrDieWorld {
       clone.position.set(x, fan.yBase, fan.z);
       clone.rotation.y = fan.rotY;
       this.addCourseObject(clone);
-      const rotor = clone.getObjectByName('Pivot_Rotor') ?? clone;
-      this.animatedFans.push({ spec: fan, rotor });
+      const rotor = clone.getObjectByName('Pivot_Rotor');
+      if(rotor){this.animatedFans.push({spec:fan,rotor});
+        const bed=new Jig(),base=-10.63-fan.yBase;bed.box(0,base*.5,-.38,4.41,-base,2.76,0x738381);bed.box(0,-.21,-.38,4.65,.42,2.98,C.iron);clone.add(bed.finish(this.millPaint,'Massif du ventilateur'));}
+
     }
   }
 
@@ -992,6 +1014,8 @@ export class TriOrDieWorld {
   public update(raceTime: number, dt: number, cameraPos: THREE.Vector3, playerCollectedTokens?: Set<string>, station = cameraPos.z) {
     this.skyDome.position.set(cameraPos.x, cameraPos.y * 0.35, cameraPos.z);
     this.cullDistrict(cameraPos);this.cullCampus(cameraPos);this.cullJunctions(station,cameraPos);
+    this.works.update(raceTime,station);
+    for(const {tex,k} of this.reversing)tex.offset.y=(drumDrive(k,raceTime).distance/2.8)%1;
     this.driveBeds(raceTime,station);this.drivePlant(raceTime,station);this.driveReturn(raceTime,station);
     for (const {object,center,reach} of this.distanceGroups) object.visible = cameraPos.distanceToSquared(center) < reach*reach;
 

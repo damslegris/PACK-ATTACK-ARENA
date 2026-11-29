@@ -1,3 +1,4 @@
+import { clearToolBoom } from './ToolClearance';
 import * as THREE from 'three';
 import {clearDispatchLens} from './DispatchClearance';
 import { RacerPhysicsState, sampleDeckHeightAt } from '../physics/ArenaPhysics';
@@ -11,6 +12,7 @@ import { coursePoint } from '../config/courseSpace';
  */
 export class ArcadeCamera {
   public currentYaw = 0;
+  private toolBoom=1;
   private smoothFocus = new THREE.Vector3(0, 1.6, 8);
   private smoothPos = new THREE.Vector3(0, 3.2, 17);
   private smoothFov = 55;
@@ -31,12 +33,14 @@ export class ArcadeCamera {
   }
 
   public snapStartingGrid() {
+    this.toolBoom=1;
     this.smoothPos.set(0, 2.12, 16.36);
     this.smoothFocus.set(0, 1.14, -13);
     this.smoothFov = 50;
   }
 
   public snapBehindRacer(r: RacerPhysicsState) {
+    this.toolBoom=1;
     this.currentYaw = 0;
     const sizeExtra = Math.max(0, r.faction.heightMeters - 1.1) * 0.65;
     this.smoothFocus.set(r.x, r.y + 1.52 + sizeExtra * 0.35, r.z - 6.4);
@@ -122,7 +126,9 @@ export class ArcadeCamera {
     const floorBehind = sampleDeckHeightAt(this.smoothPos.x, this.smoothPos.z, raceTime, r.y + 4.1);
     const viewY = floorBehind.found ? Math.max(this.smoothPos.y, floorBehind.y + 1.0) : this.smoothPos.y;
     const eye=this.safeEye.set(this.smoothPos.x,viewY,this.smoothPos.z);
-    const reframing=clearDispatchLens(r,eye);
+    let reframing=clearDispatchLens(r,eye);
+    this.toolBoom=Math.min(clearToolBoom(r,eye,raceTime),this.toolBoom+dt*2.25);
+    if(this.toolBoom<1){eye.set(r.x+(eye.x-r.x)*this.toolBoom,r.y+.82+(eye.y-r.y-.82)*this.toolBoom,r.z+(eye.z-r.z)*this.toolBoom);reframing=Math.max(reframing,(1-this.toolBoom)*.82);}
     coursePoint(camera.position,eye.x,eye.y,eye.z);
 
     if (this.shakeTimer > 0) {

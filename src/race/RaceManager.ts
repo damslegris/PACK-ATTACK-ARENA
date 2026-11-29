@@ -1,3 +1,4 @@
+import {WORKS,workPose} from '../config/shiftWorks';
 import { START_GRID_ORDER, START_SLOTS } from '../config/courseData';
 import * as THREE from 'three';
 import { ArcadeCamera } from '../camera/ArcadeCamera';
@@ -37,6 +38,7 @@ export class RaceManager {
   public racerEntities: RacerEntity[] = [];
   public botBrains: Array<BotBrain | null> = [];
   public autoPilotPlayer = false; // Optional for automated full-race bot+player tests
+  private nearSignal='';
   private playerTestBrain: BotBrain | null = null;
 
   public raceTime = 0;
@@ -217,6 +219,7 @@ export class RaceManager {
   // START 12-PARTICIPANT COMPETITION (2 REPRESENTATIVES PER FACTION!)
   // =====================================================================
   public startRace(seed = 2026) {
+    this.nearSignal='';
     this.clearActiveRacers();
     this.clearGarageAndShowcase();
     this.raceSeed = seed;
@@ -405,6 +408,10 @@ export class RaceManager {
 
     const playerSpd = Math.hypot(player.vx, player.vz);
     this.engine.setDepthOfField('race', gridCue, playerSpd);
+    const near=canMove?WORKS.find(m=>player.z-m.z<20&&player.z-m.z>-.8&&player.y+2>m.y):undefined;
+    const signal=near&&workPose(near,this.raceTime).warn?near.id:'';
+    if(signal&&signal!==this.nearSignal)this.audio.workSignal(near!.kind==='press');
+    this.nearSignal=signal;
     this.audio.updateSpeedWind(canMove ? playerSpd : 0, player.onDownhill);
     this.ui.updateHUD(this.racers, player, this.raceTime, countdownLabel);
 

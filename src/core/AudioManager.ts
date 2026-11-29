@@ -150,6 +150,11 @@ export class AudioManager {
     src.start(0);
   }
 
+  /** Two quiet relay chirps, mixed through SFX (never a new transport or music bus). */
+  public workSignal(double:boolean){const ctx=this.ctx,bus=this.sfxGain;if(!ctx||!bus||ctx.state!=='running')return;
+    for(let i=0;i<(double?2:1);i++){const t=ctx.currentTime+.12*i,o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.setValueAtTime(double?480:365,t);o.frequency.exponentialRampToValueAtTime(double?380:510,t+.078);
+      g.gain.setValueAtTime(.001,t);g.gain.exponentialRampToValueAtTime(.086,t+.012);g.gain.exponentialRampToValueAtTime(.001,t+.095);o.connect(g);g.connect(bus);o.onended=()=>{o.disconnect();g.disconnect();};o.start(t);o.stop(t+.10);}}
+
   public updateSpeedWind(speedMps: number, onDownhill: boolean) {
     if (!this.ctx || !this.sfxGain) return;
     const buf = this.buffers.get('wind_descent');

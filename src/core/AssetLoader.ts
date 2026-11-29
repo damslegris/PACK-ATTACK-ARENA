@@ -8,7 +8,6 @@ export interface LoadedAssets {
   characterTemplates: Map<string, THREE.Group>;
   accessoryTemplates: Map<string, THREE.Object3D>;
   toolroom: THREE.Group;
-  fanTemplate: THREE.Group;
   startingGrid: { banks: THREE.Group; arch: THREE.Group; robots: THREE.Group };
   cyclone: THREE.Group;
   baler: THREE.Group;
@@ -43,6 +42,7 @@ export class AssetLoader {
     const envFiles: Array<{ key: string; file: string; linear?: boolean; clampV?: boolean }> = [
       ...INDUSTRIAL_TEXTURE_FILES,
       {key:'mill_transfers',file:'assets/art/plant/mill-transfers.webp'},
+      {key:'work_enamels',file:'assets/art/plant/organes-04.webp',clampV:true},
       {key:'junction_transfers',file:'assets/art/plant/aiguillages-03.webp',clampV:true},
       {key:'mill_finish',file:'assets/art/plant/mill-finish.png',linear:true},
       { key: 'start07_bounce_grid', file: 'assets/textures/env/start07-bounce-grid.png', clampV: true },
@@ -61,7 +61,7 @@ export class AssetLoader {
       { key: 'billboard_pack_attack', file: 'assets/textures/env/billboard_pack_attack.png' },
     ];
 
-    const totalTasks = FACTIONS.length + 11 + FACTIONS.length * 4 + envFiles.length;
+    const totalTasks = FACTIONS.length + 10 + FACTIONS.length * 4 + envFiles.length;
     let done = 0;
     const tick = (label: string) => {
       done += 1;
@@ -80,10 +80,9 @@ export class AssetLoader {
     );
 
     // 2. Load Accessories, Hero Machinery & Modular Industrial Kit GLBs
-    const [accGltf, toolGltf, fanGltf, kitGltf, receiverGltf, granulatorGltf, banksGltf, archGltf, robotsGltf, cycloneGltf, balerGltf] = await Promise.all([
+    const [accGltf, toolGltf, kitGltf, receiverGltf, granulatorGltf, banksGltf, archGltf, robotsGltf, cycloneGltf, balerGltf] = await Promise.all([
       this.gltfLoader.loadAsync('assets/models/accessories.glb').then((g) => (tick('Accessoires'), g)),
       this.gltfLoader.loadAsync('assets/models/toolroom_02.glb').then((g) => (tick('Outillages articulés'), g)),
-      this.gltfLoader.loadAsync('assets/models/fan_propeller.glb').then((g) => (tick('Ventilateur Géant'), g)),
       this.gltfLoader.loadAsync('assets/models/industrial_kit.glb').then((g) => (tick('Architecture Industrielle'), g)),
       this.gltfLoader.loadAsync('assets/models/descent_receiving_drum.glb').then((g) => (tick('Tambour de réception'), g)),
       this.gltfLoader.loadAsync('assets/models/descent_granulator.glb').then((g) => (tick('Granulateur'), g)),
@@ -150,7 +149,6 @@ export class AssetLoader {
       characterTemplates,
       accessoryTemplates,
       toolroom: toolGltf.scene,
-      fanTemplate: fanGltf.scene,
       startingGrid: { banks: banksGltf.scene, arch: archGltf.scene, robots: robotsGltf.scene },
       cyclone: cycloneGltf.scene,
       baler: balerGltf.scene,

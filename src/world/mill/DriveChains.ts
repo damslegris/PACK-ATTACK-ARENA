@@ -9,7 +9,7 @@ import { C, Jig } from './Fabrication';
 export function installDrives(root:T.Group,finish:T.Material){
   const drives:Array<{mid:number;range:number;mesh:T.InstancedMesh;pose:(t:number)=>void}>=[];
   const rot=new T.Quaternion(),yaw=new T.Quaternion(),tilt=new T.Quaternion(),spin=new T.Quaternion(),axisX=new T.Vector3(1,0,0),axisY=new T.Vector3(0,1,0),axisZ=new T.Vector3(0,0,1),one=new T.Vector3(1,1,1),pos=new T.Vector3(),mat=new T.Matrix4();
-  for(const d of DECK_SEGMENTS){const vz=d.conveyorVelZ||0,vx=d.conveyorVelX||0;if(!vz&&!vx||d.section===6&&d.id.includes('_belt_'))continue;
+  for(const d of DECK_SEGMENTS){const vz=d.conveyorVelZ||0,vx=d.conveyorVelX||0;if(d.driveKey||!vz&&!vx||d.section===6&&d.id.includes('_belt_'))continue;
     const mail=d.id.includes('_mail_');
     const chain=d.section===7||d.section===8&&!mail,roller=mail||(d.section===3&&!d.id.includes('short'))||d.id==='s5_belt_C'||d.id.startsWith('s6_return')||d.id.includes('s9_side')||!!vx;
     if(!chain&&!roller)continue;const len=d.zStart-d.zEnd,w=d.width,pitch=Math.atan2(d.yEnd-d.yStart,len),mid=(d.zStart+d.zEnd)/2;

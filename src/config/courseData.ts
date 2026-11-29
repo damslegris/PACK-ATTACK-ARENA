@@ -1,3 +1,4 @@
+import type { DriveKey } from './shiftWorks';
 export interface DeckSegment {
   id: string;
   section: number;
@@ -10,6 +11,7 @@ export interface DeckSegment {
   yStart: number;
   yEnd: number;
   surface: 'concrete' | 'start_ramp' | 'start_grid' | 'conveyor_fwd' | 'conveyor_rev' | 'downhill' | 'finish';
+  driveKey?: DriveKey;
   conveyorVelZ?: number;
   conveyorVelX?: number;
   hasLeftRail?: boolean;
@@ -92,6 +94,7 @@ export interface RobotArmObstacleSpec {
   freq: number;
   phase: number;
   reachRadius: number;
+  cycle?: 'rake' | 'lift';
   decorativeOnly?: boolean;
 }
 
@@ -211,12 +214,14 @@ export const DECK_SEGMENTS: DeckSegment[] = [
   // Two uninterrupted lower galleries and a faster lift/bridge connection above the void.
   ...[-4.9, 4.9].flatMap((x, index) => [
     deck(`s4_gallery_${index}`, 4, -298, -337, x, 5.8, 4, 4.6, index ? -1.5 : -2, index ? 'R' : 'L'),
-    deck(`s4_gallery_rise_${index}`, 4, -337, -382, x, 5.8, 4.6, 6.5, 0, index ? 'R' : 'L'),
+    deck(`s4_gallery_rise_${index}`, 4, -337, -382, x, 5.8, 4.6, 6.5, index?0:-1.8, index ? 'R' : 'L'),
     deck(`s4_gallery_out_${index}`, 4, -382, -405, x, 6.1, 6.5, 6.6, -2.1, index ? 'R' : 'L'),
   ]),
   deck('s4_short_in', 4, -298, -321, 0, 4.5, 4, 5.1, -3.5, ''),
   deck('s4_short_bridge', 4, -354, -375, 0, 4.6, 5.8, 6.4, -4.4, ''),
-  deck('s4_short_out', 4, -379, -407, 0, 4.6, 6.48, 6.6, -4.2, ''),
+  deck('s4_short_catch',4,-378.7,-385,0,4.65,5.87,6.48,-2.4,''),
+  deck('s4_short_out', 4, -385, -407, 0, 4.6, 6.48, 6.6, -4.2, ''),
+  {...deck('s4_belt_calage',4,-338,-370,4.9,4.1,4.696,6.047,-1.15,''),driveKey:'gallery'},
   deck('s4_factory_dock', 4, -405, -434, 0, 20.4, 6.6, 7),
 
   // Robotic sorting hall. Outer infeed belts rise to the two protected faction routes.
@@ -292,11 +297,13 @@ export const DECK_SEGMENTS: DeckSegment[] = [
   deck('s9_side_R', 9, -1188, -1248, 5.35, 6.1, 2, 2, -1.1, 'R'),
   deck('s9_short_C', 9, -1192.2, -1243.8, 0, 4.2, 2.55, 2.55, -4.6, ''),
   deck('s9_rise', 9, -1248, -1320, 0, 20.6, 2, 4),
+  ...([-1,1] as const).map(k=>({...deck(`s9_belt_courrier_${k}`,9,-1291,-1319,k*5.1,3.65,3.26,4.038,-3.7,''),driveKey:k<0?'port' as const:'starboard' as const})),
   { ...deck('s9_finish', 9, -1320, -1385, 0, 22, 4, 4), surface: 'finish' },
 ];
 
 export const MOVING_PLATFORMS: MovingPlatformSpec[] = [
   { id: 'mp_short_shuttle', xBase: 0, yBase: 5.27, zStart: -324.3, zEnd: -337.5, width: 4.5, moveAxis: 'x', amplitude: 1.18, freq: 0.31, phase: 0.3 },
+  { id:'mp_dock_drawer',xBase:0,yBase:5.76,zStart:-375.25,zEnd:-378.67,width:4.25,moveAxis:'y',amplitude:.58,freq:.33,phase:2.62 },
   { id: 'mp_short_lift', xBase: 0, yBase: 5.49, zStart: -340.7, zEnd: -351, width: 4.55, moveAxis: 'y', amplitude: 0.31, freq: 0.45, phase: 1.1 },
 ];
 
@@ -346,7 +353,7 @@ export const PUSHER_BLOCKS: PusherBlockSpec[] = [
   { id: 'pb_s2_1', cargo: 'CARDBOARD', xBase: -1.1, yBase: 0, z: -111, width: 2.25, height: 0.91, depth: 1.45, amplitudeX: 4.2, freq: 0.32, phase: 0.0 },
   { id: 'pb_s2_2', cargo: 'CARDBOARD', xBase: 1.4, yBase: 0, z: -120, width: 2.45, height: 0.92, depth: 1.5, amplitudeX: 3.9, freq: 0.37, phase: 3.14 },
   { id: 'pb_s5_1', cargo: 'CARDBOARD', xBase: -6.0, yBase: 7.0, z: -464, width: 2.6, height: 1.0, depth: 1.6, amplitudeX: 4.5, freq: 0.50, phase: 0.5 },
-  { id: 'pb_s5_2', cargo: 'CARDBOARD', xBase:  6.0, yBase: 7.0, z: -504, width: 2.4, height: 0.94, depth: 1.6, amplitudeX: 4.5, freq: 0.50, phase: 3.6 },
+  { id: 'pb_s5_2', cargo: 'CARDBOARD', xBase:  6.0, yBase: 7.0, z: -498, width: 1.57, height: 1.55, depth: 1.26, amplitudeX: 4.5, freq: 0.50, phase: 3.6 },
   { id: 'pb_s6_C', xBase: 0, yBase: 10.55, z: -722, width: 2.65, height: 0.88, depth: 1.55, amplitudeX: 5.1, freq: 0.3, phase: 1.2 },
   { id: 'pb_s7_1', cargo: 'CARDBOARD', xBase: -4.8, yBase: 19.86, z: -880, width: 1.8, height: 0.8, depth: 1.25, amplitudeX: 1.4, freq: 0.35, phase: 0.0 },
   { id: 'pb_s7_2', cargo: 'CARDBOARD', xBase: 4.8, yBase: 22.43, z: -898, width: 1.8, height: 0.8, depth: 1.25, amplitudeX: 1.4, freq: 0.35, phase: 3.14 },
@@ -364,10 +371,10 @@ export const ROLLERS: RollerObstacleSpec[] = [
 export const ROBOT_ARMS: RobotArmObstacleSpec[] = [
   { id: 'rob_start_L', xBase: -13.2, yBase: 2.2, zBase: -9.5,  facingYaw: -1.15, sweepAmpYaw: 0.45, freq: 0.35, phase: 0.0, reachRadius: 3.6, decorativeOnly: true },
   { id: 'rob_start_R', xBase:  13.2, yBase: 2.2, zBase: -9.5,  facingYaw:  1.15, sweepAmpYaw: 0.45, freq: 0.35, phase: 2.1, reachRadius: 3.6, decorativeOnly: true },
-  { id: 'rob_s5_1', xBase: -8.6, yBase: 7.0, zBase: -454, facingYaw: Math.PI * 0.5, sweepAmpYaw: 0.72, freq: 0.46, phase: 0.0, reachRadius: 3.5 },
-  { id: 'rob_s5_2', xBase:  8.6, yBase: 7.0, zBase: -480, facingYaw: -Math.PI * 0.5, sweepAmpYaw: 0.72, freq: 0.46, phase: 1.8, reachRadius: 3.5 },
-  { id: 'rob_s5_3', xBase: -8.6, yBase: 7.0, zBase: -508, facingYaw: Math.PI * 0.5, sweepAmpYaw: 0.75, freq: 0.50, phase: 3.1, reachRadius: 3.5 },
-  { id: 'rob_s5_4', xBase:  0.0, yBase: 7.0, zBase: -528, facingYaw:  0.00, sweepAmpYaw: 0.95, freq: 0.54, phase: 0.9, reachRadius: 3.4 },
+  { id:'rob_s5_1', cycle:'rake', xBase:-8.85,yBase:7,zBase:-454, facingYaw:1.57, sweepAmpYaw:1.32,freq:.31,phase:.38,reachRadius:6.65 },
+  { id:'rob_s5_2', cycle:'lift', xBase:8.85,yBase:7,zBase:-482, facingYaw:-1.57,sweepAmpYaw:1.23,freq:.24,phase:2.38,reachRadius:8.5 },
+  { id:'rob_s5_3', cycle:'rake', xBase:-8.8,yBase:7,zBase:-509, facingYaw:1.6,sweepAmpYaw:1.39,freq:.36,phase:3.55,reachRadius:7.27 },
+  { id:'rob_s5_4', cycle:'lift', xBase:3.65,yBase:7,zBase:-530, facingYaw:-1.53,sweepAmpYaw:1.19,freq:.285,phase:.68,reachRadius:7.4 },
 ];
 
 export const FANS: FanObstacleSpec[] = [
@@ -384,12 +391,15 @@ export const BOOST_PADS: BoostPadSpec[] = [
   { id: 'bp_s2_apex',  x: -3.2, y: 0.04,  z: -70,   width: 3.4, length: 4.8 },
   { id: 'bp_s3_mid',   x:  0.0, y: 3.02,  z: -236,  width: 3.6, length: 4.8 },
   { id: 'bp_s4_risk',  x:  0.0, y: 6.13,  z: -364,  width: 3.4, length: 4.6 },
+  { id:'bp_s4_cadence',x:-2.35,y:6.88,z:-423.3,width:3.6,length:4.1,slopePitchRad:.014 },
+  { id:'bp_q9_calage',x:-4.95,y:2.04,z:-1175.2,width:3.15,length:3.65 },
   { id: 'bp_s6_apex',  x: 4.1, y: 9.96,  z: -668,  width: 3.4, length: 4.8 },
   { id: 'bp_s7_top',   x:  0.0, y: 32.04, z: -958,  width: 4.4, length: 4.8 },
   { id: 'bp_s8_1',     x: 5.6, y: 28.1,  z: -992,  width: 3.6, length: 5.4, slopePitchRad: -0.19 },
   { id: 'bp_s8_2',     x: -5.6, y: 19.67,  z: -1036, width: 3.6, length: 5.4, slopePitchRad: -0.19 },
   { id: 'bp_s8_3',     x: 1.3, y: 10.28,  z: -1085, width: 4.0, length: 5.6, slopePitchRad: -0.19 },
   { id: 'bp_s9_short', x:  0.0, y: 2.65,  z: -1218, width: 3.6, length: 5.0 },
+  { id:'bp_x9_tir',x:.2,y:3.565,z:-1302.9,width:2.58,length:3.05,slopePitchRad:.028 },
   { id: 'bp_s9_finL',  x: -5.4, y: 3.72,  z: -1308, width: 3.6, length: 5.0, slopePitchRad: 0.028 },
   { id: 'bp_s9_finR',  x:  5.4, y: 3.72,  z: -1308, width: 3.6, length: 5.0, slopePitchRad: 0.028 },
 ];

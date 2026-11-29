@@ -16,7 +16,7 @@ export function buildLineBed(d:DeckSegment,paint:T.Material,far=false){
     for(const [x,dir] of [[x0,-1],[x1,1]]){const u=dir<0?a:b,v=dir<0?b:a;j.quad(at(x,u,h),at(x,v,h),at(x,v,h-t),at(x,u,h-t),c,f);}if(k===0)j.quad(at(x0,a,h-t),at(x1,a,h-t),at(x1,a,h),at(x0,a,h),c,f);if(k===n-1)j.quad(at(x1,b,h-t),at(x0,b,h-t),at(x0,b,h),at(x1,b,h),c,f);
   }}
   const divider=(d.id.includes('_belt_')||d.id.includes('short'));
-  const family=d.section===6&&d.id.includes('_belt_')?'rubber':d.id.includes('_mail_')?'roller':d.section===8?'chute':d.section===7?'chain':d.section===4?'grate':d.section===3?(d.conveyorVelZ?(d.id.includes('short')?'rubber':'roller'):'table'):d.section===2?(d.conveyorVelX?'cross':'die'):d.section===5?(d.id==='s5_belt_C'?'roller':divider?'rubber':'scale'):d.section===6?(d.conveyorVelX?'cross':d.id.includes('return')?'roller':d.id==='s6_transfer_pit'?'grate':'die'):d.section===9?(d.id.includes('side')?'roller':d.id.includes('short')?'rubber':'dock'):'table';
+  const family=d.driveKey?'rubber':d.section===6&&d.id.includes('_belt_')?'rubber':d.id.includes('_mail_')?'roller':d.section===8?'chute':d.section===7?'chain':d.section===4?'grate':d.section===3?(d.conveyorVelZ?(d.id.includes('short')?'rubber':'roller'):'table'):d.section===2?(d.conveyorVelX?'cross':'die'):d.section===5?(d.id==='s5_belt_C'?'roller':divider?'rubber':'scale'):d.section===6?(d.conveyorVelX?'cross':d.id.includes('return')?'roller':d.id==='s6_transfer_pit'?'grate':'die'):d.section===9?(d.id.includes('side')?'roller':d.id.includes('short')?'rubber':'dock'):'table';
   // The driven narrow inserts are not a second viaduct above the moving bed.
   const overlay=d.id.includes('_belt_');const depth=overlay?.18:family==='die'?1.45:family==='chute'?1.03:family==='grate'?.90:.71;
   const edge=family==='die'?C.gold:family==='chute'?C.white:family==='dock'?C.blue:C.jade;
@@ -28,7 +28,7 @@ export function buildLineBed(d:DeckSegment,paint:T.Material,far=false){
     // Open maintenance grating: flat bearings, cross ties and periodic tread
     // plates. The lower material return can be seen through the entire span.
     const bars=Math.max(5,Math.ceil(w/.24)),pitch=(w-.34)/bars;
-    for(let i=0;i<bars;i++){const x=-half+.17+(i+.5)*pitch;plate(x-.044,x+.044,0,length,-.009,.122, i%5===0?C.cream:C.zinc,1);}
+    for(let i=0;i<bars;i++){const x=-half+.17+(i+.5)*pitch;plate(x-.044,x+.044,0,length,-.009,.122, i%5===0?0x939c99:0x788887,1);}
     for(let s=.14;s<length;s+=.54)plate(-half+.1,half-.1,s,Math.min(s+.063,length),-.045,.073,C.iron,1);
     if(d.section===6){ // inspection strips interrupt the broad transfer tread
       for(let k=0;k<3;k++){const x=-half+w*(k+.5)/3,pitch=2.6;for(let s=0;s<length-.02;s+=pitch)plate(x-w*.106,x+w*.106,s,Math.min(s+pitch-.07,length),.013,.12,k===1?0x92a2a0:0x6d8381,0);}
@@ -56,7 +56,7 @@ export function buildLineBed(d:DeckSegment,paint:T.Material,far=false){
     }
   }else if(family==='chute'){
     const n=Math.ceil(length/3.8);for(let i=0;i<n;i++){
-      const a=i*length/n,b=(i+1)*length/n;plate(-half+.12,half-.12,a+.014,b-.013,-.005,.26, i%4===0?0xaebcc2:0xc2ccce,0);
+      const a=i*length/n,b=(i+1)*length/n;plate(-half+.12,half-.12,a+.014,b-.013,-.005,.26, d.id.includes('dispatch')||d.id==='s8_runoff'?(i%4===0?0x859695:0x92a09b):i%4===0?0xaebcc2:0xc2ccce,0);
       // Stamped glide channels, flush rivet lines, cross-lapped expansion seams.
       for(const x of [-w*.24,0,w*.24])quad(x-.032,x+.032,a+.12,b-.12,.005,0x738b8c,1);
       if(i%3===0)for(const side of [-1,1])quad(side*w*.38-.09,side*w*.38+.09,a+.26,b-.26,.01,C.jade);
@@ -68,8 +68,12 @@ export function buildLineBed(d:DeckSegment,paint:T.Material,far=false){
     const n=Math.ceil(length/(die?2.9:dock?4.2:5.1)),tracks=die?4:scale?5:3,p=(w-.32)/tracks;
     for(let i=0;i<n;i++)for(let k=0;k<tracks;k++){
       const a=i*length/n,b=(i+1)*length/n,x0=-half+.16+k*p,x1=x0+p-.055;
-      const coat=die?([0x7f9495,0x8fa2a2,0x97a9a9][(k+i%2)%3]):dock?([0x9faba6,0xaeb9ad,0x83999a][k%3]):scale?(k===2?0x6b827e:i%3===0?0xb0bbb6:0xbec7bd):0x9bacab;
-      plate(x0,x1,a+.034,b-.033,-.002,die?.39:.16,coat);if(die){
+      const coat=die?([0x617374,0x718282,0x81908b][(k+i%2)%3]):dock?([0x627472,0x87918a,0x697a7b][k%3]):scale?(k===2?0x536c6a:i%3===0?0x91a09a:0x85938d):0x798c8a;
+      plate(x0,x1,a+.034,b-.033,-.002,die?.39:.16,coat,die||scale?1:0);
+      if(dock||scale){ // Recessed shadow, then a rubbed satin lip on the joint.
+        quad(x0+.065,x1-.065,b-.12,b-.046,.002,0x425657,2);quad(x0+.10,x1-.10,a+.046,a+.098,.004,0x9da9a6,1);
+        if(!far && i%3===1){const side=k===0?.23:.74,xx=x0+p*side;for(let a0=0;a0<3;a0++)quad(xx+a0*.069,xx+a0*.069+.027,a+.38,b-.61-a0*.22,.005,0x76847e,1);}}
+      if(die){
         for(const x of [x0+.21,x1-.21]){quad(x-.033,x+.033,a+.24,b-.24,.005,C.iron);if(!far&&i%2===0)j.rod(at(x,a+.27,.007),at(x,a+.27,.019),.064,C.ink,.064,6);}
       }else if(scale){
         // Removable load-cell covers, countersunk corners and numbered datum strips.
@@ -90,4 +94,5 @@ export function buildLineBed(d:DeckSegment,paint:T.Material,far=false){
  * the old roller print passing through a second set of physical rollers. */
 export function beltStock(){const canvas=document.createElement('canvas');canvas.width=256;canvas.height=256;const c=canvas.getContext('2d')!;
   c.fillStyle='#303c3c';c.fillRect(0,0,256,256);for(let k=-96;k<290;k+=9){c.beginPath();c.moveTo(0,k);c.lineTo(128,k+23);c.lineTo(256,k);c.lineWidth=2;c.strokeStyle='#485253';c.stroke();}
+  for(const k of [-1,1]){c.beginPath();c.moveTo(128,143);c.lineTo(128+k*67,109);c.lineTo(128+k*67,123);c.lineTo(128,157);c.closePath();c.fillStyle='#75847a';c.fill();}
   c.fillStyle='#697575';c.fillRect(0,250,256,2);c.fillStyle='#e9c245';c.fillRect(4,6,5,47);c.fillRect(247,6,5,47);const t=new T.CanvasTexture(canvas);t.colorSpace=T.SRGBColorSpace;return t;}
