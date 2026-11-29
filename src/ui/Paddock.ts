@@ -1,3 +1,4 @@
+import { BUILD } from '../core/BuildIdentity';
 import { localAsset } from '../core/LocalAssets';
 import { FACTIONS } from '../config/brand';
 
@@ -56,6 +57,6 @@ export function homeMarkup(loading: boolean, muted: boolean) {
         <img src="${localAsset(`assets/art/roster/${f.id}.webp`)}" alt="" width="256" height="284" draggable="false"><strong>${f.name.replace('THE ','')}</strong>
       </button>`).join('')}</div>
     </section>
-    <footer class="pa-colophon"><span><i></i> ${loading?'INITIALISATION':'SYSTÈME PRÊT'}</span><span class="colophon-rule"></span><span>RÉDUIRE <em>/</em> RÉEMPLOYER <em>/</em> RECYCLER</span><i class="end-check" aria-hidden="true"></i></footer>
+    <footer class="pa-colophon"><span id="build-id" title="Révision source : ${BUILD.sourceRevision}"><i></i>PRODUCTION ${BUILD.production} · ${BUILD.sourceRevision.slice(0, 8)}</span><span class="colophon-rule"></span><span>RÉDUIRE <em>/</em> RÉEMPLOYER <em>/</em> RECYCLER</span><i class="end-check" aria-hidden="true"></i></footer>
   </main>`;
 }

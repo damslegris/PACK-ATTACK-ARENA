@@ -1,4 +1,5 @@
 import { DefaultLoadingManager } from 'three';
+import { BUILD, type BuildIdentity } from './core/BuildIdentity';
 import { localAsset } from './core/LocalAssets';
 import { homeMarkup } from './ui/Paddock';
 import { AssetLoader } from './core/AssetLoader';
@@ -11,6 +12,7 @@ declare global {
   interface Window {
     __PACK_ATTACK__?: {
       ready: boolean;
+      build: BuildIdentity;
       manager: RaceManager;
       engine: Engine;
       getRendererStats: () => {
@@ -53,6 +55,7 @@ async function bootstrap() {
 
   window.__PACK_ATTACK__ = {
     ready: true,
+    build: BUILD,
     manager,
     engine,
     getRendererStats: () => ({

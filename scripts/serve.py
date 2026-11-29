@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Self-contained PACK ATTACK player. Loopback by default; --preview exposes
-only the public game, never the authoring tree, references, Git or reviews."""
+"""Serve the checked-out player. Loopback by default; --preview exposes only
+public game files, never the authoring tree, references, Git or reviews."""
 import argparse
+import base64
+import errno
+import hashlib
 import http.server
+import json
 import mimetypes
 from pathlib import Path
 import socketserver
@@ -10,8 +14,29 @@ from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
 PUBLIC = ('assets/art/', 'assets/audio/', 'assets/fonts/', 'assets/models/', 'assets/textures/', 'runtime/', 'styles/')
+BUNDLE = 'runtime/pack-attack.bundle.js'
 for ext, mime in [('.glb', 'model/gltf-binary'), ('.ttf', 'font/ttf'), ('.mp3', 'audio/mpeg'), ('.js', 'application/javascript'), ('.webp', 'image/webp')]:
     mimetypes.add_type(mime, ext)
+
+
+def verify_release(root):
+    release = json.loads((root / 'runtime/build.json').read_text(encoding='utf-8'))
+    files = release['files']
+    if not isinstance(files, dict) or release['bundlePath'] != BUNDLE or not all(k in files for k in ('index.html', BUNDLE)):
+        raise ValueError('invalid build manifest')
+    for name, expected in files.items():
+        file = (root / name).resolve()
+        if root not in file.parents or not file.is_file():
+            raise ValueError(f'fichier absent : {name}')
+        if hashlib.sha256(file.read_bytes()).hexdigest() != expected:
+            raise ValueError(f'empreinte incorrecte : {name}')
+    digest = files[BUNDLE]
+    sri = base64.b64encode(bytes.fromhex(digest)).decode('ascii')
+    entry = (root / 'index.html').read_text(encoding='utf-8')
+    if f'src="./{BUNDLE}?v={digest[:16]}" integrity="sha256-{sri}"' not in entry:
+        raise ValueError('index.html ne désigne pas le bundle vérifié')
+    return release
+
 
 class PackAttackHandler(http.server.SimpleHTTPRequestHandler):
     protocol_version = 'HTTP/1.1'
@@ -26,10 +51,16 @@ class PackAttackHandler(http.server.SimpleHTTPRequestHandler):
             if any(p.startswith('.') for p in parts) or not (rel == 'index.html' or rel.startswith(PUBLIC)) or not (ROOT/rel).resolve().is_relative_to(ROOT) or not (ROOT/rel).is_file():
                 self.send_error(404)
                 return None
+        # Old editions used the very same URL with no-cache + Last-Modified.
+        # An old validator must NOT yield a 304 based on checkout mtimes, even
+        # for the entry document. no-store alone cannot fix that first request.
+        if 'If-Modified-Since' in self.headers:
+            del self.headers['If-Modified-Since']
         return super().send_head()
 
     def end_headers(self):
-        self.send_header('Cache-Control', 'no-cache')
+        self.send_header('Cache-Control', 'no-store')
+        self.send_header('X-Pack-Source', self.server.release['sourceRevision'])
         self.send_header('X-Content-Type-Options', 'nosniff')
         super().end_headers()
 
@@ -39,18 +70,36 @@ class PackAttackHandler(http.server.SimpleHTTPRequestHandler):
         except (BrokenPipeError, ConnectionResetError):
             pass
 
+
 class PlayerServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
     allow_reuse_address = True
     daemon_threads = True
     request_queue_size = 128
 
+
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('port', nargs='?', type=int, default=8080)
     parser.add_argument('--preview', action='store_true')
+    parser.add_argument('--verify-only', action='store_true', help='Vérifier la publication sans ouvrir de port.')
     args = parser.parse_args()
+    try:
+        release = verify_release(ROOT)
+    except (KeyError, TypeError, ValueError, OSError) as exc:
+        raise SystemExit(f'Publication incohérente dans {ROOT} : {exc}. Vérifiez le Pull GitHub Desktop ou recompilez vos sources locales.') from exc
+    stamp = f"PRODUCTION {release['production']} · source {release['sourceRevision'][:8]} · bundle {release['files'][BUNDLE][:16]}"
+    if args.verify_only:
+        print(f"{stamp} — {len(release['files'])} fichiers vérifiés dans {ROOT}")
+        raise SystemExit(0)
     host = '0.0.0.0' if args.preview else '127.0.0.1'
-    with PlayerServer((host, args.port), PackAttackHandler) as httpd:
+    try:
+        httpd = PlayerServer((host, args.port), PackAttackHandler)
+    except OSError as exc:
+        if exc.errno == errno.EADDRINUSE:
+            raise SystemExit(f'Port {args.port} déjà utilisé : ce serveur n’a pas démarré. Arrêtez l’ancien serveur ou choisissez un autre port et ouvrez sa nouvelle adresse.') from exc
+        raise
+    with httpd:
         httpd.preview = args.preview
-        print(f'PACK ATTACK — http://{host}:{args.port}', flush=True)
+        httpd.release = release
+        print(f'PACK ATTACK — http://{host}:{args.port}/ — {stamp}\nDossier : {ROOT}', flush=True)
         httpd.serve_forever()
