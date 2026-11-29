@@ -8,6 +8,8 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const test = `
 import assert from 'node:assert/strict';
 import { ArenaPhysics, getPusherPose, sampleDeckHeightAt } from './src/physics/ArenaPhysics';
+import { testScissor } from './scripts/production03/overlap';
+import { Traffic } from './scripts/production03/traffic';
 import { BotBrain } from './src/entities/BotAI';
 import { BOT_TEMPLATES, FACTIONS } from './src/config/brand';
 import { PHYSICS_CONFIG } from './src/config/physicsConfig';
@@ -15,6 +17,8 @@ import { CHECKPOINTS, DECK_SEGMENTS, FINISH_Z, MOVING_PLATFORMS, PUSHER_BLOCKS, 
 import { courseFrame, courseStationScale } from './src/config/courseSpace';
 
 const dt = PHYSICS_CONFIG.fixedDt;
+const verifiedLines=new Map();
+console.log(JSON.stringify({scissor:testScissor()}));
 const raceLimit = 200;
 for (let playerFaction = 0; playerFaction < FACTIONS.length; playerFaction++) {
   const seed = 2026 + playerFaction;
@@ -40,22 +44,29 @@ for (let playerFaction = 0; playerFaction < FACTIONS.length; playerFaction++) {
     ));
   }
 
+  const traffic=new Traffic(), profiles=brains.map(b=>b.profile);
   const events = {};
   const lowerReturn=new Set();
   for (let tick = 1; tick <= raceLimit / dt && racers.some(racer => !racer.finished); tick++) {
     const time = tick * dt;
     for(const r of racers)if(r.grounded&&r.z < -699.8&&r.z > -705&&Math.abs(r.x+6.8)<1.7&&r.y<9.35)lowerReturn.add(r.index);
     const inputs = racers.map((racer, i) => brains[i].computeInput(racer, racers, time, dt, physics));
-    for (const event of physics.step(racers, inputs, time, dt, true)) {
+    const contacts=physics.step(racers, inputs, time, dt, true);
+    traffic.sample(racers,profiles,time,contacts);
+    for (const event of contacts) {
       events[event.kind] = (events[event.kind] ?? 0) + 1;
     }
   }
 
+  for(const row of traffic.rows){const first=row.gates[0][0];if(!first || row.gates.some(b=>b.length!==1))continue;
+    if(first==='s7_crown_lip'&&(!row.jump||!row.land||row.gates[1][0]!=='s7_crown_catch'))continue;
+    if(first==='s8_mail_in'&&(row.gates[1][0]!=='s8_mail_cross'||row.gates[2][0]!=='s9_mail_out'))continue;
+    const profiles=verifiedLines.get(first)??new Set();profiles.add(row.profile);verifiedLines.set(first,profiles);}
   const ranks = racers.filter(racer => racer.finished).map(racer => racer.finalRank);
   const uniqueRanks = new Set(ranks).size;
   const botTimes = racers.filter(racer => !racer.isPlayer && racer.finished).map(racer => racer.finishTime).sort((a, b) => a - b);
   console.log(JSON.stringify({
-    seed, playerFaction: playerFaction + 1, lowerReturnUsers:lowerReturn.size, finishes: ranks.length, uniqueRanks,
+    seed, passages:traffic.rows, simultaneous:traffic.overlaps, playerFaction: playerFaction + 1, lowerReturnUsers:lowerReturn.size, finishes: ranks.length, uniqueRanks,
     botMedianSeconds: Number(botTimes[5].toFixed(2)),
     firstBotSeconds: Number(botTimes[0].toFixed(2)),
     lastFinishSeconds: Number(Math.max(...racers.map(racer => racer.finishTime)).toFixed(2)),
@@ -67,6 +78,7 @@ for (let playerFaction = 0; playerFaction < FACTIONS.length; playerFaction++) {
   assert.equal(uniqueRanks, 12, \`Seed \${seed} has duplicate ranks\`);
   assert.equal(events.CHECKPOINT, 84, \`Seed \${seed} has skipped checkpoints\`);
 }
+for(const lane of ['s6_return_drum','s6_transfer_pit','s7_crown_lip','s7_stairs_left','s8_mail_in','s8_runoff'])assert((verifiedLines.get(lane)?.size??0)>=2,'Need actual returns by different profiles: '+lane);
 const neutral = { moveX: 0, moveZ: 0, jumpPressed: false, dashPressed: false, cameraYaw: 0 };
 const physics = new ArenaPhysics();
 // Cover the original gate outcomes at every station, on both human and AI states.

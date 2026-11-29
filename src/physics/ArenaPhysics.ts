@@ -2,7 +2,7 @@ import { FACTIONS, FactionSpec } from '../config/brand';
 import {
   BOOST_PADS,
   CHECKPOINTS,
-  DECK_SEGMENTS,
+  DECK_SEGMENTS, deckCenterAt,
   ECO_TOKENS,
   FANS,
   FINISH_Z,
@@ -162,7 +162,7 @@ export function sampleDeckHeightAt(x: number, z: number, raceTime: number, maxY 
     const seg = DECK_SEGMENTS[i];
     if (z <= seg.zStart + rPad && z >= seg.zEnd - rPad) {
       const halfW = seg.width * 0.5 + rPad;
-      if (Math.abs(x - seg.xCenter) <= halfW) {
+      if (Math.abs(x - deckCenterAt(seg,z)) <= halfW) {
         const spanZ = seg.zStart - seg.zEnd;
         const t = spanZ > 0.001 ? Math.min(1, Math.max(0, (seg.zStart - z) / spanZ)) : 0;
         const y = seg.yStart + t * (seg.yEnd - seg.yStart);
@@ -539,8 +539,9 @@ export class ArenaPhysics {
         const t = spanZ > 0.001 ? Math.min(1, Math.max(0, (seg.zStart - r.z) / spanZ)) : 0;
         const segY = seg.yStart + t * (seg.yEnd - seg.yStart);
         if (r.y >= segY - 0.5 && r.y <= segY + 2.2) {
-          const leftLim = seg.xCenter - seg.width * 0.5 + rad;
-          const rightLim = seg.xCenter + seg.width * 0.5 - rad;
+          const center = deckCenterAt(seg,r.z);
+          const leftLim = center - seg.width * 0.5 + rad;
+          const rightLim = center + seg.width * 0.5 - rad;
           if (seg.hasLeftRail && r.x < leftLim && r.x > leftLim - 1.5) {
             r.x = leftLim;
             if (r.vx < 0) r.vx = -r.vx * 0.35;

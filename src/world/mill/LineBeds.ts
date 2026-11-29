@@ -1,5 +1,5 @@
 import * as T from 'three';
-import type { DeckSegment } from '../../config/courseData';
+import { deckCenterAt, type DeckSegment } from '../../config/courseData';
 import { C, Jig, mix, P } from './Fabrication';
 
 /** The physics deck is the envelope tangent to these flights, rollers, die
@@ -7,7 +7,7 @@ import { C, Jig, mix, P } from './Fabrication';
  * an opaque slab. Larger openings are precisely the gaps in courseData. */
 export function buildLineBed(d:DeckSegment,paint:T.Material,far=false){
   const j=new Jig(),length=d.zStart-d.zEnd,w=d.width,half=w/2;
-  const at=(x:number,s:number,h=0):P=>[d.xCenter+x,mix(d.yStart,d.yEnd,s/length)+h,d.zStart-s];
+  const at=(x:number,s:number,h=0):P=>[deckCenterAt(d,d.zStart-s)+x,mix(d.yStart,d.yEnd,s/length)+h,d.zStart-s];
   const quad=(x0:number,x1:number,s0:number,s1:number,h:number,c:number,f=0)=>j.quad(at(x0,s0,h),at(x1,s0,h),at(x1,s1,h),at(x0,s1,h),c,f);
   // Square-edged pressings with a continuous lip and independent gussets.
   function plate(x0:number,x1:number,s0:number,s1:number,h:number,t:number,c:number,f=0){const n=Math.max(1,Math.ceil((s1-s0)/3.3));for(let k=0;k<n;k++){
@@ -16,7 +16,7 @@ export function buildLineBed(d:DeckSegment,paint:T.Material,far=false){
     for(const [x,dir] of [[x0,-1],[x1,1]]){const u=dir<0?a:b,v=dir<0?b:a;j.quad(at(x,u,h),at(x,v,h),at(x,v,h-t),at(x,u,h-t),c,f);}if(k===0)j.quad(at(x0,a,h-t),at(x1,a,h-t),at(x1,a,h),at(x0,a,h),c,f);if(k===n-1)j.quad(at(x1,b,h-t),at(x0,b,h-t),at(x0,b,h),at(x1,b,h),c,f);
   }}
   const divider=(d.id.includes('_belt_')||d.id.includes('short'));
-  const family=d.section===8?'chute':d.section===7?'chain':d.section===4?'grate':d.section===3?(d.conveyorVelZ?(d.id.includes('short')?'rubber':'roller'):'table'):d.section===2?(d.conveyorVelX?'cross':'die'):d.section===5?(d.id==='s5_belt_C'?'roller':divider?'rubber':'scale'):d.section===6?(d.conveyorVelX?'cross':d.id.includes('return')?'roller':d.id==='s6_transfer_pit'?'grate':'die'):d.section===9?(d.id.includes('side')?'roller':d.id.includes('short')?'rubber':'dock'):'table';
+  const family=d.section===6&&d.id.includes('_belt_')?'rubber':d.id.includes('_mail_')?'roller':d.section===8?'chute':d.section===7?'chain':d.section===4?'grate':d.section===3?(d.conveyorVelZ?(d.id.includes('short')?'rubber':'roller'):'table'):d.section===2?(d.conveyorVelX?'cross':'die'):d.section===5?(d.id==='s5_belt_C'?'roller':divider?'rubber':'scale'):d.section===6?(d.conveyorVelX?'cross':d.id.includes('return')?'roller':d.id==='s6_transfer_pit'?'grate':'die'):d.section===9?(d.id.includes('side')?'roller':d.id.includes('short')?'rubber':'dock'):'table';
   // The driven narrow inserts are not a second viaduct above the moving bed.
   const overlay=d.id.includes('_belt_');const depth=overlay?.18:family==='die'?1.45:family==='chute'?1.03:family==='grate'?.90:.71;
   const edge=family==='die'?C.gold:family==='chute'?C.white:family==='dock'?C.blue:C.jade;

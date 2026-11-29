@@ -281,15 +281,23 @@ export class UIManager {
 
     const gate = SORTING_PORTALS.find(portal => portal.kind === player.faction.optimalPortal &&
       player.z > portal.z + 1.8 && player.z <= portal.z + 58);
-    const shortcutAhead = player.z < -1146 && player.z > -1190;
-    const cue = gate?.id ?? (shortcutAhead ? 'shortcut' : '');
+    // Use the existing advisory slot. In particular, do not ask for a jump
+    // into the bridge soffit: the old Q9 express begins AFTER the trench.
+    const st=-player.z;
+    const note=st>652&&st<691?'← REPRISE · LIT BAS':
+      st>843&&st<859?'↑ CHAÎNE HAUTE · SAUT':
+      st>881&&st<892&&Math.abs(player.x)<2&&player.y>23?'↑ SAUT · JOINT DE CHAÎNE':
+      st>1098&&st<1119?'← SOUS QUAI  /  TABLIER →':
+      st>1142&&st<1173&&player.y<.9?'SOUS QUAI · REMONTÉE →':
+      st>1175&&st<1190?'↑ RACCOURCI CENTRAL · SAUTER':'';
+    const cue = gate?.id ?? note;
     if (this.hudRouteEl && this.routeCue !== cue) {
       this.routeCue = cue;
       this.hudRouteEl.classList.toggle('hidden', cue === '');
       this.hudRouteEl.classList.toggle('reuse', gate?.kind === 'REEMPLOI');
       this.hudRouteEl.textContent = gate
         ? (gate.x < 0 ? `← ${gate.label} · SUPER BOOST` : `SUPER BOOST · ${gate.label} →`)
-        : '↑ RACCOURCI CENTRAL · SAUTER';
+        : note;
     }
 
     // 5-Segment Boost Gauge

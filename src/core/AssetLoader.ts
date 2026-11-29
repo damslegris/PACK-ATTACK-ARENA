@@ -43,6 +43,7 @@ export class AssetLoader {
     const envFiles: Array<{ key: string; file: string; linear?: boolean; clampV?: boolean }> = [
       ...INDUSTRIAL_TEXTURE_FILES,
       {key:'mill_transfers',file:'assets/art/plant/mill-transfers.webp'},
+      {key:'junction_transfers',file:'assets/art/plant/aiguillages-03.webp',clampV:true},
       {key:'mill_finish',file:'assets/art/plant/mill-finish.png',linear:true},
       { key: 'start07_bounce_grid', file: 'assets/textures/env/start07-bounce-grid.png', clampV: true },
       { key: 'start07_bounce_ramp', file: 'assets/textures/env/start07-bounce-ramp.png', clampV: true },

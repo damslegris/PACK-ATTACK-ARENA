@@ -2,6 +2,8 @@ export interface DeckSegment {
   id: string;
   section: number;
   xCenter: number;
+  /** Optional downstream centre of a skew transfer. Width is measured across station. */
+  xEnd?: number;
   width: number;
   zStart: number;   // More positive Z (upstream)
   zEnd: number;     // More negative Z (downstream toward finish)
@@ -13,6 +15,12 @@ export interface DeckSegment {
   hasLeftRail?: boolean;
   hasRightRail?: boolean;
   isDownhill?: boolean;
+}
+
+export function deckCenterAt(d: DeckSegment, z: number): number {
+  if (d.xEnd === undefined) return d.xCenter;
+  const u = Math.min(1, Math.max(0, (d.zStart-z)/(d.zStart-d.zEnd)));
+  return d.xCenter + u*(d.xEnd-d.xCenter);
 }
 
 export interface MovingPlatformSpec {
@@ -221,15 +229,22 @@ export const DECK_SEGMENTS: DeckSegment[] = [
   // Compactor across the core of the plant. The two counterflow intersections pull sideways.
   deck('s6_approach', 6, -604, -640, 0.9, 14.3, 9, 9.5),
   deck('s6_cross_A', 6, -640, -652, 0.9, 14.3, 9.5, 9.7, 0, 'LR', false, -3.6),
-  deck('s6_collar', 6, -652, -689, 2.3, 13.5, 9.7, 10.2),
+  deck('s6_collar', 6, -652, -674, 2.3, 13.5, 9.7, 10),
+  // A receiving shoulder BEFORE the press, not a last-second turn at its lip.
+  deck('s6_register', 6, -674, -689, .275, 17.55, 10, 10.2),
   // The press bolster splits at the inspection well. The broad right bed
   // retains the original tangent; the narrow left return dips 1.4 m and is
   // powered back onto the common apron. Navigation reads these same decks.
   deck('s6_pit_apron', 6, -689, -694, 0, 17, 10.2, 10.2 + 5/90),
+  // The striped M6 feeder starts within reach on the collar, slews left
+  // across the wider register, and carries stock all the way to the well.
+  deck('s6_belt_pick', 6, -663, -674, -2.35, 3.4, 9.90, 10.055, -4.6, ''),
+  {...deck('s6_belt_divert', 6, -674, -688, -2.35, 3.4, 10.055, 10.24, -4.6, '', false, -1.46), xEnd:-6.8},
+  deck('s6_belt_nose', 6, -688, -694, -6.8, 3.4, 10.24, 10.31, -4.6, ''),
   deck('s6_transfer_pit', 6, -694, -710.8, 2.05, 12.9, 10.2 + 5/90, 10.2 + 21.8/90, 0, 'R'),
-  deck('s6_return_in', 6, -694, -700, -6.8, 3.4, 10.2 + 5/90, 8.96, -1.8, 'L'),
-  deck('s6_return_drum', 6, -700, -704.8, -6.8, 3.4, 8.96, 8.96, -2.8, 'L'),
-  deck('s6_return_out', 6, -704.8, -710.8, -6.8, 3.4, 8.96, 10.2 + 21.8/90, -2, 'L'),
+  deck('s6_return_in', 6, -694, -700, -6.8, 3.4, 10.2 + 5/90, 8.96, -4.0, 'L'),
+  deck('s6_return_drum', 6, -700, -704.8, -6.8, 3.4, 8.96, 8.96, -5.4, 'L'),
+  deck('s6_return_out', 6, -704.8, -710.8, -6.8, 3.4, 8.96, 10.2 + 21.8/90, -4.4, 'L'),
   deck('s6_pit_merge', 6, -710.8, -716, 0, 17, 10.2 + 21.8/90, 10.5),
   deck('s6_cross_B', 6, -716, -729, -1.3, 14.5, 10.5, 10.6, 0, 'LR', false, 4.0),
   deck('s6_outfeed', 6, -729, -765, -1.3, 13.5, 10.6, 11),
@@ -239,9 +254,15 @@ export const DECK_SEGMENTS: DeckSegment[] = [
   ...[-4.6, 4.6].map((x, index) => deck(`s7_hoist_lower_${index}`, 7, -796, -844, x, 6.3, 11, 18, index ? -3.3 : -3.8, index ? 'R' : 'L')),
   deck('s7_short_lift_in', 7, -796, -817, 0, 3.7, 11, 14.45, -4.5, ''),
   deck('s7_short_lift_out', 7, -821, -844, 0, 3.7, 14.65, 18, -4.5, ''),
-  deck('s7_terrace', 7, -844, -867, 0, 16, 18, 18),
-  deck('s7_stairs_left', 7, -867, -916, -4.3, 6.4, 18, 25, -3.9, 'L'),
-  deck('s7_stairs_right', 7, -867, -916, 4.3, 6.4, 18, 25, -2.4, 'R'),
+  deck('s7_terrace', 7, -844, -859, 0, 16, 18, 18),
+  ...[-1,1].map(s => deck(`s7_terrace_wing_${s}`, 7, -859, -867, s*4.92, 6.16, 18, 18, 0, s<0?'L':'R')),
+  // Independent centre chain hung between the existing lower stair conveyors.
+  // A free-flight expansion joint; misses may recover on a flanking line.
+  deck('s7_crown_pickup', 7, -859, -879, 0, 3.6, 18, 24.4, -5.4, ''),
+  deck('s7_crown_lip', 7, -879, -892, 0, 3.6, 24.4, 27.6, -5.6, ''),
+  deck('s7_crown_catch', 7, -895.4, -916, 0, 4.05, 27.55, 25, -5.7, ''),
+  deck('s7_stairs_left', 7, -867, -916, -4.8, 5.4, 18, 25, -3.9, 'L'),
+  deck('s7_stairs_right', 7, -867, -916, 4.8, 5.4, 18, 25, -2.4, 'R'),
   deck('s7_upper_exchange', 7, -916, -931, 0, 15.9, 25, 25),
   deck('s7_hoist_ramp', 7, -931, -950, -0.8, 13.2, 25, 32, -3.5),
   deck('s7_summit', 7, -950, -964, 0, 16.4, 32, 32),
@@ -254,11 +275,19 @@ export const DECK_SEGMENTS: DeckSegment[] = [
   deck('s8_short_land', 8, -1012, -1046, 0, 3.8, 23.85, 17.6, -4.0, '', true),
   deck('s8_exchange', 8, -1044, -1074, 0, 16.3, 18.1, 12.35, 0, 'LR', true),
   deck('s8_sluice', 8, -1074, -1118, 1.3, 14.1, 12.35, 3.85, 0, 'LR', true),
-  deck('s8_runoff', 8, -1118, -1141, -0.8, 15.1, 3.85, 2.15, 0, 'LR', true),
-  deck('s8_final_collar', 8, -1141, -1156, 0, 17, 2.15, 2),
+  // A grade-separated scissor. Wide marshalling deck above; powered parcel
+  // feed below. Both are supported at CP7 and merge before the old Q9 express.
+  deck('s8_runoff', 8, -1118, -1139, 2.62, 10.8, 3.85, 2.12, 0, 'R', true),
+  deck('s8_mail_pickup', 8, -1118, -1126.4, -5.43, 4.75, 3.85, .41, -3.4, 'L', true),
+  deck('s8_mail_in', 8, -1126.4, -1139, -5.43, 4.75, .41, -4.75, -3.4, 'LR', true),
+  {...deck('s8_dispatch_bridge', 8, -1139, -1160, 2.62, 10.8, 2.12, 2, 0, 'LR'), xEnd:-2.62},
+  {...deck('s8_mail_cross', 8, -1139, -1160, -5.43, 4.75, -4.75, -4.75, -3.4, 'LR'), xEnd:5.43},
+  deck('s9_dispatch_out', 9, -1160, -1181, -2.62, 10.8, 2, 2, 0, 'L'),
+  deck('s9_mail_out', 9, -1160, -1172.6, 5.43, 4.75, -4.75, -.7, -4.8, 'LR'),
+  deck('s9_mail_release', 9, -1172.6, -1181, 5.43, 4.75, -.7, 2, -4.8, 'R'),
 
   // Sprint through alternative production lines and the original finish gates.
-  deck('s9_entry', 9, -1156, -1188, 0, 17, 2, 2),
+  deck('s9_entry', 9, -1181, -1188, 0, 17, 2, 2),
   deck('s9_side_L', 9, -1188, -1248, -5.35, 6.1, 2, 2, -1.1, 'L'),
   deck('s9_side_R', 9, -1188, -1248, 5.35, 6.1, 2, 2, -1.1, 'R'),
   deck('s9_short_C', 9, -1192.2, -1243.8, 0, 4.2, 2.55, 2.55, -4.6, ''),
@@ -397,7 +426,7 @@ export const ECO_TOKENS: EcoTokenSpec[] = [
   { id: 'tok_14', x: -9.0, y: 11.6, z: -742 },
   { id: 'tok_15', x: -7.8, y: 15.2, z: -820 },
   { id: 'tok_16', x:  7.8, y: 15.2, z: -820 },
-  { id: 'tok_17', x:  0.0, y: 22.2, z: -888 },
+  { id: 'tok_17', x:  0.0, y: 27.42, z: -888 },
   { id: 'tok_18', x: -4.5, y: 24.8, z: -1006 },
   { id: 'tok_19', x:  4.5, y: 15.5, z: -1058 },
   { id: 'tok_20', x:  0.0, y:  3.5, z: -1218 },

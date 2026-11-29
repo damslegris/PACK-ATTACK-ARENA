@@ -5,7 +5,7 @@ import { FACTIONS, PALETTE } from '../config/brand';
 import {
   BOOST_PADS,
   CHECKPOINTS,
-  DECK_SEGMENTS,
+  DECK_SEGMENTS, deckCenterAt,
   ECO_TOKENS,
   FANS,
   FINISH_Z,
@@ -32,7 +32,8 @@ import {
   buildMechanicalAscent,
 } from './ProcessingArchitecture';
 
-import { Jig, C, part, millFinish } from './mill/Fabrication';
+import { buildJunctions } from './mill/JunctionWorks';
+import { Jig, C, part, millFinish, railing } from './mill/Fabrication';
 import { registerBedDetail } from '../core/FieldDetail';
 import { buildCampus } from './mill/Campus';
 import { landscape } from './mill/Estate';
@@ -129,6 +130,7 @@ export class TriOrDieWorld {
   public readonly root = new THREE.Group();
   public readonly skyDome: THREE.Mesh;
 
+  private readonly cullJunctions:ReturnType<typeof buildJunctions>;
   private readonly driveBeds:ReturnType<typeof installDrives>;
   private readonly driveReturn: ReturnType<typeof installSubworks>;
   private readonly drivePlant: ReturnType<typeof installLine>;
@@ -200,6 +202,7 @@ export class TriOrDieWorld {
         this.distanceGroups.push({object,center:sphere.center,reach:sphere.radius+(sphere.radius<3?66:sphere.radius<9?108:185)});
       }
     }
+    this.cullJunctions=buildJunctions(this.root,this.millPaint,assets);
     this.driveBeds=installDrives(this.root,this.millPaint);
     this.cullDistrict = buildFoundryDistrict(this.root,assets);
     this.cullCampus=buildCampus(this.root,this.millPaint,assets);
@@ -468,7 +471,9 @@ export class TriOrDieWorld {
         else if(seg.surface==='start_ramp')mat=matStartRamp;
         else mat=bed?movingTread(slopeLen,seg.conveyorVelZ??0):getTrackMat(slopeLen);
         const top=new THREE.PlaneGeometry(seg.width-(bed?.driven ? .29 : 0),slopeLen+(bed?0:.08),1,slices);
-        top.rotateX(-Math.PI/2+pitchRad);top.translate(seg.xCenter,midY,midZ);this.warpGeometry(top);
+        top.rotateX(-Math.PI/2+pitchRad);top.translate(seg.xCenter,midY,midZ);
+        if(seg.xEnd!==undefined){const p=top.getAttribute('position');for(let i=0;i<p.count;i++)p.setX(i,p.getX(i)+deckCenterAt(seg,p.getZ(i))-seg.xCenter);}
+        this.warpGeometry(top);
         const m=new THREE.Mesh(top,mat);m.name=seg.id;m.receiveShadow=true;this.root.add(m);
       }
       if(seg.surface==='finish'){
@@ -482,24 +487,33 @@ export class TriOrDieWorld {
       }
       if(!bed){this.pushStaticGeo(new THREE.BoxGeometry(seg.width,.92,slopeLen+.06,1,1,slices),this.matConcreteWarm,seg.xCenter,midY-.466*Math.cos(pitchRad),midZ-.466*Math.sin(pitchRad),pitchRad);}
       const overlay=seg.id.includes('_belt_');
-      if(!overlay&&seg.section!==4){
+      if(!overlay&&seg.section!==4&&!seg.id.includes('_dispatch_')&&!seg.id.includes('_crown_')){
         const count=Math.max(1,Math.round(slopeLen/16));
         for(let i=0;i<count;i++){
           const t=(i+.5)/count,y=THREE.MathUtils.lerp(seg.yStart,seg.yEnd,t)-1.48,z=THREE.MathUtils.lerp(seg.zStart,seg.zEnd,t);
           const sides=seg.width>12?[-.33,.33]:[0];
-          for(const k of sides){const x=seg.xCenter+k*seg.width,h=y+10.45;
+          for(const k of sides){const x=deckCenterAt(seg,z)+k*seg.width,h=y+10.45;
             this.pushStaticGeo(new THREE.BoxGeometry(1.34,h,1.76),this.matConcreteWarm,x,y-h/2,z);
             this.pushStaticGeo(new THREE.BoxGeometry(2.0,.49,2.17),this.matEmeraldSteel,x,y-.16,z);}
-          this.pushStaticGeo(new THREE.BoxGeometry(seg.width*.94,.50,1.22),this.matDarkSteel,seg.xCenter,y+.25,z);
+          this.pushStaticGeo(new THREE.BoxGeometry(seg.width*.94,.50,1.22),this.matDarkSteel,deckCenterAt(seg,z),y+.25,z);
         }
       }
-      if(seg.conveyorVelZ && !seg.id.includes('short')&&!overlay){
+      if(seg.conveyorVelZ && !seg.id.includes('_crown_') && !seg.id.includes('_mail_') && !seg.id.includes('short')&&!overlay){
         const sign=seg.xCenter<0?-1:1,block=part(assets.toolroom,'Motor_M7');
         block.position.copy(localToWorld(sign*(seg.width*.5+.36),-.48,slopeLen*.5-1.35));block.rotation.y=sign>0?Math.PI:0;this.addCourseObject(block);
       }
 
       if (seg.surface === 'start_grid' || seg.surface === 'start_ramp') continue;
 
+      if(seg.xEnd!==undefined){
+        if(!seg.hasLeftRail&&!seg.hasRightRail)continue;
+        // The guard follows the skew bed, not the upstream x coordinate.
+        const j=new Jig();for(const side of [-1,1]){
+          if(side<0?!seg.hasLeftRail:!seg.hasRightRail)continue;
+          const p=(x:number,y:number,z:number):[number,number,number]=>[x+side*(seg.width*.5-.16),y,z];
+          railing(j,p(seg.xCenter,seg.yStart,seg.zStart),p(seg.xEnd,seg.yEnd,seg.zEnd));
+        }this.root.add(j.finish(this.millPaint,'Lisses biaisées • '+seg.id,true));continue;
+      }
       // Batched Tubular Yellow Safety Guardrails + Dark-Steel Footplates
       for (const side of [-1, 1]) {
         if ((side < 0 && !seg.hasLeftRail) || (side > 0 && !seg.hasRightRail)) continue;
@@ -977,7 +991,7 @@ export class TriOrDieWorld {
 
   public update(raceTime: number, dt: number, cameraPos: THREE.Vector3, playerCollectedTokens?: Set<string>, station = cameraPos.z) {
     this.skyDome.position.set(cameraPos.x, cameraPos.y * 0.35, cameraPos.z);
-    this.cullDistrict(cameraPos);this.cullCampus(cameraPos);
+    this.cullDistrict(cameraPos);this.cullCampus(cameraPos);this.cullJunctions(station,cameraPos);
     this.driveBeds(raceTime,station);this.drivePlant(raceTime,station);this.driveReturn(raceTime,station);
     for (const {object,center,reach} of this.distanceGroups) object.visible = cameraPos.distanceToSquared(center) < reach*reach;
 

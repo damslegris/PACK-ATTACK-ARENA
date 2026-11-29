@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { DECK_SEGMENTS } from '../config/courseData';
+import { DECK_SEGMENTS, deckCenterAt } from '../config/courseData';
 import { coursePoint, courseYaw } from '../config/courseSpace';
 import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 
@@ -277,7 +277,7 @@ export class ContactLighting {
       const grade = (deck.yEnd - deck.yStart) / -size;
       return Array.from({ length: count }, (_, i) => {
         const station = deck.zStart - size * (i + 0.5) / count;
-        const ground = coursePoint(new THREE.Vector3(), deck.xCenter, deck.yStart + grade * (station - deck.zStart), station);
+        const ground = coursePoint(new THREE.Vector3(), deckCenterAt(deck,station), deck.yStart + grade * (station - deck.zStart), station);
         const yaw = courseYaw(station);
         return { station, center: new THREE.Vector4(ground.x, ground.y, ground.z, size * 0.5 / count + 0.16),
           frame: new THREE.Vector4(Math.cos(yaw), Math.sin(yaw), deck.width * 0.5, grade) };

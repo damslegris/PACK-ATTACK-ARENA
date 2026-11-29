@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { DECK_SEGMENTS } from '../config/courseData';
+import { DECK_SEGMENTS, deckCenterAt } from '../config/courseData';
 import { courseFrame, coursePoint } from '../config/courseSpace';
 import type { LoadedAssets } from '../core/AssetLoader';
 
@@ -18,8 +18,8 @@ function survey() {
   for(let z=19;z>=-1385;z-=1.5) {
     const here=DECK_SEGMENTS.filter(d=>d.zStart>=z&&d.zEnd<=z);
     if(!here.length) continue;
-    const a=Math.min(...here.map(d=>d.xCenter-d.width/2))-2.1;
-    const b=Math.max(...here.map(d=>d.xCenter+d.width/2))+2.1;
+    const a=Math.min(...here.map(d=>deckCenterAt(d,z)-d.width/2))-2.1;
+    const b=Math.max(...here.map(d=>deckCenterAt(d,z)+d.width/2))+2.1;
     lines.push([coursePoint(new THREE.Vector3(),a,0,z),coursePoint(new THREE.Vector3(),b,0,z)]);
   }
   return lines;

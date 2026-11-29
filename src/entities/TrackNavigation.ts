@@ -1,10 +1,11 @@
 import {
-  BOOST_PADS, CHECKPOINTS, DECK_SEGMENTS, FINISH_Z, MOVING_PLATFORMS, PUSHER_BLOCKS,
+  BOOST_PADS, CHECKPOINTS, DECK_SEGMENTS, deckCenterAt, FINISH_Z, MOVING_PLATFORMS, PUSHER_BLOCKS,
   ROBOT_ARMS, ROLLERS, SORTING_PORTALS, STATIC_BARRIERS, SWEEPERS,
 } from '../config/courseData';
 import { courseStationScale } from '../config/courseSpace';
 import { PHYSICS_CONFIG as rules } from '../config/physicsConfig';
 import { getMovingPlatformPose, getPusherPose, getRobotArmClawWorld } from '../physics/ArenaPhysics';
+import { readJunction } from './JunctionReading';
 import type { RacerPhysicsState } from '../physics/ArenaPhysics';
 
 type Deck = typeof DECK_SEGMENTS[number];
@@ -78,7 +79,7 @@ function deckGround(deck: Deck, z: number): Ground {
   const t = clamp((deck.zStart - z) / (deck.zStart - deck.zEnd), 0, 1);
   return {
     y: deck.yStart + (deck.yEnd - deck.yStart) * t,
-    left: deck.xCenter - deck.width / 2, right: deck.xCenter + deck.width / 2,
+    left: deckCenterAt(deck,z) - deck.width / 2, right: deckCenterAt(deck,z) + deck.width / 2,
     conveyorX: deck.conveyorVelX ?? 0, conveyorZ: deck.conveyorVelZ ?? 0,
     downhill: !!deck.isDownhill, moving: false,
   };
@@ -103,7 +104,7 @@ function floorAt(x: number, z: number, time: number, ceiling: number): Ground | 
   let floor: Ground | undefined;
   for (const entry of deckAt(z)) {
     const d = entry.source;
-    if (!inSpan(z, entry) || Math.abs(x - d.xCenter) > d.width / 2 - 0.04) continue;
+    if (!inSpan(z, entry) || Math.abs(x - deckCenterAt(d,z)) > d.width / 2 - 0.04) continue;
     const ground = deckGround(d, z);
     if (ground.y <= ceiling && (!floor || ground.y >= floor.y)) floor = ground;
   }
@@ -370,6 +371,7 @@ export function recoveryLine(racer: RacerPhysicsState, time: number, bias: numbe
 
 export function planRaceLine(racer: RacerPhysicsState, opponents: readonly RacerPhysicsState[], time: number,
   style: RaceLineStyle): RaceLine {
+  const junction=readJunction(racer,opponents,style.risk,style.laneBias,style.recovery??0);
   const baseSpeed = rules.runSpeed;
   const floor = floorAt(racer.x, racer.z, time, racer.y + 0.68);
   const start: Node = {
@@ -391,7 +393,12 @@ export function planRaceLine(racer: RacerPhysicsState, opponents: readonly Racer
         const eta = node.time + advance * STEP / baseSpeed;
         for (const x of laneOptions(z, eta, node.x)) {
           const next = edge(node, x, z, baseSpeed, jump, racer, opponents, style);
-          if (next) retain(bins[layer + advance], next);
+          if (next) {
+            // Potential difference, not a waypoint command. This can never
+            // add an edge through a hazard, a void or an unreachable floor.
+            if(junction && node.z>junction.split-.8)next.cost+=.27*(Math.abs(x-junction.x)-Math.abs(node.x-junction.x));
+            retain(bins[layer + advance], next);
+          }
         }
       }
     }

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { DECK_SEGMENTS, MOVING_PLATFORMS, PUSHER_BLOCKS, SORTING_PORTALS } from '../config/courseData';
+import { DECK_SEGMENTS, deckCenterAt, MOVING_PLATFORMS, PUSHER_BLOCKS, SORTING_PORTALS } from '../config/courseData';
 import type { IndustrialMaterials } from './IndustrialMaterials';
 import { box, member, round } from './ProcessingArchitecture';
 import type { ArchitectureMesh } from './ProcessingArchitecture';
@@ -30,9 +30,10 @@ export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials,
     if (!spans.length) return;
     let left = Infinity, right = -Infinity, low = Infinity, high = -Infinity;
     for (const s of spans) {
-      left = Math.min(left, s.xCenter - s.width * 0.5);
-      right = Math.max(right, s.xCenter + s.width * 0.5);
+
       for (const station of [z - depth, z + depth]) {
+        left = Math.min(left, deckCenterAt(s,station) - s.width*.5);
+        right = Math.max(right, deckCenterAt(s,station) + s.width*.5);
         const t = THREE.MathUtils.clamp((s.zStart - station) / (s.zStart - s.zEnd), 0, 1);
         const y = THREE.MathUtils.lerp(s.yStart, s.yEnd, t);
         low = Math.min(low, y);
@@ -85,7 +86,7 @@ export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials,
   }
 
   function jumpMark(x: number, z: number, word: string, width: number) {
-    const floor = DECK_SEGMENTS.find(d => d.zStart >= z && d.zEnd <= z && Math.abs(x - d.xCenter) <= d.width * 0.5);
+    const floor = DECK_SEGMENTS.find(d => d.zStart >= z && d.zEnd <= z && Math.abs(x - deckCenterAt(d,z)) <= d.width * 0.5);
     if (!floor) return;
     const length = floor.zStart - floor.zEnd;
     const grade = (floor.yEnd - floor.yStart) / length;
@@ -362,6 +363,7 @@ export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials,
   transferPortal(-417, '04', 'DÉCHARGEMENT', 'VERS LE TRI', 'bridge');
 
   for (const deck of DECK_SEGMENTS) {
+    if (deck.id.includes('_crown_') || deck.id.includes('_mail_') || deck.id.includes('_dispatch_')) continue; // Purpose-built carriers.
     if (deck.section !== 4 && deck.section !== 7 && deck.section !== 9) continue;
     const length = deck.zStart - deck.zEnd;
     const count = Math.max(1, Math.floor(length / 14));

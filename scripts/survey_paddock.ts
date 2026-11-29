@@ -1,7 +1,7 @@
 // Browser QA only. Inspect actual installed meshes, including culled scenery.
 // This is a finite visual clearance sample, not a replacement collision model.
 import { Box3, Matrix4, Raycaster, Vector3 } from 'three';
-import { CHECKPOINTS, COURSE_SECTIONS, DECK_SEGMENTS, MOVING_PLATFORMS, SORTING_PORTALS } from '../src/config/courseData';
+import { CHECKPOINTS, COURSE_SECTIONS, DECK_SEGMENTS, deckCenterAt, MOVING_PLATFORMS, SORTING_PORTALS } from '../src/config/courseData';
 import { courseFrame, coursePoint } from '../src/config/courseSpace';
 
 export function surveyPaddock(manager:any) {
@@ -9,7 +9,7 @@ export function surveyPaddock(manager:any) {
   const works:any[]=[], leaves:any[]=[];
   for(const g of root.children){
     const isBaler=g.children.some((o:any)=>o.name.includes('PC02'));
-    if(!isBaler&&!/^(Usine02|Campus02|Mobile02|Flux hors piste|Manipulateur cell|Halle |Transport aérien|Collecteur segmenté|Batterie de lavage|Réserve matières|Voie de retour|Accès service)/.test(g.name))continue;
+    if(!isBaler&&!/^(Raccord03|Usine02|Campus02|Mobile02|Flux hors piste|Manipulateur cell|Halle |Transport aérien|Collecteur segmenté|Batterie de lavage|Réserve matières|Voie de retour|Accès service)/.test(g.name))continue;
     const label=isBaler?'Presse PC02':g.name, inverse=new Matrix4().copy(g.matrixWorld).invert(),local=new Box3();
     g.traverse((m:any)=>{if(!m.isMesh)return;
       m.geometry.computeBoundingBox();const b=m.geometry.boundingBox;
@@ -27,7 +27,7 @@ export function surveyPaddock(manager:any) {
   const spotHits:any[]=[];
   for(const deck of samples){const steps=Math.max(1,Math.ceil((deck.zStart-deck.zEnd)/1.5));
     for(let j=0;j<=steps;j++){const s=j/steps,z=deck.zStart+s*(deck.zEnd-deck.zStart),floor=deck.yStart+s*(deck.yEnd-deck.yStart);crossSections++;
-      for(const h of [.35,1.4,2.6,4]){lines++;const half=deck.width*.5-.35;coursePoint(a,deck.xCenter-half,floor+h,z);coursePoint(b,deck.xCenter+half,floor+h,z);
+      for(const h of [.35,1.4,2.6,4]){lines++;const half=deck.width*.5-.35;coursePoint(a,deckCenterAt(deck,z)-half,floor+h,z);coursePoint(b,deckCenterAt(deck,z)+half,floor+h,z);
         bounds.min.copy(a).min(b);bounds.max.copy(a).max(b);delta.copy(b).sub(a);caster.far=delta.length();delta.normalize();caster.set(a,delta);
         for(const l of leaves){if(!bounds.intersectsBox(l.b))continue;if(!caster.intersectObject(l.m,false).length)continue;hits++;
           if(spotHits.length<20)spotHits.push({deck:deck.id,station:z,height:h,works:l.label});}
