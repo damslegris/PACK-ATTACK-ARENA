@@ -7,14 +7,13 @@ import { INDUSTRIAL_TEXTURE_FILES } from '../world/IndustrialMaterials';
 export interface LoadedAssets {
   characterTemplates: Map<string, THREE.Group>;
   accessoryTemplates: Map<string, THREE.Object3D>;
-  robotArmTemplate: THREE.Group;
+  toolroom: THREE.Group;
   fanTemplate: THREE.Group;
   startingGrid: { banks: THREE.Group; arch: THREE.Group; robots: THREE.Group };
   cyclone: THREE.Group;
   baler: THREE.Group;
   descentReceiver: THREE.Group;
   descentGranulator: THREE.Group;
-  sweeperTemplate: THREE.Group;
   industrialKit: Map<string, THREE.Object3D>;
   skinTextures: Map<string, THREE.Texture>; // key: `${id}_${skinIdx}`
   envTextures: Map<string, THREE.Texture>;
@@ -43,6 +42,8 @@ export class AssetLoader {
 
     const envFiles: Array<{ key: string; file: string; linear?: boolean; clampV?: boolean }> = [
       ...INDUSTRIAL_TEXTURE_FILES,
+      {key:'mill_transfers',file:'assets/art/plant/mill-transfers.webp'},
+      {key:'mill_finish',file:'assets/art/plant/mill-finish.png',linear:true},
       { key: 'start07_bounce_grid', file: 'assets/textures/env/start07-bounce-grid.png', clampV: true },
       { key: 'start07_bounce_ramp', file: 'assets/textures/env/start07-bounce-ramp.png', clampV: true },
       { key: 'concrete_track_norm', file: 'assets/textures/env/concrete_track_norm.png', linear: true },
@@ -65,7 +66,7 @@ export class AssetLoader {
       { key: 'billboard_pack_attack', file: 'assets/textures/env/billboard_pack_attack.png' },
     ];
 
-    const totalTasks = FACTIONS.length + 12 + FACTIONS.length * 4 + envFiles.length;
+    const totalTasks = FACTIONS.length + 11 + FACTIONS.length * 4 + envFiles.length;
     let done = 0;
     const tick = (label: string) => {
       done += 1;
@@ -84,11 +85,10 @@ export class AssetLoader {
     );
 
     // 2. Load Accessories, Hero Machinery & Modular Industrial Kit GLBs
-    const [accGltf, robGltf, fanGltf, swpGltf, kitGltf, receiverGltf, granulatorGltf, banksGltf, archGltf, robotsGltf, cycloneGltf, balerGltf] = await Promise.all([
+    const [accGltf, toolGltf, fanGltf, kitGltf, receiverGltf, granulatorGltf, banksGltf, archGltf, robotsGltf, cycloneGltf, balerGltf] = await Promise.all([
       this.gltfLoader.loadAsync('assets/models/accessories.glb').then((g) => (tick('Accessoires'), g)),
-      this.gltfLoader.loadAsync('assets/models/robot_arm_sorter.glb').then((g) => (tick('Bras Robotisé'), g)),
+      this.gltfLoader.loadAsync('assets/models/toolroom_02.glb').then((g) => (tick('Outillages articulés'), g)),
       this.gltfLoader.loadAsync('assets/models/fan_propeller.glb').then((g) => (tick('Ventilateur Géant'), g)),
-      this.gltfLoader.loadAsync('assets/models/spinner_sweeper.glb').then((g) => (tick('Obstacle Rotatif'), g)),
       this.gltfLoader.loadAsync('assets/models/industrial_kit.glb').then((g) => (tick('Architecture Industrielle'), g)),
       this.gltfLoader.loadAsync('assets/models/descent_receiving_drum.glb').then((g) => (tick('Tambour de réception'), g)),
       this.gltfLoader.loadAsync('assets/models/descent_granulator.glb').then((g) => (tick('Granulateur'), g)),
@@ -99,7 +99,7 @@ export class AssetLoader {
       this.gltfLoader.loadAsync('assets/models/baler_pc02.glb').then((g) => (tick('Presses à balles'), g)),
     ]);
 
-    for (const [name,asset] of [['start06_banks',banksGltf],['start08_arch',archGltf],['start08_robots',robotsGltf],['cyclone_cy03',cycloneGltf],['baler_pc02',balerGltf],['descent_granulator',granulatorGltf],['descent_receiving_drum',receiverGltf]] as const) bindDetail(name,asset);
+    for (const [name,asset] of [['toolroom_02',toolGltf],['start06_banks',banksGltf],['start08_arch',archGltf],['start08_robots',robotsGltf],['cyclone_cy03',cycloneGltf],['baler_pc02',balerGltf],['descent_granulator',granulatorGltf],['descent_receiving_drum',receiverGltf]] as const) bindDetail(name,asset);
 
     for (const acc of ACCESSORIES) {
       if (!acc.nodeName) continue;
@@ -154,14 +154,13 @@ export class AssetLoader {
     return {
       characterTemplates,
       accessoryTemplates,
-      robotArmTemplate: robGltf.scene,
+      toolroom: toolGltf.scene,
       fanTemplate: fanGltf.scene,
       startingGrid: { banks: banksGltf.scene, arch: archGltf.scene, robots: robotsGltf.scene },
       cyclone: cycloneGltf.scene,
       baler: balerGltf.scene,
       descentReceiver: receiverGltf.scene,
       descentGranulator: granulatorGltf.scene,
-      sweeperTemplate: swpGltf.scene,
       industrialKit,
       skinTextures,
       envTextures,

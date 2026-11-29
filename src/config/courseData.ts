@@ -310,7 +310,7 @@ export const PUSHER_BLOCKS: PusherBlockSpec[] = [
   { id: 'pb_s2_2', cargo: 'CARDBOARD', xBase: 1.4, yBase: 0, z: -120, width: 2.45, height: 0.92, depth: 1.5, amplitudeX: 3.9, freq: 0.37, phase: 3.14 },
   { id: 'pb_s5_1', cargo: 'CARDBOARD', xBase: -6.0, yBase: 7.0, z: -464, width: 2.6, height: 1.0, depth: 1.6, amplitudeX: 4.5, freq: 0.50, phase: 0.5 },
   { id: 'pb_s5_2', cargo: 'CARDBOARD', xBase:  6.0, yBase: 7.0, z: -504, width: 2.4, height: 0.94, depth: 1.6, amplitudeX: 4.5, freq: 0.50, phase: 3.6 },
-  { id: 'pb_s6_C', cargo: 'CARDBOARD', xBase: 0, yBase: 10.55, z: -722, width: 2.65, height: 0.88, depth: 1.55, amplitudeX: 5.1, freq: 0.3, phase: 1.2 },
+  { id: 'pb_s6_C', xBase: 0, yBase: 10.55, z: -722, width: 2.65, height: 0.88, depth: 1.55, amplitudeX: 5.1, freq: 0.3, phase: 1.2 },
   { id: 'pb_s7_1', cargo: 'CARDBOARD', xBase: -4.8, yBase: 19.86, z: -880, width: 1.8, height: 0.8, depth: 1.25, amplitudeX: 1.4, freq: 0.35, phase: 0.0 },
   { id: 'pb_s7_2', cargo: 'CARDBOARD', xBase: 4.8, yBase: 22.43, z: -898, width: 1.8, height: 0.8, depth: 1.25, amplitudeX: 1.4, freq: 0.35, phase: 3.14 },
   { id: 'pb_s7_3', cargo: 'CARDBOARD', xBase: 0, yBase: 25, z: -922, width: 2.45, height: 0.9, depth: 1.5, amplitudeX: 4.5, freq: 0.35, phase: 1.57 },

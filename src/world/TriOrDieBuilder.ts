@@ -32,6 +32,8 @@ import {
   buildMechanicalAscent,
 } from './ProcessingArchitecture';
 
+import { Jig, C, part, millFinish } from './mill/Fabrication';
+import { stockroom, Stockroom } from './mill/Stock';
 import { assembleRobotArm } from './RobotArmRig';
 import { buildSortingWorks } from './SortingWorks';
 import { buildDescentWorks } from './DescentWorks';
@@ -123,6 +125,8 @@ export class TriOrDieWorld {
   private readonly cullDistrict: (camera: THREE.Vector3) => void;
   private readonly distanceGroups: Array<{ object: THREE.Object3D; center: THREE.Vector3; reach: number }> = [];
 
+  private readonly millPaint: THREE.MeshStandardMaterial;
+  private readonly stock: Stockroom;
   private animatedSweepers: AnimatedSweeper[] = [];
   private animatedPushers: AnimatedPusher[] = [];
   private animatedPlatforms: AnimatedMovingPlatform[] = [];
@@ -153,6 +157,7 @@ export class TriOrDieWorld {
   constructor(assets: LoadedAssets, scene: THREE.Scene) {
     scene.add(this.root);
     this.initSharedMaterials(assets);
+    this.millPaint=millFinish(assets);this.stock=stockroom(this.millPaint);
 
     this.skyDome = this.buildSkyDome(assets);
     scene.add(this.skyDome);
@@ -871,61 +876,20 @@ export class TriOrDieWorld {
   }
 
   private buildStaticBarriers(assets: LoadedAssets) {
-    const texHazard = assets.envTextures.get('hazard_stripes')!;
-    const texSign = assets.envTextures.get('sign_chevrons')!;
-    const matHazard = new THREE.MeshStandardMaterial({ map: texHazard, roughness: 0.36, metalness: 0.18 });
-    const matEmerald = new THREE.MeshStandardMaterial({ map: texSign, roughness: 0.32, metalness: 0.22 });
-
     for (const b of STATIC_BARRIERS) {
-      const yaw = b.rotY ?? 0;
-      const centerY = b.yBase + b.height * 0.5;
-      const frame = b.style === 'emerald' ? this.matEmeraldSteel : this.matDarkSteel;
-      const rubber = this.processingMaterials.rubber;
-      const bevel = Math.min(0.14, Math.min(b.width, b.height, b.depth) * 0.14);
-      this.pushStaticGeo(new RoundedBoxGeometry(b.width, b.height, b.depth - 0.05, 2, bevel),
-        frame, b.x, centerY, b.z, 0, yaw);
-
-      if (b.style !== 'divider') {
-        const face = b.style === 'emerald' ? matEmerald : matHazard;
-        const border = Math.min(0.27, b.height * 0.15);
-        for (const side of [-1, 1]) {
-          const depth = side * (b.depth * 0.5 - 0.009);
-          this.pushStaticGeo(new THREE.PlaneGeometry(b.width - border * 2.9, b.height - border * 1.88),
-            face, b.x + Math.sin(yaw) * depth, centerY, b.z + Math.cos(yaw) * depth,
-            0, yaw + (side < 0 ? Math.PI : 0), 0, 1, 1, 1, false, 4, true);
-        }
-        for (const side of [-1, 1]) {
-          const offset = side * (b.width / 2 - border * 0.46);
-          this.pushStaticGeo(new RoundedBoxGeometry(border * 0.95, b.height * 0.91, b.depth, 2, 0.06),
-            rubber, b.x + Math.cos(yaw) * offset, centerY, b.z - Math.sin(yaw) * offset, 0, yaw);
-        }
+      if(b.style==='divider') {
+        this.pushStaticGeo(new RoundedBoxGeometry(b.width,b.height,b.depth,2,.1),this.matDarkSteel,b.x,b.yBase+b.height/2,b.z);
+        continue;
       }
-
-      if (b.style !== 'divider') {
-        this.pushStaticGeo(
-          new RoundedBoxGeometry(b.width + 0.24, 0.20, b.depth + 0.24, 2, 0.05),
-          this.matDarkSteel,
-          b.x,
-          b.yBase + 0.10,
-          b.z,
-          0,
-          b.rotY ?? 0,
-          0,
-          1,
-          1,
-          1,
-          false
-        );
-      }
+      const shoe=part(assets.toolroom,'Buffer_H2');shoe.name='Butée • '+b.id;
+      shoe.scale.set(b.width/3,b.height/1.5,b.depth/1.41);shoe.position.set(b.x,b.yBase,b.z);shoe.rotation.y=b.rotY??0;this.addCourseObject(shoe);
     }
   }
 
   private buildDynamicMachinery(assets: LoadedAssets) {
-    const texHazard = assets.envTextures.get('hazard_stripes')!;
     const texSign = assets.envTextures.get('sign_chevrons')!;
     const texSweepDecal = assets.envTextures.get('sweeper_zone_decal')!;
 
-    const matPusher = new THREE.MeshStandardMaterial({ map: texHazard, color: 0xecd77e, roughness: 0.52, metalness: 0.07 });
     const matPlatSide = new THREE.MeshStandardMaterial({ map: texSign, roughness: 0.34 });
     const matSweepDecal = new THREE.MeshBasicMaterial({
       map: texSweepDecal,
@@ -937,18 +901,12 @@ export class TriOrDieWorld {
     });
 
     for (const sw of SWEEPERS) {
-      const clone = assets.sweeperTemplate.clone(true);
-      clone.traverse((c) => {
-        if ((c as THREE.Mesh).isMesh) {
-          c.castShadow = true;
-          c.receiveShadow = true;
-        }
-      });
-      clone.position.set(sw.x, sw.yBase, sw.z);
-      if (sw.scale) clone.scale.setScalar(sw.scale);
-      this.addCourseObject(clone);
-      const rotor = clone.getObjectByName('Pivot_Rotor') ?? clone;
-      this.animatedSweepers.push({ spec: sw, rotor });
+      const scale=sw.scale??1,clone=new THREE.Group();clone.name='Répartiteur • '+sw.id;
+      const foot=part(assets.toolroom,'Bearing_DR');foot.scale.setScalar(scale);clone.add(foot);
+      const rotor=new THREE.Group();rotor.position.y=.78*scale;clone.add(rotor);
+      const boss=part(assets.toolroom,'Rotor_DR');boss.scale.setScalar(scale);rotor.add(boss);
+      for(let k=0;k<4;k++){const blade=part(assets.toolroom,'Wing_DR');blade.rotation.y=k*Math.PI/2;blade.scale.set(sw.armRadius/3,scale,scale);rotor.add(blade);}
+      clone.position.set(sw.x,sw.yBase,sw.z);this.addCourseObject(clone);this.animatedSweepers.push({spec:sw,rotor});
 
       const diam = sw.armRadius * 2.08;
       const decalGeo = new THREE.PlaneGeometry(diam, diam);
@@ -958,38 +916,12 @@ export class TriOrDieWorld {
       this.addCourseObject(decal);
     }
 
-    const kraft = new THREE.MeshStandardMaterial({ color: 0xa46e38, roughness: 0.93 });
-    const kraftSide = new THREE.MeshStandardMaterial({ map: assets.envTextures.get('parcel_stock'), roughness: .91 });
-    const tapeMat = new THREE.MeshStandardMaterial({ color: 0xe7c78c, roughness: 0.75 });
-
-    for (const pb of PUSHER_BLOCKS) {
-      const mesh = new THREE.Group();
-      const housing = pb.cargo
-        ? new THREE.Mesh(new THREE.BoxGeometry(pb.width, pb.height, pb.depth),
-          [kraftSide, kraftSide, kraft, kraft, kraftSide, kraftSide])
-        : new THREE.Mesh(new RoundedBoxGeometry(pb.width, pb.height, pb.depth, 2, 0.12), this.matDarkSteel);
-      housing.castShadow = true;
-      housing.receiveShadow = true;
-      mesh.add(housing);
-
-      if (pb.cargo) {
-        const tape = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.012, pb.depth + 0.014), tapeMat);
-        tape.position.y = pb.height * 0.5;
-        mesh.add(tape);
-        for (const side of [-1, 1]) {
-          const tapeEnd = new THREE.Mesh(new THREE.BoxGeometry(0.22, pb.height * 0.29, 0.012), tapeMat);
-          tapeEnd.position.set(0, pb.height * 0.355, side * pb.depth * 0.5);
-          mesh.add(tapeEnd);
-        }
-      } else {
-        const fascia = new THREE.Mesh(new RoundedBoxGeometry(pb.width - 0.19, pb.height * 0.58, 0.09, 2, 0.035), matPusher);
-        fascia.position.set(0, 0.03, pb.depth * 0.5 - 0.025);
-        fascia.receiveShadow = true;
-        mesh.add(fascia);
-        const rubberLip = new THREE.Mesh(new THREE.BoxGeometry(pb.width - 0.21, 0.085, 0.035), this.matBrushedAlu);
-        rubberLip.position.set(0, pb.height * 0.41, pb.depth * 0.5 + 0.005);
-        rubberLip.receiveShadow = true;
-        mesh.add(rubberLip);
+    for (const [index,pb] of PUSHER_BLOCKS.entries()) {
+      const mesh=new THREE.Group();mesh.name=(pb.cargo?'Transfert colis • ':'Navette du compacteur • ')+pb.id;
+      if(pb.cargo)mesh.add(this.stock(index,pb.width,pb.height,pb.depth));
+      else {
+        const shoe=part(assets.toolroom,'Buffer_H2');shoe.position.y=-pb.height/2;shoe.scale.set(pb.width/3,pb.height/1.5,pb.depth/1.41);mesh.add(shoe);
+        for(const side of [-1,1])this.pushStaticGeo(new THREE.BoxGeometry(pb.amplitudeX*2+pb.width,.035,.095),this.matBrushedAlu,pb.xBase,pb.yBase+.018,pb.z+side*.48);
       }
       mesh.position.set(pb.xBase, pb.yBase + pb.height * 0.5, pb.z);
       this.addCourseObject(mesh);
@@ -1038,12 +970,12 @@ export class TriOrDieWorld {
       this.animatedPlatforms.push({ spec: mp, group: grp });
     }
 
-    const rollerTex = this.cloneTiledTexture(texHazard, 4, 1);
-    const rMat = new THREE.MeshStandardMaterial({ map: rollerTex, roughness: 0.28, metalness: 0.30 });
     for (const rol of ROLLERS) {
-      const cylGeo = new THREE.CylinderGeometry(rol.radius, rol.radius, rol.width, 28);
-      cylGeo.rotateZ(Math.PI * 0.5);
-      const mesh = new THREE.Mesh(cylGeo, rMat);
+      const j=new Jig(),w=rol.width,r=rol.radius;
+      j.rod([-w/2,0,0],[w/2,0,0],r*.81,C.zinc,r*.81,28,1);
+      for(let k=0;k<7;k++){const x=-w/2+w*k/7;j.rod([x+.028,0,0],[x+w/7-.028,0,0],r,k%3===1?C.gold:C.tyre,r,28,k%3===1?0:2);}
+      for(let k=0;k<4;k++){const a=k*Math.PI/2;j.span([-w*.48,r*.99*Math.cos(a),r*.99*Math.sin(a)],[w*.48,r*.99*Math.cos(a),r*.99*Math.sin(a)],.05,.055,C.cream);}
+      const mesh=j.finish(this.millPaint,'Tambour de renvoi • '+rol.id);
       mesh.position.set(rol.x, rol.yCenter, rol.z);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
@@ -1063,7 +995,7 @@ export class TriOrDieWorld {
 
     for (const rob of ROBOT_ARMS) {
       if (rob.id === 'rob_start_L' || rob.id === 'rob_start_R') continue;
-      const rig = assembleRobotArm(assets.robotArmTemplate, rob);
+      const rig = assembleRobotArm(assets.toolroom,rob,this.stock,rob.id.endsWith('_1')||rob.id.endsWith('_3'));
       this.addCourseObject(rig.arm);
       this.animatedRobots.push(rig);
     }
