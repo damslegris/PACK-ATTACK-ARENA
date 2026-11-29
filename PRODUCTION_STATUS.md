@@ -4,6 +4,8 @@
 
 Trois installations ciblées (20 et 22 font face au même quai), pas de nouveau secteur. Inspection indépendante du pilote, perspective et plan 3D du campus. Pas de phase de polish ni de certification de cadence sur Mac. Le checkpoint 06 est le tag `production-06-regie-de-piste` sur `f1f1e5d5`.
 
+Le dossier et le jeu ont été relancés ensemble depuis le clone GitHub `0fdddef5`, sans dépendances installées : [reçu des transferts et du programme exécuté](review/production07/qa/recu.json) · [lecture des 12 images, 6 tirages et 3 films](review/production07/qa/galerie.json). Les deux traces concernent le même arbre publié.
+
 ## Archive — Production 06 · Régie de piste
 
 Source `0e4b053d`, lecteur `1aefad6b`, bundle `5bb4ff58c69858b4`. Livraison sur `arena/8ffc9ed8-pack-attack-arena`, [PR #1](https://github.com/damslegris/PACK-ATTACK-ARENA/pull/1) sans fusion. [Lancer](README.md) · [dossier de contrôle](review/production06/README.md) · [mesures de conduite](review/production06/conduite.md) · [reçu du dossier GitHub publié](review/production06/qa/recu.json) · [lecture des médias](review/production06/qa/galerie.json).

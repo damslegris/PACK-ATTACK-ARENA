@@ -23,4 +23,6 @@ Les cotes sont des **stations dans le sens de la course**, pas les Z du monde ; 
 - **Depuis l’inspection :** [film God Camera](camera-dieu.mp4) · [campus en perspective](camera/campus-aerien.jpg) · [nadir complet](camera/campus-vertical.jpg) · [quai en plongée](camera/quai-eleve.jpg) · [gros plan sur l’outillage](camera/presse-detail.jpg) · [sous le tablier](camera/sous-structure.jpg) · [console](camera/pupitre.jpg). Ce sont des rendus du monde WebGL commandés au clavier et à la souris, sans carte plaquée ni caméra de production extérieure.
 - [Commandes et visite guidée](commandes.md) · [résultats, mesures et limites](validation.md) · [refaire les épreuves](../../scripts/production07/README.md). Les vidéos silencieuses sont échantillonnées à 10 images/s pour la revue ; leur cadence ne mesure pas celle du jeu.
 
+[Aperçu du comparateur publié](comparateur.jpg) · [titre du jeu servi sur le port 8097](titre.jpg) · [vérification du jeu **et** des trois films](validation.md#livraison).
+
 La mise au point du ressenti de vitesse, des effets de boost et de la caméra de poursuite **n’a pas commencé**.

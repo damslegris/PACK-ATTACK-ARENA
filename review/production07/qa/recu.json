@@ -1,8 +1,8 @@
 {
-  "checkout": "b6cd001d8f360db05084693c39592b79be3d7209",
+  "checkout": "0fdddef5b2233eed7f6be132131ad6f47298f5cb",
   "browser": "131.0.6778.0",
   "badge": "PRODUCTION 07 · d924d034",
-  "scriptURL": "http://127.0.0.1:8108/runtime/pack-attack.bundle.js?v=b5cccfc73042b1e0",
+  "scriptURL": "http://127.0.0.1:8097/runtime/pack-attack.bundle.js?v=b5cccfc73042b1e0",
   "executedSHA256": "b5cccfc73042b1e06cb5daa84e8b9a07b698ad2b2c569ccda8f9f94a0c159b61",
   "bundleBytes": 928295,
   "drive": {
@@ -16,10 +16,10 @@
     ],
     "end": [
       "RACING",
-      -62.17807161131813
+      -62.09074147816455
     ],
     "autopilot": false,
-    "seed": 44857,
+    "seed": 5116,
     "rank": 5,
     "field": 12,
     "quality": "PERFORMANCE",

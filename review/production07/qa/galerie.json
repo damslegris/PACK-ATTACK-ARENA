@@ -1,0 +1,80 @@
+{
+  "checkout": "0fdddef5b2233eed7f6be132131ad6f47298f5cb",
+  "browser": "131.0.6778.0",
+  "plates": 12,
+  "fullViews": 6,
+  "verified": [
+    "reperes/20.jpg",
+    "avant/20.jpg",
+    "apres/20.jpg",
+    "reperes/21.jpg",
+    "avant/21.jpg",
+    "apres/21.jpg",
+    "reperes/22.jpg",
+    "avant/22.jpg",
+    "apres/22.jpg",
+    "reperes/23.jpg",
+    "avant/23.jpg",
+    "apres/23.jpg",
+    "camera/campus-aerien.jpg",
+    "camera/campus-vertical.jpg",
+    "camera/quai-eleve.jpg",
+    "camera/presse-detail.jpg",
+    "camera/sous-structure.jpg",
+    "camera/pupitre.jpg",
+    "manifest.json",
+    "avant/prises.json",
+    "apres/prises.json",
+    "qa/media.json",
+    "README.md",
+    "commandes.md",
+    "validation.md",
+    "atelier.js",
+    "atelier.css",
+    "index.html",
+    "presses.mp4",
+    "impacteurs.mp4",
+    "camera-dieu.mp4"
+  ],
+  "plays": [
+    {
+      "id": "presses",
+      "t": 2.9,
+      "v": [
+        3.053909,
+        7.1,
+        880,
+        508
+      ],
+      "range": 206,
+      "invalid": 416
+    },
+    {
+      "id": "impacteurs",
+      "t": 2.5,
+      "v": [
+        2.608563,
+        5.7,
+        880,
+        508
+      ],
+      "range": 206,
+      "invalid": 416
+    },
+    {
+      "id": "dieu",
+      "t": 10.1,
+      "v": [
+        10.369046,
+        10.8,
+        896,
+        504
+      ],
+      "range": 206,
+      "invalid": 416
+    }
+  ],
+  "mobile": 390,
+  "deepLink": 23,
+  "errors": []
+}
