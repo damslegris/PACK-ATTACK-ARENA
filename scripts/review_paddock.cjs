@@ -6,6 +6,19 @@
 const {chromium}=require('playwright-core');
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
 const url=process.argv[2]||'http://127.0.0.1:8080',out=path.resolve(process.argv[3]||'.cache/review');
+// Keep the UI regression and the timing windows independently runnable: a long
+// film encode must not contend with a reported native-callback measurement.
+async function measure(page,run,report){
+    await page.setViewportSize({width:848,height:480});await run('m.selectedFactionIdx=0;m.startRace(2026);');
+    report.costSamples=[];
+    for(const quality of ['PERFORMANCE','HIGH']){
+      const stats=await run(`e.setQuality('${quality}');m.updateFrame(1/60);const gl=e.renderer.getContext(),pixel=new Uint8Array(4),durations=[];for(let i=0;i<4;i++){const t=performance.now();e.render();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);if(i)durations.push(+(performance.now()-t).toFixed(2));}return {station:'grid',quality:e.quality,buffer:[gl.drawingBufferWidth,gl.drawingBufferHeight],synchronousFrameMs:durations,calls:e.renderer.info.render.calls,triangles:e.renderer.info.render.triangles};`);report.costSamples.push(stats);
+    }
+    report.callbackSample=await run(`e.setQuality('PERFORMANCE');m.startRace(2026);const render=e.render;try{e.render=()=>{};m.fastForwardSimulation(5.6)}finally{e.render=render}m.autoPilotPlayer=true;
+      return new Promise(resolve=>{const intervals=[],draws=[],tri=[];let prior=0;const tick=now=>{const delta=prior?now-prior:16.67;prior=now;m.updateFrame(delta/1000);intervals.push(delta);draws.push(e.renderer.info.render.calls);tri.push(e.renderer.info.render.triangles);
+      if(intervals.length<26)return paNativeRAF(tick);m.autoPilotPlayer=false;const vals=intervals.slice(6).sort((a,b)=>a-b),mean=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
+      resolve({description:'Native RAF drives real updateFrame and WebGL. Warmup 6, 20 intervals. Not display/compositor feedback.',quality:e.quality,n:vals.length,callbackHz:1000/mean(vals),p50ms:vals[9],p95ms:vals[18],maxMs:vals.at(-1),meanCalls:mean(draws.slice(6)),meanTriangles:mean(tri.slice(6)),endStation:m.getPlayerState().z});};paNativeRAF(tick);});`);
+}
 (async()=>{
   await fs.mkdir(out,{recursive:true});const film=process.argv.includes('--film'),production02=process.argv.includes('--production02');
   if(film)await fs.mkdir(path.join(out,'frames'),{recursive:true});
@@ -24,6 +37,25 @@ const url=process.argv[2]||'http://127.0.0.1:8080',out=path.resolve(process.argv
     const step=n=>run(`const render=e.render;try{e.render=()=>{};for(let i=0;i<${n};i++)m.updateFrame(1/60)}finally{e.render=render;}`);
     const allEvents=`const real=m.physics.step.bind(m.physics);window.countEvents={};window.playerEvents={};m.physics.step=(...args)=>{const ev=real(...args);for(const item of ev){countEvents[item.kind]=(countEvents[item.kind]||0)+1;if(m.racers[item.racerIndex]?.isPlayer)playerEvents[item.kind]=(playerEvents[item.kind]||0)+1}return ev;};`;
     report.loadToReadyMs=Date.now()-load;report.device=await run(`const gl=e.renderer.getContext(),ext=gl.getExtension('WEBGL_debug_renderer_info');return {renderer:gl.getParameter(ext?.UNMASKED_RENDERER_WEBGL||gl.RENDERER),initialQuality:e.quality}`);
+    report.build=await run('return __PACK_ATTACK__.build');
+    if(process.argv.includes('--timing-only')){
+      await measure(page,run,report);
+      // Measure where the new material actually sits, not only on the grid.
+      // Both editions see the same recorded bodies, direction and FOV.
+      const witness=JSON.parse(await fs.readFile(path.join(__dirname,'../review/production03/before/observations.json')));
+      report.matchedJunctions=[];
+      for(const s of witness.rows.filter(r=>r.id==='05-06'||r.id==='08-09'))report.matchedJunctions.push(await page.evaluate(s=>{
+        const {manager:m,engine:e}=__PACK_ATTACK__;m.startRace(2026);e.setQuality('PERFORMANCE');m.phase='RACING';m.raceTime=s.time;
+        m.racers.forEach((r,i)=>{const {usedPortals,collectedTokens,...state}=s.racers[i];Object.assign(r,state);r.usedPortals=new Set(usedPortals);r.collectedTokens=new Set(collectedTokens);});
+        const p=m.getPlayerState();for(const ent of m.racerEntities)ent.syncVisuals(s.time,1/60);
+        e.camera.position.fromArray(s.eye);e.camera.quaternion.fromArray(s.rot);e.camera.fov=s.fov;e.camera.updateProjectionMatrix();
+        e.setDepthOfField('race',0,Math.hypot(p.vx,p.vz));e.updateSunTarget(p.x,p.y,p.z);m.world.update(s.time,1/60,e.camera.position,p.collectedTokens,p.z);m.ui.updateHUD(m.racers,p,s.time,null);
+        const gl=e.renderer.getContext(),pixel=new Uint8Array(4),ms=[];for(let i=0;i<5;i++){const begin=performance.now();e.render();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);if(i>1)ms.push(+(performance.now()-begin).toFixed(2));}
+        return {id:s.id,z:p.z,quality:e.quality,buffer:[gl.drawingBufferWidth,gl.drawingBufferHeight],calls:e.renderer.info.render.calls,triangles:e.renderer.info.render.triangles,synchronousFrameMs:ms};
+      },s));
+      assert.deepEqual(errors,[]);
+      await fs.writeFile(path.join(out,'timing.json'),JSON.stringify(report,null,2)+'\n');return;
+    }
     const surveyJS=await require('esbuild').build({entryPoints:[path.join(__dirname,'survey_paddock.ts')],write:false,bundle:true,platform:'browser',format:'iife',globalName:'PackSurvey',minify:true});
     await page.addScriptTag({content:surveyJS.outputFiles[0].text});
     const site=await run('return PackSurvey.surveyPaddock(m)');await fs.writeFile(path.join(out,'site-survey.json'),JSON.stringify(site)+'\n');
@@ -65,15 +97,7 @@ const url=process.argv[2]||'http://127.0.0.1:8080',out=path.resolve(process.argv
     report.interaction.replay=true;console.log('Interactions, audio and three complete browser races passed');
     await run('m.enterTitle()');await click('#btn-records');assert(await page.locator('.results-table tbody tr').count()>=3);await click('#btn-rec-close');
     await page.setViewportSize({width:390,height:844});await shot('portrait-menu');assert(await page.locator('#btn-play').evaluate(el=>el.getBoundingClientRect().right<=innerWidth));await click('[data-team="4"]');await run('m.updateFrame(1/60)');await shot('portrait-garage');await click('#btn-start-race');assert.equal(await phase(),'COUNTDOWN');
-    await page.setViewportSize({width:848,height:480});await run('m.selectedFactionIdx=0;m.startRace(2026);');
-    report.costSamples=[];
-    for(const quality of ['PERFORMANCE','HIGH']){
-      const stats=await run(`e.setQuality('${quality}');m.updateFrame(1/60);const gl=e.renderer.getContext(),pixel=new Uint8Array(4),durations=[];for(let i=0;i<4;i++){const t=performance.now();e.render();gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel);if(i)durations.push(+(performance.now()-t).toFixed(2));}return {station:'grid',quality:e.quality,buffer:[gl.drawingBufferWidth,gl.drawingBufferHeight],synchronousFrameMs:durations,calls:e.renderer.info.render.calls,triangles:e.renderer.info.render.triangles};`);report.costSamples.push(stats);
-    }
-    report.callbackSample=await run(`e.setQuality('PERFORMANCE');m.startRace(2026);const render=e.render;try{e.render=()=>{};m.fastForwardSimulation(5.6)}finally{e.render=render}m.autoPilotPlayer=true;
-      return new Promise(resolve=>{const intervals=[],draws=[],tri=[];let prior=0;const tick=now=>{const delta=prior?now-prior:16.67;prior=now;m.updateFrame(delta/1000);intervals.push(delta);draws.push(e.renderer.info.render.calls);tri.push(e.renderer.info.render.triangles);
-      if(intervals.length<26)return paNativeRAF(tick);m.autoPilotPlayer=false;const vals=intervals.slice(6).sort((a,b)=>a-b),mean=xs=>xs.reduce((a,b)=>a+b,0)/xs.length;
-      resolve({description:'Native RAF drives real updateFrame and WebGL. Warmup 6, 20 intervals. Not display/compositor feedback.',quality:e.quality,n:vals.length,callbackHz:1000/mean(vals),p50ms:vals[9],p95ms:vals[18],maxMs:vals.at(-1),meanCalls:mean(draws.slice(6)),meanTriangles:mean(tri.slice(6)),endStation:m.getPlayerState().z});};paNativeRAF(tick);});`);
+    if(!process.argv.includes('--interaction-only'))await measure(page,run,report);
     if(url.startsWith('file:')){report.diskPlayer.httpRequests=httpRequests.length;assert.equal(httpRequests.length,0)}
     assert.deepEqual(errors,[]);await fs.writeFile(path.join(out,'browser-qa.json'),JSON.stringify(report,null,2)+'\n');
     if(film){

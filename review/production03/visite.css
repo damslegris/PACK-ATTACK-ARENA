@@ -1,0 +1,286 @@
+@font-face {
+  font-family: pack;
+  src: url("../../assets/fonts/Kanit-BlackItalic.ttf");
+}
+@font-face {
+  font-family: tech;
+  src: url("../../assets/fonts/ChakraPetch-Bold.ttf");
+}
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: #f3f1e6;
+  color: #16382f;
+  font:
+    16px/1.55 system-ui,
+    sans-serif;
+}
+header {
+  padding: 14px max(4vw, calc((100vw - 1280px) / 2));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  background: #10372e;
+  color: #fff;
+}
+header div {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+header strong,
+h1,
+h2 {
+  font-family: pack, system-ui;
+  line-height: 0.97;
+}
+header strong {
+  font-size: 25px;
+}
+sup {
+  font: 9px system-ui;
+}
+header span,
+.k,
+figcaption,
+.tag,
+button,
+small,
+.link {
+  font-family: tech, system-ui;
+  letter-spacing: 0.075em;
+}
+header span,
+.k {
+  font-size: 12px;
+}
+header a {
+  color: #eeff79;
+}
+a {
+  color: #176246;
+  text-underline-offset: 0.23em;
+}
+main {
+  max-width: 1350px;
+  padding: 0 clamp(18px, 4vw, 64px) 80px;
+  margin: auto;
+}
+section,
+footer {
+  padding: 55px 0;
+  border-bottom: 1px solid #95a79a;
+}
+.lead {
+  display: grid;
+  grid-template-columns: 1fr 1.9fr;
+  gap: 5%;
+  align-items: center;
+}
+h1 {
+  font-size: clamp(54px, 6vw, 89px);
+  margin: 0.2em 0;
+}
+h2 {
+  font-size: clamp(36px, 4vw, 64px);
+  margin: 0.25em 0;
+}
+h3 {
+  font: 700 25px tech;
+  margin: 0.7em 0 0;
+}
+.k {
+  color: #237454;
+  margin: 0.25em 0;
+}
+.lead p:not(.k),
+section > p:not(.k),
+footer p {
+  max-width: 75ch;
+}
+.link {
+  font-size: 14px;
+}
+figure {
+  margin: 0;
+}
+video,
+.drawing {
+  display: block;
+  width: 100%;
+}
+video,
+.plate {
+  background: #12281f;
+  border-radius: 9px;
+}
+figcaption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  padding: 11px 0;
+}
+figcaption span {
+  color: #4a6053;
+}
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 22px 0 10px;
+}
+button {
+  border: 1px solid #547464;
+  border-radius: 4px;
+  padding: 0.55em 0.85em;
+  font-size: 14px;
+  color: #16382f;
+  background: transparent;
+  cursor: pointer;
+}
+button[aria-pressed="true"] {
+  background: #174936;
+  color: white;
+}
+.plate {
+  position: relative;
+  overflow: hidden;
+  --cut: 50%;
+  aspect-ratio: 16/9;
+}
+.plate img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: absolute;
+  inset: 0;
+}
+#now {
+  clip-path: inset(0 0 0 var(--cut));
+}
+.plate i {
+  position: absolute;
+  left: var(--cut);
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid #ebce37;
+}
+.tag {
+  position: absolute;
+  top: 12%;
+  padding: 4px 9px;
+  font-size: 11px;
+  background: #172f29;
+  color: white;
+}
+.tag.l {
+  left: 1%;
+}
+.tag.r {
+  right: 1%;
+  background: #f1d14d;
+  color: #152f28;
+}
+.slider {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 14px 0;
+  font: 14px tech;
+}
+.slider input {
+  width: 100%;
+  accent-color: #19724c;
+}
+#caption {
+  margin-top: 4px;
+}
+.drawing {
+  margin: 28px 0 12px;
+}
+.route {
+  padding: 22px 0;
+  border-top: 1px solid #bac6b6;
+}
+.route h3 {
+  margin: 0;
+}
+.shots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.shots a {
+  width: min(236px, 46%);
+  text-decoration: none;
+  font: 14px tech;
+}
+.shots img {
+  width: 100%;
+  border-radius: 4px;
+  display: block;
+  margin-bottom: 5px;
+}
+.badge {
+  color: #79610d;
+}
+code {
+  background: #e3e7d9;
+  padding: 2px 5px;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid #b57c00;
+  outline-offset: 2px;
+}
+@media (max-width: 800px) {
+  .lead {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  header span {
+    display: none;
+  }
+  section,
+  footer {
+    padding: 34px 0;
+  }
+  .tag {
+    font-size: 9px;
+  }
+  figcaption {
+    flex-wrap: wrap;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+.chapters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+}
+.chapters a {
+  font:
+    13px tech,
+    system-ui;
+  text-underline-offset: 3px;
+}
+.chapters a[download] {
+  margin-left: auto;
+}
+
+.lead > * {
+  min-width: 0;
+}

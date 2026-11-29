@@ -50,7 +50,31 @@ const plans = [
     const run = (s) =>
       p.evaluate(`(()=>{const {engine:e,manager:m}=__PACK_ATTACK__;${s}})()`);
     await run("e.setQuality('HIGH')");
-    const identity=await run("return __PACK_ATTACK__.build");
+    const identity = await run("return __PACK_ATTACK__.build");
+    // Retake only the three shared exits without splicing a different run into
+    // the record. The old chase pose must reproduce before accepting the photo.
+    if (process.argv.includes("--merges")) {
+      const file = path.join(out, "conduite.json"),
+        record = JSON.parse(await fs.readFile(file));
+      assert.deepEqual(record.build, identity);
+      for (const t of record.trials.filter((t) => t.alternate)) {
+        const trial = await run(
+          `return QA.trial(m,e,'${t.site}',true,${t.seed}).close()`,
+        );
+        // JSON records -0 as 0; compare in the same format, with no numeric tolerance.
+        assert.deepEqual(JSON.parse(JSON.stringify(trial.merge)), t.merge);
+        t.mergeFile = `${t.site}-retour.jpg`;
+        await p.screenshot({
+          type: "jpeg",
+          quality: 90,
+          path: path.join(out, t.mergeFile),
+          timeout: 120000,
+        });
+      }
+      assert.deepEqual(errors, []);
+      await fs.writeFile(file, JSON.stringify(record) + "\n");
+      return;
+    }
     const full = await run("return QA.whole(m,e)");
     console.log("course", full.phase, full.hits.length);
     for (const [site, alt, stops] of plans) {
@@ -68,6 +92,15 @@ const plans = [
         photos.push({ file, ...plate });
       }
       const trial = await run("return drive.close()");
+      if (alt) {
+        trial.mergeFile = `${site}-retour.jpg`;
+        await p.screenshot({
+          type: "jpeg",
+          quality: 90,
+          path: path.join(out, trial.mergeFile),
+          timeout: 120000,
+        });
+      }
       trials.push({ ...trial, photos });
       console.log(
         site,
@@ -80,7 +113,14 @@ const plans = [
       );
       await fs.writeFile(
         path.join(out, "conduite.json"),
-        JSON.stringify({build:identity,viewport:[1440,810],quality:"HIGH", full, trials, errors }) + "\n",
+        JSON.stringify({
+          build: identity,
+          viewport: [1440, 810],
+          quality: "HIGH",
+          full,
+          trials,
+          errors,
+        }) + "\n",
       );
     }
     assert.deepEqual(errors, []);

@@ -1,0 +1,151 @@
+{
+  "browser": "131.0.6778.0",
+  "method": "Fixed-step browser interaction and sampled WebGL renders. Autopilot for end-to-end races.",
+  "errors": [],
+  "loadToReadyMs": 13047,
+  "device": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "initialQuality": "PERFORMANCE"
+  },
+  "build": {
+    "production": "03",
+    "sourceRevision": "1739a2ea80aad99bcc810507704c4507d9ea58df"
+  },
+  "clearance": {
+    "installations": 229,
+    "lines": 7168,
+    "hits": 0
+  },
+  "interaction": {
+    "sixQuickPicks": true,
+    "actualWraps": 24,
+    "accessorySelections": 8,
+    "roster": 12,
+    "arrows": true,
+    "wasdAzerty": true,
+    "jump": true,
+    "dash": true,
+    "pauseResume": true,
+    "restart": true,
+    "options": true,
+    "help": true,
+    "localRecords": true,
+    "replay": true
+  },
+  "audio": {
+    "context": "running",
+    "decoded": 20,
+    "playing": true,
+    "key": "music_race"
+  },
+  "races": [
+    {
+      "seed": 2026,
+      "faction": 1,
+      "phase": "RESULTS",
+      "seconds": 79.19166666666347,
+      "rank": 3,
+      "score": 55,
+      "rows": 12,
+      "events": {
+        "JUMP": 294,
+        "RACER_BUMP": 66,
+        "LAND": 303,
+        "DASH": 486,
+        "OBSTACLE_HIT": 33,
+        "TOKEN": 42,
+        "BOOST_PAD": 64,
+        "CHECKPOINT": 83,
+        "RESPAWN": 4,
+        "OPTIMAL_SORT": 19,
+        "WRONG_SORT": 1,
+        "OPTIQUE_SORT": 7,
+        "FINISH": 6
+      },
+      "player": {
+        "JUMP": 25,
+        "RACER_BUMP": 13,
+        "LAND": 25,
+        "DASH": 46,
+        "OBSTACLE_HIT": 1,
+        "BOOST_PAD": 5,
+        "TOKEN": 3,
+        "CHECKPOINT": 7,
+        "OPTIMAL_SORT": 1,
+        "OPTIQUE_SORT": 1,
+        "FINISH": 1
+      }
+    },
+    {
+      "seed": 2028,
+      "faction": 3,
+      "phase": "RESULTS",
+      "seconds": 79.35833333333012,
+      "rank": 4,
+      "score": 50,
+      "rows": 12,
+      "events": {
+        "JUMP": 247,
+        "RACER_BUMP": 41,
+        "LAND": 256,
+        "DASH": 474,
+        "OBSTACLE_HIT": 18,
+        "TOKEN": 39,
+        "BOOST_PAD": 56,
+        "CHECKPOINT": 82,
+        "RESPAWN": 5,
+        "OPTIMAL_SORT": 18,
+        "WRONG_SORT": 1,
+        "OPTIQUE_SORT": 9,
+        "FINISH": 5
+      },
+      "player": {
+        "JUMP": 22,
+        "RACER_BUMP": 5,
+        "LAND": 21,
+        "DASH": 44,
+        "BOOST_PAD": 5,
+        "CHECKPOINT": 7,
+        "OPTIMAL_SORT": 1,
+        "TOKEN": 2,
+        "OPTIQUE_SORT": 1,
+        "FINISH": 1
+      }
+    },
+    {
+      "seed": 2031,
+      "faction": 6,
+      "phase": "RESULTS",
+      "seconds": 78.79999999999681,
+      "rank": 2,
+      "score": 95,
+      "rows": 12,
+      "events": {
+        "JUMP": 254,
+        "RACER_BUMP": 48,
+        "LAND": 264,
+        "DASH": 490,
+        "OBSTACLE_HIT": 21,
+        "TOKEN": 42,
+        "BOOST_PAD": 52,
+        "CHECKPOINT": 84,
+        "OPTIMAL_SORT": 22,
+        "OPTIQUE_SORT": 7,
+        "RESPAWN": 2,
+        "FINISH": 6
+      },
+      "player": {
+        "JUMP": 25,
+        "RACER_BUMP": 9,
+        "LAND": 26,
+        "DASH": 48,
+        "TOKEN": 4,
+        "CHECKPOINT": 7,
+        "OPTIMAL_SORT": 3,
+        "BOOST_PAD": 5,
+        "OBSTACLE_HIT": 1,
+        "FINISH": 1
+      }
+    }
+  ]
+}

@@ -4,9 +4,9 @@
 
 Dans l’arène monumentale en plein air **TRI OR DIE**, **12 emballages iconiques** répartis en **6 factions officielles** s’affrontent à travers chicanes, tapis roulants, plateformes mobiles, usine de tri robotisée CITEO, ascension mécanique et descente écrasante jusqu’à la ligne d’arrivée.
 
-## Édition actuelle — Production 02 · Parc des matières
+## Édition actuelle — Production 03 · Jonctions en course
 
-La presse sert de piste, les galeries sont suspendues, les convoyeurs se croisent sur plusieurs niveaux. Dans le compacteur, une voie de reprise plonge à gauche sous le niveau du lit principal. Les sept portiques, les classements, le paddock et les six familles d’emballages restent en place.
+Du sas vitré aux filtres à cyclone, les huit raccords prolongent les machines des secteurs voisins. Trois repères à essayer : **à gauche avant la presse** pour le lit de reprise ; **au centre de l’ascenseur** pour sauter le joint de chaîne ; **à gauche en bas de la descente** pour passer sous le quai et ressortir à droite. Il reste une ligne continue à chaque choix. Les douze concurrents roulent avec la même physique.
 
 **Jouer depuis GitHub Desktop (Mac).** Si le dépôt n’est pas encore sur le Mac, utiliser **File → Clone Repository → URL** avec `https://github.com/damslegris/PACK-ATTACK-ARENA.git`. Dans le dépôt cloné, sélectionner `arena/8ffc9ed8-pack-attack-arena` dans **Current Branch**, puis **Fetch origin** et **Pull origin** si proposé. Dans **Repository → Open in Terminal**, depuis le dossier qui contient `index.html` :
 
@@ -16,10 +16,11 @@ python3 scripts/serve.py 8097
 
 Ouvrir **http://127.0.0.1:8097/** dans un navigateur WebGL 2 avec accélération matérielle. Laisser le terminal ouvert ; `Ctrl-C` arrête le serveur. Si ce port est occupé, changer le port dans la commande **et** dans l’adresse. Le bundle est déjà compilé : **ni npm ni Blender ne sont nécessaires pour jouer**. Ne pas double-cliquer sur le `index.html` du dépôt.
 
-**Vérifier ce qui tourne.** En bas à gauche du titre, le jeu doit afficher **`PRODUCTION 02 · db413ce1`**. C’est la révision *source du programme exécuté*, pas le dernier commit de documentation. Le terminal doit annoncer la même révision et `bundle 458e3c5fb01aa5a5`. Une galerie à jour, seule, ne garantit pas que le bon jeu tourne. Après un Pull, arrêter l’ancien serveur (`Ctrl-C`), relancer la commande puis **recharger la page du jeu** (un onglet déjà ouvert continue son ancien programme). Aucun effacement manuel du cache n’est nécessaire avec le serveur corrigé.
+**Vérifier ce qui tourne.** En bas à gauche du titre, le jeu doit afficher **`PRODUCTION 03 · 1739a2ea`**. C’est la révision *source du programme exécuté*, pas le dernier commit de documentation. Le terminal doit annoncer la même révision et `bundle fcc99b50c9b32830`. Une galerie à jour, seule, ne garantit pas que le bon jeu tourne. Après un Pull, arrêter l’ancien serveur (`Ctrl-C`), relancer la commande puis **recharger la page du jeu** (un onglet déjà ouvert continue son ancien programme). Aucun effacement manuel du cache n’est nécessaire avec le serveur corrigé.
 
-- [Incident de livraison : cache reproduit, captures du jeu lancé et comparaison avec la galerie](review/production02/livraison/README.md)
-- [Feuille de visite : avant/après par secteur, détails et film](review/production02/README.md)
+- **[Carnet 03 : avant/après des huit seuils, six essais de voie, trafic et course intégrale](review/production03/README.md)** — après lancement local : **http://127.0.0.1:8097/review/production03/**. [Film MP4](review/production03/course-integrale.mp4).
+- [Production 02 approuvée sur Mac : point de reprise](review/production03/checkpoint.md) · [Incident 02 : cache reproduit, captures du jeu lancé et comparaison avec la galerie](review/production02/livraison/README.md)
+- [Archives 02 : avant/après par secteur, détails et film](review/production02/README.md)
 - [Handoff artistique, vérifications et limites](ART_HANDOFF.md)
 - [Historique de la passe 11](docs/ART_PASS_11.md) — `d52ba78` est le témoin, pas la version courante. La livraison actuelle passe par GitHub, sans archive autonome.
 

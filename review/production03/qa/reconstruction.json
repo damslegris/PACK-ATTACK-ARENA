@@ -1,0 +1,38 @@
+{
+  "checkout": "74970691e3ea1a085c483f85d8289b6071b3006a",
+  "source": "1739a2ea80aad99bcc810507704c4507d9ea58df",
+  "player": {
+    "shallow": true,
+    "verifyOnlyFiles": 131,
+    "installedDependencies": false
+  },
+  "independentBuild": {
+    "node": "v22.22.3",
+    "npm": "10.9.8",
+    "typescript": "5.9.3",
+    "esbuild": "0.24.2",
+    "steps": [
+      "npm ci (isolated cache)",
+      "npm run compile",
+      "node scripts/build_field_lods.mjs",
+      "git diff --exit-code -- index.html runtime assets/art/plant/field-indices.bin",
+      "python3 scripts/serve.py --verify-only",
+      "orbit.ts (bundled with esbuild)",
+      "node scripts/test_race.mjs",
+      "python3 blender/production03/wayfinding.py"
+    ],
+    "trackedDiff": false,
+    "identical": {
+      "index.html": "66c1d50bd7a477549bad9f35c2e46118675acc7fa4d59620b0729c6e9b2c2ea7",
+      "runtime/build.json": "107937c5b166d12b633b875392bc042a6cf99181c1361ba9eb0a21511ef9a2db",
+      "runtime/pack-attack.bundle.js": "fcc99b50c9b32830070dc1517fca05936f7686f899853c0808fad3210bef1fbd",
+      "assets/art/plant/field-indices.bin": "81f6fc9f2a264712dde2cea2aaec4a7b4102e2647478caa007e18690685b9d0b",
+      "assets/art/plant/aiguillages-03.webp": "550a627173a141a7cd62d56ebd455c46b9bca98c0844bee8b77ebc636dbb9805"
+    },
+    "identicalResults": {
+      "qa/race.jsonl": "9424e0df3143fee9e421c5f59840df0398689a899eaf072f9523d6d38b1b4b1e",
+      "qa/orbites.json": "0cf15918ee98bb1aa79db436452175912f34c0f952070aa129617a3abd7c5765"
+    },
+    "pillow": "13.0.0"
+  }
+}

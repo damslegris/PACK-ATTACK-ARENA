@@ -53,3 +53,7 @@ Every runtime asset shipped in this project is documented as original or permiss
 | **Space Mono** (`Bold`) | `assets/fonts/SpaceMono-Bold.ttf` | **SIL Open Font License 1.1** | `assets/fonts/SpaceMono-OFL.txt` |
 | **Three.js (`v0.174.0`)** | Bundled inside `runtime/pack-attack.bundle.js` | **MIT License** | Standard MIT notice in `package.json` |
 | **CITEO Official Creative Bible** | `references/01.png` .. `07.png` | Official Competition Brief Material | Retained per brief rules |
+
+## Production 03 addition
+
+`assets/art/plant/aiguillages-03.webp` is an original screen-print atlas, **16 tiles, 2048 × 768**, drawn by [`blender/production03/wayfinding.py`](../blender/production03/wayfinding.py) with Pillow and the repository’s OFL fonts. The junctions, drums, inclined chain and dispatch vault are built from original parametric meshes in [`JunctionWorks.ts`](../src/world/mill/JunctionWorks.ts); no purchased or downloaded model, image or font was added. The official references and the Mac witness are design references, not game textures. The review JPEGs and film are captures of the local game, not new dependencies of the player.

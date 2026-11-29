@@ -130,7 +130,11 @@ const [url, out] = process.argv.slice(2);
     );
     console.log("Film", rows.length);
   } finally {
-    enc?.kill();
+    // Close the pipe on a cancelled compositor capture as well as on success.
+    if (enc && enc.exitCode === null && enc.signalCode === null) {
+      enc.stdin.destroy();
+      enc.kill("SIGKILL");
+    }
     await b.close();
   }
 })().catch((e) => {

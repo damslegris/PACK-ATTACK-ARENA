@@ -1,8 +1,19 @@
-# Production 02 — La piste dans l’usine
+# Production 03 — Raccords de ligne
+
+**Source affichée : `1739a2ea`. [Carnet 03 et mesures](review/production03/README.md) · [coupes des trois appareils](review/production03/profils.svg) · [lancer le lecteur publié](README.md).** La base Mac `258e1ab` est conservée. Les presses, les ateliers réussis, les emballages et le paddock ne sont pas à refaire.
+
+- Les seuils ont des fonctions différentes. `src/world/mill/JunctionWorks.ts` fabrique notamment la trémie bifide, le magasin de palans, le sas et la filtration. Grandes carcasses d’abord ; garnitures et décalcomanies groupées séparément. Ne pas remplacer les fenêtres sur le travail des machines par une brume ou une paroi continue.
+- La géométrie de voie, les garde-corps, la recherche du sol et la navigation lisent la même abscisse transversale `deckCenterAt`. Conserver la cote de la voie de messagerie : le checkpoint 7 admet les deux niveaux, tandis que le respawn commun reste sur le tablier.
+- `JunctionReading.ts` compare l’approche, le temps de passage, la file, l’exposition et le saut. Il infléchit une recherche de **trajets réalisables**, pas les vitesses des personnages. Régresser sur les bandes de contact de `scripts/production03/traffic.ts`, sans confondre planification et arrivée sur le bon lit.
+- La nouvelle course de caméra est locale au quai. Vérifier aussi ses **bords** et un regard latéral, pas seulement le milieu du couloir. Aucun changement global au post-traitement. L’atlas de stations est reproductible via `blender/production03/wayfinding.py` ; les coques et pièces formées sont des maillages procéduraux originaux. Rien à télécharger à l’exécution.
+
+---
+
+# Archive — Production 02 · La piste dans l’usine
 
 **Lecteur publié corrigé : `c90de11`, source affichée au titre `db413ce1`. [Incident de livraison et vérification visuelle du lecteur](review/production02/livraison/README.md).** Les mesures de production ci-dessous sont historiques : **version des planches : `b02014963cb24db968c621f6636b32072fb72da0`. Témoin : `d52ba7805d3f4f6b14b1a10a55488d9c242fc281` (passe 11).** Le dépôt contient le jeu, ses sources, ses générateurs d’assets et les preuves de cette passe. Le commit de recette qui suit ce checkpoint n’altère pas le bundle. Livraison sur la branche `arena/8ffc9ed8-pack-attack-arena`, PR n°1, sans fusion dans `main` et sans nouveau ZIP.
 
-[Jouer depuis GitHub Desktop](README.md#édition-actuelle--production-02--parc-des-matières) · [Visite par secteur, détail des prises et film](review/production02/README.md) · [Plan et coupe](review/production02/plan.svg)
+[Jouer depuis GitHub Desktop](README.md) · [Visite par secteur, détail des prises et film](review/production02/README.md) · [Plan et coupe](review/production02/plan.svg)
 
 ## Décision de production
 

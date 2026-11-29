@@ -50,6 +50,9 @@ const git = (...x) =>
           const u = new URL(r.url()),
             key = u.pathname.slice(1) || "index.html";
           assert.equal(u.origin, new URL(url).origin);
+          // GLTFLoader decodes embedded images via same-origin blob: URLs.
+          // These are not transfers and their parent GLBs are hashed in full.
+          if (u.protocol === "blob:") return;
           assert(key in manifest.files, key);
           assert.equal(r.status(), 200);
           assert(!r.fromServiceWorker());

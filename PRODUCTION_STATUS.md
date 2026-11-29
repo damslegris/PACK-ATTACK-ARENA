@@ -1,6 +1,12 @@
-# PACK ATTACK — Production 02 · Parc des matières
+# PACK ATTACK — Production 03 · Jonctions en course
 
-Current delivery: the playable GitHub branch and PR #1. The executable title stamp is `PRODUCTION 02 · db413ce1`; see the [clean-player pictures and cache incident report](review/production02/livraison/README.md). [Art and engineering handoff](ART_HANDOFF.md) · [player-camera evidence and film](review/production02/README.md). Play the tracked bundle over local HTTP. No project-size ceiling or additional standalone ZIP.
+Livraison sur la branche active, **PR #1 ouverte, sans fusion**. Titre du lecteur : `PRODUCTION 03 · 1739a2ea`. Publication du programme : `7497069`. [Jouer](README.md) · [carnet de réception 03](review/production03/README.md) · [preuve du trafic réellement traversant](review/production03/qa/trafic.json).
+
+Le témoin 02 `258e1ab` a été joué et accepté sur Mac avant ce travail. Les contrôles 03 documentés ici sont des essais logiciels, et non une nouvelle réception humaine sur Mac. Le rendu SwiftShader est plus coûteux que sur le témoin, surtout à 05→06 ; [mesures appariées et limites](review/production03/README.md#réception-du-jeu-publié).
+
+## Archive — Production 02 · Parc des matières
+
+Delivery at the 02 checkpoint: `258e1ab`, on PR #1. The executable title stamp is `PRODUCTION 02 · db413ce1`; see the [clean-player pictures and cache incident report](review/production02/livraison/README.md). [Art and engineering handoff](ART_HANDOFF.md) · [player-camera evidence and film](review/production02/README.md). Play the tracked bundle over local HTTP. No project-size ceiling or additional standalone ZIP.
 
 ## Archive — Pass 11
 

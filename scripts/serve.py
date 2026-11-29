@@ -9,6 +9,7 @@ import http.server
 import json
 import mimetypes
 from pathlib import Path
+import re
 import socketserver
 from urllib.parse import unquote, urlsplit
 
@@ -44,7 +45,59 @@ class PackAttackHandler(http.server.SimpleHTTPRequestHandler):
     def __init__(self, *args, **kwargs):
         super().__init__(*args, directory=str(ROOT), **kwargs)
 
+    def send_review_movie(self, file):
+        # Desktop video controls seek with single byte ranges. Without a 206
+        # Chromium/Safari can play sequentially but may clamp a chapter to 0.
+        # Only the local review uses this; player assets keep their normal GET.
+        try:
+            src = file.open('rb')
+        except OSError:
+            self.send_error(404)
+            return None
+        try:
+            size = src.seek(0, 2)
+            src.seek(0)
+            match = re.fullmatch(r'bytes=(\d{0,20})-(\d{0,20})', self.headers.get('Range', '').strip())
+            start, end = 0, size - 1
+            partial = bool(match and any(match.groups()))
+            if partial:
+                first, last = match.groups()
+                start = int(first) if first else max(0, size - int(last))
+                if first and last:
+                    end = min(end, int(last))
+                if start > end:
+                    self.send_response(416)
+                    self.send_header('Content-Range', f'bytes */{size}')
+                    self.send_header('Content-Length', '0')
+                    self.end_headers()
+                    src.close()
+                    return None
+                src.seek(start)
+                self.range_remaining = end - start + 1
+            self.send_response(206 if partial else 200)
+            self.send_header('Content-Type', 'video/mp4')
+            self.send_header('Accept-Ranges', 'bytes')
+            if partial:
+                self.send_header('Content-Range', f'bytes {start}-{end}/{size}')
+            self.send_header('Content-Length', str(end - start + 1))
+            self.end_headers()
+            return src
+        except BaseException:
+            src.close()
+            raise
+
+    def copyfile(self, src, out):
+        if self.range_remaining is None:
+            return super().copyfile(src, out)
+        while self.range_remaining:
+            chunk = src.read(min(self.range_remaining, 64 * 1024))
+            if not chunk:
+                break
+            out.write(chunk)
+            self.range_remaining -= len(chunk)
+
     def send_head(self):
+        self.range_remaining = None  # reset on every request of a keep-alive connection
         if self.server.preview:
             rel = unquote(urlsplit(self.path).path).lstrip('/') or 'index.html'
             parts = Path(rel).parts
@@ -56,6 +109,10 @@ class PackAttackHandler(http.server.SimpleHTTPRequestHandler):
         # for the entry document. no-store alone cannot fix that first request.
         if 'If-Modified-Since' in self.headers:
             del self.headers['If-Modified-Since']
+        if not self.server.preview and urlsplit(self.path).path.endswith('.mp4'):
+            file = Path(self.translate_path(self.path)).resolve()
+            if file.is_relative_to(ROOT / 'review') and file.is_file():
+                return self.send_review_movie(file)
         return super().send_head()
 
     def end_headers(self):
