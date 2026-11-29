@@ -4,7 +4,7 @@ const assert = require("node:assert/strict");
 const fs = require("node:fs/promises");
 const { chromium } = require("playwright-core");
 (async () => {
-  const [base, out] = process.argv.slice(2);
+  const [base, out, checkoutRoot] = process.argv.slice(2);
   const b = await chromium.launch({
     executablePath: process.env.PACK_CHROME_BIN,
     args: JSON.parse(process.env.PACK_CHROME_ARGS || "[]"),
@@ -181,6 +181,32 @@ const { chromium } = require("playwright-core");
       portraitWidth: 390,
       errors,
     };
+    if (checkoutRoot) {
+      const { execFileSync } = require("node:child_process");
+      const path = require("node:path");
+      const git = (...args) =>
+        execFileSync("git", ["-C", checkoutRoot, ...args], {
+          encoding: "utf8",
+        }).trim();
+      assert.equal(git("status", "--porcelain", "--ignored"), "");
+      const dir = path.join(checkoutRoot, "review/production04");
+      for (const name of [
+        "index.html",
+        "registre.js",
+        "registre.css",
+        "prises.json",
+        "qa/film.json",
+      ]) {
+        const served = await p.request.get(new URL(name, url).href);
+        assert(served.ok(), name);
+        assert.deepEqual(
+          await served.body(),
+          await fs.readFile(path.join(dir, name)),
+          name,
+        );
+      }
+      report.checkout = git("rev-parse", "HEAD");
+    }
     await fs.writeFile(out, JSON.stringify(report, null, 2) + "\n");
     console.log(JSON.stringify(report));
   } finally {

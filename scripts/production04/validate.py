@@ -192,6 +192,19 @@ assert sorted({p["name"] for p in load(Q / "trajectoires.json")}) == sorted(
         "X9 bande D",
     ]
 )
+carnet = load(Q / "carnet.json")
+assert carnet["checkout"] == recu["checkout"] and not carnet["errors"]
+assert (
+    carnet["selectedPairs"] == carnet["details"] == 14
+    and carnet["keyboardDivider"]
+    and carnet["rangeOutside"] == 416
+)
+assert len(carnet["chapters"]) == 6 and all(
+    r["status"] == 206
+    and r["playback"]["width"] == 896
+    and r["range"].endswith("/" + str((D / r["file"]).stat().st_size))
+    for r in carnet["media"]
+)
 ET.parse(D / "partition.svg")
 for doc in [
     D / "README.md",

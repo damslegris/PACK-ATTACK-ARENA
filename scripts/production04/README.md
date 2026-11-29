@@ -86,7 +86,7 @@ for ed in 03 04; do
   cp "$OUT/temps-$ed/timing.json" "$OUT/qa/temps-$ed.json"
 done
 # Sur le clone contenant le dossier review complet, via le serveur Mac ordinaire :
-node "$D/carnet.cjs" "$URL" "$OUT/qa/carnet.json"
+node "$D/carnet.cjs" "$URL" "$OUT/qa/carnet.json" "$PLAYER"
 ```
 
 `mesures.py` relit les quatre relevés publiés pour calculer les tableaux. `plan.mjs` relit les stations du programme et dessine la partition SVG (une échelle par secteur). `planches.py`, avec Pillow et ffmpeg, compose les planches GitHub depuis les originaux du dossier de revue et prélève les trois instants du film de contacts ; aucune de ces commandes ne modifie le lecteur. `validate.py` ne demande que Python : vérification de l’empreinte et des pièces de preuve **déjà produites**, pas un nouveau rendu. Le carnet HTTP teste les 14 couples et leurs 14 détails, le curseur au clavier, le petit écran et les deux pistes H.264 avec accès par plage. Un lecteur sans codec H.264 peut encore ouvrir les originaux et télécharger les MP4.

@@ -2,6 +2,8 @@
 
 PR #1, branche `arena/8ffc9ed8-pack-attack-arena` ; aucune fusion dans `main`. Programme `4743b677`, lecteur compilé `2e37b2d`, bundle `98f2fa3c05305073`. Les commits de preuves qui suivent ne changent pas l’identifiant exécutable. [Jouer](README.md) · [dossier de réception 04](review/production04/README.md) · [données de course](review/production04/qa/peloton.json).
 
+Le dossier `dbe0f32` a été relancé depuis un clone GitHub sans dépendances de développement : [reçu du jeu exécuté](review/production04/qa/recu.json), [comparateur et lecture des deux vidéos](review/production04/qa/carnet.json).
+
 La 03 est le **témoin humain sur Mac** (`production-03-mac-verifie` → `ba8da29a`). La 04 est une proposition jouable contrôlée par automation, en attente du jugement du pilote sur le matériel cible. Le tag 02 est toujours disponible.
 
 ## Archive — Production 03 · Jonctions en course
