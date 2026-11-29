@@ -1,4 +1,10 @@
-# PACK ATTACK — Production 05 · Cadences croisées
+# PACK ATTACK — Production 06 · Régie de piste
+
+Source `0e4b053d`, lecteur `1aefad6b`, bundle `5bb4ff58c69858b4`. Livraison sur `arena/8ffc9ed8-pack-attack-arena`, [PR #1](https://github.com/damslegris/PACK-ATTACK-ARENA/pull/1) sans fusion. [Lancer](README.md) · [dossier de contrôle](review/production06/README.md) · [mesures de conduite](review/production06/conduite.md) · [reçu du lecteur GitHub](review/production06/qa/recu-lecteur.json).
+
+Le témoin `db681391` reste récupérable par le tag `production-05-cadences-croisees`. La production 06 est **candidate au playtest humain**, pas validée sur GPU Mac. La régie ne monte ni grille ni palmarès. Les archives ci-dessous décrivent leurs propres versions, pas la révision à chercher au titre.
+
+# Archive — Production 05 · Cadences croisées
 
 Branche `arena/8ffc9ed8-pack-attack-arena`, PR #1 ouverte, sans fusion. **Source `3a473da9`, lecteur `894ce43`, bundle `80578d8aba165519`.** [Lancer le jeu](README.md) · [carnet de réception 05](review/production05/README.md) · [résultats des six grilles](review/production05/chronometrage.md) · [reçu d’exécution du clone GitHub](review/production05/qa/recu.json).
 

@@ -70,7 +70,7 @@ const lips = [
   93.3, 173.7, 182.6, 194.2, 226.1, 325.4, 351.1, 387.5, 458.8, 568.25, 577.35,
   717.5, 815.1, 893.7, 1110, 1185.65, 1227.3, 1241.7, 1303.25, 1321.8,
 ];
-module.exports = function roadBook(page) {
+module.exports = function roadBook(page, { solo = false } = {}) {
   let before = -12,
     down = new Set(),
     lastDash = -10,
@@ -84,7 +84,10 @@ module.exports = function roadBook(page) {
       let target = notes.find((v) => s < v[0])?.[1] ?? 0;
       if (target === "scissor") target = 2.1 - (5.25 * (s - 1139)) / 21;
       const want = new Set();
-      if (r.phase === "RACING" && !r.finished) {
+      if (
+        (r.phase === "RACING" || (solo && r.phase === "INSPECTION")) &&
+        !r.finished
+      ) {
         want.add("ArrowUp");
         const error = target - r.x - 0.115 * r.vx;
         if (error > 0.53) want.add("ArrowRight");
@@ -98,6 +101,7 @@ module.exports = function roadBook(page) {
           lastJump = r.t;
         }
         if (
+          !solo &&
           !want.has("Space") &&
           r.ground &&
           Math.abs(error) < 1.25 &&

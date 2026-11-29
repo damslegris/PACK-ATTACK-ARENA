@@ -1,0 +1,100 @@
+// Fresh page, ordinary requestAnimationFrame and real keyboard. No stepping,
+// recording loop, input substitution, state placement or quality override.
+const { chromium } = require("playwright-core"),
+  fs = require("node:fs/promises"),
+  assert = require("node:assert/strict");
+(async () => {
+  const [url, file] = process.argv.slice(2),
+    b = await chromium.launch({
+      executablePath: process.env.PACK_CHROME_BIN,
+      args: JSON.parse(process.env.PACK_CHROME_ARGS || "[]"),
+    });
+  try {
+    const p = await b.newPage({ viewport: { width: 800, height: 460 } }),
+      errors = [];
+    p.on("pageerror", (e) => errors.push(e.message));
+    await p.goto(url);
+    const wait = (fn, arg) =>
+      p.waitForFunction(fn, arg, { polling: 125, timeout: 150000 });
+    await wait(() => window.__PACK_ATTACK__?.ready);
+    for (const id of ["btn-options", "btn-inspect"])
+      await p.locator("#" + id).click({ force: true });
+    const read = () =>
+      p.evaluate(() => {
+        const { manager: m, engine: e, build } = __PACK_ATTACK__,
+          r = m.getPlayerState();
+        return {
+          build,
+          phase: m.phase,
+          roster: m.racers.length,
+          free: m.desk.free,
+          clock: m.desk.time,
+          stopped: m.desk.stopped,
+          r: [r.x, r.y, r.z],
+          eye: e.camera.position.toArray(),
+          rank: r.liveRank,
+          storage: localStorage.getItem("pack_attack_citeo_records_v1"),
+        };
+      });
+    const a = await read();
+    await p.keyboard.down("KeyZ");
+    await wait(() => __PACK_ATTACK__.manager.getPlayerState().z < 4);
+    await p.keyboard.up("KeyZ");
+    await p.keyboard.press("KeyV");
+    const parked = await read();
+    await p.keyboard.press("KeyP");
+    await p.keyboard.down("Space");
+    await wait(
+      (y) => __PACK_ATTACK__.engine.camera.position.y > y + 3,
+      parked.eye[1],
+    );
+    await p.keyboard.up("Space");
+    const high = await read();
+    assert.deepEqual(high.r, parked.r);
+    await p.keyboard.press("KeyH");
+    assert.equal(await p.locator(".inspection-desk").isVisible(), false);
+    assert.equal((await read()).clock, high.clock);
+    await p.keyboard.press("KeyR");
+    await p.keyboard.press("Digit8");
+    const resumed = await read();
+    assert(
+      !resumed.free &&
+        resumed.stopped &&
+        resumed.r[2] < -964 &&
+        resumed.roster === 1,
+    );
+    await p.keyboard.press("KeyP");
+    await wait(
+      (c) => __PACK_ATTACK__.manager.desk.time > c + 0.09,
+      resumed.clock,
+    );
+    await p.keyboard.press("Escape");
+    assert.equal(
+      await p.evaluate(() => __PACK_ATTACK__.manager.phase),
+      "TITLE",
+    );
+    assert.deepEqual(errors, []);
+    await fs.writeFile(
+      file,
+      JSON.stringify(
+        {
+          a,
+          parked,
+          high,
+          resumed,
+          errors,
+          browser: b.version(),
+          method:
+            "Native browser timing; commands from menu, no patch to requestAnimationFrame or game.",
+        },
+        null,
+        2,
+      ) + "\n",
+    );
+  } finally {
+    await b.close();
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

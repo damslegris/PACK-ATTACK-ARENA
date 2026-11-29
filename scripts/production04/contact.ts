@@ -54,6 +54,22 @@ const yes = (b: any, id: string) =>
   assert(b.hit, `Need installed contact: ${id}, ${JSON.stringify(b)}`);
 const no = (b: any, id: string) => assert(!b.hit, `Unexpected contact: ${id}`);
 const alt: Record<string, number> = {
+  V6_separateur: -4,
+  V6_estampe: -5.5,
+  V6_chasse: -4.2,
+  V6_balle: -1.5,
+  V6_doigt: -4,
+  V6_lot: -3.8,
+  V6_bielle: 4.15,
+  V6_boites: 3.6,
+  V6_calibre: 4.16,
+  V6_navette: 4.4,
+  V6_casier: -4.22,
+  V6_cran: -1.38,
+  V6_cremaillere: 3.41,
+  V6_peson: -4.14,
+  V6_amorce: -3.4,
+  V6_aiguilleur: -3.05,
   C3_carton: -5,
   C3_cliquet: 5,
   C3_piston_G: 4,
@@ -116,7 +132,12 @@ for (const m of WORKS) {
       (m.kind !== "comb" || q.bottom + m.h > m.y + 0.5) &&
       q.bottom < floor.y + 0.3
     ) {
-      component = { t, x: q.x, y: floor.y, z: m.z + 0.1 };
+      component = {
+        t,
+        x: q.x + (m.gauge ? m.w * 0.36 : 0),
+        y: floor.y,
+        z: m.z + 0.1,
+      };
     }
     // Probe actual continuous lane band on this gallery/deck at each pose.
     let run = 0,

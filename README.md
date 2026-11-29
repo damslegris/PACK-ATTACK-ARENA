@@ -4,9 +4,11 @@
 
 Dans l’arène monumentale en plein air **TRI OR DIE**, **12 emballages iconiques** répartis en **6 factions officielles** s’affrontent à travers chicanes, tapis roulants, plateformes mobiles, usine de tri robotisée CITEO, ascension mécanique et descente écrasante jusqu’à la ligne d’arrivée.
 
-## Édition actuelle — Production 05 · Cadences croisées
+## Édition actuelle — Production 06 · Régie de piste
 
-Essayez **la gauche après les trois portiques** : prendre de la hauteur sur la première table, sauter la pesée et viser le pad de la deuxième, avant le palan. Au compacteur, la longue matrice et le court détourage prennent des rives différentes. Dans les derniers mètres, choisir entre la pointe centrale, le courrier gauche et le dernier cliquet à droite. Les douze emballages courent sur les mêmes surfaces et rencontrent les mêmes outils ; aucune commande supplémentaire.
+**Jouer** conserve le championnat à 12. Dans **Options → MODE DEBUG / INSPECTION**, essayez le même circuit seul : **V** pour voler et revenir, **H** pour une image propre, **P** pour arrêter les machines, **1–9** pour rejoindre un début de secteur. **Maj et E ne déclenchent rien en inspection.** [Commandes complètes](review/production06/commandes.md).
+
+Sur la piste, essayez de suivre le carton gauche avant le premier tri, puis de passer entre les touches du calibre sans sauter. Dans les galeries, le verrou n’est plus sur le pad central : il appartient au tapis droit. Le dernier essai proposé est de prendre le ruban diagonal au-dessus du courrier et de comparer les deux sorties d’expédition.
 
 **Jouer depuis GitHub Desktop (Mac).** Si le dépôt n’est pas encore sur le Mac, utiliser **File → Clone Repository → URL** avec `https://github.com/damslegris/PACK-ATTACK-ARENA.git`. Dans le dépôt cloné, sélectionner `arena/8ffc9ed8-pack-attack-arena` dans **Current Branch**, puis **Fetch origin** et **Pull origin** si proposé. Dans **Repository → Open in Terminal**, depuis le dossier qui contient `index.html` :
 
@@ -16,8 +18,10 @@ python3 scripts/serve.py 8097
 
 Ouvrir **http://127.0.0.1:8097/** dans un navigateur WebGL 2 avec accélération matérielle. Laisser le terminal ouvert ; `Ctrl-C` arrête le serveur. Si ce port est occupé, changer le port dans la commande **et** dans l’adresse. Le bundle est déjà compilé : **ni npm ni Blender ne sont nécessaires pour jouer**. Ne pas double-cliquer sur le `index.html` du dépôt.
 
-**Vérifier ce qui tourne.** En bas à gauche du titre, le jeu doit afficher **`PRODUCTION 05 · 3a473da9`**. C’est la révision *source du programme exécuté*, pas le dernier commit de documentation. Le terminal doit annoncer la même révision et `bundle 80578d8aba165519`. Une galerie à jour, seule, ne garantit pas que le bon jeu tourne. Après un Pull, arrêter l’ancien serveur (`Ctrl-C`), relancer la commande puis **recharger la page du jeu** (un onglet déjà ouvert continue son ancien programme). Aucun effacement manuel du cache n’est nécessaire avec le serveur corrigé.
+**Vérifier ce qui tourne.** En bas à gauche du titre, le jeu doit afficher **`PRODUCTION 06 · 0e4b053d`**. C’est la révision *source du programme exécuté*, pas le dernier commit de documentation. Le terminal doit annoncer la même révision et `bundle 5bb4ff58c69858b4`. Une galerie à jour, seule, ne garantit pas que le bon jeu tourne. Après un Pull, arrêter l’ancien serveur (`Ctrl-C`), relancer la commande puis **recharger la page du jeu** (un onglet déjà ouvert continue son ancien programme). Aucun effacement manuel du cache n’est nécessaire avec le serveur corrigé.
 
+- **[Dossier 06 : huit corrections, preuves et réserves](review/production06/README.md)** · **http://127.0.0.1:8097/review/production06/** · [extraits au volant](review/production06/passages.mp4) · [démonstration de la caméra libre](review/production06/inspection.mp4).
+- **Point de retour 05 :** tag `production-05-cadences-croisees` → `db681391`, avec le lecteur et le dossier reçus avant la 06.
 - **[Carnet 05 : bilan de conduite, chiffres et films](review/production05/README.md)** · **http://127.0.0.1:8097/review/production05/**. [Course au clavier sans coupe](review/production05/course-integrale.mp4) · [reprises du peloton](review/production05/peloton.mp4) · [12 combinaisons et issues](review/production05/parcours.md) · [six grilles comparées](review/production05/chronometrage.md).
 - **Point de retour 04 :** tag `production-04-postes-en-mouvement`, commit `9690e53`. Le tag préserve la version ; il ne certifie pas une réception Mac.
 - **[Registre 04 : quatorze avant/après, bibliothèque de machines, courses et mesures](review/production04/README.md)**. Lecteur interactif local : **http://127.0.0.1:8097/review/production04/**. [Course intégrale](review/production04/course-integrale.mp4) · [quatre contacts rejoués](review/production04/reprises.mp4) · [carte des neuf secteurs](review/production04/plan-de-course.md).
@@ -41,12 +45,11 @@ Le projet est **100 % autonome** : tous les modèles 3D `.glb`, textures `.png`,
 Depuis la racine du dépôt :
 
 ```bash
-# Lancer le serveur HTTP/1.1 multi-thread dédié (port 8080, MIME .glb/.ttf/.mp3/.js configurés)
-python3 scripts/serve.py 8080
-# équivalent avec npm : npm start
+# Lancer le serveur HTTP/1.1 multi-thread dédié (port 8097, MIME .glb/.ttf/.mp3/.js configurés)
+python3 scripts/serve.py 8097
 ```
 
-Puis ouvrez `http://localhost:8080` dans un navigateur prenant en charge WebGL 2. Le navigateur vérifié pour la V2 est Chrome. Si 8080 est déjà utilisé, exécutez `python3 scripts/serve.py 8096` et ouvrez `http://127.0.0.1:8096`.
+Puis ouvrez `http://127.0.0.1:8097/` dans un navigateur prenant en charge WebGL 2. Le navigateur vérifié pour la V2 est Chrome. Si 8097 est déjà utilisé, exécutez `python3 scripts/serve.py 8096` et ouvrez `http://127.0.0.1:8096`.
 
 ### Option B — Recompiler le code TypeScript ou régénérer les assets sources
 
@@ -88,14 +91,16 @@ Chaque faction dispose de **4 skins distincts** (**24 skins au total**) et de **
 
 ---
 
-## Contrôles Clavier & Souris
+## Contrôles Clavier & Souris — championnat
+
+Pour le solo, le vol et les raccourcis de la régie, voir [le tableau des trois modes](review/production06/commandes.md).
 
 | Action | Touches Principales | Alternatives |
 |---|---|---|
 | **Avancer / Reculer / Diriger** | `Flèches directionnelles` | `ZQSD` (AZERTY) ou `WASD` (QWERTY) |
 | **Sauter** | `Espace` | — |
 | **Dash / Turbo 3R** | `Maj (Shift)` | `E` |
-| **Orienter la caméra** | `Souris` (glisser ou survoler) | Recentrage souple automatique |
+| **Orienter la caméra** | `Souris` (glisser) | Recentrage souple automatique |
 | **Recommencer immédiatement** | `R` | Menu Pause &rarr; Recommencer |
 | **Pause / Options** | `Échap` ou `P` | — |
 

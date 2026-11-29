@@ -1,0 +1,36 @@
+# PACK ATTACK · Régie de piste 06
+
+**Candidate à la dernière revue de tracé avant polish.** [Jouer sur Mac](../../README.md) · [commandes complètes](commandes.md) · [bilan des neuf secteurs](conduite.md) · [performances et limites](performances.md). Le témoin est la **05 livrée**, tag `production-05-cadences-croisees` → `db681391`. La branche de travail et la [PR #1](https://github.com/damslegris/PACK-ATTACK-ARENA/pull/1) restent distinctes de `main`.
+
+Lancer `python3 scripts/serve.py 8097`, puis ouvrir **http://127.0.0.1:8097/**. Badge attendu au titre : **`PRODUCTION 06 · 0e4b053d`**. **Jouer** pour le championnat ; **Options → MODE DEBUG / INSPECTION** pour examiner la piste seul. Le [comparateur](index.html) est à **http://127.0.0.1:8097/review/production06/** sur ce même serveur local.
+
+## Du PNG au geste
+
+Les PNG Mac sont **des repères de jeu**, pas des références d’art. Les vues du témoin 05 ont été localisées à l’aide des panneaux, des pieds de machines, des marquages et de la courbe du tablier. Les stations ci-dessous sont celles des **reconstitutions**, pas une télémétrie récupérée sur le Mac. Le chrono visible ne donne pas la distance. La 06 reprend exactement l’état de caméra du témoin : position, quaternion, FOV, pilote et phase industrielle identiques. Le cadrage dynamique, l’inclinaison de la canette et l’instant précis du geste humain ne sont pas revendiqués à l’identique. [Empreintes des PNG et recadrage](references/origine.json) · [poses 05](avant/prises.json) · [poses 06](apres/prises.json) · [manifeste détaillé](manifest.json).
+
+| Plan Mac | Prise, station du pilote | Correction physique | Comparer |
+|---|---|---|---|
+| [12](references/12.jpg) | Compression · 36,7 m | Estampe médiane et chasse droite après le frein gauche ; le pad intérieur garde sa sortie. | [05](avant/12.jpg) / [06](apres/12.jpg) |
+| [13](references/13.jpg) | Lisse droite · 77,9 m | Balle de presse sur palette, doigt intérieur puis fin de course de la poche. On rentre ou on saute. | [05](avant/13.jpg) / [06](apres/13.jpg) |
+| [14](references/14.jpg) | Montée vers les rouleaux · 130 m | Lot bas à droite puis masse suspendue à gauche, avant la distribution sur trois entrées. | [05](avant/14.jpg) / [06](apres/14.jpg) |
+| [15](references/15.jpg) | ALLOTIR / pré-tri · 254,6 m | **Nouveau carton physique à gauche**, moteur et course indépendants, avant le bac jaune. | [05](avant/15.jpg) / [06](apres/15.jpg) |
+| [16](references/16.jpg) | PONT MOBILE · 294,5 m | **Calibre gauche** à deux touches, traverse haute, préavis et passage central réellement ouvert. | [05](avant/16.jpg) / [06](apres/16.jpg) |
+| [17](references/17.jpg) | Grille gauche · 356,8 m | **Navette à gauche + transfert du verrou existant à droite.** Le centre n’a gardé que son vrai pad. | [05](avant/17.jpg) / [06](apres/17.jpg) |
+| [18](references/18.jpg) | Dernière rampe · 927,1 m | Vérin de rive, peson opposé, relance dégagée au sommet puis amorce droite en descente. | [05](avant/18.jpg) / [06](apres/18.jpg) |
+| [19](references/19.jpg) | Séparation des voies · 1 141,7 m | Ruban diagonal et aiguilleur sur le quai haut, dépileuse recentrée dans le courrier bas. | [05](avant/19.jpg) / [06](apres/19.jpg) |
+
+## À regarder, puis à essayer
+
+- **[Huit extraits au volant · 24,1 s](passages.mp4).** Un seul tour en championnat par touches du navigateur, sans pilote automatique. Les coupes sautent les intervalles entre les huit lieux ; aucune interpolation ni placement du joueur. La sortie basse ratée à la fin fait partie de la prise. [Images et stations du montage](qa/montage.json).
+- **[Démonstration de la régie · 9,6 s](inspection.mp4).** Entrée depuis Options, secteur 04, vol au-dessus et sous le tablier, arrêt de la ligne et vue sans interface, reprise, retour au pilote, secteur 09. [Chapitres et poses mesurées](qa/demonstration.json). Les deux films sont silencieux, 880 × 508, 10 images distinctes par seconde de jeu ; le son du jeu lui-même a été testé. [Décodage des deux MP4](qa/media.json).
+- **À faire juger sur Mac :** prendre la poche droite sans freiner ; essayer les trois voies de la 17 à plusieurs phases ; comparer le ruban haut et le courrier bas avant le sprint. Les côtés de la galerie sont praticables mais le centre attire 50 des 66 rivaux observés. Ne pas assimiler « termine le circuit » à « piste approuvée ».
+
+## Ce qui a été vérifié
+
+- **Championnat :** 1 joueur + 11 rivaux, six factions ; six départs complets, **72 arrivées, rangs uniques à chaque course, 504 checkpoints ordonnés**. Les **sept** portiques gardent leurs 42 issues faction/porte : +25 et super-boost si optimal ; optique +15 ; mauvaise filière, vitesse avant × 0,68 (**−32 %**). Le résultat officiel du joueur conserve le comportement 05 : il n’attend pas les retardataires pour s’ouvrir. Les essais de grille poursuivent indépendamment jusqu’au douzième. [Grilles brutes](qa/course-06.jsonl) · [bilan 05/06](qa/bilan.json).
+- **Conduite réelle du programme livré :** tour au clavier de championnat, arrivée à 100,65 s, P12, boost manuel, contacts, un reset et trois tris réussis. [Trace](qa/course.json). Trois autres essais de navigateur ont atteint les résultats, vérifié les 12 lignes et le replay, le garage/24 livrées et les 20 sons décodés. [Interface et courses](qa/navigateur.json).
+- **Inspection indépendante :** 1 pilote, aucun cerveau de bot, 106,117 s de conduite mesurée **par le banc** jusqu’à l’arrivée, sept checkpoints, 21 sauts, neuf pads, trois tris optimaux, zéro dash, zéro classement et aucun record. [Tour solo](qa/solo.json). Essais de parking en l’air, vol continu de la compression jusqu’à la ligne, masquage, restitution du pilote, marche/arrêt, neuf téléports sûrs, modificateurs et retour en course avec Maj active. [Essai de régie](qa/regie.json) · [vol au-dessus de la ligne](survol.jpg). Deux sessions séparées avec la boucle native du navigateur (sans pas forcé) contrôlent aussi le [départ de course](qa/course-native.json) et la [conduite/vol/gel/retour en solo](qa/solo-natif.json).
+- **Physique et lecture :** 50 organes rigides et quatre poignets d’atelier échantillonnés sur 120 poses chacun, aucun masque entre le pilote et sa caméra sur 1 578 visées en course. [Organes](qa/organes.json) · [contacts avec la même réponse pour joueur et bot](qa/contact.json) · [72 approches supplémentaires et transport figé](qa/traversees.json). S’ajoutent les [27 parcours hérités](qa/lines.json), [40 entrées par cerveau](qa/pilotes.json), [reprises](qa/recovery.json), [44 essais 05 et duels](qa/trials.json), [7 776 positions d’orbite aux ciseaux](qa/orbit.json). Un banc placé n’est pas une statistique de peloton.
+- **Livraison :** 133 fichiers du joueur vérifiés ; reconstruction identique dans un clone d’outils séparé. Le navigateur a exécuté les octets de la 06 sur un clone GitHub propre : [reçu du lecteur](qa/recu-lecteur.json), [empreintes de reconstruction](qa/reconstruction.json). Le dépôt contient les ressources de jeu et les médias, sans ZIP ni dépendance distante à l’exécution. [Reproduire les contrôles](../../scripts/production06/README.md).
+
+Pas de mesure sur GPU Mac, pas de certification de 60 FPS et pas de validation humaine indépendante de l’équilibrage. La réception technique et l’avis du directeur créatif sont deux décisions différentes.

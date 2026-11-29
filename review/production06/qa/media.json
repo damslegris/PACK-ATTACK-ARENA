@@ -1,0 +1,28 @@
+{
+  "passages": {
+    "sha256": "4394a66bb07b87830cf5eb1af98f10850c88fe2e7ab42bb2b7736bbf31d4dab8",
+    "bytes": 10610527,
+    "frames": 241,
+    "distinct": 241,
+    "seconds": 24.1,
+    "size": [
+      880,
+      508
+    ],
+    "fps": 10,
+    "silent": true
+  },
+  "inspection": {
+    "sha256": "e3fd725a9a5a6900d86cb07f0e40bb803bef5bb0a9ca2f22788568f0d3a5d1a3",
+    "bytes": 2747150,
+    "frames": 96,
+    "distinct": 96,
+    "seconds": 9.6,
+    "size": [
+      880,
+      508
+    ],
+    "fps": 10,
+    "silent": true
+  }
+}

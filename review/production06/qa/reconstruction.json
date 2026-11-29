@@ -1,0 +1,12 @@
+{
+  "checkout": "1aefad6b5bc3a38e0633ed557a97faae1c77780b",
+  "source": "0e4b053d276520b4ab2570495962a7a971076ee5",
+  "readerUnmodified": true,
+  "method": "Separate clean GitHub clone, npm ci, compile, serve --verify-only, git diff --exit-code index.html runtime assets styles",
+  "verified": 133,
+  "sha256": {
+    "runtime/pack-attack.bundle.js": "5bb4ff58c69858b46f06eff6f79564e8e90bc7ff2a1cc84a5c460ebbd5cc98a6",
+    "runtime/build.json": "7ed3a171c8cebfe9e71ce99934b8a3eeea011df1a995068dc8e6ba63ed0e352e",
+    "index.html": "52cc365df407a6a317d6f5804bd04925fd3f6de53dfa107046078bc85a88988e"
+  }
+}

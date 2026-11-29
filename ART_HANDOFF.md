@@ -1,4 +1,12 @@
-# Production 05 — Cadences croisées
+# Production 06 — Dernier réglage de piste
+
+La référence de localisation est le PNG numéroté du **playtest Mac**. Ce ne sont pas huit nouvelles planches de direction artistique. [Correspondance 12–19](review/production06/manifest.json) et [lecture du tour](review/production06/conduite.md). Garder matériaux, réflexions, architectures et personnages 05 ; changer l’action sur la piste.
+
+- `finalStations.ts` installe les postes à la hauteur du lit ; `sequenceBook.ts` porte le déplacement du verrou et la recoupe de la dépileuse basse. Le calibre possède deux touches graduées et un passage réellement évidé. Vérifier leur tranche et la traverse, pas seulement l’origine du modèle.
+- La navette gauche, le verrou droit et le pad central de la **17** sont trois objets distincts. La tangente libre au sommet et la diagonale du courrier sont des lignes à essayer gaz ouverts. Ne pas les « densifier » en rebloquant les relances.
+- **Options → MODE DEBUG / INSPECTION** : arrêter la ligne, en faire le tour sous le tablier et cacher la fiche pour les prises. Les vues Mac et les JPEG de contrôle ne sont jamais chargés comme textures du jeu.
+
+# Archive — Production 05 — Cadences croisées
 
 **Le geste d’abord.** Une même galerie doit changer de lecture entre son entrée et sa sortie. Ne pas remplacer les charges par des caisses de couleur ou repeindre les sols : les cartonnages et leurs flancs, fentes, rabats et mandrins sont du stock physique ; les fûts, flasques, durites et tiges gardent leur langage d’atelier. L’ajout graphique est un atlas local de seize plaques d’équipement. [Feuille des douze combinaisons](review/production05/parcours.md) · [caméra, films et réserves](review/production05/README.md).
 

@@ -1,0 +1,67 @@
+{
+  "original": [
+    3456,
+    2234
+  ],
+  "cadre": [
+    101,
+    313,
+    3419,
+    2232
+  ],
+  "jpg": [
+    960,
+    556
+  ],
+  "description": "Fenêtre de jeu du PNG Mac numéroté, sans les autres fenêtres ni le bureau. JPEG réduit uniquement pour comparaison; aucun pixel n’entre dans le jeu.",
+  "images": [
+    {
+      "id": 12,
+      "nom": "12.png",
+      "macSHA256": "8cb0816d5907b123becf8bddeb4228cdadda95f8c51eb76c4b5c5acd1af6ba66",
+      "reproductionSHA256": "9e5a80d93c9fe824e02ef571b5c23175e85dc39bca915f34a261652b78c1ee61"
+    },
+    {
+      "id": 13,
+      "nom": "13.png",
+      "macSHA256": "71ad25b0c0cbed87a5b69b19254419f17d9c5a46735d069d9b49c9b33a86e52d",
+      "reproductionSHA256": "c67ab16083910f367f5bd9573dd9352322dec2f0639a16a5aeb9b234e9f3ba75"
+    },
+    {
+      "id": 14,
+      "nom": "14.png",
+      "macSHA256": "246750268823956bdddf31f43a51d4033530bd566196c99376817acfc1cbc68e",
+      "reproductionSHA256": "5a46f67725ff9005a3761f5edbe803ba199ead2c30b715280533a36f6c03e7b0"
+    },
+    {
+      "id": 15,
+      "nom": "15.png",
+      "macSHA256": "48e558540fbe394a36f9f227a674bb522f12bcf448ae15bfb4be026d32aa03a6",
+      "reproductionSHA256": "5d812d97bc431d8895d69d657cbf7885038b65fc9d1804b038e7797232b059c2"
+    },
+    {
+      "id": 16,
+      "nom": "16.png",
+      "macSHA256": "7b911a0f2e2a9445cc01c99de2117b06959f331795208e8f841976fecfab19a2",
+      "reproductionSHA256": "133c07d931ed1f0aae097e617dcb19ed2b38bcc07ab787cf01588c3ce744bf68"
+    },
+    {
+      "id": 17,
+      "nom": "17.png",
+      "macSHA256": "b86239242640aafe8a88e933036e97cabba47f0d895354348605d415cdd071de",
+      "reproductionSHA256": "fb998cfa6e9aeb514bfad1e3328c82a7777723253c41b64cd7769037f83622c6"
+    },
+    {
+      "id": 18,
+      "nom": "18.png",
+      "macSHA256": "43824a4f57817fdcf79d7abdedf72221117acb0e08cb1b603b09b99bdcbdd13c",
+      "reproductionSHA256": "203552ef79410c8d03be841e3813282749e611cd38bced5ce2db8e4e0fe1f67c"
+    },
+    {
+      "id": 19,
+      "nom": "19.png",
+      "macSHA256": "9473e6e45a869729367a09ca08cb68ccf609b3abaf3115dd8b20d2fbbbf441fc",
+      "reproductionSHA256": "fc4bd723b59232ca02892cb3dcc48ff360e402f36faa6751d05b3b6ff1307417"
+    }
+  ]
+}
