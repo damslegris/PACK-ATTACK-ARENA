@@ -1,4 +1,5 @@
 import * as T from "three";
+import { DECK_SEGMENTS } from "../../config/courseData";
 import { coursePoint, courseYaw } from "../../config/courseSpace";
 import {
   WORKS,
@@ -170,14 +171,19 @@ export function installWorks(
     roughness: 0.5,
     metalness: 0.13,
   });
+  const sequences = enamel.clone();
+  sequences.map = a.envTextures.get("sequence_enamels")!;
+  const amberGlass = new T.MeshBasicMaterial({ color: glow }),
+    openGlass = new T.MeshBasicMaterial({ color: 0x89efb8 });
   const rigs: Rig[] = [];
   for (const [index, m] of WORKS.entries()) {
     const rig = new T.Group();
-    rig.name = "Poste04 • " + m.id;
+    rig.name = (m.group ? "Cadence05 • " : "Poste04 • ") + m.id;
     coursePoint(rig.position, 0, m.y, m.z);
     rig.rotation.y = courseYaw(m.z);
     root.add(rig);
-    const tile = m.kind === "comb" ? 14 : m.id === "courrier_09" ? 8 : index;
+    const tile =
+      m.plate ?? (m.kind === "comb" ? 14 : m.id === "courrier_09" ? 8 : index);
     const j = new Jig(),
       print = new Jig(),
       moving = new Jig(),
@@ -195,6 +201,18 @@ export function installWorks(
       rig.add(o);
       return o;
     }
+    const bed = m.bed && DECK_SEGMENTS.find((d) => d.id === m.bed);
+    // Paint the physical tangent, don't float a level rectangular decal over
+    // a sloping conveyor. Do not paint a fictitious floor between galleries.
+    const mark = (x: number, w: number, d: number, h: number) => {
+      const offset = j.pos.length;
+      deckInk(j, x, w, d, h);
+      if (bed) {
+        const slope = (bed.yEnd - bed.yStart) / (bed.zEnd - bed.zStart);
+        for (let i = offset; i < j.pos.length; i += 3)
+          j.pos[i + 1] += j.pos[i + 2] * slope;
+      }
+    };
     let lampX = anchor,
       lampY = 3,
       lampZ = 1.4;
@@ -307,7 +325,7 @@ export function installWorks(
           boot,
         );
       badge(j, print, m.x, crown + 0.02, 1.66, 4.13, tile);
-      deckInk(j, m.x, m.w, m.d, 0.054);
+      mark(m.x, m.w, m.d, 0.054);
       lampX = m.x - s * 2.05;
       lampY = crown - 0.57;
       lampZ = 1.62;
@@ -369,7 +387,7 @@ export function installWorks(
         axis(moving, 0, -m.travel, k * m.d * 0.522, r * 0.34, 0.075, linen);
       }
       for (const k of [-1, 1]) {
-        const xx = m.x + k * Math.sin(0.8) * m.travel;
+        const xx = m.x + k * Math.sin(Math.abs(m.angle ?? 0.8)) * m.travel;
         j.box(xx, 0.055, 0, 0.075, 0.025, m.d + 0.35, C.gold);
       }
       head.position.set(m.x, pivot, 0);
@@ -497,7 +515,7 @@ export function installWorks(
           C.iron,
         );
       }
-      deckInk(j, (edge + m.x) / 2, Math.abs(m.x - edge) + m.w, m.d, 0.062);
+      mark((edge + m.x) / 2, Math.abs(m.x - edge) + m.w, m.d, 0.062);
       lampX = anchor;
       lampY = 3.28;
       lampZ = m.d / 2;
@@ -526,8 +544,16 @@ export function installWorks(
       moving.box(0, m.h - 0.075, 0, m.w, 0.15, m.d, orange);
       for (let k = 0; k < 4; k++) {
         const x = (k - 1.5) * m.w * 0.237;
-        moving.box(x, 0.68, 0, m.w * 0.21, 1.25, m.d * 0.85, linen);
-        moving.box(x, 0.93, m.d * 0.43, m.w * 0.205, 0.13, 0.035, C.ink);
+        moving.box(
+          x,
+          m.h * 0.494,
+          0,
+          m.w * 0.21,
+          m.h * 0.91,
+          m.d * 0.85,
+          linen,
+        );
+        moving.box(x, m.h * 0.675, m.d * 0.43, m.w * 0.205, 0.13, 0.035, C.ink);
       }
       const booth = m.anchor;
       j.box(booth, 1.57, 0, 2.49, 3.25, 3.88, deep);
@@ -535,11 +561,63 @@ export function installWorks(
       j.box(booth, 3.32, -0.1, 3.13, 0.19, 4.29, C.jade);
       badge(j, print, booth, 2.3, 2.01, 2.31, tile);
       j.span([booth, -2.66, 0], [m.x, -2.66, 0], 0.24, 0.32, C.iron);
-      deckInk(j, m.x, m.w, m.d, 0.026);
+      mark(m.x, m.w, m.d, 0.026);
       lampX = booth;
       lampY = 3.18;
       lampZ = 1.95;
       motion = (q) => head.position.set(m.x, q.bottom - m.y, 0);
+    } else if (m.kind === "feed") {
+      // An underhung indexing truck, not a gantry with invisible strings.
+      // The carton rests on a pallet. A double flanged beam guides the chain
+      // under the table; the drive, crate stop and incoming stock live off-line.
+      const outside = anchor + s * 1.15,
+        far = m.x - s * m.travel,
+        nose = m.x + s * m.travel;
+      footing(j, outside, 0, 2.8, m.d + 1.61, base);
+      for (const hand of [-1, 1]) {
+        const z = hand * (m.d * 0.4 + 0.16);
+        j.span([far, -0.46, z], [outside, -0.46, z], 0.21, 0.18, C.iron);
+        j.span([far, -0.78, z], [outside, -0.78, z], 0.23, 0.26, C.zinc);
+        j.span(
+          [outside, -2.57, z],
+          [nose - s * 0.67, -0.71, z],
+          0.195,
+          0.205,
+          C.jade,
+        );
+        j.box(outside, -0.13, z, 2.86, 0.27, 0.23, orange);
+      }
+      const drive = j;
+      axis(drive, outside, -0.41, 0, 0.49, m.d + 1.35, C.jade);
+      axis(drive, outside, -0.41, m.d * 0.5 + 0.65, 0.305, 0.17, C.zinc);
+      j.box(outside, 0.49, -m.d * 0.76, 2.79, 0.98, 1.33, deep);
+      j.box(outside, 1.02, -m.d * 0.76, 3.02, 0.14, 1.48, linen);
+      j.box(outside + s * 0.51, 0.99, 0, 1.58, 1.94, m.d + 0.25, deep);
+      badge(j, print, outside + s * 0.47, 1.52, m.d * 0.5 + 0.19, 2.07, tile);
+      const type =
+        m.id === "T5_mandrins" || m.id === "G4_convoyage"
+          ? 1
+          : m.h > 1.05
+            ? 2
+            : 0;
+      const parcel = stock(type, m.w * 0.982, m.h - 0.12, m.d * 0.98);
+      parcel.position.y = (m.h + 0.12) * 0.5;
+      head.add(parcel);
+      moving.box(0, 0.058, 0, m.w, 0.116, m.d, C.iron);
+      for (const hand of [-1, 1])
+        moving.box(
+          0,
+          0.086,
+          hand * m.d * 0.463,
+          m.w * 0.97,
+          0.139,
+          0.079,
+          orange,
+        );
+      lampX = outside;
+      lampY = 2.2;
+      lampZ = m.d * 0.5 + 0.22;
+      motion = (q) => head.position.set(q.x, q.bottom - m.y, 0);
     } else {
       const high = 8.2,
         span = m.anchor;
@@ -597,7 +675,9 @@ export function installWorks(
         );
         moving.box(k * m.w * 0.36, m.h, 0, 0.22, 0.11, 0.29, C.zinc, 1);
       }
-      deckInk(j, 0, Math.min(17, m.travel * 1.55), m.d, 0.054);
+      if (m.id === "courrier_09")
+        for (const side of [-1, 1]) mark(side * 5.13, 3.65, m.d, 0.09);
+      else mark(0, Math.min(17, m.travel * 1.55), m.d, 0.054);
       lampX = span * 0.48 * m.side;
       lampY = high - 0.04;
       lampZ = 1.24;
@@ -611,21 +691,31 @@ export function installWorks(
     j.box(lampX, lampY, lampZ, 0.87, 0.28, 0.24, boot);
     signal.box(0, 0, 0, 0.65, 0.13, 0.03, glow);
     flag.box(0, 0, 0, 0.65, 0.13, 0.03, 0x60eac0);
-    const amber = signal.finish(
-        new T.MeshBasicMaterial({ color: glow }),
-        "Préavis ambre",
-      ),
-      clear = flag.finish(
-        new T.MeshBasicMaterial({ color: 0x89efb8 }),
-        "Ligne ouverte",
-      );
+    if (m.kind === "press") {
+      const near = anchor - m.side * 0.48,
+        lip = 2.38;
+      j.span([anchor, 2.74, lip], [near, 2.74, lip], 0.16, 0.14, C.iron);
+      j.box(near, 2.73, lip, 1.38, 0.53, 0.27, deep);
+      for (const g of [signal, flag])
+        g.box(
+          near - lampX,
+          2.73 - lampY,
+          lip - lampZ + 0.02,
+          1.09,
+          0.25,
+          0.045,
+          glow,
+        );
+    }
+    const amber = signal.finish(amberGlass, "Préavis ambre"),
+      clear = flag.finish(openGlass, "Ligne ouverte");
     rig.add(amber, clear);
     amber.position.set(lampX, lampY, lampZ + 0.132);
     clear.position.copy(amber.position);
     head.add(moving.finish(finish, "Outillage mobile"));
     rig.add(
       j.finish(finish, "Bâti et ancrages"),
-      print.finish(enamel, "Plaque émaillée"),
+      print.finish(m.group ? sequences : enamel, "Plaque émaillée"),
     );
     const pose = (t: number) => {
       const q = workPose(m, t);
@@ -640,7 +730,8 @@ export function installWorks(
     rigs,
     update(t: number, station: number) {
       for (const r of rigs) {
-        r.root.visible = Math.abs(r.z - station) < 145;
+        const gap = station - r.z;
+        r.root.visible = gap < 138 && gap > -35;
         if (r.root.visible) r.pose(t);
       }
     },

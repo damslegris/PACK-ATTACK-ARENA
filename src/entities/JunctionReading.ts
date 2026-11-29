@@ -1,3 +1,4 @@
+import { WORKS, workPose, readBodies } from "../config/shiftWorks";
 import {
   DECK_SEGMENTS,
   SWEEPERS,
@@ -36,9 +37,28 @@ function line(ids: string[], jumps = 0, freeApproach = 0) {
       seconds += Math.max(0, decks[i - 1].zEnd - d.zStart) / rules.runSpeed;
     exposure += (metres / 100) * Math.max(0, 6 / d.width - 1);
   }
-  return { mouth: decks[0], seconds, exposure, jumps };
+  const tools = WORKS.filter((m) => m.bed && ids.includes(m.bed));
+  return { mouth: decks[0], seconds, exposure, jumps, tools };
 }
 const notes = [
+  {
+    approach: -550.8,
+    split: -559.4,
+    lines: [
+      line(["s5_table_appel", "s5_table_recue", "s5_table_sortie"], 1),
+      ...["s5_alimenteur", "s5_degroupage"].map((id) =>
+        line([id, "s5_retour_pesee", "s5_aval_pesee"]),
+      ),
+    ],
+  },
+  {
+    approach: -1282.8,
+    split: -1290.2,
+    lines: [
+      line(["s9_belt_pointe", "s9_belt_reception"], 1),
+      ...[-1, 1].map((k) => line([`s9_belt_courrier_${k}`], 0, 4)),
+    ],
+  },
   {
     approach: -652,
     split: -663,
@@ -98,6 +118,7 @@ export function readJunction(
   risk: number,
   bias: number,
   recovery: number,
+  time: number,
 ) {
   const note = notes.find((n) => r.z <= n.approach && r.z >= n.split + 0.7);
   if (!note) return;
@@ -114,6 +135,28 @@ export function readJunction(
       dx * (0.085 + 0.045 * (1 - risk)) +
       line.exposure * (1.25 - risk) +
       line.jumps * (0.1 + 2.05 * (1 - risk) ** 1.45 + 0.5 * recovery);
+    // Look beyond the fork: price the occupied part of the proposed line at
+    // arrival, not the tool's pose NOW. Congestion and a driver's tolerance
+    // for a precision jump can still make a different line quicker.
+    for (const m of line.tools) {
+      const eta =
+        ((r.z - m.z) * courseStationScale(x, m.z)) /
+        Math.max(rules.runSpeed, -r.vz);
+      readBodies(
+        m,
+        workPose(m, time + eta),
+        m.y,
+        rules.colliderHeight,
+        (cx, _z, _b, top, w) => {
+          const intrusion = w + rules.colliderRadius + 0.3 - Math.abs(cx - x);
+          if (intrusion > 0)
+            seconds +=
+              (top < m.y + 1.23 ? 0.24 : 0.51) *
+              (1.18 - risk * 0.42) *
+              Math.min(1, intrusion);
+        },
+      );
+    }
     // A queue-free lane can still have a rotor in its approach. Judge the
     // clearance of the entry chord: the quicker outside conveyor isn't free
     // if the driver has to cross the sweep to reach it.

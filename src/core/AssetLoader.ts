@@ -42,6 +42,7 @@ export class AssetLoader {
     const envFiles: Array<{ key: string; file: string; linear?: boolean; clampV?: boolean }> = [
       ...INDUSTRIAL_TEXTURE_FILES,
       {key:'mill_transfers',file:'assets/art/plant/mill-transfers.webp'},
+      {key:'sequence_enamels',file:'assets/art/plant/cadences-05.webp',clampV:true},
       {key:'work_enamels',file:'assets/art/plant/organes-04.webp',clampV:true},
       {key:'junction_transfers',file:'assets/art/plant/aiguillages-03.webp',clampV:true},
       {key:'mill_finish',file:'assets/art/plant/mill-finish.png',linear:true},

@@ -127,6 +127,12 @@ export class ArcadeCamera {
     const viewY = floorBehind.found ? Math.max(this.smoothPos.y, floorBehind.y + 1.0) : this.smoothPos.y;
     const eye=this.safeEye.set(this.smoothPos.x,viewY,this.smoothPos.z);
     let reframing=clearDispatchLens(r,eye);
+    // A missed transfer lands in the lower CV3 trough. Keep the shoulder
+    // below the express return's underside (do not move the racer).
+    if(r.z < -208 && r.z > -243 && r.y < .62 && Math.abs(r.x)<3.35){
+      eye.x=THREE.MathUtils.clamp(eye.x,-2.38,2.38);
+      eye.y=Math.min(eye.y,.88);reframing=Math.max(.55,reframing);
+    }
     this.toolBoom=Math.min(clearToolBoom(r,eye,raceTime),this.toolBoom+dt*2.25);
     if(this.toolBoom<1){eye.set(r.x+(eye.x-r.x)*this.toolBoom,r.y+.82+(eye.y-r.y-.82)*this.toolBoom,r.z+(eye.z-r.z)*this.toolBoom);reframing=Math.max(reframing,(1-this.toolBoom)*.82);}
     coursePoint(camera.position,eye.x,eye.y,eye.z);

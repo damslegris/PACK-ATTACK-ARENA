@@ -1,4 +1,4 @@
-import { WORKS, workPose, readBodies, inWorkFrame, drumDrive, type BodyReader } from '../config/shiftWorks';
+import { WORKS, workPose, readBodies, inWorkFrame, crossRoll, drumDrive, type BodyReader } from '../config/shiftWorks';
 import { sorterPose, readTool } from '../config/sorterCycle';
 import {
   BOOST_PADS, CHECKPOINTS, DECK_SEGMENTS, deckCenterAt, FINISH_Z, MOVING_PLATFORMS, PUSHER_BLOCKS,
@@ -102,7 +102,7 @@ function bridgeGround(bridge: Platform, time: number): Ground {
 const strips=new Map<number,Array<{d:Deck;g:Ground}>>();
 function strip(z:number){let found=strips.get(z);if(found)return found;if(strips.size>=256)strips.clear();found=[];
   for(const e of deckAt(z))if(inSpan(z,e))found.push({d:e.source,g:deckGround(e.source,z)});strips.set(z,found);return found;}
-function timed(d:Deck,g:Ground,time:number){return d.driveKey?{...g,conveyorZ:drumDrive(d.driveKey,time).speed}:g;}
+function timed(d:Deck,g:Ground,time:number){return d.crossDrive?{...g,conveyorX:crossRoll(d.crossDrive,time).speed}:d.driveKey?{...g,conveyorZ:drumDrive(d.driveKey,time).speed}:g;}
 function surfaces(z: number, time: number): Ground[] {
   const result=strip(z).map(({d,g})=>timed(d,g,time));
   for (const entry of platformAt(z)) if (inSpan(z, entry)) result.push(bridgeGround(entry.source, time));
@@ -381,7 +381,7 @@ export function recoveryLine(racer: RacerPhysicsState, time: number, bias: numbe
 export function planRaceLine(racer: RacerPhysicsState, opponents: readonly RacerPhysicsState[], time: number,
   style: RaceLineStyle): RaceLine {
   strips.clear();
-  const junction=readJunction(racer,opponents,style.risk,style.laneBias,style.recovery??0);
+  const junction=readJunction(racer,opponents,style.risk,style.laneBias,style.recovery??0,time);
   const baseSpeed = rules.runSpeed;
   const floor = floorAt(racer.x, racer.z, time, racer.y + 0.68);
   const start: Node = {
@@ -470,4 +470,20 @@ export function shouldHop(racer: RacerPhysicsState, time: number, targetX: numbe
     if (h > 0.12 && h < 1.33) return true;
   }
   return false;
+}
+
+// A beam can request a jump early on the powered uphill approach. Airborne
+// cartons lose the belt's transport: use actual take-off speed and height,
+// not ground speed + conveyor, to see whether the receiving nose is in reach.
+const lips=[['s7_crown_lip','s7_crown_catch'],['s5_table_appel','s5_table_recue'],
+  ['s9_belt_pointe','s9_belt_reception']].map(pair=>pair.map(id=>DECK_SEGMENTS.find(d=>d.id===id)!));
+export function readLaunch(r:RacerPhysicsState){
+  for(const [lip,catcher] of lips){const toLip=r.z-lip.zEnd;
+    if(toLip<-.18 || toLip>6.8 || Math.abs(r.x-deckCenterAt(lip,r.z))>lip.width/2-.16 ||
+      Math.abs(r.y-deckGround(lip,r.z).y)>.24)continue;
+    const up=rules.jumpVelocity/rules.gravityUp,top=r.y+rules.jumpVelocity*up*.5;
+    const flight=up+Math.sqrt(2*Math.max(0,top-catcher.yStart)/rules.gravityDown);
+    const inReach=(r.z-catcher.zStart+.18)*courseStationScale(r.x,r.z)<Math.max(7,-r.vz)*(flight-.024);
+    return {hold:!inReach&&toLip>1.2,commit:toLip<1.7&&inReach};
+  }
 }

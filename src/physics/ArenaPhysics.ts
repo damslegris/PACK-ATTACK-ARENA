@@ -1,4 +1,4 @@
-import { WORKS, workPose, readBodies, inWorkFrame, drumDrive, type BodyReader } from '../config/shiftWorks';
+import { nearbyWorks, crossRoll, workPose, readBodies, inWorkFrame, drumDrive, type BodyReader } from '../config/shiftWorks';
 import { sorterPose, readTool } from '../config/sorterCycle';
 import { FACTIONS, FactionSpec } from '../config/brand';
 import {
@@ -142,6 +142,13 @@ export function getRobotArmClawWorld(rob: typeof ROBOT_ARMS[number], raceTime: n
   return { yaw, dip, clawX, clawY, clawZ, dirX, dirZ };
 }
 
+// Keep insertion order: the visible overlay wins a coplanar tie exactly as
+// in DECK_SEGMENTS. Both broad phases include the larger 26 cm snap pad.
+const deckBins = new Map<number,(typeof DECK_SEGMENTS)>(), noBeds:typeof DECK_SEGMENTS=[];
+for (const d of DECK_SEGMENTS) for(let i=Math.floor((d.zEnd-.26)/12);i<=Math.floor((d.zStart+.26)/12);i++){
+  let bin=deckBins.get(i);if(!bin)deckBins.set(i,bin=[]);bin.push(d);
+}
+const localBeds=(z:number)=>deckBins.get(Math.floor(z/12))??noBeds;
 export function sampleDeckHeightAt(x: number, z: number, raceTime: number, maxY = Infinity): {
   found: boolean;
   y: number;
@@ -162,8 +169,7 @@ export function sampleDeckHeightAt(x: number, z: number, raceTime: number, maxY 
   let slopeDyDz = 0;
   const rPad = 0.26;
 
-  for (let i = 0; i < DECK_SEGMENTS.length; i++) {
-    const seg = DECK_SEGMENTS[i];
+  for (const seg of localBeds(z)) {
     if (z <= seg.zStart + rPad && z >= seg.zEnd - rPad) {
       const halfW = seg.width * 0.5 + rPad;
       if (Math.abs(x - deckCenterAt(seg,z)) <= halfW) {
@@ -173,7 +179,7 @@ export function sampleDeckHeightAt(x: number, z: number, raceTime: number, maxY 
         if (y >= bestY && y <= maxY) {
           bestY = y;
           found = true;
-          convVx = seg.conveyorVelX ?? 0;
+          convVx = seg.crossDrive ? crossRoll(seg.crossDrive,raceTime).speed : seg.conveyorVelX ?? 0;
           convVz = seg.driveKey ? drumDrive(seg.driveKey,raceTime).speed : seg.conveyorVelZ ?? 0;
           platVx = 0;
           platVy = 0;
@@ -538,8 +544,7 @@ export class ArenaPhysics {
 
   private resolveDeckRailings(r: RacerPhysicsState) {
     const rad = PHYSICS_CONFIG.colliderRadius;
-    for (let i = 0; i < DECK_SEGMENTS.length; i++) {
-      const seg = DECK_SEGMENTS[i];
+    for (const seg of localBeds(r.z)) {
       if (r.z <= seg.zStart + 0.2 && r.z >= seg.zEnd - 0.2) {
         const spanZ = seg.zStart - seg.zEnd;
         const t = spanZ > 0.001 ? Math.min(1, Math.max(0, (seg.zStart - r.z) / spanZ)) : 0;
@@ -782,7 +787,7 @@ export class ArenaPhysics {
   }
 
   private resolveShiftWorks(r:RacerPhysicsState,t:number){
-    for(const m of WORKS){if(Math.abs(m.z-r.z)>m.d+.96||r.y+1.2<m.y-.05||r.y>m.y+7.5)continue;
+    for(const m of nearbyWorks(r.z)){if(Math.abs(m.z-r.z)>m.d+.96||r.y+1.2<m.y-.05||r.y>m.y+7.5)continue;
       const q=workPose(m,t);readBodies(m,q,r.y,PHYSICS_CONFIG.colliderHeight,this.touchTool(r,m.id,q.vx,0,m.kind==='hammer'?5.65:m.kind==='press'?2.35:3.55,inWorkFrame(m,r.x,r.z)));}
   }
 
@@ -793,7 +798,7 @@ export class ArenaPhysics {
       if (
         Math.abs(r.x - bp.x) <= bp.width * 0.5 + 0.35 &&
         Math.abs(r.z - bp.z) <= bp.length * 0.5 + 0.35 &&
-        Math.abs(r.y - bp.y) <= 1.5
+        (bp.contactOnly ? r.grounded && Math.abs(r.y-bp.y)<=.42 : Math.abs(r.y - bp.y) <= 1.5)
       ) {
         if (r.boostTimer < PHYSICS_CONFIG.padBoostDuration * 0.65) {
           const targetSpd = r.onDownhill ? PHYSICS_CONFIG.downhillMaxBoostSpeed : PHYSICS_CONFIG.padBoostSpeed;

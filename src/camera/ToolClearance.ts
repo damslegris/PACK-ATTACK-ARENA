@@ -1,8 +1,13 @@
 import type { Vector3 } from "three";
 import { WORKS, inWorkFrame, readBodies, workPose } from "../config/shiftWorks";
-import { ROBOT_ARMS } from "../config/courseData";
+import {
+  ROBOT_ARMS,
+  SORTING_PORTALS,
+  STATIC_BARRIERS,
+} from "../config/courseData";
 import { readTool, sorterPose } from "../config/sorterCycle";
 import type { RacerPhysicsState } from "../physics/ArenaPhysics";
+const partitions = STATIC_BARRIERS.filter((b) => b.style === "divider");
 const arms = ROBOT_ARMS.filter((m) => m.cycle);
 // A passed hammer can swing back BETWEEN lens and runner. Pull the boom in
 // against the iron, not through it. A rounded allowance includes shake; the
@@ -29,6 +34,28 @@ export function clearToolBoom(
       break;
     }
   };
+  // Right after a sorting gate the free camera can still be *inside* the
+  // jamb. Include the width of the near plane, not just a centre ray.
+  for (const g of SORTING_PORTALS) {
+    if (Math.abs(az - g.z) > len + 2) continue;
+    trace(
+      (x, y, z) =>
+        Math.abs(z - g.z + 0.5) < 1.47 &&
+        y > g.yBase - 0.24 &&
+        y < g.yBase + g.height + 2.6 &&
+        (Math.abs(Math.abs(x - g.x) - g.width / 2) < 0.79 ||
+          (Math.abs(x - g.x) < g.width / 2 && y > g.yBase + g.height - 0.46)),
+    );
+  }
+  for (const b of partitions) {
+    if (Math.abs(az - b.z) > b.depth / 2 + len) continue;
+    trace(
+      (x, y, z) =>
+        Math.abs(z - b.z) < b.depth / 2 + 0.3 &&
+        Math.abs(x - b.x) < b.width / 2 + 0.28 &&
+        y < b.yBase + b.height + 0.26,
+    );
+  }
   for (const m of WORKS) {
     if (Math.abs(az - m.z) > len + 2.8) continue;
     const q = workPose(m, time);

@@ -408,7 +408,11 @@ export class RaceManager {
 
     const playerSpd = Math.hypot(player.vx, player.vz);
     this.engine.setDepthOfField('race', gridCue, playerSpd);
-    const near=canMove?WORKS.find(m=>player.z-m.z<20&&player.z-m.z>-.8&&player.y+2>m.y):undefined;
+    // Use the next working throat: the specification is grouped by family,
+    // not sorted in race order. Don't let a distant press mask a near warning.
+    let near:typeof WORKS[number]|undefined;
+    if(canMove)for(const m of WORKS){const ahead=player.z-m.z;
+      if(ahead<19&&ahead>-.8&&player.y+2>m.y&&player.y<m.y+3.4&&(!near||m.z>near.z))near=m;}
     const signal=near&&workPose(near,this.raceTime).warn?near.id:'';
     if(signal&&signal!==this.nearSignal)this.audio.workSignal(near!.kind==='press');
     this.nearSignal=signal;

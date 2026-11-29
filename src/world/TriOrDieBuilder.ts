@@ -493,7 +493,17 @@ export class TriOrDieWorld {
       }
       if(!bed){this.pushStaticGeo(new THREE.BoxGeometry(seg.width,.92,slopeLen+.06,1,1,slices),this.matConcreteWarm,seg.xCenter,midY-.466*Math.cos(pitchRad),midZ-.466*Math.sin(pitchRad),pitchRad);}
       const overlay=seg.id.includes('_belt_');
-      if(!overlay&&seg.section!==4&&!seg.id.includes('_dispatch_')&&!seg.id.includes('_crown_')){
+      const overReturn=seg.id==='s3_short_span'||seg.id==='s3_short_return';
+      if(overReturn){ // Suspended from the side cassette frames; no central
+        // concrete pier through the running or camera envelope of the trough.
+        const bracket=new Jig();for(let z=seg.zStart-2.2;z>seg.zEnd;z-=6.7){
+          const y=seg.yStart+dy*(seg.zStart-z)/dz;
+          for(const hand of [-1,1]){
+            bracket.span([hand*3.55,.88,z],[hand*2.1,y-.49,z],.22,.34,C.jade);
+            bracket.span([hand*3.55,.56,z-.56],[hand*2.11,y-.49,z],.16,.19,C.zinc);
+          }bracket.span([-2.29,y-.54,z],[2.29,y-.54,z],.21,.35,C.iron);
+        }this.root.add(bracket.finish(this.millPaint,'Consoles de la recette',true));}
+      if(!overReturn&&!overlay&&seg.section!==4&&!seg.id.includes('_dispatch_')&&!seg.id.includes('_crown_')){
         const count=Math.max(1,Math.round(slopeLen/16));
         for(let i=0;i<count;i++){
           const t=(i+.5)/count,y=THREE.MathUtils.lerp(seg.yStart,seg.yEnd,t)-1.48,z=THREE.MathUtils.lerp(seg.zStart,seg.zEnd,t);
@@ -517,7 +527,11 @@ export class TriOrDieWorld {
         const j=new Jig();for(const side of [-1,1]){
           if(side<0?!seg.hasLeftRail:!seg.hasRightRail)continue;
           const p=(x:number,y:number,z:number):[number,number,number]=>[x+side*(seg.width*.5-.16),y,z];
-          railing(j,p(seg.xCenter,seg.yStart,seg.zStart),p(seg.xEnd,seg.yEnd,seg.zEnd));
+          const inlet=WORKS.find(m=>m.kind==='feed'&&m.bed===seg.id&&m.side===side);
+          const at=(z:number)=>p(deckCenterAt(seg,z),seg.yStart+dy*(seg.zStart-z)/dz,z);
+          if(inlet){const a=inlet.z+inlet.d/2+.35,b=inlet.z-inlet.d/2-.35;railing(j,at(seg.zStart),at(a));railing(j,at(b),at(seg.zEnd));
+            const p0=at(a),p1=at(b);p0[1]+=Math.max(inlet.h+.26,1.17);p1[1]+=Math.max(inlet.h+.26,1.17);j.span(p0,p1,.15,.13,C.gold);}
+          else railing(j,at(seg.zStart),at(seg.zEnd));
         }this.root.add(j.finish(this.millPaint,'Lisses biaisées • '+seg.id,true));continue;
       }
       // Batched Tubular Yellow Safety Guardrails + Dark-Steel Footplates
@@ -527,11 +541,11 @@ export class TriOrDieWorld {
 
         // The shoes pass through two low bearing pockets, not through a rail.
         // A continuous high hoop still marks the same lateral track limit.
-        const port=WORKS.find(m=>m.kind==='ram'&&m.side===side&&m.z<=seg.zStart&&m.z>=seg.zEnd&&Math.abs(m.anchor-seg.xCenter-rx)<5);
+        const port=WORKS.find(m=>m.z<=seg.zStart&&m.z>=seg.zEnd&&Math.abs(m.y-midY)<3&&((m.kind==='ram'&&m.side===side&&Math.abs(m.anchor-seg.xCenter-rx)<5)||(m.kind==='feed'&&Math.abs(seg.xCenter+rx-m.x)<m.travel+m.w/2+.14)));
         if(port){const rail=new Jig(),x=seg.xCenter+rx,at=(z:number,h=0):[number,number,number]=>[x,seg.yStart+dy*(seg.zStart-z)/dz+h,z];
           const a=Math.min(seg.zStart,port.z+port.d*.5+.41),b=Math.max(seg.zEnd,port.z-port.d*.5-.41);
           if(seg.zStart>a)railing(rail,at(seg.zStart),at(a));if(b>seg.zEnd)railing(rail,at(b),at(seg.zEnd));
-          rail.span(at(a,1.17),at(b,1.17),.14,.12,C.gold);for(const z of [a,b])rail.span(at(z,.035),at(z,1.17),.13,.14,C.gold);
+          const hoop=Math.max(1.17,port.h+.21);rail.span(at(a,hoop),at(b,hoop),.14,.12,C.gold);for(const z of [a,b])rail.span(at(z,.035),at(z,hoop),.13,.14,C.gold);
           this.root.add(rail.finish(this.millPaint,'Passage de tiges • '+port.id,true));continue;}
         const pTop = localToWorld(rx, 1.10, 0);
         const topG = new THREE.CylinderGeometry(0.072, 0.072, slopeLen, 8, slices);

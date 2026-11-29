@@ -12,6 +12,7 @@ export interface DeckSegment {
   yEnd: number;
   surface: 'concrete' | 'start_ramp' | 'start_grid' | 'conveyor_fwd' | 'conveyor_rev' | 'downhill' | 'finish';
   driveKey?: DriveKey;
+  crossDrive?: 'index' | 'weigh';
   conveyorVelZ?: number;
   conveyorVelX?: number;
   hasLeftRail?: boolean;
@@ -118,6 +119,7 @@ export interface BoostPadSpec {
   width: number;
   length: number;
   slopePitchRad?: number;
+  contactOnly?: boolean;
 }
 
 export interface SortingPortalSpec {
@@ -204,10 +206,14 @@ export const DECK_SEGMENTS: DeckSegment[] = [
   deck('s3_conv_L', 3, -162, -250, -5.5, 5.9, 2, 2, -3.25, 'L'),
   deck('s3_conv_R', 3, -162, -203, 5.5, 6.2, 2, 2, -1.5, 'R'),
   deck('s3_conv_R_reverse', 3, -208, -250, 5.5, 6.2, 2, 2, 1.75, 'R'),
-  deck('s3_transfer', 3, -202.9, -208.1, 2.4, 12.3, 2, 2, 0, 'R', false, -2.9),
+  {...deck('s3_transfer', 3, -202.9, -208.1, 2.4, 12.3, 2, 2, 0, 'R', false, -2.9),crossDrive:'index'},
   deck('s3_short_launch', 3, -162, -186, 0, 4.6, 2, 3.2, -3.6, ''),
   deck('s3_short_span', 3, -190, -224, 0, 4.6, 3.48, 3.65, -4.8, ''),
-  deck('s3_short_return', 3, -228, -254, 0, 4.6, 3.4, 2.35, -4.4, ''),
+  deck('s3_short_return',3,-228,-240.2,0,4.6,3.4,3.04,-4.4,''),
+  // Recessed return under the express. An indexer can throw a bad landing
+  // into this slower trough. Its incline starts AFTER the upper belt ends.
+  deck('s3_recette',3,-208.1,-240.2,0,5.78,-2.61,-2.16,-1.25,''),
+  deck('s3_recette_sortie',3,-240.2,-251.8,0,5.82,-2.16,2.20,-1.98,''),
   deck('s3_lower_feed', 3, -250, -270, 0, 17.4, 2, 4),
   deck('s3_gate_deck', 3, -270, -298, 0, 19, 4, 4),
 
@@ -227,9 +233,21 @@ export const DECK_SEGMENTS: DeckSegment[] = [
   // Robotic sorting hall. Outer infeed belts rise to the two protected faction routes.
   deck('s5_hall_in', 5, -434, -516, 0, 20.8, 7, 7),
   deck('s5_belt_C', 5, -439, -522, 0, 4.8, 7.07, 7.07, -3.2, ''),
-  deck('s5_hall_gates', 5, -516, -574, 0, 26, 7, 7),
+  deck('s5_hall_gates', 5, -516, -559.4, 0, 26, 7, 7),
   ...[-8.5, 8.5].map((x, index) => deck(`s5_belt_feed_${index}`, 5, -516, -545, x, 4.9, 7.05, 7.26, -2.25, '')),
-  deck('s5_exit_ramp', 5, -574, -604, 0, 16.0, 7, 9),
+  // The partitions release before the forks. Fast left stamping tables,
+  // a lower recovery tray beneath the expansion joint, and a continuous
+  // right infeed into the transverse weigh table. All meet BEFORE CP4.
+  {...deck('s5_table_appel',5,-559.4,-571.3,-8.32,8.58,7,8.64,-4.8,'L'),xEnd:-6.52},
+  {...deck('s5_recuperation',5,-571.3,-575.4,-6.52,8.1,7.13,7.06,1.55,'L'),xEnd:-6.35},
+  {...deck('s5_rouleau_recue',5,-575.4,-579.3,-6.35,7.62,7.06,8.47,-2.55,'L'),xEnd:-6.12},
+  {...deck('s5_table_recue',5,-579.3,-586.5,-6.12,7.1,8.47,8.4,-5.6,'L'),xEnd:-5.42},
+  {...deck('s5_table_sortie',5,-586.5,-590.8,-5.42,6.6,8.4,8.12,-3.65,'L'),xEnd:-4.64},
+  {...deck('s5_alimenteur',5,-559.4,-568.8,0,7.7,7,7.39,-2.9,''),xEnd:.24},
+  {...deck('s5_degroupage',5,-559.4,-568.8,8.2,9.3,7,7.39,-1.85,'R'),xEnd:7.35},
+  {...deck('s5_retour_pesee',5,-568.8,-578.6,4.29,15.7,7.39,7.39,0,'R',false,-3.45),crossDrive:'weigh'},
+  {...deck('s5_aval_pesee',5,-578.6,-590.8,4.36,14.04,7.39,8.12,-2.8,'R'),xEnd:2.05},
+  deck('s5_exit_ramp', 5, -590.8, -604, 0, 16, 8.12, 9),
 
   // Compactor across the core of the plant. The two counterflow intersections pull sideways.
   deck('s6_approach', 6, -604, -640, 0.9, 14.3, 9, 9.5),
@@ -252,7 +270,12 @@ export const DECK_SEGMENTS: DeckSegment[] = [
   deck('s6_return_out', 6, -704.8, -710.8, -6.8, 3.4, 8.96, 10.2 + 21.8/90, -4.4, 'L'),
   deck('s6_pit_merge', 6, -710.8, -716, 0, 17, 10.2 + 21.8/90, 10.5),
   deck('s6_cross_B', 6, -716, -729, -1.3, 14.5, 10.5, 10.6, 0, 'LR', false, 4.0),
-  deck('s6_outfeed', 6, -729, -765, -1.3, 13.5, 10.6, 11),
+  deck('s6_outfeed_in',6,-729,-749.1,-1.3,13.5,10.6,10.82333),
+  // A genuine discharge pocket: the right counterweight can knock a racer
+  // off the upper tangent. The dipped salvage rail returns without a reset.
+  deck('s6_outfeed',6,-749.1,-759.6,-1.3,13.5,10.82333,10.94,0,'L'),
+  deck('s6_outfeed_out',6,-759.6,-765,-1.3,13.5,10.94,11),
+  {...deck('s6_recette',6,-749.1,-766.6,7.12,3.53,9.37,11,-1.9,'R'),xEnd:6.77},
   deck('s6_service_dock', 6, -765, -796, 0, 15.8, 11, 11),
 
   // Wrapped ascent around the silos, then a terraced exchange and steep final hoist ramp.
@@ -296,8 +319,16 @@ export const DECK_SEGMENTS: DeckSegment[] = [
   deck('s9_side_L', 9, -1188, -1248, -5.35, 6.1, 2, 2, -1.1, 'L'),
   deck('s9_side_R', 9, -1188, -1248, 5.35, 6.1, 2, 2, -1.1, 'R'),
   deck('s9_short_C', 9, -1192.2, -1243.8, 0, 4.2, 2.55, 2.55, -4.6, ''),
-  deck('s9_rise', 9, -1248, -1320, 0, 20.6, 2, 4),
+  deck('s9_rise',9,-1248,-1290.2,0,20.6,2,2+42.2/36),
+  ...([-1,1] as const).map(k=>deck(`s9_aile_${k}`,9,-1290.2,-1320,k*6.27,8.06,2+42.2/36,4,0,k<0?'L':'R')),
   ...([-1,1] as const).map(k=>({...deck(`s9_belt_courrier_${k}`,9,-1291,-1319,k*5.1,3.65,3.26,4.038,-3.7,''),driveKey:k<0?'port' as const:'starboard' as const})),
+  // Raised acceleration bridge inside the two reversing mail belts. A short
+  // or missed jump spills onto the common apron; no hole in the finish gate.
+  deck('s9_belt_pointe',9,-1290.2,-1305.7,0,4.6,3.19,5.12,-6.4,''),
+  deck('s9_sous_ligne',9,-1305.7,-1310.1,0,4.64,3.41,3.46,1.6,''),
+  deck('s9_nez_recue',9,-1310.1,-1313.8,0,4.64,3.46,5.16,-2.3,''),
+  deck('s9_belt_reception',9,-1313.8,-1320,0,4.62,5.16,4,-7.4,''),
+  ...([-1,1] as const).map(k=>({...deck(`s9_belt_photo_${k}`,9,-1320,-1332.2,k*5.1,3.76,4.06,4.06,-3.7,''),driveKey:k<0?'port' as const:'starboard' as const})),
   { ...deck('s9_finish', 9, -1320, -1385, 0, 22, 4, 4), surface: 'finish' },
 ];
 
@@ -399,7 +430,11 @@ export const BOOST_PADS: BoostPadSpec[] = [
   { id: 'bp_s8_2',     x: -5.6, y: 19.67,  z: -1036, width: 3.6, length: 5.4, slopePitchRad: -0.19 },
   { id: 'bp_s8_3',     x: 1.3, y: 10.28,  z: -1085, width: 4.0, length: 5.6, slopePitchRad: -0.19 },
   { id: 'bp_s9_short', x:  0.0, y: 2.65,  z: -1218, width: 3.6, length: 5.0 },
-  { id:'bp_x9_tir',x:.2,y:3.565,z:-1302.9,width:2.58,length:3.05,slopePitchRad:.028 },
+  {id:'bp_Q9_sortie',x:5.65,y:-.2,z:-1174.05,width:2.48,length:2.35,slopePitchRad:.311,contactOnly:true},
+  {id:'bp_X9_relance',x:6.06,y:2.04,z:-1238.8,width:2.78,length:2.75,contactOnly:true},
+  {id:'bp_T5_recue',x:-5.85,y:8.47,z:-583.15,width:3.15,length:2.93,contactOnly:true},
+  {id:'bp_photo',x:4.95,y:4.095,z:-1329.42,width:2.83,length:2.88,contactOnly:true},
+  { id:'bp_x9_tir',x:0,y:4.82,z:-1302.9,width:2.86,length:3.1,slopePitchRad:.124,contactOnly:true },
   { id: 'bp_s9_finL',  x: -5.4, y: 3.72,  z: -1308, width: 3.6, length: 5.0, slopePitchRad: 0.028 },
   { id: 'bp_s9_finR',  x:  5.4, y: 3.72,  z: -1308, width: 3.6, length: 5.0, slopePitchRad: 0.028 },
 ];

@@ -1,7 +1,8 @@
+import { SEQUENCE_CELLS } from "./sequenceBook";
 import { courseFrame, courseStationScale } from "./courseSpace";
 // Course-space drawings for the working line. The render rig, body solver and
 // driver's look-ahead all read this clock; nothing runs on wall time or RNG.
-export type Process = "ram" | "press" | "hammer" | "carrier" | "comb";
+export type Process = "ram" | "press" | "hammer" | "carrier" | "comb" | "feed";
 export interface Work {
   id: string;
   kind: Process;
@@ -16,6 +17,10 @@ export interface Work {
   h: number;
   d: number;
   anchor: number;
+  angle?: number;
+  group?: string;
+  bed?: string;
+  plate?: number;
 }
 // x is the parked shoe, press centre, journal centre or trolley mid-stroke.
 export const WORKS: Work[] = [
@@ -169,6 +174,7 @@ export const WORKS: Work[] = [
     d: 1.42,
     anchor: 13.25,
   },
+  ...SEQUENCE_CELLS,
 ];
 const clamp = (n: number) => Math.min(1, Math.max(0, n));
 const ease = (n: number) => {
@@ -201,16 +207,25 @@ export function workPose(m: Work, t: number) {
       (0.002 * m.period);
   }
   if (m.kind === "hammer") {
-    roll = 0.8 * s;
+    roll = (m.angle ?? 0.8) * s;
     x += m.travel * Math.sin(roll);
     bottom += 0.12 + m.travel * (1 - Math.cos(roll));
     vx =
-      (m.travel * Math.cos(roll) * 0.8 * Math.cos(angle) * 2 * Math.PI) /
+      (m.travel *
+        Math.cos(roll) *
+        (m.angle ?? 0.8) *
+        Math.cos(angle) *
+        2 *
+        Math.PI) /
       m.period;
   }
   if (m.kind === "carrier") {
     x += m.travel * s;
     vx = (m.travel * Math.cos(angle) * 2 * Math.PI) / m.period;
+    // The finish trolley winds in as it crosses the raised centre launch;
+    // its entire pallet clears the lip, not only its centre point.
+    if (m.id === "courrier_09")
+      bottom += 0.91 * ease((7.1 - Math.abs(x)) / 3.13);
     // Laden outward stroke skims its audience. Empty-looking return would be
     // misleading: the actual parcel is lifted completely above the running line.
     bottom +=
@@ -218,12 +233,26 @@ export function workPose(m: Work, t: number) {
       (m.id === "courrier_09" ? 3.85 : 3.45) *
         ease(0.5 - 0.78 * Math.cos(angle));
   }
+  if (m.kind === "feed") {
+    // Intermittent cross-chain: dwell in its cradle, travel, settle, return.
+    // Both position and outgoing impulse use the same C1 continuous index.
+    const u = clamp((p - 0.09) / 0.37),
+      v = clamp((p - 0.56) / 0.37);
+    x += m.side * m.travel * (1 - 2 * (ease(u) - ease(v)));
+    vx =
+      (-2 * m.side * m.travel * (6 * u * (1 - u) - 6 * v * (1 - v))) /
+      (0.37 * m.period);
+    bottom += 0.048;
+  }
   const warn =
     m.kind === "ram" || m.kind === "press" || m.kind === "comb"
-      ? p >= 0.14 && p < 0.51
+      ? p >= 0.14 &&
+        (p < 0.52 || r > (m.kind === "press" ? 1 - 1.5 / m.travel : 0.06))
       : m.kind === "hammer"
         ? Math.abs(s) < 0.57
-        : Math.cos(angle) > 0.35;
+        : m.kind === "feed"
+          ? Math.abs(vx) > 0.9
+          : Math.cos(angle) > 0.35;
   return { x, bottom, roll, vx, p, warn };
 }
 const beds = new Map(WORKS.map((m) => [m, courseFrame(m.z)]));
@@ -328,3 +357,28 @@ export function drumDrive(k: DriveKey, t: number) {
     distance: v * t + (amp * Math.sin(a)) / w,
   };
 }
+
+// Lobe-driven transverse rollers. The pulse has zero acceleration at both
+// ends; witness marks integrate exactly the same motion as grounded racers.
+export function crossRoll(key: "index" | "weigh", t: number) {
+  const p = key === "index" ? 3.25 : 3.86,
+    v = key === "index" ? -3.12 : -3.68;
+  const w = (2 * Math.PI) / p,
+    a = t * w + (key === "index" ? 0.63 : 2.04);
+  return { speed: v * (1 - Math.cos(a)), distance: v * (t - Math.sin(a) / w) };
+}
+// Only visit cells which can intersect the current broad-phase span. Used in
+// the hot physics and camera loops; the test for the actual curved body stays.
+const bins = new Map<number, Work[]>(),
+  empty: Work[] = [];
+for (const m of WORKS)
+  for (
+    let k = Math.floor((m.z - 18) / 12);
+    k <= Math.floor((m.z + 18) / 12);
+    k++
+  ) {
+    let list = bins.get(k);
+    if (!list) bins.set(k, (list = []));
+    list.push(m);
+  }
+export const nearbyWorks = (z: number) => bins.get(Math.floor(z / 12)) ?? empty;
