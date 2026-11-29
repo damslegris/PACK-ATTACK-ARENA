@@ -5,7 +5,9 @@ import type {
   RacerPhysicsState as Racer,
   PhysicsEvent,
 } from "../../src/physics/ArenaPhysics";
-const cells = WORKS.filter((w) => w.group),
+const cells = WORKS.filter(
+    (w) => w.group || w.id === "D7_sertir" || w.id === "sertisseuse_04",
+  ),
   n = (x: number) => +x.toFixed(3);
 // Outer bounds of horizontal slices at running height over a cycle. A runner
 // above/below the relevant deck is NOT a driver in this tool's stroke.

@@ -136,6 +136,19 @@ const { chromium } = require("playwright-core"),
     const docks = [];
     for (let n = 1; n <= 9; n++) {
       await press("KeyV");
+      if (build.production === "07") {
+        const parked = await pose();
+        await press("Digit" + n);
+        await tick(2);
+        assert(await run("d.free"));
+        assert.deepEqual(await pose(), parked);
+        assert(
+          (
+            await run("document.querySelector('#desk-station').textContent")
+          ).startsWith(String(n).padStart(2, "0")),
+        );
+        await press("KeyR");
+      }
       await press("Digit" + n);
       const before = await pose();
       await tick(18);
@@ -177,16 +190,14 @@ const { chromium } = require("playwright-core"),
     });
     await p.addScriptTag({ content: geo.outputFiles[0].text });
     await press("KeyV");
-    await press("KeyK");
-    await press("KeyK");
-    await press("KeyK");
-    await press("KeyK");
+    const planar = build.production === "07";
+    for (let i = 0; i < (planar ? 1 : 4); i++) await press("KeyK");
     const speed = await run("d.speed"),
       flight = [];
     const fixed = await pose();
     for (const station of [80, 185, 320, 460, 620, 815, 980, 1162, 1335]) {
       const v = await run(
-        `(()=>{const f=Geo.courseFrame(-arg),p=c.position.clone().set(f.x,32+Math.sin(arg*.1)*13,f.z).sub(c.position),a=c.rotation.clone().setFromQuaternion(c.quaternion,'YXZ'),yaw=Math.atan2(-p.x,-p.z);return {dx:Math.atan2(Math.sin(yaw-a.y),Math.cos(yaw-a.y))/-.0033,dy:(Math.asin(p.y/p.length())-a.x)/-.0033,len:p.length()}})()`,
+        `(()=>{const f=Geo.courseFrame(-arg),p=c.position.clone().set(f.x,32+Math.sin(arg*.1)*13,f.z).sub(c.position),a=c.rotation.clone().setFromQuaternion(c.quaternion,'YXZ'),yaw=Math.atan2(-p.x,-p.z);return {dx:Math.atan2(Math.sin(yaw-a.y),Math.cos(yaw-a.y))/-.0033,dy:(Math.asin(p.y/p.length())-a.x)/-.0033,len:p.length(),flat:Math.hypot(p.x,p.z),rise:p.y}})()`,
         station,
       );
       for (let x = Math.round(v.dx), y = Math.round(v.dy); x || y; ) {
@@ -200,8 +211,14 @@ const { chromium } = require("playwright-core"),
         y -= b;
       }
       await p.keyboard.down("KeyW");
-      await tick(Math.round((v.len / speed) * 60));
+      await tick(Math.round(((planar ? v.flat : v.len) / speed) * 60));
       await p.keyboard.up("KeyW");
+      if (planar) {
+        const key = v.rise > 0 ? "Space" : "KeyC";
+        await p.keyboard.down(key);
+        await tick(Math.round((Math.abs(v.rise) / speed) * 60));
+        await p.keyboard.up(key);
+      }
       const s = await run("Geo.nearestCoursePoint(c.position.x,c.position.z)");
       assert(Math.abs(-s.z - station) < 6, JSON.stringify({ s, station, v }));
       flight.push({ station, eye: await eye(), projected: -s.z });

@@ -4,10 +4,16 @@ const { chromium } = require("playwright-core"),
   fs = require("node:fs/promises"),
   path = require("node:path");
 (async () => {
+  const plans07 = process.argv.includes("--plans07");
   const [url, file] = process.argv.slice(2),
     w = JSON.parse(
       await fs.readFile(
-        path.join(__dirname, "../../review/production06/avant/prises.json"),
+        path.join(
+          __dirname,
+          plans07
+            ? "../../review/production07/avant/prises.json"
+            : "../../review/production06/avant/prises.json",
+        ),
       ),
     ),
     b = await chromium.launch({
@@ -33,12 +39,19 @@ const { chromium } = require("playwright-core"),
       return { build, device: gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) };
     });
     const samples = [];
-    for (const [ref, q, full] of [
-      [13, "PERFORMANCE", false],
-      [18, "PERFORMANCE", false],
-      [19, "PERFORMANCE", false],
-      [17, "HIGH", true],
-    ]) {
+    for (const [ref, q, full] of plans07
+      ? [
+          [20, "PERFORMANCE", false],
+          [21, "PERFORMANCE", false],
+          [22, "PERFORMANCE", false],
+          [23, "HIGH", true],
+        ]
+      : [
+          [13, "PERFORMANCE", false],
+          [18, "PERFORMANCE", false],
+          [19, "PERFORMANCE", false],
+          [17, "HIGH", true],
+        ]) {
       if (full) await p.setViewportSize({ width: 1920, height: 1080 });
       const sample = await p.evaluate(
         ({ s, q }) => {

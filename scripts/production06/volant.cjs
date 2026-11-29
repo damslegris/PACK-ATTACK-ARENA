@@ -63,16 +63,26 @@ const { chromium } = require("playwright-core"),
         document.body.append(tag);
       });
     }
-    const cuts = [
-      [12, 37, 77],
-      [13, 78, 109],
-      [14, 126, 164],
-      [15, 253, 286],
-      [16, 294, 323],
-      [17, 350, 377],
-      [18, 924, 971],
-      [19, 1138, 1183],
-    ];
+    const edition = await p.evaluate(() => __PACK_ATTACK__.build.production);
+    const cuts =
+      edition === "07" && solo
+        ? [[21, 136, 166]]
+        : edition === "07"
+          ? [
+              [21, 129, 167],
+              [20, 385, 430],
+              [23, 1235, 1291],
+            ]
+          : [
+              [12, 37, 77],
+              [13, 78, 109],
+              [14, 126, 164],
+              [15, 253, 286],
+              [16, 294, 323],
+              [17, 350, 377],
+              [18, 924, 971],
+              [19, 1138, 1183],
+            ];
     const book = require("../production05/keyboard.cjs")(p, { solo });
     const rows = [],
       shots = [],
@@ -106,11 +116,14 @@ const { chromium } = require("playwright-core"),
       });
       const cut = film && cuts.find((v) => -s.z >= v[1] && -s.z < v[2]);
       if (cut) {
-        await p.evaluate((id) => {
-          document.querySelector("#repere-film").textContent =
-            "PRISE " + id + " / CAMÉRA PILOTE";
-          draw();
-        }, cut[0]);
+        await p.evaluate(
+          ([id, local]) => {
+            document.querySelector("#repere-film").textContent =
+              "PRISE " + id + (local ? " / CONDUITE SOLO" : " / CAMÉRA PILOTE");
+            draw();
+          },
+          [cut[0], solo],
+        );
         await enc.frame();
         frames.push({ ref: cut[0], t: s.t, s: -s.z });
       }
@@ -137,7 +150,7 @@ const { chromium } = require("playwright-core"),
           fps: 10,
           frames,
           method:
-            "Eight extracts from the same keyboard race; six physics ticks per captured frame.",
+            "Extracts from the same keyboard race; six physics ticks per captured frame.",
         }) + "\n",
       );
     }

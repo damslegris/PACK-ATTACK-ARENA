@@ -48,15 +48,13 @@ async function measure(root, expected) {
     mark(-a.zBase, a.id);
   for (const a of d.MOVING_PLATFORMS) mark(-a.zStart, a.id);
   const stations = [...at.keys()].sort((a, b) => a - b),
-    gaps = stations
-      .slice(1)
-      .map((to, i) => ({
-        from: stations[i],
-        to,
-        length: +(to - stations[i]).toFixed(2),
-        start: at.get(stations[i]),
-        end: at.get(to),
-      }));
+    gaps = stations.slice(1).map((to, i) => ({
+      from: stations[i],
+      to,
+      length: +(to - stations[i]).toFixed(2),
+      start: at.get(stations[i]),
+      end: at.get(to),
+    }));
   const longest = (v) => v.reduce((a, b) => (a.length >= b.length ? a : b));
   const sorted = gaps.map((g) => g.length).sort((a, b) => a - b);
   return {
@@ -77,10 +75,14 @@ async function measure(root, expected) {
     gaps,
   };
 }
+const target = JSON.parse(
+  await readFile(join(resolve(now), "runtime/build.json")),
+).production;
+const source = target === "07" ? "06" : "05";
 const stats = {
   method:
     "Spacing in course metres, station 0 to actual finish. Centre of physical works/obstacles/pads/sorts/active fans, moving table entries. Same station counted once. No deck forks, fixed conveyor transitions, tokens, traffic or visual structures; sector of the midpoint. All lanes combined, not player actions.",
-  "05": await measure(old, "05"),
-  "06": await measure(now, "06"),
+  [source]: await measure(old, source),
+  [target]: await measure(now, target),
 };
 await writeFile(out, JSON.stringify(stats) + "\n");

@@ -54,6 +54,9 @@ const yes = (b: any, id: string) =>
   assert(b.hit, `Need installed contact: ${id}, ${JSON.stringify(b)}`);
 const no = (b: any, id: string) => assert(!b.hit, `Unexpected contact: ${id}`);
 const alt: Record<string, number> = {
+  D7_bielle: -3.2,
+  D7_sertir: 0,
+  D7_affranchir: 0,
   V6_separateur: -4,
   V6_estampe: -5.5,
   V6_chasse: -4.2,

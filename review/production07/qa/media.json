@@ -1,0 +1,100 @@
+{
+  "impacteurs": {
+    "sha256": "a9ae57c64b25dc34043aa4d7bd93c7e67920e301100a454cb7f0be9de3b6db9c",
+    "bytes": 2487422,
+    "seconds": 5.7,
+    "frames": 57,
+    "distinct": 57,
+    "fps": 10,
+    "size": "880x508",
+    "chapters": [
+      {
+        "name": "03 / Convoyeurs en course",
+        "refs": [
+          21
+        ],
+        "t": 0
+      },
+      {
+        "name": "Frappe et reprise en solo",
+        "refs": [
+          21
+        ],
+        "t": 2.5
+      }
+    ]
+  },
+  "presses": {
+    "sha256": "31e707dd908bb49182e01ee6d733358d26b78480269edd57b9690b2bd965e3df",
+    "bytes": 3869115,
+    "seconds": 7.1,
+    "frames": 71,
+    "distinct": 71,
+    "fps": 10,
+    "size": "880x508",
+    "chapters": [
+      {
+        "name": "04 / Déchargement",
+        "refs": [
+          20,
+          22
+        ],
+        "t": 0
+      },
+      {
+        "name": "09 / Dernier tri",
+        "refs": [
+          23
+        ],
+        "t": 2.9
+      }
+    ]
+  },
+  "camera-dieu": {
+    "sha256": "4216525e1e27f2ce2a97d86e8938f31a1dbc5e54006676c8c6b03856423f14bb",
+    "bytes": 3276310,
+    "seconds": 10.8,
+    "frames": 108,
+    "distinct": 107,
+    "fps": 10,
+    "size": "896x504",
+    "chapters": [
+      {
+        "name": "Translation du plan",
+        "t": 0.0
+      },
+      {
+        "name": "Vol vertical · altitude",
+        "t": 1.3
+      },
+      {
+        "name": "Campus en perspective",
+        "t": 2.3
+      },
+      {
+        "name": "Glissement oblique",
+        "t": 2.9
+      },
+      {
+        "name": "Approche mécanique",
+        "t": 4.4
+      },
+      {
+        "name": "Presse · reprise de cadence",
+        "t": 6.0
+      },
+      {
+        "name": "Sous le quai",
+        "t": 7.4
+      },
+      {
+        "name": "Plongée sur le quai",
+        "t": 8.8
+      },
+      {
+        "name": "Plan général",
+        "t": 10.1
+      }
+    ]
+  }
+}

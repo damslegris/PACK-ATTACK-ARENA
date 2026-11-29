@@ -1,6 +1,8 @@
 # Asset Manifest & Licensing Audit — PACK ATTACK®
 
-> **Current: Production 06.** No new third-party art, font, sound, model or network dependency. New racing cells reuse the project’s original materials, stockroom and enamel plates; the calibrated fork is original indexed geometry in `WorkingCells.ts`. `review/production06/references` contains reduced, cropped playtest windows supplied by the project director, for review only. The other stills and both silent films are captures of the local game, not assets for the renderer. Exact inventory: `runtime/build.json`.
+> **Current: Production 07.** No new third-party assets. The three mirrored tools are assembled by the existing factory. `review/production07/reperes/` contains reduced crops of the four project-director Mac playtest images, with input hashes. All other 07 images and three silent films are local WebGL renders for review, never runtime dependencies. See `review/production07/README.md`.
+
+> **Production 06.** No new third-party art, font, sound, model or network dependency. New racing cells reuse the project’s original materials, stockroom and enamel plates; the calibrated fork is original indexed geometry in `WorkingCells.ts`. `review/production06/references` contains reduced, cropped playtest windows supplied by the project director, for review only. The other stills and both silent films are captures of the local game, not assets for the renderer. Exact inventory: `runtime/build.json`.
 >
 > **Production 05.** One local enamel atlas, `cadences-05.webp`; geometry, tooling and stock are authored in the project. [Provenance below](#production-05--cadences-croisées).
 >

@@ -1,0 +1,838 @@
+{
+  "build": {
+    "production": "07",
+    "sourceRevision": "d924d034a15b149ce3fa661b793a14ecbb9893ca"
+  },
+  "browser": "131.0.6778.0",
+  "method": "Real G/T/O/H/P/R, mouse drag and keys via Playwright; stepped browser clock; no camera or pilot placement. H.264 is sampled at 10 fps, not a throughput measurement.",
+  "parked": [
+    0,
+    0,
+    10.6,
+    0,
+    0,
+    0,
+    0,
+    [
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "org": [
+    0.25,
+    2800,
+    0.0036,
+    52.52872024975113,
+    [
+      0,
+      0.6699458158202269,
+      14.77421703487488
+    ]
+  ],
+  "restored": [
+    0.25,
+    2800,
+    0.0036,
+    52.46263021853224,
+    [
+      0,
+      0.6666302980516873,
+      14.759373627899905
+    ]
+  ],
+  "clock": 0.24999999999999997,
+  "ray": [
+    0,
+    -1,
+    -2.220446049250313e-16
+  ],
+  "oblique": {
+    "box": [
+      [
+        -155.5,
+        -12.109999656677246,
+        -589.1792975903311
+      ],
+      [
+        579.087272664394,
+        66.37000274658203,
+        42.5
+      ]
+    ],
+    "missing": [
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Préavis ambre",
+      "Campus02 • Préparation des fibres / silhouette",
+      "Campus02 • Centrale hydraulique / silhouette",
+      "Campus02 • Trémie ouest / silhouette",
+      "Campus02 • Hall des presses / silhouette",
+      "Campus02 • Réserve nord / silhouette",
+      "Campus02 • Broyeurs est / silhouette",
+      "Campus02 • Centrale des eaux / silhouette",
+      "Campus02 • Centrale sud / silhouette",
+      "Campus02 • Tour de granulation / silhouette",
+      "Campus02 • Magasin de quai / silhouette",
+      "Campus02 • Portique des fibres / silhouette",
+      "Campus02 • Batterie des matières / silhouette"
+    ],
+    "zone": [
+      [
+        "Réserve matières • 0",
+        true
+      ],
+      [
+        "Réserve matières • 1",
+        true
+      ],
+      [
+        "Réserve matières • 2",
+        true
+      ],
+      [
+        "Réserve matières • 3",
+        true
+      ],
+      [
+        "Réserve matières • 4",
+        true
+      ],
+      [
+        "Réserve matières • 7",
+        true
+      ],
+      [
+        "Réserve matières • 9",
+        true
+      ],
+      [
+        "Réserve matières • 10",
+        true
+      ],
+      [
+        "Réserve matières • 11",
+        true
+      ],
+      [
+        "Réserve matières • 12",
+        true
+      ],
+      [
+        "Réserve matières • 13",
+        true
+      ],
+      [
+        "Réserve matières • 14",
+        true
+      ],
+      [
+        "Campus02 • Préparation des fibres",
+        true
+      ],
+      [
+        "Campus02 • Préparation des fibres / silhouette",
+        false
+      ],
+      [
+        "Campus02 • Réserve nord",
+        true
+      ],
+      [
+        "Campus02 • Réserve nord / silhouette",
+        false
+      ]
+    ],
+    "cells": [
+      "rigs",
+      "update"
+    ],
+    "tools": 53,
+    "visibleTools": 53,
+    "sky": [
+      1,
+      1,
+      1
+    ],
+    "lens": 55,
+    "stats": {
+      "frame": 37,
+      "calls": 1523,
+      "triangles": 1184244,
+      "points": 0,
+      "lines": 0
+    },
+    "ndc": [
+      [
+        -0.16427991602437417,
+        0.7695087808895287,
+        0.9927485764895182
+      ],
+      [
+        -0.8638818000431105,
+        0.23549159437721315,
+        0.9857081245751566
+      ],
+      [
+        -0.17231184409678318,
+        0.9332759134794784,
+        0.9923226687087946
+      ],
+      [
+        -0.9433962264150944,
+        0.4946456905220122,
+        0.9842582883171734
+      ],
+      [
+        0.7347829713636398,
+        0.5243743504872591,
+        0.9895167382390055
+      ],
+      [
+        0.7876975531258573,
+        -0.9092337471942522,
+        0.9706161314220498
+      ],
+      [
+        0.7849456225294678,
+        0.7363112531780646,
+        0.9887013999013987
+      ],
+      [
+        0.9433962264150939,
+        -0.5789693713731734,
+        0.9645194746191121
+      ]
+    ]
+  },
+  "vertical": {
+    "box": [
+      [
+        -155.5,
+        -12.109999656677246,
+        -589.1792975903311
+      ],
+      [
+        579.087272664394,
+        66.37000274658203,
+        42.5
+      ]
+    ],
+    "missing": [
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Ligne ouverte",
+      "Préavis ambre",
+      "Préavis ambre",
+      "Campus02 • Préparation des fibres / silhouette",
+      "Campus02 • Centrale hydraulique / silhouette",
+      "Campus02 • Trémie ouest / silhouette",
+      "Campus02 • Hall des presses / silhouette",
+      "Campus02 • Réserve nord / silhouette",
+      "Campus02 • Broyeurs est / silhouette",
+      "Campus02 • Centrale des eaux / silhouette",
+      "Campus02 • Centrale sud / silhouette",
+      "Campus02 • Tour de granulation / silhouette",
+      "Campus02 • Magasin de quai / silhouette",
+      "Campus02 • Portique des fibres / silhouette",
+      "Campus02 • Batterie des matières / silhouette"
+    ],
+    "zone": [
+      [
+        "Réserve matières • 0",
+        true
+      ],
+      [
+        "Réserve matières • 1",
+        true
+      ],
+      [
+        "Réserve matières • 2",
+        true
+      ],
+      [
+        "Réserve matières • 3",
+        true
+      ],
+      [
+        "Réserve matières • 4",
+        true
+      ],
+      [
+        "Réserve matières • 7",
+        true
+      ],
+      [
+        "Réserve matières • 9",
+        true
+      ],
+      [
+        "Réserve matières • 10",
+        true
+      ],
+      [
+        "Réserve matières • 11",
+        true
+      ],
+      [
+        "Réserve matières • 12",
+        true
+      ],
+      [
+        "Réserve matières • 13",
+        true
+      ],
+      [
+        "Réserve matières • 14",
+        true
+      ],
+      [
+        "Campus02 • Préparation des fibres",
+        true
+      ],
+      [
+        "Campus02 • Préparation des fibres / silhouette",
+        false
+      ],
+      [
+        "Campus02 • Réserve nord",
+        true
+      ],
+      [
+        "Campus02 • Réserve nord / silhouette",
+        false
+      ]
+    ],
+    "cells": [
+      "rigs",
+      "update"
+    ],
+    "tools": 53,
+    "visibleTools": 53,
+    "sky": [
+      1,
+      1,
+      1
+    ],
+    "lens": 55,
+    "stats": {
+      "frame": 40,
+      "calls": 1610,
+      "triangles": 1282857,
+      "points": 0,
+      "lines": 0
+    },
+    "ndc": [
+      [
+        -0.5499957362069968,
+        0.840794844496182,
+        0.9654200393359863
+      ],
+      [
+        -0.5499957362069968,
+        -0.8407948444961825,
+        0.9654200393359863
+      ],
+      [
+        -0.6171111841117248,
+        0.9433962264150944,
+        0.9606233997960733
+      ],
+      [
+        -0.6171111841117249,
+        -0.9433962264150948,
+        0.9606233997960733
+      ],
+      [
+        0.5499957362069968,
+        0.840794844496182,
+        0.9654200393359863
+      ],
+      [
+        0.5499957362069968,
+        -0.8407948444961825,
+        0.9654200393359863
+      ],
+      [
+        0.6171111841117248,
+        0.9433962264150944,
+        0.9606233997960733
+      ],
+      [
+        0.6171111841117249,
+        -0.9433962264150948,
+        0.9606233997960733
+      ]
+    ]
+  },
+  "group": [
+    [
+      "Poste04 • sertisseuse_04",
+      [
+        187.399985140177,
+        6.688275862068965,
+        -268.79658925730774
+      ]
+    ],
+    [
+      "Cadence05 • F9_affranchir",
+      [
+        285.81272516339305,
+        2.3888888888888884,
+        -396.019913538566
+      ]
+    ],
+    [
+      "Réglage06 • V6_bielle",
+      [
+        45.71946702033498,
+        2,
+        -139.771932160838
+      ]
+    ],
+    [
+      "Jumeau07 • D7_bielle",
+      [
+        45.56281870075724,
+        2,
+        -141.5651028876346
+      ]
+    ],
+    [
+      "Jumeau07 • D7_sertir",
+      [
+        187.399985140177,
+        6.688275862068965,
+        -268.79658925730774
+      ]
+    ],
+    [
+      "Jumeau07 • D7_affranchir",
+      [
+        285.81272516339305,
+        2.3888888888888884,
+        -396.019913538566
+      ]
+    ],
+    [
+      "Campus02 • Vallons",
+      [
+        210,
+        0,
+        -220
+      ]
+    ]
+  ],
+  "inside": [
+    187.21117256209126,
+    11.619858445143747,
+    -275.2915634749638
+  ],
+  "centre": [
+    187.2133902616559,
+    11.619858445143741,
+    -275.29391042462817
+  ],
+  "precision": 0.04999999999983152,
+  "label": "RÉGIE PISTE\n07 / SOLO\n04 / 09 · GALERIES DE LEVAGE · 421 m\nCAMÉRA DIEU · 0,2 m/s · ALT. 42 m · PILOTE À 299 m / MACHINES FIGÉES\n\nG/V Caméra Dieu   R Pilote   P Machines   H Masquer\n\nT Verticale   O Cadrer le site   1–9 Secteurs   Échap Accueil\n\nPlan : ZQSD / WASD / flèches · Espace ↑ · C ↓ · glisser : viser · molette ou J/K : vitesse",
+  "recorded": [
+    {
+      "label": "Ensemble oblique · O",
+      "eye": [
+        463.5833849029557,
+        265.29139483054814,
+        268.93288522920943
+      ],
+      "rot": [
+        -0.30555044594502806,
+        0.22563575197585534,
+        0.07477329764460162,
+        0.9220284086580177
+      ],
+      "state": [
+        4.376270625847254,
+        6000,
+        0.00016958744038994566,
+        55,
+        [
+          463.5833849029557,
+          265.29139483054814,
+          268.93288522920943
+        ]
+      ],
+      "speed": 32,
+      "top": false
+    },
+    {
+      "label": "Nadir cadré · T O",
+      "eye": [
+        211.79363633219702,
+        709.4956622904069,
+        -273.33964879516543
+      ],
+      "rot": [
+        -0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "state": [
+        14.148764509964147,
+        6000,
+        0.00012828501765017997,
+        55,
+        [
+          211.79363633219702,
+          709.4956622904069,
+          -273.33964879516543
+        ]
+      ],
+      "speed": 32,
+      "top": true
+    },
+    {
+      "label": "Plan déplacé à la souris",
+      "eye": [
+        168.01999908209038,
+        709.4956622904069,
+        -289.75476276395545
+      ],
+      "rot": [
+        -0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "state": [
+        14.148764509964147,
+        6000,
+        0.00012828501765017997,
+        55,
+        [
+          211.79363633219702,
+          709.4956622904069,
+          -273.33964879516543
+        ]
+      ],
+      "speed": 32,
+      "top": true
+    },
+    {
+      "label": "Translation verticale indépendante",
+      "eye": [
+        232.01999908209015,
+        773.4956622904067,
+        -321.75476276395534
+      ],
+      "rot": [
+        -0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "state": [
+        15.556764509964141,
+        6000,
+        0.0001226888772812873,
+        55,
+        [
+          232.01999908209015,
+          773.4956622904067,
+          -321.75476276395534
+        ]
+      ],
+      "speed": 128,
+      "top": true
+    },
+    {
+      "label": "Grande altitude",
+      "eye": [
+        232.01999908209015,
+        2821.495662290401,
+        -321.75476276395534
+      ],
+      "rot": [
+        -0.7071067811865475,
+        0,
+        0,
+        0.7071067811865476
+      ],
+      "state": [
+        60.612764509964016,
+        6000,
+        0.0000512072732055217,
+        55,
+        [
+          232.01999908209015,
+          2821.495662290401,
+          -321.75476276395534
+        ]
+      ],
+      "speed": 1024,
+      "top": true
+    },
+    {
+      "label": "Outil gauche · bloc et commande",
+      "eye": [
+        183.44972921262047,
+        13.179858445143738,
+        -271.32469089048465
+      ],
+      "rot": [
+        -0.12398542099491343,
+        -0.36626430370496066,
+        -0.04931231772964923,
+        0.9208943319037014
+      ],
+      "state": [
+        0.04,
+        6000,
+        0.00023684210526315788,
+        55,
+        [
+          183.44972921262047,
+          13.179858445143738,
+          -271.32469089048465
+        ]
+      ],
+      "speed": 128,
+      "top": false
+    },
+    {
+      "label": "À l’intérieur du plateau",
+      "eye": [
+        187.21117256209126,
+        11.619858445143747,
+        -275.2915634749638
+      ],
+      "rot": [
+        -0.12398542099491343,
+        -0.36626430370496066,
+        -0.04931231772964923,
+        0.9208943319037014
+      ],
+      "state": [
+        0.04,
+        6000,
+        0.00023684210526315788,
+        55,
+        [
+          187.21117256209126,
+          11.619858445143747,
+          -275.2915634749638
+        ]
+      ],
+      "speed": 8,
+      "top": false
+    },
+    {
+      "label": "Franchissement du sol · Y −19",
+      "eye": [
+        187.21117256209126,
+        -19.000000000000007,
+        -275.2915634749638
+      ],
+      "rot": [
+        0.5400653072905739,
+        -0.30073723640941447,
+        0.21479841592799861,
+        0.7561403434632942
+      ],
+      "state": [
+        0.04,
+        6000,
+        0.00023471423531330082,
+        55,
+        [
+          187.21117256209126,
+          -19.000000000000007,
+          -275.2915634749638
+        ]
+      ],
+      "speed": 32,
+      "top": false
+    },
+    {
+      "label": "Sous les structures",
+      "eye": [
+        179.78312189406543,
+        -2.599999999999996,
+        -271.68995543690255
+      ],
+      "rot": [
+        0.1947573440621424,
+        -0.7261352187795941,
+        0.22865921480491014,
+        0.6184756943215903
+      ],
+      "state": [
+        0.04,
+        6000,
+        0.00023684210526315788,
+        55,
+        [
+          179.78312189406543,
+          -2.599999999999996,
+          -271.68995543690255
+        ]
+      ],
+      "speed": 32,
+      "top": false
+    },
+    {
+      "label": "Quai en plongée",
+      "eye": [
+        195.63765048641685,
+        42.00000000000002,
+        -255.57087570329026
+      ],
+      "rot": [
+        -0.4633635242494023,
+        0.3538076250968443,
+        0.20879276745967557,
+        0.7851878686499393
+      ],
+      "state": [
+        0.04,
+        6000,
+        0.00023684210526315788,
+        55,
+        [
+          195.63765048641685,
+          42.00000000000002,
+          -255.57087570329026
+        ]
+      ],
+      "speed": 64,
+      "top": false
+    },
+    {
+      "label": "Précision · 5 cm",
+      "eye": [
+        195.67077306088478,
+        42.00000000000002,
+        -255.60833094405305
+      ],
+      "rot": [
+        -0.4633635242494023,
+        0.3538076250968443,
+        0.20879276745967557,
+        0.7851878686499393
+      ],
+      "state": [
+        0.04,
+        6000,
+        0.00023684210526315788,
+        55,
+        [
+          195.67077306088478,
+          42.00000000000002,
+          -255.60833094405305
+        ]
+      ],
+      "speed": 0.2,
+      "top": false
+    }
+  ],
+  "filmFrames": [],
+  "errors": []
+}

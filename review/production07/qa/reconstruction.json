@@ -1,0 +1,13 @@
+{
+  "commit": "b6cd001d8f360db05084693c39592b79be3d7209",
+  "source": "d924d034a15b149ce3fa661b793a14ecbb9893ca",
+  "node": "v22.22.3",
+  "verified": 133,
+  "bytes": 928295,
+  "files": {
+    "index.html": "2fe2034d98627b121f7b24b2bda251aca6ab3a3209641c1835132767720abee3",
+    "runtime/build.json": "353fb455a766e5b04ec166c0596e09181afd07319b5d20408fd12909f19b8b0f",
+    "runtime/pack-attack.bundle.js": "b5cccfc73042b1e06cb5daa84e8b9a07b698ad2b2c569ccda8f9f94a0c159b61"
+  },
+  "method": "Separate shallow GitHub checkout, npm ci then npm run compile. Compared the three generated files with the unmodified player checkout."
+}

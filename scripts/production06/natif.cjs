@@ -30,7 +30,7 @@ const { chromium } = require("playwright-core"),
           free: m.desk.free,
           clock: m.desk.time,
           stopped: m.desk.stopped,
-          r: [r.x, r.y, r.z],
+          r: [r.x, r.y, r.z, r.facingYaw],
           eye: e.camera.position.toArray(),
           rank: r.liveRank,
           storage: localStorage.getItem("pack_attack_citeo_records_v1"),
@@ -40,7 +40,7 @@ const { chromium } = require("playwright-core"),
     await p.keyboard.down("KeyZ");
     await wait(() => __PACK_ATTACK__.manager.getPlayerState().z < 4);
     await p.keyboard.up("KeyZ");
-    await p.keyboard.press("KeyV");
+    await p.keyboard.press(a.build.production === "07" ? "KeyG" : "KeyV");
     const parked = await read();
     await p.keyboard.press("KeyP");
     await p.keyboard.down("Space");
@@ -54,6 +54,31 @@ const { chromium } = require("playwright-core"),
     await p.keyboard.press("KeyH");
     assert.equal(await p.locator(".inspection-desk").isVisible(), false);
     assert.equal((await read()).clock, high.clock);
+    let survey;
+    if (a.build.production === "07") {
+      await p.keyboard.press("KeyT");
+      await p.keyboard.press("KeyO");
+      await wait(
+        () =>
+          __PACK_ATTACK__.manager.desk.topDown &&
+          __PACK_ATTACK__.engine.camera.position.y > 300,
+      );
+      const vertical = await read();
+      await p.keyboard.down("ArrowRight");
+      await wait(
+        (x) => __PACK_ATTACK__.engine.camera.position.x > x + 2,
+        vertical.eye[0],
+      );
+      await p.keyboard.up("ArrowRight");
+      const pan = await read();
+      assert.equal(pan.eye[1], vertical.eye[1]);
+      await p.keyboard.press("Digit9");
+      const dock = await read();
+      assert(dock.free);
+      assert.deepEqual(dock.r, parked.r);
+      assert.equal(dock.clock, high.clock);
+      survey = { vertical, pan, dock };
+    }
     await p.keyboard.press("KeyR");
     await p.keyboard.press("Digit8");
     const resumed = await read();
@@ -82,6 +107,7 @@ const { chromium } = require("playwright-core"),
           parked,
           high,
           resumed,
+          survey,
           errors,
           browser: b.version(),
           method:

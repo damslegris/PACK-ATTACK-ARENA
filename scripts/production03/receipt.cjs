@@ -140,10 +140,10 @@ const git = (...x) =>
     await Promise.all(jobs);
     assert.deepEqual(errors, []);
     const glbs = [...files.keys()].filter((f) => f.endsWith(".glb"));
-    if (["05", "06"].includes(edition))
+    if (["05", "06", "07"].includes(edition))
       assert(files.has("assets/art/plant/cadences-05.webp"));
-    assert.equal(glbs.length, ["04", "05", "06"].includes(edition) ? 16 : 17);
-    if (["04", "05", "06"].includes(edition)) {
+    assert.equal(glbs.length, ["04", "05", "06", "07"].includes(edition) ? 16 : 17);
+    if (["04", "05", "06", "07"].includes(edition)) {
       assert(files.has("assets/art/plant/organes-04.webp"));
       assert(!files.has("assets/models/fan_propeller.glb"));
     }
@@ -153,10 +153,10 @@ const git = (...x) =>
       manifest.bundlePath,
       "assets/art/plant/aiguillages-03.webp",
       "assets/models/toolroom_02.glb",
-      ...(["05", "06"].includes(edition)
+      ...(["05", "06", "07"].includes(edition)
         ? ["assets/art/plant/cadences-05.webp"]
         : []),
-      ...(["04", "05", "06"].includes(edition)
+      ...(["04", "05", "06", "07"].includes(edition)
         ? ["assets/art/plant/organes-04.webp"]
         : []),
       "styles/paddock.css",

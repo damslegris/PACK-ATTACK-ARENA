@@ -8,7 +8,9 @@ const fs = require("node:fs/promises"),
   const [url, out, witness] = process.argv.slice(2);
   await fs.mkdir(out, { recursive: true });
   const refs = JSON.parse(
-      await fs.readFile(path.join(__dirname, "repères.json")),
+      await fs.readFile(
+        process.env.PACK_REPERES || path.join(__dirname, "repères.json"),
+      ),
     ),
     old = witness ? JSON.parse(await fs.readFile(witness)) : null;
   const b = await chromium.launch({
@@ -46,12 +48,19 @@ const fs = require("node:fs/promises"),
       rows.push(...prior.rows.filter((r) => r.ref !== selected));
     }
     for (const s of refs.filter((r) => !selected || r.ref === selected)) {
+      if (s.viewport)
+        await p.setViewportSize({
+          width: s.viewport[0],
+          height: s.viewport[1],
+        });
       const row = await p.evaluate(
         ({ s, o }) => {
           const { manager: m, engine: e } = __PACK_ATTACK__,
             r = m.getPlayerState(),
             c = e.camera;
+          if (s.viewport) e.handleResize();
           m.raceTime = s.t;
+          if (s.tokens) r.collectedTokens = new Set(s.tokens);
           Object.assign(r, {
             x: s.x,
             y: s.y,
@@ -99,12 +108,25 @@ const fs = require("node:fs/promises"),
       if (old)
         for (const k of ["eye", "rot", "fov", "s", "x", "y", "t"])
           assert.deepEqual(row[k], old.rows.find((v) => v.ref === s.ref)[k]);
-      await p.screenshot({
-        path: path.join(out, s.ref + ".jpg"),
-        quality: 91,
-        timeout: 120000,
-        type: "jpeg",
-      });
+      // Chromium may commit a blank surface during a viewport resize. A
+      // uniform 1120 px JPEG is only a few KB; redraw the same frozen pose.
+      let bytes;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        if (attempt)
+          await p.evaluate(() => {
+            const e = __PACK_ATTACK__.engine;
+            e.render();
+            e.renderer.getContext().finish();
+          });
+        bytes = await p.screenshot({
+          quality: 91,
+          timeout: 120000,
+          type: "jpeg",
+        });
+        if (bytes.length > 30000) break;
+      }
+      assert(bytes.length > 30000, "Surface vide : " + s.ref);
+      await fs.writeFile(path.join(out, s.ref + ".jpg"), bytes);
       rows.push(row);
       console.log(s.ref, s.s, row.calls);
     }

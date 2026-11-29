@@ -1,4 +1,8 @@
-# Production 06 — Dernier réglage de piste
+# Production 07 — Lignes jumelles
+
+**Portée :** prises Mac 20–23, avec 20/22 sur la même sertisseuse. [Manifeste par prise](review/production07/manifest.json) · [dossier visuel et notes de dégagement](review/production07/README.md). Dupliquer l’assemblage et sa course, jamais étirer le plateau. Aucun nouvel art tiers. Conserver les trois paires, leurs cycles indépendants, les appuis dégagés des halles, du rail logistique et des portiques. Commandes de vol et de plan **en inspection uniquement** ; le plan est le monde réel vu au nadir, avec sa machinerie. Archives ci-dessous.
+
+## Production 06 — Dernier réglage de piste
 
 La référence de localisation est le PNG numéroté du **playtest Mac**. Ce ne sont pas huit nouvelles planches de direction artistique. [Correspondance 12–19](review/production06/manifest.json) et [lecture du tour](review/production06/conduite.md). Garder matériaux, réflexions, architectures et personnages 05 ; changer l’action sur la piste.
 

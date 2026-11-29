@@ -1,0 +1,588 @@
+{
+  "06": {
+    "finishes": 72,
+    "orderedCP": 504,
+    "cpuTime": {
+      "n": 66,
+      "p50": 79.921,
+      "p90": 85.492,
+      "max": 93.025
+    },
+    "cpuHits": 300,
+    "recover": {
+      "n": 273,
+      "p50": 0.433,
+      "p90": 1.034,
+      "max": 3.384
+    },
+    "ends": {
+      "racing": 273,
+      "second impact": 27
+    },
+    "cpuResets": 3,
+    "regain": {
+      "n": 3,
+      "p50": 2.567,
+      "p90": 3.35,
+      "max": 3.35
+    },
+    "allPasses": 1392,
+    "rivalPasses": 1136,
+    "afterSort": 16,
+    "after1320": 2,
+    "strict": [
+      12,
+      4
+    ],
+    "events": {
+      "JUMP": 1749,
+      "LAND": 1848,
+      "DASH": 2822,
+      "RACER_BUMP": 258,
+      "OBSTACLE_HIT": 322,
+      "TOKEN": 233,
+      "BOOST_PAD": 557,
+      "CHECKPOINT": 504,
+      "OPTIMAL_SORT": 107,
+      "WRONG_SORT": 34,
+      "OPTIQUE_SORT": 64,
+      "FINISH": 72,
+      "RESPAWN": 3
+    },
+    "grids": [
+      {
+        "seed": 2026,
+        "ranks": 12,
+        "finish": 88.26,
+        "allPasses": 270,
+        "resets": []
+      },
+      {
+        "seed": 2027,
+        "ranks": 12,
+        "finish": 85.13,
+        "allPasses": 240,
+        "resets": [
+          {
+            "who": 7,
+            "t": 15.083,
+            "cp": 1,
+            "lostZ": -182.246,
+            "readyS": 0.234,
+            "regainS": 2.567
+          }
+        ]
+      },
+      {
+        "seed": 2028,
+        "ranks": 12,
+        "finish": 84.64,
+        "allPasses": 238,
+        "resets": []
+      },
+      {
+        "seed": 2029,
+        "ranks": 12,
+        "finish": 86.78,
+        "allPasses": 202,
+        "resets": []
+      },
+      {
+        "seed": 2030,
+        "ranks": 12,
+        "finish": 93.03,
+        "allPasses": 269,
+        "resets": [
+          {
+            "who": 7,
+            "t": 15.017,
+            "cp": 1,
+            "lostZ": -182.285,
+            "readyS": 0.233,
+            "regainS": 2.566
+          }
+        ]
+      },
+      {
+        "seed": 2031,
+        "ranks": 12,
+        "finish": 92.43,
+        "allPasses": 173,
+        "resets": [
+          {
+            "who": 2,
+            "t": 5.683,
+            "cp": 0,
+            "lostZ": -29.378,
+            "readyS": 0.217,
+            "regainS": 3.35
+          }
+        ]
+      }
+    ],
+    "g4": {
+      "centre": 50,
+      "gauche": 6,
+      "droite": 10
+    },
+    "quai": {
+      "bas": 41,
+      "haut": 25
+    },
+    "sectorPasses": [
+      93,
+      334,
+      189,
+      117,
+      107,
+      159,
+      53,
+      39,
+      45
+    ],
+    "tools": {
+      "V6_separateur": {
+        "passages": 66,
+        "inSweep": 24,
+        "air": 36,
+        "hits": 0
+      },
+      "V6_estampe": {
+        "passages": 66,
+        "inSweep": 19,
+        "air": 15,
+        "hits": 8
+      },
+      "V6_chasse": {
+        "passages": 66,
+        "inSweep": 35,
+        "air": 3,
+        "hits": 1
+      },
+      "V6_balle": {
+        "passages": 66,
+        "inSweep": 40,
+        "air": 18,
+        "hits": 2
+      },
+      "V6_doigt": {
+        "passages": 66,
+        "inSweep": 25,
+        "air": 40,
+        "hits": 1
+      },
+      "V6_lot": {
+        "passages": 66,
+        "inSweep": 48,
+        "air": 32,
+        "hits": 15
+      },
+      "V6_bielle": {
+        "passages": 66,
+        "inSweep": 28,
+        "air": 1,
+        "hits": 1
+      },
+      "V6_boites": {
+        "passages": 66,
+        "inSweep": 18,
+        "air": 11,
+        "hits": 1
+      },
+      "V6_calibre": {
+        "passages": 66,
+        "inSweep": 5,
+        "air": 1,
+        "hits": 2
+      },
+      "G4_verrou": {
+        "passages": 66,
+        "inSweep": 0,
+        "air": 6,
+        "hits": 0
+      },
+      "V6_navette": {
+        "passages": 66,
+        "inSweep": 4,
+        "air": 5,
+        "hits": 0
+      },
+      "V6_casier": {
+        "passages": 66,
+        "inSweep": 34,
+        "air": 14,
+        "hits": 2
+      },
+      "V6_cran": {
+        "passages": 66,
+        "inSweep": 34,
+        "air": 23,
+        "hits": 3
+      },
+      "V6_cremaillere": {
+        "passages": 66,
+        "inSweep": 31,
+        "air": 0,
+        "hits": 1
+      },
+      "V6_peson": {
+        "passages": 66,
+        "inSweep": 10,
+        "air": 0,
+        "hits": 1
+      },
+      "V6_amorce": {
+        "passages": 66,
+        "inSweep": 0,
+        "air": 1,
+        "hits": 0
+      },
+      "V6_aiguilleur": {
+        "passages": 66,
+        "inSweep": 5,
+        "air": 18,
+        "hits": 0
+      },
+      "F8_depiler": {
+        "passages": 66,
+        "inSweep": 41,
+        "air": 19,
+        "hits": 4
+      }
+    }
+  },
+  "07": {
+    "finishes": 72,
+    "orderedCP": 504,
+    "cpuTime": {
+      "n": 66,
+      "p50": 79.829,
+      "p90": 87.133,
+      "max": 100.942
+    },
+    "cpuHits": 308,
+    "recover": {
+      "n": 283,
+      "p50": 0.434,
+      "p90": 1.017,
+      "max": 4.367
+    },
+    "ends": {
+      "racing": 283,
+      "second impact": 25
+    },
+    "cpuResets": 4,
+    "regain": {
+      "n": 4,
+      "p50": 2.75,
+      "p90": 5.15,
+      "max": 5.15
+    },
+    "allPasses": 1491,
+    "rivalPasses": 1213,
+    "afterSort": 18,
+    "after1320": 4,
+    "strict": [
+      10,
+      3
+    ],
+    "events": {
+      "JUMP": 1759,
+      "LAND": 1856,
+      "DASH": 2827,
+      "RACER_BUMP": 323,
+      "OBSTACLE_HIT": 332,
+      "TOKEN": 241,
+      "BOOST_PAD": 589,
+      "CHECKPOINT": 504,
+      "OPTIMAL_SORT": 109,
+      "WRONG_SORT": 28,
+      "OPTIQUE_SORT": 68,
+      "RESPAWN": 4,
+      "FINISH": 72
+    },
+    "grids": [
+      {
+        "seed": 2026,
+        "ranks": 12,
+        "finish": 87.13,
+        "allPasses": 322,
+        "resets": [
+          {
+            "who": 4,
+            "t": 61.05,
+            "cp": 6,
+            "lostZ": -997.327,
+            "readyS": 0.217,
+            "regainS": 2.15
+          }
+        ]
+      },
+      {
+        "seed": 2027,
+        "ranks": 12,
+        "finish": 100.94,
+        "allPasses": 212,
+        "resets": [
+          {
+            "who": 7,
+            "t": 25.583,
+            "cp": 2,
+            "lostZ": -357.305,
+            "readyS": 0.217,
+            "regainS": 5.15
+          }
+        ]
+      },
+      {
+        "seed": 2028,
+        "ranks": 12,
+        "finish": 83.31,
+        "allPasses": 260,
+        "resets": []
+      },
+      {
+        "seed": 2029,
+        "ranks": 12,
+        "finish": 88.63,
+        "allPasses": 215,
+        "resets": []
+      },
+      {
+        "seed": 2030,
+        "ranks": 12,
+        "finish": 86.79,
+        "allPasses": 276,
+        "resets": []
+      },
+      {
+        "seed": 2031,
+        "ranks": 12,
+        "finish": 89.08,
+        "allPasses": 206,
+        "resets": [
+          {
+            "who": 2,
+            "t": 5.683,
+            "cp": 0,
+            "lostZ": -29.378,
+            "readyS": 0.217,
+            "regainS": 3.35
+          },
+          {
+            "who": 10,
+            "t": 59.217,
+            "cp": 5,
+            "lostZ": -813.393,
+            "readyS": 0.216,
+            "regainS": 1.9
+          }
+        ]
+      }
+    ],
+    "g4": {
+      "centre": 39,
+      "gauche": 15,
+      "droite": 12
+    },
+    "quai": {
+      "bas": 30,
+      "haut": 36
+    },
+    "sectorPasses": [
+      93,
+      327,
+      235,
+      119,
+      117,
+      170,
+      46,
+      45,
+      61
+    ],
+    "tools": {
+      "V6_separateur": {
+        "passages": 66,
+        "inSweep": 24,
+        "air": 36,
+        "hits": 0
+      },
+      "V6_estampe": {
+        "passages": 66,
+        "inSweep": 19,
+        "air": 15,
+        "hits": 8
+      },
+      "V6_chasse": {
+        "passages": 66,
+        "inSweep": 35,
+        "air": 3,
+        "hits": 1
+      },
+      "V6_balle": {
+        "passages": 66,
+        "inSweep": 40,
+        "air": 18,
+        "hits": 2
+      },
+      "V6_doigt": {
+        "passages": 66,
+        "inSweep": 25,
+        "air": 40,
+        "hits": 1
+      },
+      "V6_lot": {
+        "passages": 66,
+        "inSweep": 49,
+        "air": 32,
+        "hits": 12
+      },
+      "V6_bielle": {
+        "passages": 66,
+        "inSweep": 27,
+        "air": 0,
+        "hits": 1
+      },
+      "V6_boites": {
+        "passages": 66,
+        "inSweep": 15,
+        "air": 7,
+        "hits": 1
+      },
+      "V6_calibre": {
+        "passages": 66,
+        "inSweep": 6,
+        "air": 0,
+        "hits": 2
+      },
+      "G4_verrou": {
+        "passages": 66,
+        "inSweep": 1,
+        "air": 5,
+        "hits": 1
+      },
+      "V6_navette": {
+        "passages": 66,
+        "inSweep": 14,
+        "air": 3,
+        "hits": 0
+      },
+      "V6_casier": {
+        "passages": 66,
+        "inSweep": 26,
+        "air": 4,
+        "hits": 0
+      },
+      "V6_cran": {
+        "passages": 66,
+        "inSweep": 31,
+        "air": 15,
+        "hits": 3
+      },
+      "V6_cremaillere": {
+        "passages": 66,
+        "inSweep": 27,
+        "air": 0,
+        "hits": 2
+      },
+      "V6_peson": {
+        "passages": 66,
+        "inSweep": 13,
+        "air": 0,
+        "hits": 0
+      },
+      "V6_amorce": {
+        "passages": 66,
+        "inSweep": 0,
+        "air": 1,
+        "hits": 0
+      },
+      "V6_aiguilleur": {
+        "passages": 66,
+        "inSweep": 8,
+        "air": 11,
+        "hits": 0
+      },
+      "F8_depiler": {
+        "passages": 66,
+        "inSweep": 30,
+        "air": 13,
+        "hits": 0
+      }
+    }
+  },
+  "tools07": {
+    "V6_bielle": {
+      "passages": 66,
+      "inSweep": 27,
+      "hits": 1
+    },
+    "D7_bielle": {
+      "passages": 66,
+      "inSweep": 29,
+      "hits": 2
+    },
+    "sertisseuse_04": {
+      "passages": 66,
+      "inSweep": 6,
+      "hits": 2
+    },
+    "D7_sertir": {
+      "passages": 66,
+      "inSweep": 4,
+      "hits": 2
+    },
+    "F9_affranchir": {
+      "passages": 66,
+      "inSweep": 7,
+      "hits": 1
+    },
+    "D7_affranchir": {
+      "passages": 66,
+      "inSweep": 22,
+      "hits": 6
+    }
+  },
+  "runs": 352,
+  "gates": 42,
+  "keyboard": {
+    "solo": {
+      "time": 108.417,
+      "rank": 0,
+      "roster": 1,
+      "bots": 0,
+      "storage": false,
+      "events": {
+        "OBSTACLE_HIT": 11,
+        "JUMP": 23,
+        "LAND": 27,
+        "CHECKPOINT": 7,
+        "OPTIMAL_SORT": 3,
+        "BOOST_PAD": 11,
+        "TOKEN": 1,
+        "RESPAWN": 1,
+        "FINISH": 1
+      }
+    },
+    "course": {
+      "time": 108.083,
+      "rank": 12,
+      "roster": 12,
+      "bots": 11,
+      "storage": true,
+      "events": {
+        "DASH": 54,
+        "TOKEN": 2,
+        "JUMP": 22,
+        "LAND": 26,
+        "OBSTACLE_HIT": 16,
+        "RACER_BUMP": 6,
+        "CHECKPOINT": 7,
+        "OPTIMAL_SORT": 3,
+        "BOOST_PAD": 8,
+        "RESPAWN": 1,
+        "FINISH": 1
+      }
+    }
+  }
+}
