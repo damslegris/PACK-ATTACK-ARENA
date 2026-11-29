@@ -59,7 +59,12 @@ class PackAttackHandler(http.server.SimpleHTTPRequestHandler):
         return super().send_head()
 
     def end_headers(self):
-        self.send_header('Cache-Control', 'no-store')
+        # Keep entrypoints out of storage. For large data allow the browser to
+        # buffer/reuse the body in-page (including Three.js streamed GLBs).
+        # Revalidation still gets the actual bytes, never an mtime-only 304.
+        path = urlsplit(getattr(self, 'path', '')).path
+        policy = 'no-cache' if path.startswith(('/assets/', '/styles/')) else 'no-store'
+        self.send_header('Cache-Control', policy)
         self.send_header('X-Pack-Source', self.server.release['sourceRevision'])
         self.send_header('X-Content-Type-Options', 'nosniff')
         super().end_headers()

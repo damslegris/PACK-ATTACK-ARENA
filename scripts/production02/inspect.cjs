@@ -3,9 +3,16 @@ const fs=require('node:fs/promises'),path=require('node:path'),assert=require('n
 const [url,qa,details,retake]=process.argv.slice(2);
 (async()=>{await fs.mkdir(qa,{recursive:true});if(details)await fs.mkdir(details,{recursive:true});const bundle=await esbuild.build({entryPoints:[path.join(__dirname,'inspection.ts')],bundle:true,write:false,format:'iife',globalName:'PackMill',minify:true});
  const b=await chromium.launch({executablePath:process.env.PACK_CHROME_BIN,args:JSON.parse(process.env.PACK_CHROME_ARGS||'[]')});try{
-  const p=await b.newPage({viewport:{width:1440,height:810}}),errors=[],files=[];p.on('response',r=>{if(r.url().startsWith(new URL(url).origin+'/'))files.push({path:new URL(r.url()).pathname.slice(1)||'index.html',status:r.status(),bodyBytes:Number(r.headers()['content-length'])||0})});p.on('pageerror',e=>errors.push(e.message));p.on('console',e=>{if(e.type()==='error')errors.push(e.text())});p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});await p.addInitScript(()=>{performance.setResourceTimingBufferSize(1024);window.requestAnimationFrame=()=>0;});await p.goto(url);await p.waitForFunction(()=>window.__PACK_ATTACK__?.ready,null,{polling:200,timeout:180000});await p.addScriptTag({content:bundle.outputFiles[0].text});
+  const p=await b.newPage({viewport:{width:1440,height:810}}),errors=[],files=[];
+  // Fingerprint what V8 parsed in this tab, not a second HTTP client (which
+  // can have a different cached representation at the very same URL).
+  const debug=await p.context().newCDPSession(p);let gameScript;
+  debug.on('Debugger.scriptParsed',s=>{if(s.url.startsWith(new URL('/runtime/pack-attack.bundle.js',url).href))gameScript=s.scriptId});
+  await debug.send('Debugger.enable');
+  p.on('response',r=>{if(r.url().startsWith(new URL(url).origin+'/'))files.push({path:new URL(r.url()).pathname.slice(1)||'index.html',status:r.status(),bodyBytes:Number(r.headers()['content-length'])||0})});p.on('pageerror',e=>errors.push(e.message));p.on('console',e=>{if(e.type()==='error')errors.push(e.text())});p.on('response',r=>{if(r.status()>=400)errors.push(r.url())});await p.addInitScript(()=>{performance.setResourceTimingBufferSize(1024);window.requestAnimationFrame=()=>0;});await p.goto(url);await p.waitForFunction(()=>window.__PACK_ATTACK__?.ready,null,{polling:200,timeout:180000});await p.addScriptTag({content:bundle.outputFiles[0].text});
   const run=s=>p.evaluate(`(()=>{const {manager:m,engine:e}=__PACK_ATTACK__;${s}})()`);
-  const res=await p.request.get(new URL('/runtime/pack-attack.bundle.js',url).href);assert(res.ok());const bundleSHA256=require('node:crypto').createHash('sha256').update(await res.body()).digest('hex');
+  assert(gameScript,'No player script parsed');const source=await debug.send('Debugger.getScriptSource',{scriptId:gameScript});
+  const bundleSHA256=require('node:crypto').createHash('sha256').update(source.scriptSource).digest('hex');
   // Optional single service-view retake. Keep all drive/trace measurements;
   // only replace that view's pose + image, from the same playable bundle.
   if(retake){assert(details);const report=JSON.parse(await fs.readFile(path.join(qa,'inspection.json'),'utf8'));assert(report.views.some(v=>v.id===retake));
