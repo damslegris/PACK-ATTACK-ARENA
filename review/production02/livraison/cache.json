@@ -1,0 +1,65 @@
+[
+  {
+    "fixture": "p01",
+    "bundleOnDisk": "1353e5ba4c25b20dc25d03008cccc630e7d4cfc5901b6d579ae9cd247182d25a",
+    "executed": "1353e5ba4c25b20dc25d03008cccc630e7d4cfc5901b6d579ae9cd247182d25a",
+    "presses": 0,
+    "badge": null,
+    "controller": null,
+    "entry": {
+      "url": "http://127.0.0.1:8111/",
+      "cacheControl": "no-cache",
+      "ifModifiedSince": null,
+      "wireStatus": 200
+    },
+    "bundle": {
+      "url": "http://127.0.0.1:8111/runtime/pack-attack.bundle.js",
+      "cacheControl": "no-cache",
+      "ifModifiedSince": null,
+      "wireStatus": 200
+    }
+  },
+  {
+    "fixture": "p02",
+    "bundleOnDisk": "0106663781e18fce679185d836400e744ecf60ef4aef0505520256f941894e5b",
+    "executed": "1353e5ba4c25b20dc25d03008cccc630e7d4cfc5901b6d579ae9cd247182d25a",
+    "presses": 0,
+    "badge": null,
+    "controller": null,
+    "entry": {
+      "url": "http://127.0.0.1:8111/",
+      "cacheControl": "no-cache",
+      "ifModifiedSince": "Sun, 01 Nov 2026 00:00:00 GMT",
+      "wireStatus": 304
+    },
+    "bundle": {
+      "url": "http://127.0.0.1:8111/runtime/pack-attack.bundle.js",
+      "cacheControl": "no-cache",
+      "ifModifiedSince": "Sun, 01 Nov 2026 00:00:00 GMT",
+      "wireStatus": 304
+    },
+    "correctGallery": true
+  },
+  {
+    "fixture": "final",
+    "bundleOnDisk": "458e3c5fb01aa5a52d12cd710b304e75a3a34f1a8190148e9ff5466f1f06634f",
+    "executed": "458e3c5fb01aa5a52d12cd710b304e75a3a34f1a8190148e9ff5466f1f06634f",
+    "presses": 3,
+    "badge": "PRODUCTION 02 · db413ce1",
+    "controller": null,
+    "entry": {
+      "url": "http://127.0.0.1:8111/",
+      "cacheControl": "no-store",
+      "ifModifiedSince": "Sun, 01 Nov 2026 00:00:00 GMT",
+      "wireStatus": 200
+    },
+    "bundle": {
+      "url": "http://127.0.0.1:8111/runtime/pack-attack.bundle.js?v=458e3c5fb01aa5a5",
+      "cacheControl": "no-store",
+      "ifModifiedSince": null,
+      "wireStatus": 200
+    },
+    "correctGallery": true,
+    "wrongBundleRejected": true
+  }
+]

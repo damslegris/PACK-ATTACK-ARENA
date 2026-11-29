@@ -1,6 +1,6 @@
 # Carnet de visite — Production 02
 
-**[Jouer](../../README.md) · [Rapport de production et limites](../../ART_HANDOFF.md) · [Film MP4](parcours.mp4) · [Plan des travaux](plan.svg)**
+**[Jouer](../../README.md) · [Contrôle du lecteur publié : jeu lancé face aux planches](livraison/README.md) · [Rapport de production et limites](../../ART_HANDOFF.md) · [Film MP4](parcours.mp4) · [Plan des travaux](plan.svg)**
 
 ![La canette dans la voie de reprise du compacteur, au-dessous du peloton sur le lit principal](details/10-reprise-en-course.jpg)
 

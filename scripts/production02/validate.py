@@ -37,12 +37,57 @@ def jpeg_size(path):
     raise ValueError(f'No SOF in {path}')
 
 
+def check_delivery():
+    """Link receipt, actual browser program, published files and saved pixels."""
+    received = load('livraison/lecteur.json')
+    release = json.loads((ROOT/'runtime/build.json').read_text())
+    assert received['v8SourceSHA256'] == CORRECTED_BUNDLE == release['files'][release['bundlePath']]
+    assert received['launch']['build']['sourceRevision'] == release['sourceRevision']
+    assert received['launch']['badge'] == f"PRODUCTION {release['production']} · {release['sourceRevision'][:8]}"
+    assert not received['errors'] and not received['launch']['registrations']
+    paths = {r['path'] for r in received['files']}
+    assert len(paths) == 103 and sum(p.endswith('.glb') for p in paths) == 17
+    for r in received['files']:
+        assert not r['fromServiceWorker'] and release['files'][r['path']] == r['sha256']
+        assert (ROOT/r['path']).stat().st_size == r['bytes']
+    assert [s['name'] for s in received['checks']] == STOPS
+    for s in received['checks']:
+        assert digest(REVIEW/'livraison/course'/(s['name']+'.jpg')) == s['imageSHA256']
+        assert s['vsAfter']['playfieldSSIM'] > .98 and s['vsAfter']['fullMeanAbsRGB'] < 2
+    matched = load('livraison/reprises.json')
+    assert [s['name'] for s in matched] == STOPS[8:]
+    for s in matched:
+        assert s['playfieldSSIM'] > .98 and s['fullMeanAbsRGB'] < 2
+        assert digest(REVIEW/'matched'/(s['name']+'.jpg')) == s['referenceSHA256']
+        assert digest(REVIEW/'livraison/reprises'/(s['name']+'.jpg')) == s['imageSHA256']
+    native = load('livraison/conduite.json')
+    assert not native['errors'] and native['grid']['phase'] == 'COUNTDOWN'
+    assert native['enteringPress']['phase'] == 'RACING' and native['enteringPress']['z'] < -63
+    assert not native['enteringPress']['autopilot']
+    old, stale, fixed = load('livraison/cache.json')
+    assert stale['correctGallery'] and stale['executed'] == old['executed'] != stale['bundleOnDisk']
+    assert stale['bundle']['wireStatus'] == 304 and stale['presses'] == 0
+    assert fixed['bundle']['wireStatus'] == 200 and fixed['executed'] == CORRECTED_BUNDLE
+    assert fixed['presses'] == 3 and fixed['wrongBundleRejected']
+    supplemental = load('livraison/details.json')
+    inspection = load('livraison/inspection.json')
+    assert len(supplemental) == 11 and inspection['bundleSHA256'] == CORRECTED_BUNDLE
+    assert inspection['views'] == load('qa/inspection.json')['views'] and not inspection['errors']
+    for s in supplemental:
+        assert digest(REVIEW/'details'/(s['name']+'.jpg')) == s['referenceSHA256']
+        assert digest(REVIEW/'livraison/details'/(s['name']+'.jpg')) == s['imageSHA256']
+        assert s['playfieldSSIM'] > .98 and s['fullMeanAbsRGB'] < 2
+    print('Delivery receipt: 103 verified HTTP bodies, V8 fingerprint, native drive, '
+          '12 continuous + 4 matched + 11 supplemental images, stale-cache regression. OK.')
+
+
 def check():
     runtime = digest(ROOT/'runtime/pack-attack.bundle.js')
     assert runtime in (BUNDLE, CORRECTED_BUNDLE), 'Not a reviewed runtime'
     if runtime == CORRECTED_BUNDLE:
         files = json.loads((ROOT/'runtime/build.json').read_text())['files']
         assert all(digest(ROOT/name) == expected for name, expected in files.items())
+        check_delivery()
     assert digest(ROOT/'assets/art/plant/field-indices.bin') == LOD
     old, run, replay = [load(f'{d}/observations.json') for d in ('before','after','matched')]
     for q in (old, run):

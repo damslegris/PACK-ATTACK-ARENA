@@ -16,6 +16,9 @@ python3 scripts/serve.py 8097
 
 Ouvrir **http://127.0.0.1:8097/** dans un navigateur WebGL 2 avec accélération matérielle. Laisser le terminal ouvert ; `Ctrl-C` arrête le serveur. Si ce port est occupé, changer le port dans la commande **et** dans l’adresse. Le bundle est déjà compilé : **ni npm ni Blender ne sont nécessaires pour jouer**. Ne pas double-cliquer sur le `index.html` du dépôt.
 
+**Vérifier ce qui tourne.** En bas à gauche du titre, le jeu doit afficher **`PRODUCTION 02 · db413ce1`**. C’est la révision *source du programme exécuté*, pas le dernier commit de documentation. Le terminal doit annoncer la même révision et `bundle 458e3c5fb01aa5a5`. Une galerie à jour, seule, ne garantit pas que le bon jeu tourne. Après un Pull, arrêter l’ancien serveur (`Ctrl-C`), relancer la commande puis **recharger la page du jeu** (un onglet déjà ouvert continue son ancien programme). Aucun effacement manuel du cache n’est nécessaire avec le serveur corrigé.
+
+- [Incident de livraison : cache reproduit, captures du jeu lancé et comparaison avec la galerie](review/production02/livraison/README.md)
 - [Feuille de visite : avant/après par secteur, détails et film](review/production02/README.md)
 - [Handoff artistique, vérifications et limites](ART_HANDOFF.md)
 - [Historique de la passe 11](docs/ART_PASS_11.md) — `d52ba78` est le témoin, pas la version courante. La livraison actuelle passe par GitHub, sans archive autonome.

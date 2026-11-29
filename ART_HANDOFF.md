@@ -1,6 +1,6 @@
 # Production 02 — La piste dans l’usine
 
-**Version jouable vérifiée : `b02014963cb24db968c621f6636b32072fb72da0`. Témoin : `d52ba7805d3f4f6b14b1a10a55488d9c242fc281` (passe 11).** Le dépôt contient le jeu, ses sources, ses générateurs d’assets et les preuves de cette passe. Le commit de recette qui suit ce checkpoint n’altère pas le bundle. Livraison sur la branche `arena/8ffc9ed8-pack-attack-arena`, PR n°1, sans fusion dans `main` et sans nouveau ZIP.
+**Lecteur publié corrigé : `c90de11`, source affichée au titre `db413ce1`. [Incident de livraison et vérification visuelle du lecteur](review/production02/livraison/README.md).** Les mesures de production ci-dessous sont historiques : **version des planches : `b02014963cb24db968c621f6636b32072fb72da0`. Témoin : `d52ba7805d3f4f6b14b1a10a55488d9c242fc281` (passe 11).** Le dépôt contient le jeu, ses sources, ses générateurs d’assets et les preuves de cette passe. Le commit de recette qui suit ce checkpoint n’altère pas le bundle. Livraison sur la branche `arena/8ffc9ed8-pack-attack-arena`, PR n°1, sans fusion dans `main` et sans nouveau ZIP.
 
 [Jouer depuis GitHub Desktop](README.md#édition-actuelle--production-02--parc-des-matières) · [Visite par secteur, détail des prises et film](review/production02/README.md) · [Plan et coupe](review/production02/plan.svg)
 

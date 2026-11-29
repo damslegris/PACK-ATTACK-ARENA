@@ -1,6 +1,6 @@
 # PACK ATTACK — Production 02 · Parc des matières
 
-Current delivery: the playable GitHub branch and PR #1. [Art and engineering handoff](ART_HANDOFF.md) · [player-camera evidence and film](review/production02/README.md). Play the tracked bundle over local HTTP. No project-size ceiling or additional standalone ZIP.
+Current delivery: the playable GitHub branch and PR #1. The executable title stamp is `PRODUCTION 02 · db413ce1`; see the [clean-player pictures and cache incident report](review/production02/livraison/README.md). [Art and engineering handoff](ART_HANDOFF.md) · [player-camera evidence and film](review/production02/README.md). Play the tracked bundle over local HTTP. No project-size ceiling or additional standalone ZIP.
 
 ## Archive — Pass 11
 
