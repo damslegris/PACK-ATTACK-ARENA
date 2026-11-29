@@ -4,6 +4,14 @@
 
 Dans l’arène monumentale en plein air **TRI OR DIE**, **12 emballages iconiques** répartis en **6 factions officielles** s’affrontent à travers chicanes, tapis roulants, plateformes mobiles, usine de tri robotisée CITEO, ascension mécanique et descente écrasante jusqu’à la ligne d’arrivée.
 
+## Édition actuelle — Parc des matières · passe 11
+
+Le circuit, les bots et les règles de tri sont ceux du projet importé. La nouvelle usine est dans le jeu : presses à balles PC‑02, séparateurs CY‑03, halles, convoyeurs aériens et collecteurs entourent les neuf secteurs. Le paddock, le studio de préparation et la feuille de classement utilisent la même identité de championnat.
+
+- **Depuis le dépôt** : `npm start` ou `python3 scripts/serve.py 8080`, puis `http://127.0.0.1:8080`. Utilisez un navigateur avec WebGL 2 accéléré.
+- **Depuis le ZIP de passe 11** : extraire le ZIP entier, puis ouvrir `index.html` → **Jouer hors ligne**. Le lecteur `jeu/JOUER.html` fonctionne sans serveur ; le `index.html` *du dépôt*, lui, s’ouvre via HTTP.
+- [Production, vérifications et limites de la passe 11](docs/ART_PASS_11.md). Pour reconstruire uniquement le lecteur autonome : `python3 scripts/pack_player.py .cache/lecteur`.
+
 ---
 
 La [passe 09](presentation/pass09/README.md) documente les trajectoires aux portiques, le Super Boost et les tests de course. La [passe de finition 04](docs/PRODUCTION_PASS_04.md), la [passe 03](docs/PRODUCTION_PASS_03.md) et le [dossier V2](docs/PRODUCTION_V2.md) documentent les versions antérieures.

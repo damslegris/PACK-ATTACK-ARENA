@@ -1,5 +1,7 @@
+import { localAsset } from '../core/LocalAssets';
+import { brandLockup, homeMarkup, icon } from './Paddock';
 import { ACCESSORIES, FACTIONS, FactionSpec } from '../config/brand';
-import { COURSE_SECTIONS, SORTING_PORTALS } from '../config/courseData';
+import { COURSE_SECTIONS, FINISH_Z, SORTING_PORTALS, START_Z } from '../config/courseData';
 import { AudioManager } from '../core/AudioManager';
 import { Engine, QualityPreset } from '../core/Engine';
 import { RacerPhysicsState } from '../physics/ArenaPhysics';
@@ -40,9 +42,10 @@ export class UIManager {
   private hudRouteEl: HTMLElement | null = null;
   private routeCue = '';
   private toastExpireAt = 0;
-  private particleRaf = 0;
+  private hudSpeedEl: HTMLElement | null = null;
+  private hudDistanceEl: HTMLElement | null = null;
 
-  public onPlayClicked: (() => void) | null = null;
+  public onPlayClicked: ((team?: number) => void) | null = null;
   public onGarageChanged: ((factionIdx: number, skinIdx: number, accIdx: number) => void) | null = null;
   public onStartRaceClicked: (() => void) | null = null;
   public onBackToTitleClicked: (() => void) | null = null;
@@ -60,114 +63,31 @@ export class UIManager {
 
   private clearRoot() {
     this.standingsSignature = '';
-    if (this.particleRaf) {
-      cancelAnimationFrame(this.particleRaf);
-      this.particleRaf = 0;
-    }
     this.root.innerHTML = '';
-    this.hudTimerEl = null;
+    this.hudTimerEl = this.hudSpeedEl = this.hudDistanceEl = null;
     this.hudBoostFills = [];
     this.hudRouteEl = null;
     this.routeCue = '';
     this.speedOverlay.classList.add('hidden');
   }
 
-  private getPackAttackLogoSvg(): string {
-    // Official Reference 01 Angular Electric Yellow & Emerald Green PACK ATTACK® Logotype
-    return `
-      <svg class="logo-hero-svg" viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="PACK ATTACK">
-        <!-- Emerald Bottom Accents & Diagonal Slashes -->
-        <polygon points="285,228 655,228 625,286 255,286" fill="#00B878" />
-        <polygon points="88,228 124,228 96,286 60,286" fill="#F4FF00" />
-        <polygon points="140,228 176,228 148,286 112,286" fill="#F4FF00" />
-        <polygon points="192,228 228,228 200,286 164,286" fill="#F4FF00" />
-        <!-- Dominant Angular Electric Yellow Lightning Block -->
-        <polygon points="68,18 762,18 726,112 798,112 742,232 22,232" fill="#F4FF00" />
-        <!-- Corner Technical Framing Ticks -->
-        <polyline points="8,42 8,8 42,8" fill="none" stroke="#F4FF00" stroke-width="4" />
-        <polyline points="818,8 852,8 852,42" fill="none" stroke="#F4FF00" stroke-width="4" />
-        <polyline points="8,258 8,292 42,292" fill="none" stroke="#00B878" stroke-width="4" />
-        <polyline points="818,292 852,292 852,258" fill="none" stroke="#00B878" stroke-width="4" />
-        <!-- Heavy Italic Impact Typography -->
-        <text x="96" y="118" fill="#101010" font-family="PackDisplay, sans-serif" font-size="108" font-style="italic" font-weight="900" letter-spacing="2">PACK</text>
-        <text x="64" y="214" fill="#101010" font-family="PackDisplay, sans-serif" font-size="108" font-style="italic" font-weight="900" letter-spacing="1">ATTACK</text>
-        <text x="706" y="168" fill="#101010" font-family="PackBold, sans-serif" font-size="32" font-weight="700">®</text>
-      </svg>
-    `;
-  }
-
-  // =====================================================================
-  // 1. TITLE SCREEN (SECTION 31 & REFERENCE 01)
-  // =====================================================================
   public showTitleScreen() {
     this.clearRoot();
-    const wrap = document.createElement('div');
-    wrap.className = 'title-screen';
-    wrap.innerHTML = `
-      <canvas class="title-particles" id="title-particles"></canvas>
-      <div class="title-topbar">
-        <div class="brand-kicker">
-          <div class="emerald-slashes"><span></span><span></span><span></span></div>
-          <span>PACK ATTACK® // CITEO GAME UNIVERSE</span>
-        </div>
-        <div class="brand-kicker">
-          <span style="color:#F4FF00;">ARÈNE 01 : TRI OR DIE</span>
-          <span>+</span>
-        </div>
-      </div>
-
-      <div class="title-center">
-        ${this.getPackAttackLogoSvg()}
-        <div class="title-tagline">COMPÉTITION D’OBSTACLES INDUSTRIELLE · 6 FACTIONS · 12 PARTICIPANTS</div>
-        <button class="cta-primary" id="btn-play">JOUER <span>&rsaquo;</span></button>
-        <div class="title-secondary-nav">
-          <button class="nav-link-btn" id="btn-options">OPTIONS</button>
-          <button class="nav-link-btn" id="btn-records">CLASSEMENT</button>
-          <button class="nav-link-btn" id="btn-help">AIDE</button>
-        </div>
-      </div>
-
-      <div class="title-footer">
-        <span>CITEO · LES 3R : RÉDUIRE · RÉEMPLOYER · RECYCLER</span>
-        <span>CONTRÔLES : FLÈCHES / ZQSD / WASD · ESPACE SAUT · SHIFT DASH</span>
-      </div>
-    `;
-    this.root.appendChild(wrap);
-
+    this.root.innerHTML = homeMarkup(false, this.audio.muted);
     this.bindButton('#btn-play', () => this.onPlayClicked?.());
+    this.root.querySelectorAll<HTMLElement>('[data-team]').forEach(el =>
+      this.bindButton(`[data-team="${el.dataset.team}"]`, () => this.onPlayClicked?.(Number(el.dataset.team))));
     this.bindButton('#btn-options', () => this.showOptionsModal(() => this.showTitleScreen()));
     this.bindButton('#btn-records', () => this.showRecordsModal(() => this.showTitleScreen()));
     this.bindButton('#btn-help', () => this.showHelpModal(() => this.showTitleScreen()));
-
-    this.startTitleParticles(wrap.querySelector('#title-particles') as HTMLCanvasElement);
-  }
-
-  private startTitleParticles(canvas: HTMLCanvasElement) {
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    canvas.width = window.innerWidth || 1920;
-    canvas.height = window.innerHeight || 1080;
-    const motes = Array.from({ length: 42 }, (_, i) => ({
-      x: ((i * 197) % 100) * 0.01 * canvas.width,
-      y: ((i * 311) % 100) * 0.01 * canvas.height,
-      vx: (i % 2 === 0 ? 1 : -1) * (0.2 + (i % 5) * 0.08),
-      vy: -0.35 - (i % 4) * 0.12,
-      sz: 2 + (i % 3) * 1.5,
-      col: i % 3 === 0 ? '#F4FF00' : '#00B878',
-    }));
-
-    const loop = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (const m of motes) {
-        m.x = (m.x + m.vx + canvas.width) % canvas.width;
-        m.y = (m.y + m.vy + canvas.height) % canvas.height;
-        ctx.fillStyle = m.col;
-        ctx.globalAlpha = 0.42;
-        ctx.fillRect(m.x, m.y, m.sz * 2.2, m.sz);
-      }
-      this.particleRaf = requestAnimationFrame(loop);
-    };
-    this.particleRaf = requestAnimationFrame(loop);
+    this.bindButton('#btn-sound', () => {
+      this.audio.muted = !this.audio.muted;
+      this.audio.syncGains();
+      const btn = this.root.querySelector<HTMLButtonElement>('#btn-sound')!;
+      btn.innerHTML = icon(this.audio.muted ? 'mute' : 'sound');
+      btn.setAttribute('aria-pressed', String(this.audio.muted));
+      btn.setAttribute('aria-label', this.audio.muted ? 'Activer le son' : 'Couper le son');
+    });
   }
 
   // =====================================================================
@@ -179,85 +99,24 @@ export class UIManager {
 
     const wrap = document.createElement('div');
     wrap.className = 'garage-overlay';
+    wrap.style.setProperty('--livery', curFac.colorHex);
     wrap.innerHTML = `
-      <div class="garage-header">
-        <div>
-          <span class="panel-tag">SÉLECTION D’AVATAR · 24 SKINS OFFICIELS</span>
-          <h1 style="margin-top:4px;">CHOISISSEZ VOTRE EMBALLAGE HÉROS</h1>
-        </div>
-        <div style="font-family:PackMono,monospace;font-size:13px;color:#00B878;">
-          ARÈNE : TRI OR DIE (12 COMPÉTITEURS)
-        </div>
-      </div>
-
-      <!-- Left Panel: 6 Official Factions -->
-      <div class="garage-panel">
-        <span class="panel-tag">01 — LES SIX ÉQUIPES</span>
-        <div class="faction-grid">
-          ${FACTIONS.map(
-            (f, idx) => `
-              <button class="faction-card ${idx === factionIdx ? 'active' : ''}" data-fac="${idx}">
-                <span class="fac-num" style="background:${f.colorHex};color:${
-                  idx === 0 || idx === 3 || idx === 4 ? '#101010' : '#FFFFFF'
-                };">${f.id}</span>
-                <div class="fac-meta">
-                  <strong>${f.name}</strong>
-                  <small>${f.frenchSubtitle}</small>
-                </div>
-              </button>
-            `
-          ).join('')}
-        </div>
-      </div>
-
-      <!-- Center 3D Viewport Hint -->
-      <div class="garage-center-hint">
-        GLISSEZ LA SOURIS POUR INSPECTER LE MODÈLE 3D À 360° · GABARIT ${Math.round(curFac.heightMeters * 100)}%
-      </div>
-
-      <!-- Right Panel: 4 Skins + 8 Modular Accessories + CITEO Rule -->
-      <div class="garage-panel">
-        <span class="panel-tag">02 — VARIANTES DE SKIN (4/ÉQUIPE)</span>
-        <div class="skin-btn-grid">
-          ${curFac.skinNames
-            .map(
-              (sname, sIdx) => `
-                <button class="option-chip ${sIdx === skinIdx ? 'active' : ''}" data-skin="${sIdx}">
-                  0${sIdx + 1} · ${sname}
-                </button>
-              `
-            )
-            .join('')}
-        </div>
-
-        <span class="panel-tag" style="margin-top:6px;">03 — ACCESSOIRES COSMÉTIQUES</span>
-        <div class="skin-btn-grid">
-          ${ACCESSORIES.map(
-            (acc, aIdx) => `
-              <button class="option-chip ${aIdx === accIdx ? 'active' : ''}" data-acc="${aIdx}">
-                ${acc.label}
-              </button>
-            `
-          ).join('')}
-        </div>
-
-        <div class="citeo-box">
-          <strong>GESTE RESPONSABLE CITEO — ${curFac.name}</strong>
-          <div>${curFac.behaviorRule}</div>
-          <div style="margin-top:5px;color:#EBECE6;opacity:0.9;">
-            Portique optimal en course :
-            <b style="color:#F4FF00;">${
-              curFac.optimalPortal === 'BAC_JAUNE' ? 'PORTIQUE BAC JAUNE' : 'PORTIQUE RÉEMPLOI & CONSIGNE'
-            }</b>
-          </div>
-        </div>
-      </div>
-
-      <div class="garage-footer">
-        <button class="nav-link-btn" id="btn-garage-back">&lsaquo; RETOUR ACCUEIL</button>
-        <button class="cta-primary" id="btn-start-race">LANCER TRI OR DIE &rsaquo;</button>
-      </div>
-    `;
+      <div class="garage-header"><div>${brandLockup}<span class="mast-divider">/</span><strong>PADDOCK</strong></div>
+        <span class="garage-event">CHAMPIONNAT 3R <i></i> ARÈNE 01</span></div>
+      <section class="garage-panel garage-roster"><div class="garage-eyebrow">01 &nbsp;/&nbsp; ÉCURIE</div>
+        <h2>LES FACTIONS</h2><div class="faction-grid">${FACTIONS.map((f,idx)=>`
+          <button class="faction-card ${idx===factionIdx?'active':''}" style="--team:${f.colorHex}" data-fac="${idx}" aria-pressed="${idx===factionIdx}">
+            <img src="${localAsset(`assets/art/roster/${f.id}.webp`)}" width="48" height="52" alt=""><div class="fac-meta"><small>FACTION ${f.id}</small><strong>${f.name}</strong></div></button>`).join('')}
+        </div></section>
+      <div class="inspection"><div class="inspect-title"><span>FICHE TECHNIQUE &nbsp; / &nbsp; F—${curFac.id}</span><h1>${curFac.name.replace('THE ','')}</h1><small>${curFac.frenchSubtitle}</small></div>
+        <div class="inspect-base">${icon('rotate')} <span>INSPECTION 360°</span></div></div>
+      <section class="garage-panel garage-tune"><div class="garage-eyebrow">02 &nbsp;/&nbsp; PRÉPARATION</div><h2>ÉQUIPEMENT</h2>
+        <h3>Livrée <span>04</span></h3><div class="skin-btn-grid">${curFac.skinNames.map((name,i)=>`<button class="option-chip skin-choice ${i===skinIdx?'active':''}" aria-pressed="${i===skinIdx}" data-skin="${i}"><i class="swatch swatch-${i}"></i>${name}</button>`).join('')}</div>
+        <h3>Accessoire <span>08</span></h3><div class="skin-btn-grid">${ACCESSORIES.map((acc,i)=>`<button class="option-chip ${i===accIdx?'active':''}" data-acc="${i}" aria-pressed="${i===accIdx}">${acc.label}</button>`).join('')}</div>
+        <div class="citeo-box"><strong>CONSIGNE CITEO</strong><div>${curFac.behaviorRule}</div>
+        <b class="gate-recommendation">${icon('go',14)} ${curFac.optimalPortal==='BAC_JAUNE'?'BAC JAUNE':'RÉEMPLOI & CONSIGNE'}</b></div></section>
+      <div class="garage-footer"><button class="manual-button" id="btn-garage-back">← &nbsp; Accueil</button><span class="garage-circuit">${icon('circuit')} TRI OR DIE <b>/ 09 SECTEURS</b></span>
+        <button class="launch-button" id="btn-start-race">EN PISTE ${icon('arrow',22)}</button></div>`;
     this.root.appendChild(wrap);
 
     wrap.querySelectorAll('[data-fac]').forEach((el) => {
@@ -297,26 +156,20 @@ export class UIManager {
   public showGameplayHUD(playerFaction: FactionSpec) {
     this.clearRoot();
     const wrap = document.createElement('div');
-    wrap.className = 'hud-root';
+    wrap.className = 'hud-root on-grid';
     wrap.innerHTML = `
       <div>
         <div class="hud-top-row">
           <div class="hud-mode-box">
-            <div class="round-lbl" id="hud-section-lbl">+ SEC 01 / 09 · GRILLE DE DÉPART</div>
-            <div class="arena-lbl">TRI OR DIE</div>
+            <div class="arena-lbl"><i class="racing-slashes"></i> TRI OR DIE</div>
+            <div class="round-lbl" id="hud-section-lbl">01 / 09 · GRILLE DE DÉPART</div>
           </div>
 
-          <div class="hud-timer-box" id="hud-timer">00:00.0</div>
+          <div class="hud-clock"><small>CHRONO</small><div id="hud-timer">00:00.0</div></div>
 
           <div class="hud-right-group">
-            <div class="hud-pos-badge" id="hud-pos">01 / 12</div>
-            <div class="hud-home-badge">
-              <div style="font-size:10px;opacity:0.78;">AVANTAGE TERRAIN</div>
-              <div style="display:flex;align-items:center;gap:5px;">
-                <span>THE RECYCLERS</span>
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#101010" stroke-width="2.6"><polygon points="12,3 21,19 3,19"/></svg>
-              </div>
-            </div>
+            <div class="hud-home-badge">AVANTAGE TERRAIN <b>THE RECYCLERS</b></div>
+            <div class="hud-pos-badge"><small>POSITION</small><strong id="hud-pos">01 / 12</strong></div>
           </div>
         </div>
 
@@ -333,18 +186,13 @@ export class UIManager {
       </div>
 
       <div class="hud-bottom-row">
-        <div class="hud-player-card" style="background:${playerFaction.colorHex};color:${
-          playerFaction.index === 0 || playerFaction.index === 3 || playerFaction.index === 4 ? '#101010' : '#FFFFFF'
-        };">
-          <div class="pc-top">PLAYER_01 · <span id="hud-tri-score">TRI : 0 PTS</span></div>
-          <div class="pc-fac">${playerFaction.id} · ${playerFaction.name}</div>
+        <div class="hud-player-card" style="--livery:${playerFaction.colorHex}">
+          <b class="hud-squad-no">${playerFaction.id}</b><div><div class="pc-top">PILOTE 01 <em>/</em> <span id="hud-tri-score">TRI : 0 PTS</span></div>
+          <div class="pc-fac">${playerFaction.name}</div></div>
         </div>
-
+        <div class="hud-course-meter"><span>PARCOURS</span><div><i id="hud-course-fill"></i></div><span>ARR.</span></div>
         <div class="hud-boost-cluster">
-          <div class="boost-header">
-            <span>BOOST 3R</span>
-            <span style="color:#F4FF00;display:inline-flex;align-items:center;gap:4px;">[MAJ] DASH <svg width="11" height="13" viewBox="0 0 16 20" fill="#F4FF00"><polygon points="10,0 1,11 8,11 5,20 15,8 8,8"/></svg></span>
-          </div>
+          <div class="boost-header"><span class="pace-readout"><b id="hud-speed">0</b> KM/H</span><span class="boost-key">${icon('bolt',14)} BOOST <kbd>MAJ</kbd></span></div>
           <div class="boost-segments">
             <div class="boost-seg"><div class="boost-seg-fill"></div></div>
             <div class="boost-seg"><div class="boost-seg-fill"></div></div>
@@ -358,6 +206,8 @@ export class UIManager {
     this.root.appendChild(wrap);
 
     this.hudTimerEl = wrap.querySelector('#hud-timer');
+    this.hudSpeedEl = wrap.querySelector('#hud-speed');
+    this.hudDistanceEl = wrap.querySelector('#hud-course-fill');
     this.hudSectionEl = wrap.querySelector('#hud-section-lbl');
     this.hudPosEl = wrap.querySelector('#hud-pos');
     this.hudStandingsEl = wrap.querySelector('#hud-standings');
@@ -404,8 +254,11 @@ export class UIManager {
           break;
         }
       }
-      this.hudSectionEl.textContent = `+ SEC 0${curSec.id} / 09 · ${curSec.name}`;
+      this.hudSectionEl.textContent = `0${curSec.id} / 09 · ${curSec.name}`;
     }
+
+    this.hudTimerEl?.closest('.hud-root')?.classList.toggle('on-grid', raceTime <= 0);
+    if (this.hudDistanceEl) this.hudDistanceEl.style.transform = `scaleX(${Math.max(0,Math.min(1,(START_Z-player.z)/(START_Z-FINISH_Z)))})`;
 
     // Countdown banner
     if (this.hudCountdownEl) {
@@ -468,6 +321,7 @@ export class UIManager {
     }
 
     const speed = Math.hypot(player.vx, player.vz);
+    if (this.hudSpeedEl) this.hudSpeedEl.textContent = String(Math.round(speed*3.6));
     const boosting = player.dashTimer > 0 || player.boostTimer > 0;
     const motion = Math.max(0, Math.min(1, (speed - 15) / 11));
     const intensity = player.finished ? 0 : Math.max(boosting ? 0.47 : 0, motion * 0.64, player.draftStrength * 0.22);
@@ -485,81 +339,28 @@ export class UIManager {
     this.clearRoot();
 
     const ordered = [...racers].sort((a, b) => a.liveRank - b.liveRank);
-    const rankSuffix = player.liveRank === 1 ? 'er' : 'e';
-
+    const f = player.faction;
     const modal = document.createElement('div');
-    modal.className = 'modal-backdrop';
+    modal.className = 'modal-backdrop finish-backdrop';
     modal.innerHTML = `
-      <div class="modal-card">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <div>
-            <span class="panel-tag">RÉSULTATS OFFICIELS · TRI OR DIE</span>
-            <h2 style="margin-top:6px;">ARRIVÉE : ${player.liveRank}${rankSuffix} SUR ${racers.length}</h2>
-          </div>
-          <svg width="54" height="54" viewBox="0 0 64 64" fill="none" aria-label="Trophée">
-            <path d="M18 10H46V26C46 34.5 39.8 41 32 41C24.2 41 18 34.5 18 26V10Z" fill="#F4FF00"/>
-            <path d="M18 14H10V23C10 28 13.5 31 18 31" stroke="#F4FF00" stroke-width="4"/>
-            <path d="M46 14H54V23C54 28 50.5 31 46 31" stroke="#F4FF00" stroke-width="4"/>
-            <rect x="28" y="41" width="8" height="10" fill="#00B878"/>
-            <polygon points="18,51 46,51 49,58 15,58" fill="#F4FF00"/>
-          </svg>
-        </div>
-
-        <div class="results-summary-grid">
-          <div class="stat-tile">
-            <span>CLASSEMENT COURSE</span>
-            <strong style="color:#F4FF00;">#${player.liveRank} / ${racers.length}</strong>
-          </div>
-          <div class="stat-tile">
-            <span>CHRONO OFFICIEL</span>
-            <strong>${formatRaceTime(player.finishTime)}</strong>
-          </div>
-          <div class="stat-tile">
-            <span>SCORE ÉCO-TRI CITEO</span>
-            <strong style="color:#00B878;">${player.triScore} PTS (${player.correctSorts} TRI)</strong>
-          </div>
-        </div>
-
-        <div class="citeo-box">
-          <strong>BILAN CITEO — ${player.faction.name} (${player.faction.frenchSubtitle})</strong>
-          <div>${player.faction.citeoTip}</div>
-        </div>
-
-        <table class="results-table">
-          <thead>
-            <tr>
-              <th>RANG</th>
-              <th>PARTICIPANT</th>
-              <th>ÉQUIPE / EMBALLAGE</th>
-              <th>TEMPS</th>
-              <th>POINTS TRI CITEO</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${ordered
-              .map(
-                (r) => `
-                  <tr class="${r.isPlayer ? 'is-player-row' : ''}">
-                    <td>#${r.liveRank}</td>
-                    <td>${r.isPlayer ? 'PLAYER_01 (VOUS)' : r.callsign}</td>
-                    <td><span style="color:${r.faction.colorHex};">&#9632;</span> ${r.faction.id} · ${r.faction.name}</td>
-                    <td style="font-family:PackMono,monospace;">${
-                      r.finished ? formatRaceTime(r.finishTime) : 'EN COURSE'
-                    }</td>
-                    <td style="font-family:PackMono,monospace;">${r.triScore} pts</td>
-                  </tr>
-                `
-              )
-              .join('')}
-          </tbody>
-        </table>
-
-        <div class="btn-row">
-          <button class="nav-link-btn" id="btn-res-menu">MENU PRINCIPAL</button>
-          <button class="cta-primary" id="btn-res-replay" style="font-size:22px;padding:10px 38px;">REJOUER &rsaquo;</button>
-        </div>
-      </div>
-    `;
+      <section class="finish-board" aria-labelledby="finish-title" style="--livery:${f.colorHex}">
+        <header class="finish-mast"><span>${brandLockup}</span><span>CHAMPIONNAT 3R <i></i> ARÈNE 01</span></header>
+        <div class="finish-data"><div class="finish-ticket">
+          <div class="finish-overline"><i class="racing-slashes"></i> BULLETIN DE COURSE</div>
+          <h1 id="finish-title">ARRIVÉE</h1><div class="finish-place"><strong>${player.liveRank}<sup>${player.liveRank===1?'er':'e'}</sup></strong><span>SUR ${racers.length}</span></div>
+          <div class="finish-team"><img src="${localAsset(`assets/art/roster/${f.id}.webp`)}" width="65" height="70" alt=""><div><small>FACTION &nbsp; ${f.id}</small><b>${f.name}</b></div></div>
+          <dl class="finish-splits"><div><dt>CHRONO OFFICIEL</dt><dd>${formatRaceTime(player.finishTime)}</dd></div>
+            <div><dt>SCORE TRI CITEO</dt><dd>${player.triScore} <small>PTS</small></dd></div></dl>
+          <p class="finish-tip"><b>CONSIGNE CITEO &nbsp; / &nbsp; ${player.correctSorts} TRIS</b>${f.citeoTip}</p>
+        </div><div class="finish-tower"><div class="finish-caption"><h2>CLASSEMENT</h2><small>TRI OR DIE</small></div>
+          <table class="results-table"><thead><tr><th>RG</th><th>PILOTE</th><th>FACTION</th><th>TEMPS</th><th>PTS TRI</th></tr></thead><tbody>
+            ${ordered.map(r=>`<tr class="${r.isPlayer?'is-player-row':''}"><td>${String(r.liveRank).padStart(2,'0')}</td>
+              <td>${r.isPlayer?'VOUS':r.callsign}</td><td><i style="background:${r.faction.colorHex}"></i><span>${r.faction.id}</span> <b>${r.faction.name.replace('THE ','')}</b></td>
+              <td>${r.finished?formatRaceTime(r.finishTime):'<em>EN COURSE</em>'}</td><td>${r.triScore}</td></tr>`).join('')}
+          </tbody></table></div></div>
+        <footer class="finish-foot"><button class="manual-button" id="btn-res-menu">← &nbsp; Accueil</button>
+          <b><i></i> DRAPEAU À DAMIER</b><button class="launch-button" id="btn-res-replay">REJOUER ${icon('arrow',21)}</button></footer>
+      </section>`;
     this.root.appendChild(modal);
 
     this.bindButton('#btn-res-menu', () => this.onBackToTitleClicked?.());
@@ -682,7 +483,7 @@ export class UIManager {
   }
 
   private showOptionsModal(onClose: () => void) {
-    this.clearRoot();
+    this.root.querySelector('.race-home')?.setAttribute('inert', '');
     const modal = document.createElement('div');
     modal.className = 'modal-backdrop';
     modal.innerHTML = `
@@ -697,11 +498,11 @@ export class UIManager {
     `;
     this.root.appendChild(modal);
     this.wireAudioAndQualityControls(modal);
-    this.bindButton('#btn-opt-close', onClose);
+    this.titleDialog(modal, '#btn-opt-close', onClose);
   }
 
   private showRecordsModal(onClose: () => void) {
-    this.clearRoot();
+    this.root.querySelector('.race-home')?.setAttribute('inert', '');
     const recs = this.loadRecords();
     const modal = document.createElement('div');
     modal.className = 'modal-backdrop';
@@ -739,11 +540,11 @@ export class UIManager {
       </div>
     `;
     this.root.appendChild(modal);
-    this.bindButton('#btn-rec-close', onClose);
+    this.titleDialog(modal, '#btn-rec-close', onClose);
   }
 
   private showHelpModal(onClose: () => void) {
-    this.clearRoot();
+    this.root.querySelector('.race-home')?.setAttribute('inert', '');
     const modal = document.createElement('div');
     modal.className = 'modal-backdrop';
     modal.innerHTML = `
@@ -779,7 +580,23 @@ export class UIManager {
       </div>
     `;
     this.root.appendChild(modal);
-    this.bindButton('#btn-help-close', onClose);
+    this.titleDialog(modal, '#btn-help-close', onClose);
+  }
+
+  private titleDialog(modal: HTMLElement, close: string, onClose: () => void) {
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', modal.querySelector('h2')?.textContent ?? 'Menu');
+    this.bindButton(close, onClose);
+    modal.querySelector<HTMLElement>('button, input')?.focus({preventScroll:true});
+    modal.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); onClose(); }
+      if (e.key !== 'Tab') return;
+      const all = modal.querySelectorAll<HTMLElement>('button, input');
+      const first = all[0], last = all[all.length - 1];
+      if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    });
   }
 
   private savePlayerRecord(player: RacerPhysicsState) {

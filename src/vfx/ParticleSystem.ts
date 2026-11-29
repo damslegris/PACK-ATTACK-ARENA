@@ -1,15 +1,7 @@
+import { MetallicSparks } from './MetallicSparks';
 import * as THREE from 'three';
 import type { RacerPhysicsState } from '../physics/ArenaPhysics';
 import { coursePoint, courseYaw } from '../config/courseSpace';
-
-interface BurstParticle {
-  mesh: THREE.Mesh;
-  vx: number;
-  vy: number;
-  vz: number;
-  life: number;
-  maxLife: number;
-}
 
 interface ShockRing {
   mesh: THREE.Mesh;
@@ -25,16 +17,17 @@ interface ShockRing {
  */
 export class ParticleSystem {
   private scene: THREE.Scene;
-  private particles: BurstParticle[] = [];
+  private readonly sparks: MetallicSparks;
   private rings: ShockRing[] = [];
-  private unitGeo = new THREE.BoxGeometry(0.18, 0.18, 0.18);
+
   private ringGeo: THREE.RingGeometry;
   private boostTrail: THREE.Mesh<THREE.PlaneGeometry, THREE.ShaderMaterial>;
   private boostGlow = 0;
 
   constructor(scene: THREE.Scene) {
     this.scene = scene;
-    this.ringGeo = new THREE.RingGeometry(0.75, 1.05, 32);
+    this.sparks = new MetallicSparks(scene);
+    this.ringGeo = new THREE.RingGeometry(0.96, 1.05, 48);
     this.ringGeo.rotateX(-Math.PI * 0.5);
     const geometry = new THREE.PlaneGeometry(1.72, 1);
     geometry.rotateX(-Math.PI / 2);
@@ -95,22 +88,7 @@ export class ParticleSystem {
   }
 
   public spawnBurst(x: number, y: number, z: number, colorHex: number, count = 12, speed = 6.5) {
-    const mat = new THREE.MeshBasicMaterial({ color: colorHex });
-    for (let i = 0; i < count; i++) {
-      const ang = (i / count) * Math.PI * 2 + Math.random() * 0.5;
-      const spd = speed * (0.45 + Math.random() * 0.65);
-      const mesh = new THREE.Mesh(this.unitGeo, mat);
-      coursePoint(mesh.position, x, y + 0.5, z);
-      this.scene.add(mesh);
-      this.particles.push({
-        mesh,
-        vx: Math.cos(ang) * spd,
-        vy: 2.2 + Math.random() * 4.5,
-        vz: Math.sin(ang) * spd,
-        life: 0.48,
-        maxLife: 0.48,
-      });
-    }
+    this.sparks.burst(x,y,z,colorHex,count,speed);
   }
 
   public spawnShockRing(x: number, y: number, z: number, colorHex: number, maxScale = 3.8) {
@@ -128,22 +106,7 @@ export class ParticleSystem {
   }
 
   public update(dt: number) {
-    for (let i = this.particles.length - 1; i >= 0; i--) {
-      const p = this.particles[i];
-      p.life -= dt;
-      if (p.life <= 0) {
-        this.scene.remove(p.mesh);
-        this.particles.splice(i, 1);
-        continue;
-      }
-      p.vy -= 16.0 * dt;
-      p.mesh.position.x += p.vx * dt;
-      p.mesh.position.y += p.vy * dt;
-      p.mesh.position.z += p.vz * dt;
-      p.mesh.rotation.x += dt * 7;
-      p.mesh.rotation.y += dt * 9;
-      p.mesh.scale.setScalar(Math.max(0.05, p.life / p.maxLife));
-    }
+    this.sparks.update(dt);
 
     for (let i = this.rings.length - 1; i >= 0; i--) {
       const r = this.rings[i];
@@ -164,12 +127,11 @@ export class ParticleSystem {
   public clear() {
     this.boostGlow = 0;
     this.boostTrail.visible = false;
-    for (const p of this.particles) this.scene.remove(p.mesh);
+    this.sparks.clear();
     for (const r of this.rings) {
       this.scene.remove(r.mesh);
       (r.mesh.material as THREE.Material).dispose();
     }
-    this.particles.length = 0;
     this.rings.length = 0;
   }
 }

@@ -11,6 +11,8 @@ EXCLUDED_DIRS = {
 CATEGORIES = {
     "Character & Prop 3D Models (assets/models)": lambda rel: rel.startswith("assets/models/"),
     "Textures — Skins, Env, UI (assets/textures)": lambda rel: rel.startswith("assets/textures/"),
+    "Art direction & field LODs (assets/art)": lambda rel: rel.startswith("assets/art/"),
+    "Offline player and review archive (delivery)": lambda rel: rel.startswith("delivery/"),
     "Audio & Music (assets/audio)": lambda rel: rel.startswith("assets/audio/"),
     "Typography & Fonts (assets/fonts)": lambda rel: rel.startswith("assets/fonts/"),
     "Compiled Self-Contained Runtime (runtime + styles + index.html)": lambda rel: rel.startswith("runtime/") or rel.startswith("styles/") or rel == "index.html",

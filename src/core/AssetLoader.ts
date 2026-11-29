@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { ACCESSORIES, FACTIONS } from '../config/brand';
+import { loadFieldIndices } from './FieldDetail';
 import { INDUSTRIAL_TEXTURE_FILES } from '../world/IndustrialMaterials';
 
 export interface LoadedAssets {
@@ -9,6 +10,8 @@ export interface LoadedAssets {
   robotArmTemplate: THREE.Group;
   fanTemplate: THREE.Group;
   startingGrid: { banks: THREE.Group; arch: THREE.Group; robots: THREE.Group };
+  cyclone: THREE.Group;
+  baler: THREE.Group;
   descentReceiver: THREE.Group;
   descentGranulator: THREE.Group;
   sweeperTemplate: THREE.Group;
@@ -49,38 +52,39 @@ export class AssetLoader {
       { key: 'window_industrial_glow', file: 'assets/textures/env/window_industrial_glow.png' },
       { key: 'foil_crinkle_norm', file: 'assets/textures/env/foil_crinkle_norm.png', linear: true },
       { key: 'sweeper_zone_decal', file: 'assets/textures/env/sweeper_zone_decal.png' },
-      { key: 'sky_atmosphere', file: 'assets/textures/env/sky_atmosphere.png', clampV: true },
+      { key: 'sky_atmosphere', file: 'assets/art/plant/valley-dome.webp', clampV: true },
+      { key: 'plant_atlas', file: 'assets/art/plant/enamel-atlas.webp', clampV: true },
+      { key: 'parcel_stock', file: 'assets/art/plant/parcel-stock.webp' },
       { key: 'finish_checkered', file: 'assets/textures/env/finish_checkered.png' },
-      { key: 'conveyor_belt', file: 'assets/textures/env/conveyor_belt.png' },
-      { key: 'conveyor_belt_norm', file: 'assets/textures/env/conveyor_belt_norm.png', linear: true },
-      { key: 'conveyor_reverse', file: 'assets/textures/env/conveyor_reverse.png' },
+      { key: 'conveyor_belt', file: 'assets/art/plant/rollers-drive.webp' },
+      { key: 'conveyor_belt_norm', file: 'assets/art/plant/rollers-normal.png', linear: true },
+      { key: 'conveyor_reverse', file: 'assets/art/plant/rollers-return.webp' },
       { key: 'boost_pad', file: 'assets/textures/env/boost_pad.png' },
       { key: 'hazard_stripes', file: 'assets/textures/env/hazard_stripes.png' },
       { key: 'sign_chevrons', file: 'assets/textures/env/sign_chevrons.png' },
       { key: 'billboard_pack_attack', file: 'assets/textures/env/billboard_pack_attack.png' },
-      { key: 'portal_bac_jaune', file: 'assets/textures/env/portal_bac_jaune.png' },
-      { key: 'portal_reemploi', file: 'assets/textures/env/portal_reemploi.png' },
-      { key: 'portal_optique', file: 'assets/textures/env/portal_optique.png' },
     ];
 
-    const totalTasks = FACTIONS.length + 10 + FACTIONS.length * 4 + envFiles.length;
+    const totalTasks = FACTIONS.length + 12 + FACTIONS.length * 4 + envFiles.length;
     let done = 0;
     const tick = (label: string) => {
       done += 1;
       onProgress?.(Math.min(100, Math.round((done / totalTasks) * 100)), label);
     };
 
+    const bindDetail = await loadFieldIndices();
     // 1. Load 6 Hero Character GLBs
     await Promise.all(
       FACTIONS.map(async (f) => {
         const gltf = await this.gltfLoader.loadAsync(f.modelFile);
+        bindDetail(f.modelFile.split('/').pop()!.replace('.glb',''),gltf);
         characterTemplates.set(f.id, gltf.scene);
         tick(`Modèle ${f.name}`);
       })
     );
 
     // 2. Load Accessories, Hero Machinery & Modular Industrial Kit GLBs
-    const [accGltf, robGltf, fanGltf, swpGltf, kitGltf, receiverGltf, granulatorGltf, banksGltf, archGltf, robotsGltf] = await Promise.all([
+    const [accGltf, robGltf, fanGltf, swpGltf, kitGltf, receiverGltf, granulatorGltf, banksGltf, archGltf, robotsGltf, cycloneGltf, balerGltf] = await Promise.all([
       this.gltfLoader.loadAsync('assets/models/accessories.glb').then((g) => (tick('Accessoires'), g)),
       this.gltfLoader.loadAsync('assets/models/robot_arm_sorter.glb').then((g) => (tick('Bras Robotisé'), g)),
       this.gltfLoader.loadAsync('assets/models/fan_propeller.glb').then((g) => (tick('Ventilateur Géant'), g)),
@@ -91,7 +95,11 @@ export class AssetLoader {
       this.gltfLoader.loadAsync('assets/models/start06_banks.glb').then((g) => (tick('Terrasses de tri'), g)),
       this.gltfLoader.loadAsync('assets/models/start08_arch.glb').then((g) => (tick('Portique TRI OR DIE'), g)),
       this.gltfLoader.loadAsync('assets/models/start08_robots.glb').then((g) => (tick('Bras de tri de la grille'), g)),
+      this.gltfLoader.loadAsync('assets/models/cyclone_cy03.glb').then((g) => (tick('Séparateurs cycloniques'), g)),
+      this.gltfLoader.loadAsync('assets/models/baler_pc02.glb').then((g) => (tick('Presses à balles'), g)),
     ]);
+
+    for (const [name,asset] of [['start06_banks',banksGltf],['start08_arch',archGltf],['start08_robots',robotsGltf],['cyclone_cy03',cycloneGltf],['baler_pc02',balerGltf],['descent_granulator',granulatorGltf],['descent_receiving_drum',receiverGltf]] as const) bindDetail(name,asset);
 
     for (const acc of ACCESSORIES) {
       if (!acc.nodeName) continue;
@@ -149,6 +157,8 @@ export class AssetLoader {
       robotArmTemplate: robGltf.scene,
       fanTemplate: fanGltf.scene,
       startingGrid: { banks: banksGltf.scene, arch: archGltf.scene, robots: robotsGltf.scene },
+      cyclone: cycloneGltf.scene,
+      baler: balerGltf.scene,
       descentReceiver: receiverGltf.scene,
       descentGranulator: granulatorGltf.scene,
       sweeperTemplate: swpGltf.scene,

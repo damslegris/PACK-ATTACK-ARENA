@@ -4,6 +4,8 @@ import { ACCESSORIES, FactionSpec } from '../config/brand';
 import { LoadedAssets } from '../core/AssetLoader';
 import { RacerPhysicsState, sampleDeckHeightAt } from '../physics/ArenaPhysics';
 
+// Garages and replays rebuild nodes, not print finishes or shader programs.
+const printLibrary = new WeakMap<THREE.Material, Map<string,THREE.Material>>();
 let sharedShadowTex: THREE.CanvasTexture | null = null;
 let sharedPlayerRingTex: THREE.CanvasTexture | null = null;
 
@@ -201,10 +203,19 @@ export function buildCharacterVisual(
         return cloned;
       };
 
+      const finish = (source: THREE.Material) => {
+        if (/^Mat_Glass_(Clear|Rim)/.test(source.name)) mesh.castShadow = mesh.receiveShadow = false;
+        let variants = printLibrary.get(source);
+        if (!variants) printLibrary.set(source, variants = new Map());
+        const key = source.name.startsWith('Mat_Body_Wrap') ? skinKey : '';
+        let material = variants.get(key);
+        if (!material) variants.set(key, material = applyMat(source));
+        return material;
+      };
       if (Array.isArray(mesh.material)) {
-        mesh.material = mesh.material.map(applyMat);
+        mesh.material = mesh.material.map(finish);
       } else if (mesh.material) {
-        mesh.material = applyMat(mesh.material);
+        mesh.material = finish(mesh.material);
       }
     }
   });
@@ -368,7 +379,11 @@ export class RacerEntity {
 
   public dispose(scene: THREE.Scene) {
     scene.remove(this.root);
-    scene.remove(this.shadowMesh);
-    if (this.playerRing) scene.remove(this.playerRing);
+    for (const mesh of [this.shadowMesh, this.playerRing]) {
+      if (!mesh) continue;
+      scene.remove(mesh);
+      mesh.geometry.dispose();
+      (mesh.material as THREE.Material).dispose(); // the printed texture itself is shared
+    }
   }
 }

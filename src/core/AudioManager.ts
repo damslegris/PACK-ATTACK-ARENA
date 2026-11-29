@@ -1,3 +1,4 @@
+import { localAsset } from './LocalAssets';
 /**
  * Web Audio API Mixer & Dynamic Soundtrack Controller (Section 32)
  * Supports Master, Music, SFX volume sliders + Mute + Browser Autoplay Unlock
@@ -50,7 +51,7 @@ export class AudioManager {
     await Promise.all(
       Object.entries(this.audioFiles).map(async ([key, url]) => {
         try {
-          const res = await fetch(url);
+          const res = await fetch(localAsset(url));
           if (res.ok) {
             this.rawArrayBuffers.set(key, await res.arrayBuffer());
           }

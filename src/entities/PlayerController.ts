@@ -38,6 +38,12 @@ export class PlayerController {
     window.addEventListener(
       'keydown',
       (e) => {
+        // Keep Space/arrow navigation native in the paddock and on sliders.
+        // Menu key presses must not queue a jump/dash on the grid.
+        if (!this.gameplayActive) {
+          if (!e.repeat && (e.code === 'Escape' || e.code === 'KeyP')) this.onPauseRequested?.();
+          return;
+        }
         if (gameplayPreventCodes.has(e.code)) {
           e.preventDefault();
         }

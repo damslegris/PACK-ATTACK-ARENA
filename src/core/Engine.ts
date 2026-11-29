@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { coursePoint } from '../config/courseSpace';
+import { FieldDetail } from './FieldDetail';
 import { ContactLighting } from './ContactLighting';
 
 export type QualityPreset = 'HIGH' | 'MEDIUM' | 'PERFORMANCE';
@@ -19,6 +20,8 @@ export class Engine {
   public readonly rimLight: THREE.DirectionalLight;
   public readonly hemiLight: THREE.HemisphereLight;
   public quality: QualityPreset = 'HIGH';
+  public readonly detail = new FieldDetail();
+  private readonly softwareGL: boolean;
   public depthOfFieldEnabled = true;
 
   private readonly contactLighting: ContactLighting;
@@ -31,32 +34,37 @@ export class Engine {
     { x: 0, y: 13.36, z: -1123.2, power: 105 },
   ] as const;
   private readonly drawingBuffer = new THREE.Vector2();
-  private readonly sunOffset = new THREE.Vector3(-29, 48, 40);
-  private readonly startSunOffset = new THREE.Vector3(-23, 29, 35);
-  private readonly sunBaseColor = new THREE.Color(0xfff1dc);
+  private readonly sunOffset = new THREE.Vector3(-43, 47, 26);
+  private readonly startSunOffset = new THREE.Vector3(-34, 32, 29);
+  private readonly sunBaseColor = new THREE.Color(0xffedce);
   private readonly startSunColor = new THREE.Color(0xffebce);
   private readonly skyBaseColor = new THREE.Color(0xecf6ff);
   private readonly startSkyColor = new THREE.Color(0xd1e6ff);
-  private readonly bounceBaseColor = new THREE.Color(0xa0998c);
+  private readonly bounceBaseColor = new THREE.Color(0x819687);
   private readonly startBounceColor = new THREE.Color(0xbbac92);
 
   constructor(canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({
       canvas,
-      antialias: true,
+      // HIGH resolves its own 4-sample HDR target. No second multisampled
+      // backbuffer, particularly on the low-cost software path.
+      antialias: false,
       powerPreference: 'high-performance',
       preserveDrawingBuffer: false,
     });
+    const gl=this.renderer.getContext(),info=gl.getExtension('WEBGL_debug_renderer_info');
+    const device=info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):'';
+    this.softwareGL=/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(device);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.NeutralToneMapping;
-    this.renderer.toneMappingExposure = 1.12;
+    this.renderer.toneMappingExposure = 1.06;
     this.renderer.shadowMap.enabled = true;
     this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 
     this.scene = new THREE.Scene();
     this.scene.background = new THREE.Color(0x2888ec);
     // Restrained aerial perspective: keeps foreground crisp while hazing distant 300-750m industrial skyline
-    this.scene.fog = new THREE.FogExp2(0xbbd6e7, 0.0024);
+    this.scene.fog = new THREE.FogExp2(0xbbd6dc, 0.0036);
 
     this.camera = new THREE.PerspectiveCamera(55, 16 / 9, 0.25, 2800);
     this.contactLighting = new ContactLighting(this.camera);
@@ -88,7 +96,8 @@ export class Engine {
     this.scene.add(this.rimLight, this.practical);
 
     this.buildProceduralEnvironmentMap();
-    this.handleResize();
+    if (this.softwareGL) this.setQuality('PERFORMANCE');
+    else this.handleResize();
     window.addEventListener('resize', () => this.handleResize());
   }
 
@@ -158,6 +167,7 @@ export class Engine {
 
   public setQuality(preset: QualityPreset) {
     this.quality = preset;
+    this.detail.setFluid(preset==='PERFORMANCE');
     if (preset === 'HIGH') {
       this.renderer.shadowMap.enabled = true;
       this.sunLight.shadow.mapSize.set(2048, 2048);
@@ -202,7 +212,7 @@ export class Engine {
     this.camera.aspect = w / Math.max(1, h);
     this.camera.updateProjectionMatrix();
     const maxPR = this.quality === 'HIGH' ? 2 : this.quality === 'MEDIUM' ? 1.5 : 1;
-    const pixelBudget = this.quality === 'HIGH' ? 3_686_400 : this.quality === 'MEDIUM' ? 2_304_000 : 2_073_600;
+    const pixelBudget = this.quality === 'HIGH' ? 3_686_400 : this.quality === 'MEDIUM' ? 2_304_000 : (this.softwareGL ? 320_000 : 1_048_576);
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPR, Math.sqrt(pixelBudget / (w * h))));
     this.renderer.setSize(w, h, false);
     if (this.quality === 'HIGH') {
@@ -230,6 +240,7 @@ export class Engine {
   }
 
   public render() {
+    this.detail.update(this.camera);
     if (this.quality === 'HIGH') {
       this.contactLighting.render(this.renderer, this.scene, this.camera, this.depthOfFieldEnabled);
     } else {

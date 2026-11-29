@@ -1,4 +1,8 @@
-# PACK ATTACK — Pass 10
+# PACK ATTACK — Pass 11 · Parc des matières
+
+The playable version on this branch starts from the imported baseline `e2aa6cef71c1cdf5fa385ba0c88ff62b5a5d0aca`; main has not been modified. [Pass 11 production and QA](docs/ART_PASS_11.md) describes the active art build, measured constraints and reproducible offline export. The pass 10 notes below refer to the **previous repository and previous machine**, not tests of the current candidate.
+
+## Archive — Pass 10
 
 Base `fea9242` on `creative/starting-grid-trial`. Stable main is `2cd6c69`. Pass 09 human verdict prioritizes a fundamentally different course and genuinely threatening opponents.
 

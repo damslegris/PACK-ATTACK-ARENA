@@ -14,7 +14,7 @@ const SIDES = [-1, 1] as const;
  * world. Walls and columns stay outside the running envelope; only apparatus
  * already modelled by the race physics enters it at racer height.
  */
-export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials) {
+export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials, placeBaler: (x:number,y:number,z:number)=>void) {
   const carbon = new THREE.MeshStandardMaterial({ color: 0x122220, roughness: 0.82 });
   const rubber = m.rubber;
   const lamps = new THREE.MeshStandardMaterial({
@@ -61,10 +61,10 @@ export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials)
     ctx.closePath();
     ctx.fill();
     ctx.fillStyle = '#101c18';
-    ctx.font = 'italic 900 90px Arial, sans-serif';
+    ctx.font = 'italic 900 96px PackDisplay, sans-serif';
     ctx.fillText(number, 29, 125, 112);
     ctx.fillStyle = '#f1f7ed';
-    ctx.font = 'italic 900 55px Arial, sans-serif';
+    ctx.font = 'italic 900 58px PackDisplay, sans-serif';
     ctx.fillText(name, 208, 90, 527);
     ctx.fillStyle = '#f4ff00';
     ctx.font = 'bold 28px monospace';
@@ -107,7 +107,7 @@ export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials)
       ctx.fill();
     }
     ctx.textAlign = 'center';
-    ctx.font = 'italic 900 101px Arial, sans-serif';
+    ctx.font = 'italic 900 101px PackDisplay, sans-serif';
     ctx.fillText(word, 256, 177, 451);
     const map = new THREE.CanvasTexture(canvas);
     map.colorSpace = THREE.SRGBColorSpace;
@@ -153,20 +153,8 @@ export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials)
     if (!e) return;
     const x = (mirror < 0 ? e.left : e.right) + mirror * 2.55;
     const y = e.low - 0.2;
-    box(emit, m.concrete, [4.1, 1.40, 8.1], [x, y + 0.22, z], 0.10);
-    box(emit, m.enamel, [3.92, 4.15, 6.3], [x, y + 3.0, z], 0.19);
-    box(emit, m.structure, [4.16, 0.74, 6.65], [x, y + 4.85, z], 0.09);
-    box(emit, m.safety, [4.22, 0.22, 6.70], [x, y + 5.16, z], 0.04);
-    box(emit, carbon, [2.74, 1.92, 0.29], [x, y + 2.68, z + 3.18], 0.12);
-    box(emit, m.alloy, [2.02, 0.18, 0.13], [x, y + 3.60, z + 3.35], 0.03);
-    for (const h of [2.2, 2.58, 2.96]) {
-      box(emit, m.structure, [2.2, 0.10, 0.12], [x, y + h, z + 3.35]);
-    }
-    for (const dz of [-2.15, 2.15]) {
-      round(emit, m.alloy, [x + mirror * 0.9, y + 5.51, z + dz], 0.43, 1.28, 'y');
-      round(emit, m.enamel, [x + mirror * 0.9, y + 6.27, z + dz], 0.61, 0.23, 'y');
-    }
-    serviceRail([x - mirror * 1.53, y + 4.89, z - 2.75], [x - mirror * 1.53, y + 4.89, z + 2.75]);
+    // The PC-02 baked assembly occupies the original cell's 4.1 × 8.1 m pad.
+    placeBaler(x,y,z);
   }
 
   function transferPortal(z: number, index: string, title: string, detail: string, style: 'intake' | 'bridge' | 'drop') {

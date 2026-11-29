@@ -65,7 +65,7 @@ export function createIndustrialMaterials(textures: ReadonlyMap<string, THREE.Te
   const safety = new THREE.MeshStandardMaterial({
     ...paintParameters,
     name: 'Safety yellow powder coat',
-    color: PALETTE.electricYellowInt,
+    color: 0xffbf19,
     normalScale: new THREE.Vector2(0.34, 0.34),
     roughness: 0.76,
   });

@@ -20,6 +20,8 @@ import {
 } from '../config/courseData';
 import { DeckFinish, paintRaceSurface } from './RaceSurfacing';
 import { courseFrame, coursePoint, courseYaw } from '../config/courseSpace';
+import { makeOpticalHeadPainter } from './OpticalGate';
+import { buildFoundryDistrict } from './FoundryDistrict';
 import { buildPass10Works } from './Pass10Works';
 import { buildRaceGate, paintStartingGrid, paintStartRamp } from './StartingGrid';
 import { LoadedAssets } from '../core/AssetLoader';
@@ -118,7 +120,8 @@ export class TriOrDieWorld {
   public readonly root = new THREE.Group();
   public readonly skyDome: THREE.Mesh;
 
-  private readonly startSkyBlend = { value: 1 };
+  private readonly cullDistrict: (camera: THREE.Vector3) => void;
+  private readonly distanceGroups: Array<{ object: THREE.Object3D; center: THREE.Vector3; reach: number }> = [];
 
   private animatedSweepers: AnimatedSweeper[] = [];
   private animatedPushers: AnimatedPusher[] = [];
@@ -163,9 +166,23 @@ export class TriOrDieWorld {
     this.buildDynamicMachinery(assets);
     this.buildBoostPadsAndTokens(assets);
     this.buildCheckpointBanners();
-    buildPass10Works(this.addProcessingMesh, this.processingMaterials);
+    buildPass10Works(this.addProcessingMesh, this.processingMaterials, (x,y,z)=>{
+      const unit=assets.baler.clone(true);unit.position.set(x,y,z);
+      unit.traverse(node=>{if(node instanceof THREE.Mesh)node.castShadow=node.receiveShadow=true;});
+      this.addCourseObject(unit);
+    });
 
     this.flushStaticBatches();
+    // Near-field steelwork, roller details and heavy assemblies need not be
+    // submitted from three folds away. The district retains its long skyline.
+    this.root.updateMatrixWorld(true);
+    for (const object of this.root.children) {
+      const sphere = new THREE.Box3().setFromObject(object).getBoundingSphere(new THREE.Sphere());
+      if (!sphere.isEmpty() && sphere.radius < 125 && !Array.from(this.tokenMeshes.values()).includes(object as THREE.Mesh)) {
+        this.distanceGroups.push({object,center:sphere.center,reach:sphere.radius+192});
+      }
+    }
+    this.cullDistrict = buildFoundryDistrict(this.root,assets);
   }
 
   private warpGeometry(geometry: THREE.BufferGeometry) {
@@ -333,30 +350,16 @@ export class TriOrDieWorld {
       depthWrite: false,
       toneMapped: false,
     });
-    mat.onBeforeCompile = (shader) => {
-      shader.uniforms.startBlend = this.startSkyBlend;
-      shader.uniforms.startHorizon = { value: new THREE.Color(0xa0d9ff) };
-      shader.uniforms.startZenith = { value: new THREE.Color(0x168adb) };
-      shader.fragmentShader = shader.fragmentShader
-        .replace('#include <map_pars_fragment>', `#include <map_pars_fragment>
-          uniform float startBlend;
-          uniform vec3 startHorizon;
-          uniform vec3 startZenith;`)
-        .replace('#include <map_fragment>', `#include <map_fragment>
-          float altitude = smoothstep(0.445, 0.615, vMapUv.y);
-          vec3 blueSky = mix(startHorizon, startZenith, altitude);
-          diffuseColor.rgb = mix(diffuseColor.rgb, blueSky, startBlend);`);
-    };
     const dome = new THREE.Mesh(geo, mat);
     dome.renderOrder = -10;
     return dome;
   }
 
   private buildIndustrialBasinAndGround(assets: LoadedAssets) {
-    const outerGeo = new THREE.PlaneGeometry(2800, 2800);
+    const outerGeo = new THREE.PlaneGeometry(3100, 3100);
     outerGeo.rotateX(-Math.PI * 0.5);
     const outerMat = new THREE.MeshStandardMaterial({
-      color: 0x5c6975,
+      color: 0x81938a,
       roughness: 0.90,
       metalness: 0.04,
     });
@@ -426,10 +429,10 @@ export class TriOrDieWorld {
       normalMap: startNorm,
       normalScale: new THREE.Vector2(0.26, 0.26),
       roughnessMap: startRough,
-      roughness: 0.87,
-      metalness: 0.035,
-      clearcoat: 0.15,
-      clearcoatRoughness: 0.43,
+      roughness: 0.72,
+      metalness: 0.09,
+      clearcoat: 0.27,
+      clearcoatRoughness: 0.26,
       envMapIntensity: 0.77,
       lightMap: assets.envTextures.get('start07_bounce_grid'),
       lightMapIntensity: 2.4,
@@ -439,31 +442,28 @@ export class TriOrDieWorld {
     matStartRamp.map = paintStartRamp();
     matStartRamp.lightMap = assets.envTextures.get('start07_bounce_ramp') ?? null;
 
-    const sharedConvFwd = this.cloneTiledTexture(texConvFwd, 1, 6, false);
-    const sharedConvFwdNorm = this.cloneTiledTexture(texConvNorm, 1, 6, true);
-    const sharedConvRev = this.cloneTiledTexture(texConvRev, 1, 6, false);
-    const sharedConvRevNorm = this.cloneTiledTexture(texConvNorm, 1, 6, true);
-    this.conveyorTextures.push(
-      { tex: sharedConvFwd, speed: -1.35 },
-      { tex: sharedConvFwdNorm, speed: -1.35 },
-      { tex: sharedConvRev, speed: 1.15 },
-      { tex: sharedConvRevNorm, speed: 1.15 }
-    );
-
-    const matConvFwd = new THREE.MeshStandardMaterial({
-      map: sharedConvFwd,
-      normalMap: sharedConvFwdNorm,
-      normalScale: new THREE.Vector2(0.85, 0.85),
-      roughness: 0.64,
-      metalness: 0.12,
-    });
-    const matConvRev = new THREE.MeshStandardMaterial({
-      map: sharedConvRev,
-      normalMap: sharedConvRevNorm,
-      normalScale: new THREE.Vector2(0.85, 0.85),
-      roughness: 0.64,
-      metalness: 0.12,
-    });
+    // One roller cartridge every 3.2 m, irrespective of the length of the
+    // conveyor segment. Transverse belts keep their actual cross-track axis.
+    const belts = new Map<string, THREE.MeshStandardMaterial>();
+    const getBelt = (length: number, width: number, vz: number, vx: number) => {
+      const across = vx !== 0;
+      const pitchCount = Math.max(1, Math.round((across ? width : length) / 3.2));
+      const v = across ? vx : -vz;
+      const key = `${pitchCount}:${across}:${v}`;
+      let m = belts.get(key);
+      if (!m) {
+        const map = this.cloneTiledTexture(v >= 0 ? texConvFwd : texConvRev, 1, pitchCount);
+        const normal = this.cloneTiledTexture(texConvNorm, 1, pitchCount, true);
+        for (const tex of [map,normal]) {
+          if (across) { tex.rotation = -Math.PI / 2; tex.center.set(.5,.5); }
+          this.conveyorTextures.push({tex, speed: -v / 3.2});
+        }
+        m = new THREE.MeshStandardMaterial({map, normalMap:normal, normalScale:new THREE.Vector2(.37,.37),
+          roughness:.40, metalness:.54, envMapIntensity:1.06});
+        belts.set(key,m);
+      }
+      return m;
+    };
 
     for (const seg of DECK_SEGMENTS) {
       const dz = seg.zStart - seg.zEnd;
@@ -487,10 +487,8 @@ export class TriOrDieWorld {
           roughness: 0.52,
           metalness: 0.12,
         });
-      } else if (seg.surface === 'conveyor_fwd') {
-        topMat = matConvFwd;
-      } else if (seg.surface === 'conveyor_rev') {
-        topMat = matConvRev;
+      } else if (seg.surface === 'conveyor_fwd' || seg.surface === 'conveyor_rev') {
+        topMat = getBelt(slopeLen, seg.width, seg.conveyorVelZ ?? 0, seg.conveyorVelX ?? 0);
       } else if (seg.surface === 'downhill') {
         topMat = getTrackMat(slopeLen, 'descent');
       } else {
@@ -595,10 +593,20 @@ export class TriOrDieWorld {
           const roller = new THREE.CylinderGeometry(0.137, 0.137, seg.width - 0.31, 8).rotateZ(Math.PI * 0.5);
           this.pushStaticGeo(roller, rollerMat, pos.x, pos.y, pos.z, pitchRad, 0, 0, 1, 1, 1, false);
         }
-        const upEnd = localToWorld(0, -0.34, slopeLen * 0.5 - 0.12);
-        const dnEnd = localToWorld(0, -0.34, -slopeLen * 0.5 + 0.12);
-        this.spawnKitBatched(assets, 'Kit_Conveyor_End', upEnd.x, upEnd.y, upEnd.z, 0, [seg.width, 1.0, 1.0], pitchRad);
-        this.spawnKitBatched(assets, 'Kit_Conveyor_End', dnEnd.x, dnEnd.y, dnEnd.z, Math.PI, [seg.width, 1.0, 1.0], -pitchRad);
+        // The old stretched end kit lost the imported drum's local basis:
+        // its two white cheeks lay horizontally across the jumping line.
+        // Fit an actual cross-shaft and pillow blocks at wheel centres.
+        for (const end of [-1,1]) {
+          const lz=end*(slopeLen*.5-.19),centre=localToWorld(0,-.292,lz);
+          this.pushStaticGeo(new THREE.CylinderGeometry(.274,.274,seg.width-.32,24).rotateZ(Math.PI/2),
+            rollerMat,centre.x,centre.y,centre.z,pitchRad);
+          for(const side of [-1,1]) {
+            const base=localToWorld(side*(seg.width/2-.11),-.295,lz);
+            this.pushStaticGeo(new RoundedBoxGeometry(.23,.55,.87,1,.08),this.matEmeraldSteel,base.x,base.y,base.z,pitchRad);
+            const axle=localToWorld(side*(seg.width/2+.03),-.295,lz);
+            this.pushStaticGeo(new THREE.CylinderGeometry(.168,.168,.11,12).rotateZ(Math.PI/2),this.matYellowSteel,axle.x,axle.y,axle.z,pitchRad);
+          }
+        }
       } else if (seg.conveyorVelX) {
         for (let x = -seg.width * 0.5 + 0.42; x < seg.width * 0.5 - 0.3; x += 0.63) {
           const pos = localToWorld(x, -0.10, 0);
@@ -732,15 +740,8 @@ export class TriOrDieWorld {
   private buildSortingFactoryComplex(assets: LoadedAssets) {
     buildSortingWorks(this.addProcessingMesh, this.processingMaterials);
 
-    // CITEO Sorting Portals (batched frames + clean 1-call sign plates!)
+    const fitOpticalHead=makeOpticalHeadPainter(this.addProcessingMesh,this.processingMaterials);
     for (const sp of SORTING_PORTALS) {
-      const texKey =
-        sp.kind === 'BAC_JAUNE'
-          ? 'portal_bac_jaune'
-          : sp.kind === 'REEMPLOI'
-          ? 'portal_reemploi'
-          : 'portal_optique';
-      const signTex = assets.envTextures.get(texKey)!;
       const frameColor =
         sp.kind === 'BAC_JAUNE' ? 0xf4ff00 : sp.kind === 'REEMPLOI' ? 0x00b878 : 0x1070ff;
 
@@ -771,49 +772,12 @@ export class TriOrDieWorld {
         emissiveIntensity: 0.14,
       });
 
-      for (const sx of [-1, 1]) {
-        this.pushStaticGeo(
-          new RoundedBoxGeometry(0.72, sp.height + 1.85, 1.05, 2, 0.10),
-          frameMat,
-          sp.x + sx * (sp.width * 0.5),
-          sp.yBase + (sp.height + 1.85) * 0.5,
-          sp.z
-        );
-        this.pushStaticGeo(
-          new RoundedBoxGeometry(1.02, 0.48, 1.28, 2, 0.08),
-          this.matDarkSteel,
-          sp.x + sx * (sp.width * 0.5),
-          sp.yBase + 0.24,
-          sp.z
-        );
-      }
-
-      this.pushStaticGeo(
-        new RoundedBoxGeometry(sp.width + 0.85, 2.55, 1.12, 2, 0.12),
-        frameMat,
-        sp.x,
-        sp.yBase + sp.height + 1.12,
-        sp.z
-      );
-
-      const signMat = new THREE.MeshStandardMaterial({
-        map: signTex,
-        roughness: 0.24,
-        emissiveMap: signTex,
-        emissive: new THREE.Color(0xffffff),
-        emissiveIntensity: 0.26,
-      });
-      for (const szDir of [1, -1]) {
-        const plate = new THREE.Mesh(new THREE.PlaneGeometry(sp.width + 0.4, 2.25), signMat);
-        plate.position.set(sp.x, sp.yBase + sp.height + 1.12, sp.z + szDir * 0.58);
-        if (szDir < 0) plate.rotation.y = Math.PI;
-        this.addCourseObject(plate);
-      }
+      fitOpticalHead(sp,frameMat);
 
       const fieldMat = new THREE.MeshBasicMaterial({
         color: frameColor,
         transparent: true,
-        opacity: 0.10,
+        opacity: 0.055,
         side: THREE.DoubleSide,
         depthWrite: false,
       });
@@ -995,14 +959,14 @@ export class TriOrDieWorld {
     }
 
     const kraft = new THREE.MeshStandardMaterial({ color: 0xa46e38, roughness: 0.93 });
-    const kraftSide = new THREE.MeshStandardMaterial({ color: 0xbd8a55, roughness: 0.9 });
+    const kraftSide = new THREE.MeshStandardMaterial({ map: assets.envTextures.get('parcel_stock'), roughness: .91 });
     const tapeMat = new THREE.MeshStandardMaterial({ color: 0xe7c78c, roughness: 0.75 });
-    const paperLabel = new THREE.MeshStandardMaterial({ color: 0xf1ebd9, roughness: 0.88 });
+
     for (const pb of PUSHER_BLOCKS) {
       const mesh = new THREE.Group();
       const housing = pb.cargo
         ? new THREE.Mesh(new THREE.BoxGeometry(pb.width, pb.height, pb.depth),
-          [kraft, kraft, kraftSide, kraft, kraftSide, kraftSide])
+          [kraftSide, kraftSide, kraft, kraft, kraftSide, kraftSide])
         : new THREE.Mesh(new RoundedBoxGeometry(pb.width, pb.height, pb.depth, 2, 0.12), this.matDarkSteel);
       housing.castShadow = true;
       housing.receiveShadow = true;
@@ -1015,9 +979,7 @@ export class TriOrDieWorld {
         for (const side of [-1, 1]) {
           const tapeEnd = new THREE.Mesh(new THREE.BoxGeometry(0.22, pb.height * 0.29, 0.012), tapeMat);
           tapeEnd.position.set(0, pb.height * 0.355, side * pb.depth * 0.5);
-          const label = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.23, 0.014), paperLabel);
-          label.position.set(0.48, 0.11, side * pb.depth * 0.5);
-          mesh.add(tapeEnd, label);
+          mesh.add(tapeEnd);
         }
       } else {
         const fascia = new THREE.Mesh(new RoundedBoxGeometry(pb.width - 0.19, pb.height * 0.58, 0.09, 2, 0.035), matPusher);
@@ -1167,20 +1129,27 @@ export class TriOrDieWorld {
       );
     }
 
-    const tokGeo = new THREE.OctahedronGeometry(0.52, 0);
-    const tokMat = new THREE.MeshStandardMaterial({
-      color: PALETTE.electricYellowInt,
-      emissive: new THREE.Color(0x88ff00),
-      emissiveIntensity: 0.55,
-      roughness: 0.16,
-      metalness: 0.45,
-    });
+    // Minted three-R deposit tokens: a metal rim and two legible faces, all
+    // in one indexed primitive. Sidewall uses a reserved swatch on the map.
+    const stamp=document.createElement('canvas');stamp.width=stamp.height=256;
+    const c=stamp.getContext('2d')!;c.fillStyle='#e5a420';c.fillRect(0,0,256,256);
+    c.fillStyle='#f5ce43';c.beginPath();c.arc(128,128,124,0,Math.PI*2);c.fill();
+    c.strokeStyle='#31523a';c.lineWidth=5;c.beginPath();c.arc(128,128,102,0,Math.PI*2);c.stroke();
+    c.fillStyle='#174b37';c.textAlign='center';c.textBaseline='middle';c.font='italic 900 103px PackDisplay';c.fillText('3R',126,130);
+    for(let i=0;i<24;i++){c.save();c.translate(128,128);c.rotate(i*Math.PI/12);c.fillRect(-2,-117,4,8);c.restore();}
+    const coinTex=new THREE.CanvasTexture(stamp);coinTex.colorSpace=THREE.SRGBColorSpace;
+    const tokGeo=new THREE.CylinderGeometry(.45,.45,.12,24).rotateX(Math.PI/2);
+    const uv=tokGeo.getAttribute('uv'),n=tokGeo.getAttribute('normal');
+    for(let i=0;i<n.count;i++) if(Math.abs(n.getZ(i))<.8)uv.setXY(i,.01,.01);
+    const tokMat=new THREE.MeshStandardMaterial({map:coinTex,roughness:.29,metalness:.45,
+      emissiveMap:coinTex,emissive:0xffffff,emissiveIntensity:.19});
 
     for (const tok of ECO_TOKENS) {
       const m = new THREE.Mesh(tokGeo, tokMat);
       m.position.set(tok.x, tok.y, tok.z);
       m.castShadow = true;
       this.addCourseObject(m);
+      m.userData.startY=tok.y; m.userData.heading=courseYaw(tok.z);
       this.tokenMeshes.set(tok.id, m);
     }
   }
@@ -1204,7 +1173,8 @@ export class TriOrDieWorld {
 
   public update(raceTime: number, dt: number, cameraPos: THREE.Vector3, playerCollectedTokens?: Set<string>, station = cameraPos.z) {
     this.skyDome.position.set(cameraPos.x, cameraPos.y * 0.35, cameraPos.z);
-    this.startSkyBlend.value = THREE.MathUtils.smoothstep(station, -68, -36);
+    this.cullDistrict(cameraPos);
+    for (const {object,center,reach} of this.distanceGroups) object.visible = cameraPos.distanceToSquared(center) < reach*reach;
 
     for (const ct of this.conveyorTextures) {
       ct.tex.offset.y = (ct.tex.offset.y + ct.speed * dt) % 1.0;
@@ -1240,8 +1210,8 @@ export class TriOrDieWorld {
       const collected = playerCollectedTokens ? playerCollectedTokens.has(id) : false;
       mesh.visible = !collected;
       if (!collected) {
-        mesh.rotation.y = raceTime * 2.8;
-        mesh.position.y += Math.sin(raceTime * 4.5 + mesh.position.z) * 0.0025;
+        mesh.rotation.y = mesh.userData.heading + raceTime * 1.85;
+        mesh.position.y = mesh.userData.startY + Math.sin(raceTime * 3.6 + mesh.position.z) * .075;
       }
     }
   }

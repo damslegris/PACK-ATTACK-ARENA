@@ -1,3 +1,6 @@
+import { DefaultLoadingManager } from 'three';
+import { localAsset } from './core/LocalAssets';
+import { homeMarkup } from './ui/Paddock';
 import { AssetLoader } from './core/AssetLoader';
 import { AudioManager } from './core/AudioManager';
 import { Engine } from './core/Engine';
@@ -25,21 +28,10 @@ async function bootstrap() {
   const uiLayer = document.getElementById('ui-layer') as HTMLElement;
   const speedOverlay = document.getElementById('speed-lines-overlay') as HTMLElement;
 
-  // Branded Electric Emerald Loading Screen
-  uiLayer.innerHTML = `
-    <div class="title-screen" style="justify-content:center;align-items:center;gap:20px;">
-      <div style="font-family:PackDisplay,sans-serif;font-size:52px;color:#F4FF00;letter-spacing:0.05em;">
-        PACK ATTACK®
-      </div>
-      <div id="boot-lbl" style="font-family:PackMono,monospace;font-size:14px;color:#EBECE6;">
-        INITIALISATION DE L’ARÈNE TRI OR DIE...
-      </div>
-      <div style="width:360px;height:12px;background:rgba(255,255,255,0.12);transform:skewX(-20deg);overflow:hidden;">
-        <div id="boot-bar" style="width:5%;height:100%;background:#00B878;transition:width 0.12s;"></div>
-      </div>
-    </div>
-  `;
-
+  if (window.__PACK_DISK_ASSETS__) DefaultLoadingManager.setURLModifier(localAsset);
+  uiLayer.innerHTML = homeMarkup(true, false);
+  // Let the loading poster paint before constructing the reflection probe.
+  await new Promise(resolve => setTimeout(resolve, 0));
   const bootLbl = document.getElementById('boot-lbl');
   const bootBar = document.getElementById('boot-bar');
 
@@ -50,7 +42,7 @@ async function bootstrap() {
   const [assets] = await Promise.all([
     loader.loadAll((pct, label) => {
       if (bootBar) bootBar.style.width = `${pct}%`;
-      if (bootLbl) bootLbl.textContent = `CHARGEMENT (${pct}%) · ${label.toUpperCase()}`;
+      if (bootLbl) bootLbl.textContent = `CHARGEMENT ${pct} % · ${label.toUpperCase()}`;
     }),
     audio.preload(),
     document.fonts.load('italic 900 32px PackDisplay'),

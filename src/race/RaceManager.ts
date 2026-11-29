@@ -12,6 +12,7 @@ import { buildCharacterVisual, RacerEntity } from '../entities/Racer';
 import { ArenaPhysics, PhysicsEvent, RacerInput, RacerPhysicsState } from '../physics/ArenaPhysics';
 import { UIManager } from '../ui/UIManager';
 import { ParticleSystem } from '../vfx/ParticleSystem';
+import { makeInspectionBay } from '../world/InspectionBay';
 import { TriOrDieWorld } from '../world/TriOrDieBuilder';
 
 export type GamePhase = 'TITLE' | 'GARAGE' | 'COUNTDOWN' | 'RACING' | 'PAUSED' | 'RESULTS' | 'SHOWCASE';
@@ -46,7 +47,7 @@ export class RaceManager {
 
   // 3D Garage turntable group
   private garageGroup: THREE.Group | null = null;
-  private garagePedestal: THREE.Mesh | null = null;
+  private readonly studio = makeInspectionBay();
   private garageOrbitYaw = 0.35;
   private garageDragging = false;
   private garageLastX = 0;
@@ -70,10 +71,14 @@ export class RaceManager {
     this.audio = audio;
     this.ui = ui;
     this.world = new TriOrDieWorld(assets, engine.scene);
+    engine.detail.plant(this.world.root);
     this.particles = new ParticleSystem(engine.scene);
     this.controller = new PlayerController(canvas);
 
-    this.ui.onPlayClicked = () => this.enterGarage();
+    this.ui.onPlayClicked = team => {
+      if (team !== undefined) this.selectedFactionIdx = team;
+      this.enterGarage();
+    };
     this.ui.onGarageChanged = (f, s, a) => {
       this.selectedFactionIdx = f;
       this.selectedSkinIdx = s;
@@ -136,6 +141,7 @@ export class RaceManager {
     this.racers.length = 0;
     this.botBrains.length = 0;
     this.particles.clear();
+    this.engine.detail.cast([]);
   }
 
   private clearGarageAndShowcase() {
@@ -143,10 +149,9 @@ export class RaceManager {
       this.engine.scene.remove(this.garageGroup);
       this.garageGroup = null;
     }
-    if (this.garagePedestal) {
-      this.engine.scene.remove(this.garagePedestal);
-      this.garagePedestal = null;
-    }
+    this.studio.removeFromParent();
+    this.world.root.visible = this.world.skyDome.visible = true;
+    if (this.engine.camera.view?.enabled) this.engine.camera.clearViewOffset();
     if (this.showcaseGroup) {
       this.engine.scene.remove(this.showcaseGroup);
       this.showcaseGroup = null;
@@ -179,32 +184,14 @@ export class RaceManager {
     this.controller.gameplayActive = false;
     this.audio.playMusic('music_menu');
 
-    // Build real-time 3D Competition Pedestal right on the sunlit starting grid!
-    const pedGeo = new THREE.CylinderGeometry(1.15, 1.32, 0.28, 36);
-    const pedMat = new THREE.MeshStandardMaterial({
-      color: 0x15181d,
-      roughness: 0.28,
-      metalness: 0.65,
-    });
-    this.garagePedestal = new THREE.Mesh(pedGeo, pedMat);
-    this.garagePedestal.position.set(0, 0.14, 6.0);
-    this.garagePedestal.receiveShadow = true;
-    this.garagePedestal.castShadow = true;
-
-    const rim = new THREE.Mesh(
-      new THREE.TorusGeometry(1.18, 0.045, 12, 40),
-      new THREE.MeshBasicMaterial({ color: 0xf4ff00 })
-    );
-    rim.rotation.x = Math.PI * 0.5;
-    rim.position.y = 0.13;
-    this.garagePedestal.add(rim);
-    this.engine.scene.add(this.garagePedestal);
+    this.world.root.visible = this.world.skyDome.visible = false;
+    this.engine.scene.add(this.studio);
 
     this.garageOrbitYaw = 0.28;
     this.rebuildGarageAvatar();
     this.ui.showGarageScreen(this.selectedFactionIdx, this.selectedSkinIdx, this.selectedAccessoryIdx);
 
-    this.engine.camera.fov = 44;
+    this.engine.camera.fov = 33;
     this.engine.camera.updateProjectionMatrix();
     this.engine.camera.position.set(0, 1.45, 9.65);
     this.engine.camera.lookAt(0, 0.92, 6.0);
@@ -222,6 +209,7 @@ export class RaceManager {
     built.animPivot.rotation.y = Math.PI;
     built.root.position.set(0, 0.28, 6.0);
     this.garageGroup = built.root;
+    this.engine.detail.cast([built.root], true);
     this.engine.scene.add(this.garageGroup);
   }
 
@@ -291,6 +279,7 @@ export class RaceManager {
     this.playerTestBrain = new BotBrain(this.getPlayerState().index, 'AGGRESSIVE', seed + 999);
 
     const player = this.getPlayerState();
+    this.engine.detail.cast(this.racerEntities.map(ent=>ent.root));
     this.arcadeCam.snapStartingGrid();
     this.phase = 'COUNTDOWN';
     this.audio.playMusic('music_race');
@@ -308,30 +297,22 @@ export class RaceManager {
     const dt = Math.min(0.05, Math.max(0.001, rawDt));
     const t0 = performance.now();
 
-    if (this.phase === 'TITLE') {
-      this.raceTime += dt;
-      const swayX = Math.sin(this.raceTime * 0.25) * 3.5;
-      this.engine.camera.position.set(swayX, 6.2, 20.0);
-      this.engine.camera.lookAt(0, 4.2, -18.0);
-      this.world.update(this.raceTime, dt, this.engine.camera.position);
-      this.engine.render();
-      return;
-    }
+    // The printed paddock is opaque; don't spend a full race frame beneath it.
+    if (this.phase === 'TITLE') return;
 
     if (this.phase === 'GARAGE') {
       this.raceTime += dt;
-      if (!this.garageDragging) {
-        this.garageOrbitYaw += dt * 0.55;
-      }
-      if (this.garageGroup) {
-        this.garageGroup.rotation.y = this.garageOrbitYaw;
-        this.garageGroup.position.y = 0.28 + Math.sin(this.raceTime * 2.4) * 0.025;
-      }
+      if (!this.garageDragging) this.garageOrbitYaw += dt * .29;
+      if (this.garageGroup) this.garageGroup.rotation.y = this.garageOrbitYaw;
       const fac = FACTIONS[this.selectedFactionIdx];
-      const lookY = 0.28 + fac.heightMeters * 0.54;
-      this.engine.camera.position.set(0, lookY + 0.36, 9.25 + fac.heightMeters * 0.55);
-      this.engine.camera.lookAt(0, lookY, 6.0);
-      this.world.update(this.raceTime, dt, this.engine.camera.position);
+      const portrait = innerWidth <= 630 && innerHeight >= 500;
+      const lookY = .28 + fac.heightMeters * .50;
+      const dist = (2.0 + fac.heightMeters * 1.65) * (portrait ? 2.12 : 1);
+      const ct = this.engine.camera;
+      if (portrait) ct.setViewOffset(innerWidth,innerHeight,0,innerHeight*.235,innerWidth,innerHeight);
+      else if (ct.view?.enabled) ct.clearViewOffset();
+      ct.position.set(0, lookY + dist * .19, 6 + dist);
+      ct.lookAt(0, lookY, 6);
       this.engine.render();
       return;
     }
