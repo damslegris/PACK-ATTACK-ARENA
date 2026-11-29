@@ -1,10 +1,11 @@
 {
-  "production": "04",
-  "sourceRevision": "4743b677c1de4227100661172562cbdfdaa55b37",
-  "sourceDigest": "2fdb9649cc7d29d1e3c4d1f2834a8bc36abd2ea6efc9aa9460de06c2ea81fe69",
+  "production": "05",
+  "sourceRevision": "fbdbb6ad3bc60505df17743049e7efae57df6354",
+  "sourceDigest": "3f791380881a14f7c90482d17d142cafa54e53c2b1017c3aab33e52fc9d4239b",
   "bundlePath": "runtime/pack-attack.bundle.js",
   "files": {
     "assets/art/plant/aiguillages-03.webp": "550a627173a141a7cd62d56ebd455c46b9bca98c0844bee8b77ebc636dbb9805",
+    "assets/art/plant/cadences-05.webp": "56aaef4886f674027fd84b7bc7747d87dea408d72437768bec61fc8ea0b87f64",
     "assets/art/plant/enamel-atlas.webp": "aea190f791cfec520ac82574d61cce45a854bbaae1ee680e43b47575824e33da",
     "assets/art/plant/field-indices.bin": "81f6fc9f2a264712dde2cea2aaec4a7b4102e2647478caa007e18690685b9d0b",
     "assets/art/plant/mill-finish.png": "9ee6adb9f786836d227d94794283c617a4f8f4ae8e2dc21484c274463bd4db37",
@@ -132,8 +133,8 @@
     "assets/textures/skins/skin_06_1.png": "52beeae1dad9ba22e693d297026dae0803c031881fd8b963604822d36a038335",
     "assets/textures/skins/skin_06_2.png": "3ad0f751794bbf9bedd65f28bcfb31c90a9db47f8b3a367b416020eed7e2cea5",
     "assets/textures/skins/skin_06_3.png": "eb9121308b52d51e27f9831da52fd82c484372645f30fb860f1221a9529f93ea",
-    "index.html": "35ff34065e589d3c29828eb7cab2098672711b9ec2a98fadeae5eb689b90802e",
-    "runtime/pack-attack.bundle.js": "98f2fa3c05305073a24e73d09e5ee64ab41be5cb95ef7f2bc95aaf06638b1168",
+    "index.html": "bdb30f949b292a15fec571df38badf1b23182eaca323e1a6e9d1add74c9e620c",
+    "runtime/pack-attack.bundle.js": "6055b7a4e17126a22dcfe6012a0304387e04bb16fb5aa046ace1a2b0bc07bd75",
     "styles/main.css": "0ed97598b1956f82ea8931611906f3dfed2cbbb28115325c75096612c70fe5f4",
     "styles/paddock.css": "a9e9f08d7b585257b7042787b37f11139a71a80deb3d19feb5830ccda00ac131"
   }
