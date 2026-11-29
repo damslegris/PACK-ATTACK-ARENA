@@ -7,7 +7,7 @@ const {chromium}=require('playwright-core');
 const assert=require('node:assert/strict'),fs=require('node:fs/promises'),path=require('node:path');
 const url=process.argv[2]||'http://127.0.0.1:8080',out=path.resolve(process.argv[3]||'.cache/review');
 (async()=>{
-  await fs.mkdir(out,{recursive:true});const film=process.argv.includes('--film');
+  await fs.mkdir(out,{recursive:true});const film=process.argv.includes('--film'),production02=process.argv.includes('--production02');
   if(film)await fs.mkdir(path.join(out,'frames'),{recursive:true});
   const browser=await chromium.launch({executablePath:process.env.PACK_CHROME_BIN,args:JSON.parse(process.env.PACK_CHROME_ARGS||'[]'),headless:true});
   const errors=[],httpRequests=[],report={browser:browser.version(),method:'Fixed-step browser interaction and sampled WebGL renders. Autopilot for end-to-end races.',errors};
@@ -27,7 +27,7 @@ const url=process.argv[2]||'http://127.0.0.1:8080',out=path.resolve(process.argv
     const surveyJS=await require('esbuild').build({entryPoints:[path.join(__dirname,'survey_paddock.ts')],write:false,bundle:true,platform:'browser',format:'iife',globalName:'PackSurvey',minify:true});
     await page.addScriptTag({content:surveyJS.outputFiles[0].text});
     const site=await run('return PackSurvey.surveyPaddock(m)');await fs.writeFile(path.join(out,'site-survey.json'),JSON.stringify(site)+'\n');
-    report.clearance={installations:site.footprints.length,lines:site.lines,hits:site.hits,first:site.spotHits[0]};console.log('Installed field survey:',JSON.stringify(report.clearance));
+    report.clearance={installations:site.footprints.length,lines:site.lines,hits:site.hits,first:site.spotHits[0]};console.log('Installed field survey:',JSON.stringify(report.clearance));if(production02)assert.equal(site.hits,0);
     if(url.startsWith('file:')){
       const {fileURLToPath}=require('node:url');const wanted=JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(url)),'asset-sha256.json'),'utf8'));
       const proof=await page.evaluate(async wanted=>{let count=0,bytes=0;const bad=[];for(const [name,url] of __PACK_DISK_ASSETS__){const ab=await (await fetch(url)).arrayBuffer();
@@ -77,10 +77,11 @@ const url=process.argv[2]||'http://127.0.0.1:8080',out=path.resolve(process.argv
     if(url.startsWith('file:')){report.diskPlayer.httpRequests=httpRequests.length;assert.equal(httpRequests.length,0)}
     assert.deepEqual(errors,[]);await fs.writeFile(path.join(out,'browser-qa.json'),JSON.stringify(report,null,2)+'\n');
     if(film){
-      // No camera override. Three two-second extracts, rendered at 18 frames
-      // per *simulation* second. Intervening race uses every 120 Hz physics tick.
+      // Two-second extracts at 18 frames per simulation second. No camera
+      // override. Intervening race uses the same 60 Hz fixed step / two substeps.
       await run("e.setQuality('MEDIUM');m.selectedFactionIdx=0;m.startRace(2026);m.autoPilotPlayer=true;");let frame=0;const shots=[];
-      for(const [start,label] of [[5.6,'Compression'],[12.4,'Transfert'],[60.2,'Plongée']]){
+      const extracts=production02?[[6.4,'Presses'],[28.6,'Automates'],[40.8,'Compacteur'],[60.0,'Plongée']]:[[5.6,'Compression'],[12.4,'Transfert'],[60.2,'Plongée']];
+      for(const [start,label] of extracts){
         await run(`const render=e.render;try{e.render=()=>{};while(m.raceTime<${start})m.updateFrame(1/36)}finally{e.render=render;}`);
         for(let i=0;i<36;i++){
           const data=await run('const render=e.render;try{e.render=()=>{};m.updateFrame(1/36);m.updateFrame(1/36)}finally{e.render=render}e.render();return {time:m.raceTime,z:m.getPlayerState().z}');

@@ -1,6 +1,6 @@
 # Asset Manifest & Licensing Audit — PACK ATTACK®
 
-> Initial production archive. For V2 implementation and measurements, see [Production V2](PRODUCTION_V2.md).
+> Historical inventory. For Production 02 see the [current handoff](../ART_HANDOFF.md). The new `toolroom_02.glb`, mill transfers, lookup maps, indexed LODs and assembled factory are authored in this project. Their generators are in `blender/production02`, `scripts/build_field_lods.mjs` and `src/world/mill`. No new third-party artwork or reference plate is used as an in-game machine. For the earlier additions see [Pass 11](ART_PASS_11.md); the package lock records the actual current library versions.
 
 Every runtime asset shipped in this project is documented as original or permissively open-source licensed, locally bundled, and free of external runtime requests. Creative reference images are transfer-controlled separately; see `AI_HANDOFF.md` and `references/README.md`.
 

@@ -1,0 +1,71 @@
+# Production 02 — La piste dans l’usine
+
+**Version jouable vérifiée : `b02014963cb24db968c621f6636b32072fb72da0`. Témoin : `d52ba7805d3f4f6b14b1a10a55488d9c242fc281` (passe 11).** Le dépôt contient le jeu, ses sources, ses générateurs d’assets et les preuves de cette passe. Le commit de recette qui suit ce checkpoint n’altère pas le bundle. Livraison sur la branche `arena/8ffc9ed8-pack-attack-arena`, PR n°1, sans fusion dans `main` et sans nouveau ZIP.
+
+[Jouer depuis GitHub Desktop](README.md#édition-actuelle--production-02--parc-des-matières) · [Visite par secteur, détail des prises et film](review/production02/README.md) · [Plan et coupe](review/production02/plan.svg)
+
+## Décision de production
+
+Dans le témoin, la presse PC‑02 et le cyclone CY‑03 se lisaient bien, mais les mêmes tabliers opaques et traverses revenaient sous les roues du départ jusqu’aux quais. Le bas des machines influençait peu la silhouette du parcours. La correction a porté sur **ce que le coureur traverse et ce qui le porte**, pas sur une nouvelle image de menu ou une caméra plus flatteuse.
+
+| Secteur | Construction et conséquence en jeu | Repère de direction |
+|---|---|---|
+| 01 · Grille | Arche, paire de bras, groupe des emballages, rampe et cadrage conservés. Le changement de site est visible à travers l’ouverture, pas à la place de l’arche. | Planche officielle 09 |
+| 02 · Chicane | Le tablier devient le plateau inférieur de presses à tirants et accumulateurs. Semelles et amortisseurs usinés remplacent les boîtes pleines ; les côtés restent ouverts pour lire le prochain obstacle. | 05 / 07, Seedance 02 et boost |
+| 03 · Répartition | Rouleaux transversaux, bande centrale, convoyage inférieur et reprise montante se croisent. La marchandise sur la ligne de course est jumpable ; celle qui circule à l’extérieur ne bloque pas le joueur. | Seedance 01 / 04 / 05 |
+| 04 · Levage | Poutres cintrées, suspentes, chemins de roulement et treuils. Le caillebotis laisse voir la reprise sous le tablier ; les vraies traversées font appel à la navette ou au vérin. | 05, Seedance 03 / 06 |
+| 05 · Lecture | Quatre manipulateurs en piste, cellules latérales sur bancs, plaques de pesée, voie à rouleaux et coffrets optiques. On voit l’outil tourner avant le franchissement des trois ouvertures de tri. | 07, Seedance 03 / 05 / 06 |
+| 06 · Compacteur | Quatre matrices portées et coulisses latérales. Une bifurcation dans le lit lui-même offre le passage continu à droite ou la reprise motorisée décaissée à gauche. | Seedance 04 / 06 |
+| 07 · Ascension | Les éléments de la chaîne d’entraînement remontent entre les silos, leurs cônes de vidange et le pesage aérien. Le saut du palier existant reste possible. | 05, Seedance 01 / 02 |
+| 08 · Plongée | Goulotte en tôle à bords relevés, déflecteurs élastiques, charpentes et toits immédiatement en contrebas ; bassins, stock, grues et reliefs éloignés bougent en parallaxe. | 05 / 07, boost |
+| 09 · Quai | Bord de quai à rouleaux, auvents, palettes, trois chariots élévateurs animés et voies de réception. Le damier est limité à la ligne de chronométrage. La tribune ferme la perspective au-delà de l’arche. | 07 / 09, Seedance 04 |
+
+Les numéros renvoient aux planches fournies ; aucune planche 08 officielle n’a été inventée. Les références restent des entrées de travail, pas des images projetées pour simuler un bâtiment.
+
+## Sources à reprendre
+
+- [Outillage Blender](blender/production02/build_toolroom.py) → `toolroom_02.glb` : 18 pièces en repères locaux, 40 636 triangles dans la bibliothèque complète, 2 600 988 octets. Deux cinématiques de bras (mors parallèles / ventouses), fûts tournés, bielles, flexibles, articulations, vérin télescopique, amortisseur H2, butée basse CV, déflecteur D8, répartiteur à quatre pales et réducteur. Les bras de la **grille** utilisent toujours les modèles dédiés. [Assemblage/IK](src/world/RobotArmRig.ts) : les quatre poignets de piste sont résolus depuis la cible de collision de la simulation, avec la courbure du circuit, et non animés par un clip indépendant.
+- [Imprimerie](blender/production02/print_shop.py) → atlas local 2048 × 1024 et table de finition linéaire 64 × 32. Le [gabarit de fabrication](src/world/mill/Fabrication.ts) combine couleur de pièce, faces imprimées, UV de grain et réponse rugosité/métal. Les [colis](src/world/mill/Stock.ts) ont des parois, chants, rabats, liner et variantes fermée, cerclée ou ouverte à mandrins. Pas de decal sourcé sur Internet. Le PC‑02, le CY‑03 et les matériaux de personnages de la passe 11 sont réutilisés.
+- [Lits de piste](src/world/mill/LineBeds.ts), [entraînements](src/world/mill/DriveChains.ts), [ligne principale](src/world/mill/ProductionLine.ts), [étage inférieur](src/world/mill/Subworks.ts), [campus](src/world/mill/Campus.ts) et [parcelles/canaux](src/world/mill/Estate.ts). Surfaces de roulage calculées dans le repère des sections ; halles, cours et bassins en coordonnées monde. Les pièces répétées partagent leur géométrie ; les marques de rotation et barrettes des lits sont instanciées. Le flux décoratif hors piste est cyclique : ce n’est pas une simulation de manutention avec prise et dépose de chaque colis.
+- [Contrat de parcours](src/config/courseData.ts) : la bifurcation S6 remplace une portion du tablier, sans seconde représentation physique privée. Aire d’entrée à −689 m ; voie principale 12,90 m, dérivation 3,40 m centrée à x = −6,80 m, palier à y = 8,96 m ; raccord à −710,80 m. Le planificateur des bots et la physique lisent les **mêmes** surfaces. Les vides millimétriques entre caillebotis/rouleaux ne sont pas des trous dans lesquels doit tomber la capsule du joueur.
+- Les six silhouettes, 24 skins, huit sélections d’accessoires, contrôles, IA, tri, reprise, score et caméra de poursuite ont été conservés. Pas de téléporteur ou de correction des résultats pour faire réussir les tests.
+
+**Régénérer** depuis la racine, dans un checkout de travail (pas nécessaire pour jouer) :
+
+```sh
+npm ci
+blender --background --python blender/production02/build_toolroom.py  # Blender 4.3
+python3 blender/production02/print_shop.py                           # Pillow + NumPy
+node scripts/build_field_lods.mjs
+npm run compile
+npm run test:race
+```
+
+La réduction d’indices conserve positions/UV/normales du GLB ; l’outillage seul passe de 40 636 à 5 477 triangles au loin. L’index partagé **pour les dix modèles** mesure 348 108 octets. Les lits procéduraux et les silhouettes du campus ont leurs propres simplifications. Les ateliers hors champ ne font pas tous avancer leurs instances à chaque image ; leurs poses dépendent du temps de course, pas du nombre d’images écoulées en visibilité.
+
+## Recette sur le jeu livré
+
+- Clone indépendant récupéré sur GitHub, propre à `b020149`, servi en HTTP sans installation de `node_modules` dans ce clone. Aucune erreur JS, console ou ressource HTTP en échec dans la recette navigateur. Le [test du carnet et du lancement local](review/production02/qa/carnet.json) ne relève aucune requête HTTP hors de l’origine du serveur. Une reconstruction séparée depuis l’arbre Git avec `npm ci` puis `npm run compile` a reproduit **octet pour octet** le bundle de 860 374 octets, SHA‑256 `0106663781e18fce679185d836400e744ecf60ef4aef0505520256f941894e5b`. Le sidecar d’indices est également reproductible (`81f6fc9f…b9d0b`).
+- [Simulation complète](review/production02/qa/race.jsonl) : graines 2026–2031, une faction joueuse différente par graine ; **12 arrivées, 12 rangs uniques, 84 franchissements de checkpoint dans chacune**. Médianes des bots de 81,48 à 87,34 s. Les 42 couples portique/faction, saut et contact du carton, aspiration, reprise au checkpoint et refus d’arrivée contournée passent. Les dix connexions express testées ont un décollage et un atterrissage réels. Les deux branches S6 passent sans respawn (test local en entrée, 1,80 s / 2,00 s). **Aucun pilote automatique des six graines n’a touché le palier inférieur** ; il ne faut pas en déduire que l’IA exploite spontanément ce raccourci.
+- [Navigateur](review/production02/qa/browser-qa.json) : interactions DOM/souris/clavier, six factions, contrôle effectif des 24 wraps sur le mesh et huit choix d’accessoires, 12 coureurs, relecture, pause, reprise, options, touches AZERTY/QWERTY, saut, dash, menu et garage portrait. Contexte audio actif, **20 buffers décodés**, musique de course en lecture. Trois courses jusqu’aux résultats de la joueuse : faction 01, 80,88 s / 7e ; 03, 79,52 s / 5e ; 06, 78,45 s / 2e. Les résultats navigateur peuvent s’afficher avant l’arrivée du dernier bot ; les 12 arrivées complètes sont contrôlées dans la suite de simulation.
+- [Dégagement](review/production02/qa/site-survey.json) : 196 groupes inspectés (y compris LOD et réalisations antérieures), **1 669 sections, 6 676 rayons, zéro intersection** avec le décor contrôlé. Inclut les poses centrale et extrêmes des plates-formes. Une première version touchait le coffret optique 4 à trois stations et quatre hauteurs ; il a été écarté puis le relevé a été refait. Échantillonnage fini, pas une preuve continue pour tous les angles de caméra.
+- [Inspection géométrique, trajectoires et ressources](review/production02/qa/inspection.json) · [observations avant](review/production02/before/observations.json) / [après en course](review/production02/after/observations.json) / [reprises comparées](review/production02/matched/observations.json). La visée coureur → caméra ordinaire passe **827** contrôles à 10 Hz sans rencontrer les nouveaux ouvrages testés. Quatre bras × 72 poses : l’écart entre le point de travail du poignet et la cible physique reste inférieur à 0,001 m. Sur 36 instantanés, aucun écart de position aux centres des 11 transferts et des deux tables ni de phase des dix rotors. Ce test ne suppose pas qu’un collider décrit chaque vis d’une machine. Deux approches depuis la grille, commandées à partir de −662 m, donnent à la station −702 m une canette au sol à **8,96 m à gauche contre 10,35 m à droite**, sans respawn. Les vues d’atelier ne remplacent pas ces prises de course.
+
+## Coût réellement observé
+
+Linux, 2 vCPU, Chromium 131, ANGLE **SwiftShader** (pas de GPU physique). HTTP local, premier accès `ready` en **7,21 s**, une mesure et non un budget réseau. Pendant le passage de la chicane en Fluide, 20 intervalles RAF après six de chauffe : **p50 850 ms, p95 933 ms**, 1,30 rappel/s, 288 appels et 300 428 triangles en moyenne. Même protocole historique passe 11 : 700 / 767 ms et 1,41 rappel/s. Sur les douze cadrages comparables en Haute, moyenne non pondérée : **471 → 385 appels, 438 705 → 538 784 triangles**. Le nouveau champ soumet moins d’appels, mais plus de géométrie ; ce n’est **pas** un gain de cadence démontré.
+
+| Grille, trois rendus synchronisés par lecture d’un pixel | Appels | Triangles soumis (passes incluses) | Temps min–max |
+|---|---:|---:|---:|
+| Fluide · buffer 751 × 425 | 329 | 258 876 | 605–627 ms |
+| Haute · buffer 848 × 480 | 487 | 1 028 089 | 5 801–5 846 ms |
+
+Ces temps logiciels ne conviennent pas à une course en temps réel et ne mesurent pas les FPS sur Mac. **Aucun chiffre de VRAM du pilote n’a été mesuré.** L’inventaire fourni distingue octets de réponses HTTP, tableaux de géométrie référencés, estimation RGBA8 à mip zéro et compteurs Three.js : ni ceux-ci ni la taille Git ne sont interchangeables avec la mémoire GPU.
+
+Dans un contexte de navigateur neuf sur le clone (cache du système non purgé), **103 ressources HTTP locales, 49 267 526 octets** de corps de réponse (`Content-Length`, en-têtes exclus), y compris les ressources demandées jusqu’à la course et aux prises. Les trois GLB les plus lourds restent les bras de grille (8,22 Mo), les terrasses (7,92 Mo) et l’arche (7,56 Mo). À la grille en Haute : 99 342 902 octets de tableaux géométriques distincts référencés, et 242 311 272 octets théoriques pour 146 sources d’images 2D à 4 octets/pixel avant mipmaps. `renderer.info.memory` rapportait 278 géométries et 97 textures, **des compteurs d’objets**, pas des octets. Ces périmètres diffèrent : ne pas les additionner comme une mesure de VRAM.
+
+## Relecture de direction et décision restante
+
+- **À garder :** les suspentes et les ombres sous les grilles de levage, la différence de niveau au compacteur, la présence des outils latéraux au tri et le cadre plus précis de l’arrivée sont visibles sans arrêter la course. La silhouette du joueur et l’arche de départ restent les repères de lecture.
+- **Compromis visibles :** au tri, le bras central peut masquer momentanément une partie de l’enseigne optique. Les barres fines de la galerie peuvent scintiller en mouvement. La plongée gagne plusieurs plans mais conserve des toits simples et un horizon plus diffus que la planche 09. Les cartons et les fourches se lisent mieux près de la caméra que dans le peloton. Le cadrage protégé n’a pas été resserré pour imiter les gros plans Seedance.
+- **À valider par un pilote humain :** repérer la reprise à gauche sans connaître le plan ; distinguer tri optimal et optique à vitesse de dash ; juger cadence, latence et confort sur un navigateur accéléré et sur la machine cible. La recette automatisée est passée ; elle ne constitue ni une réception artistique humaine ni une certification de fluidité matérielle.

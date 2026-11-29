@@ -1,5 +1,7 @@
 # PACK ATTACK — External AI Art Direction Handoff
 
+> **Historical import handoff.** For the active production, use [ART_HANDOFF.md](ART_HANDOFF.md) and [AGENTS.md](AGENTS.md). The original transfer limit and offline archive policy below no longer apply.
+
 ## Assignment and source
 
 This is a development-ready, self-contained export of **PACK ATTACK® — ARENA 01: TRI OR DIE**, a French-language, third-person 3D arcade obstacle race created for CITEO. The receiving AI's primary assignment is **art direction and visual production**: improve the environment, architecture, modeling, materials, lighting, spatial composition and overall production quality. Do not rebuild the game from scratch or replace working gameplay systems without a demonstrated need.

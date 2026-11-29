@@ -4,17 +4,25 @@
 
 Dans l’arène monumentale en plein air **TRI OR DIE**, **12 emballages iconiques** répartis en **6 factions officielles** s’affrontent à travers chicanes, tapis roulants, plateformes mobiles, usine de tri robotisée CITEO, ascension mécanique et descente écrasante jusqu’à la ligne d’arrivée.
 
-## Édition actuelle — Parc des matières · passe 11
+## Édition actuelle — Production 02 · Parc des matières
 
-Le circuit, les bots et les règles de tri sont ceux du projet importé. La nouvelle usine est dans le jeu : presses à balles PC‑02, séparateurs CY‑03, halles, convoyeurs aériens et collecteurs entourent les neuf secteurs. Le paddock, le studio de préparation et la feuille de classement utilisent la même identité de championnat.
+La presse sert de piste, les galeries sont suspendues, les convoyeurs se croisent sur plusieurs niveaux. Dans le compacteur, une voie de reprise plonge à gauche sous le niveau du lit principal. Les sept portiques, les classements, le paddock et les six familles d’emballages restent en place.
 
-- **Depuis le dépôt** : `npm start` ou `python3 scripts/serve.py 8080`, puis `http://127.0.0.1:8080`. Utilisez un navigateur avec WebGL 2 accéléré.
-- **Depuis le ZIP de passe 11** : extraire le ZIP entier, puis ouvrir `index.html` → **Jouer hors ligne**. Le lecteur `jeu/JOUER.html` fonctionne sans serveur ; le `index.html` *du dépôt*, lui, s’ouvre via HTTP.
-- [Production, vérifications et limites de la passe 11](docs/ART_PASS_11.md). Pour reconstruire uniquement le lecteur autonome : `python3 scripts/pack_player.py .cache/lecteur`.
+**Jouer depuis GitHub Desktop (Mac).** Si le dépôt n’est pas encore sur le Mac, utiliser **File → Clone Repository → URL** avec `https://github.com/damslegris/PACK-ATTACK-ARENA.git`. Dans le dépôt cloné, sélectionner `arena/8ffc9ed8-pack-attack-arena` dans **Current Branch**, puis **Fetch origin** et **Pull origin** si proposé. Dans **Repository → Open in Terminal**, depuis le dossier qui contient `index.html` :
+
+```sh
+python3 scripts/serve.py 8097
+```
+
+Ouvrir **http://127.0.0.1:8097/** dans un navigateur WebGL 2 avec accélération matérielle. Laisser le terminal ouvert ; `Ctrl-C` arrête le serveur. Si ce port est occupé, changer le port dans la commande **et** dans l’adresse. Le bundle est déjà compilé : **ni npm ni Blender ne sont nécessaires pour jouer**. Ne pas double-cliquer sur le `index.html` du dépôt.
+
+- [Feuille de visite : avant/après par secteur, détails et film](review/production02/README.md)
+- [Handoff artistique, vérifications et limites](ART_HANDOFF.md)
+- [Historique de la passe 11](docs/ART_PASS_11.md) — `d52ba78` est le témoin, pas la version courante. La livraison actuelle passe par GitHub, sans archive autonome.
 
 ---
 
-La [passe 09](presentation/pass09/README.md) documente les trajectoires aux portiques, le Super Boost et les tests de course. La [passe de finition 04](docs/PRODUCTION_PASS_04.md), la [passe 03](docs/PRODUCTION_PASS_03.md) et le [dossier V2](docs/PRODUCTION_V2.md) documentent les versions antérieures.
+La [passe de finition 04](docs/PRODUCTION_PASS_04.md), la [passe 03](docs/PRODUCTION_PASS_03.md) et le [dossier V2](docs/PRODUCTION_V2.md) documentent les versions antérieures.
 
 ## Démarrage Rapide (Local & Autonome)
 
@@ -22,12 +30,12 @@ Le projet est **100 % autonome** : tous les modèles 3D `.glb`, textures `.png`,
 
 ### Option A — Lancer immédiatement (aucune installation requise)
 
-Depuis le dossier `pack-attack` :
+Depuis la racine du dépôt :
 
 ```bash
 # Lancer le serveur HTTP/1.1 multi-thread dédié (port 8080, MIME .glb/.ttf/.mp3/.js configurés)
-npm start
-# ou directement : python3 scripts/serve.py 8080
+python3 scripts/serve.py 8080
+# équivalent avec npm : npm start
 ```
 
 Puis ouvrez `http://localhost:8080` dans un navigateur prenant en charge WebGL 2. Le navigateur vérifié pour la V2 est Chrome. Si 8080 est déjà utilisé, exécutez `python3 scripts/serve.py 8096` et ouvrez `http://127.0.0.1:8096`.
@@ -95,4 +103,3 @@ Chaque faction dispose de **4 skins distincts** (**24 skins au total**) et de **
 - [`docs/ASSET_MANIFEST_AND_LICENSES.md`](docs/ASSET_MANIFEST_AND_LICENSES.md) — Inventaire exhaustif des assets 3D, textures, polices SIL OFL et pistes audio avec licences vérifiées.
 - [`docs/PERFORMANCE_AND_QA_REPORT.md`](docs/PERFORMANCE_AND_QA_REPORT.md) — Rapport des boucles d’itération *Gauntlet*, télémétrie WebGL et validation sur 5 courses complètes à 12 participants.
 - [`docs/SIZE_BUDGET_AUDIT.md`](docs/SIZE_BUDGET_AUDIT.md) — Inventaire indicatif de l’empreinte disque.
-- [`presentation/`](presentation/) — 12 captures authentiques `1920×1080` Pass 2, archives `presentation/before_pass1/` et 6 planches comparatives côte à côte `presentation/comparisons/`.

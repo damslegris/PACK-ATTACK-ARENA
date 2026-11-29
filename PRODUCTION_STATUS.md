@@ -1,6 +1,10 @@
-# PACK ATTACK — Pass 11 · Parc des matières
+# PACK ATTACK — Production 02 · Parc des matières
 
-The playable version on this branch starts from the imported baseline `e2aa6cef71c1cdf5fa385ba0c88ff62b5a5d0aca`; main has not been modified. [Pass 11 production and QA](docs/ART_PASS_11.md) describes the active art build, measured constraints and reproducible offline export. The pass 10 notes below refer to the **previous repository and previous machine**, not tests of the current candidate.
+Current delivery: the playable GitHub branch and PR #1. [Art and engineering handoff](ART_HANDOFF.md) · [player-camera evidence and film](review/production02/README.md). Play the tracked bundle over local HTTP. No project-size ceiling or additional standalone ZIP.
+
+## Archive — Pass 11
+
+Human-played checkpoint `d52ba78`, forward history retained. [Pass 11 production and QA](docs/ART_PASS_11.md) describes that release, not this candidate. The pass 10 notes below refer to a **previous repository and machine**.
 
 ## Archive — Pass 10
 
