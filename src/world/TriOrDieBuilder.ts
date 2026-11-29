@@ -1,3 +1,4 @@
+import {installArrival} from './mill/ArrivalHall';
 import { sortingHead } from './mill/SortingHead';
 import { blower,installWorks } from './mill/WorkingCells';
 import { WORKS,drumDrive,type DriveKey } from '../config/shiftWorks';
@@ -26,7 +27,7 @@ import { courseFrame, coursePoint, courseYaw } from '../config/courseSpace';
 import { makeOpticalHeadPainter } from './OpticalGate';
 import { buildFoundryDistrict } from './FoundryDistrict';
 import { buildPass10Works } from './Pass10Works';
-import { buildRaceGate, paintStartingGrid, paintStartRamp } from './StartingGrid';
+import { paintStartingGrid, paintStartRamp } from './StartingGrid';
 import { LoadedAssets } from '../core/AssetLoader';
 import { getMovingPlatformPose, getPusherPose, sampleDeckHeightAt } from '../physics/ArenaPhysics';
 
@@ -155,6 +156,8 @@ export class TriOrDieWorld {
   }
   private readonly distanceGroups: Array<{ object: THREE.Object3D; center: THREE.Vector3; reach: number }> = [];
 
+  private readonly dispatch:ReturnType<typeof installArrival>;
+  public signalDispatch(time:number){this.dispatch.ack(time);}
   private readonly millPaint: THREE.MeshStandardMaterial;
   private readonly stock: Stockroom;
   private animatedSweepers: AnimatedSweeper[] = [];
@@ -196,7 +199,7 @@ export class TriOrDieWorld {
     this.buildDecksAndGuardrails(assets);
     this.buildStartingGridComplex(assets);
     this.buildSortingFactoryComplex(assets);
-    this.buildFinishStadiumComplex(assets);
+    this.dispatch=installArrival(this.root,this.millPaint,assets.envTextures.get('signal-quai')!,this.stock);
     this.buildStaticBarriers(assets);
     this.buildDynamicMachinery(assets);
     this.buildBoostPadsAndTokens(assets);
@@ -215,7 +218,7 @@ export class TriOrDieWorld {
     this.root.updateMatrixWorld(true);
     for (const object of this.root.children) {
       const sphere = new THREE.Box3().setFromObject(object).getBoundingSphere(new THREE.Sphere());
-      if (!sphere.isEmpty() && sphere.radius < 125 && !Array.from(this.tokenMeshes.values()).includes(object as THREE.Mesh)) {
+      if (!object.name.startsWith('Manufacture 09') && !sphere.isEmpty() && sphere.radius < 125 && !Array.from(this.tokenMeshes.values()).includes(object as THREE.Mesh)) {
         this.distanceGroups.push({object,center:sphere.center,reach:sphere.radius+(sphere.radius<3?66:sphere.radius<9?108:185)});
       }
     }
@@ -750,66 +753,6 @@ export class TriOrDieWorld {
     buildDescentWorks(this.addProcessingMesh, this.processingMaterials, assets.descentReceiver, assets.descentGranulator, this.root);
   }
 
-  private buildFinishStadiumComplex(assets: LoadedAssets) {
-    const finishDeck = DECK_SEGMENTS[DECK_SEGMENTS.length - 1];
-    const finArch = buildRaceGate('ARRIVÉE', finishDeck.width * 0.5);
-    finArch.position.set(0, 4.0, FINISH_Z);
-    this.addCourseObject(finArch);
-
-    const texBillboard = assets.envTextures.get('billboard_pack_attack')!;
-    const matBillboard = new THREE.MeshStandardMaterial({
-      map: texBillboard,
-      roughness: 0.28,
-      emissiveMap: texBillboard,
-      emissive: new THREE.Color(0xffffff),
-      emissiveIntensity: 0.20,
-    });
-
-    for (const sx of [-1, 1]) {
-      this.pushStaticGeo(new RoundedBoxGeometry(10.5, 16.5, 42.0, 2, 0.24), this.matDarkSteel, sx * 18.8, -2.0, FINISH_Z - 4);
-      this.pushStaticGeo(new RoundedBoxGeometry(9.6, 12.5, 34.0, 2, 0.24), this.matConcrete, sx * 19.6, 12.4, FINISH_Z - 4);
-      this.pushStaticGeo(
-        new THREE.PlaneGeometry(26.0, 3.0),
-        this.matWindowGlow,
-        sx * 14.75,
-        12.2,
-        FINISH_Z - 4,
-        0,
-        sx < 0 ? Math.PI * 0.5 : -Math.PI * 0.5,
-        0,
-        1,
-        1,
-        1,
-        false,
-        9,
-        true
-      );
-      this.pushStaticGeo(new RoundedBoxGeometry(12.2, 1.1, 35.5, 2, 0.14), this.matEmeraldSteel, sx * 18.2, 19.1, FINISH_Z - 4);
-      this.pushStaticGeo(new RoundedBoxGeometry(12.6, 0.55, 36.0, 2, 0.08), this.matYellowSteel, sx * 18.2, 19.9, FINISH_Z - 4);
-
-      const board = new THREE.Mesh(new THREE.PlaneGeometry(14.0, 3.5), matBillboard);
-      board.position.set(sx * 13.5, 8.2, FINISH_Z - 4);
-      board.rotation.y = sx < 0 ? Math.PI * 0.5 : -Math.PI * 0.5;
-      this.addCourseObject(board);
-
-      this.spawnKitBatched(assets, 'Kit_Floodlight_Mast', sx * 13.4, 4.0, FINISH_Z + 14, sx < 0 ? -0.45 : 0.45, 1.22);
-      this.spawnKitBatched(assets, 'Kit_Floodlight_Mast', sx * 13.4, 4.0, FINISH_Z - 22, sx < 0 ? -0.45 : 0.45, 1.22);
-      // Positioned cleanly upstream of the billboard so PACK ATTACK reads 100% unobstructed!
-      this.spawnKitBatched(assets, 'Kit_Speaker_Mast', sx * 12.6, 4.0, FINISH_Z + 11.5, sx < 0 ? 1.2 : -1.2, 1.02);
-      this.spawnKitBatched(assets, 'Kit_Crate_Yellow', sx * 12.8, 4.0, FINISH_Z - 14, sx * 0.2, 1.05);
-      this.spawnKitBatched(assets, 'Kit_Crate_Emerald', sx * 12.6, 4.0, FINISH_Z - 17, -sx * 0.15, 1.0);
-    }
-
-    // Monumental CITEO Championship Pavilion & Curved Viaduct Backdrop behind Finish Line (Z = -1398)!
-    this.pushStaticGeo(new RoundedBoxGeometry(28.0, 26.0, 14.0, 2, 0.26), this.matDarkSteel, 0, 6.0, FINISH_Z - 76);
-    this.pushStaticGeo(new THREE.PlaneGeometry(22.0, 3.8), this.matWindowGlow, 0, 13.5, FINISH_Z - 68.9, 0, 0, 0, 1, 1, 1, false, 9, true);
-    this.pushStaticGeo(new RoundedBoxGeometry(29.0, 1.4, 15.0, 2, 0.14), this.matEmeraldSteel, 0, 19.5, FINISH_Z - 76);
-    for (const sx of [-1, 1]) {
-      this.pushStaticGeo(new THREE.CylinderGeometry(5.0, 5.2, 36.0, 24), this.matConcreteWarm, sx * 21.0, 8.0, FINISH_Z - 72);
-      this.pushStaticGeo(new THREE.CylinderGeometry(5.3, 5.3, 1.8, 24), this.matYellowSteel, sx * 21.0, 26.2, FINISH_Z - 72);
-    }
-  }
-
   private buildStaticBarriers(assets: LoadedAssets) {
     for (const b of STATIC_BARRIERS) {
       if(b.style==='divider') {
@@ -1048,6 +991,7 @@ export class TriOrDieWorld {
 
   public update(raceTime: number, dt: number, cameraPos: THREE.Vector3, playerCollectedTokens?: Set<string>, station = cameraPos.z, survey = false) {
     this.skyDome.position.set(cameraPos.x, survey ? cameraPos.y : cameraPos.y * 0.35, cameraPos.z);
+    this.dispatch.update(raceTime,cameraPos,survey);
     this.cullDistrict(cameraPos,survey);this.cullCampus(cameraPos,survey);this.cullJunctions(station,cameraPos,survey);
     this.works.update(raceTime,station,survey);
     for(const {tex,k} of this.reversing)tex.offset.y=(drumDrive(k,raceTime).distance/2.8)%1;

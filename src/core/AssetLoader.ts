@@ -41,6 +41,7 @@ export class AssetLoader {
 
     const envFiles: Array<{ key: string; file: string; linear?: boolean; clampV?: boolean }> = [
       ...INDUSTRIAL_TEXTURE_FILES,
+      {key:'signal-quai',file:'assets/textures/manufacture09/reception.webp',clampV:true},
       ...Array.from({length:4},(_,i)=>({key:'opercule_'+i,file:`assets/textures/manufacture09/opercule_${i}.webp`,clampV:true})),
       {key:'huit-finissages',file:'assets/textures/manufacture09/huit-finissages.png',linear:true},
       ...['satin','papier','moule'].map(key=>({key:'fini_'+key,file:'assets/textures/atelier08/'+key+'.png',linear:true})),

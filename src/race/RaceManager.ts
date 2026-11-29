@@ -602,10 +602,9 @@ export class RaceManager {
           }
           break;
         case 'FINISH':
-          this.particles.spawnBurst(ev.x, ev.y + 1.2, ev.z, 0xf4ff00, 26, 9.5);
-          this.particles.spawnBurst(ev.x, ev.y + 1.5, ev.z, 0x00b878, 22, 8.5);
           if (ev.racerIndex === player.index) {
-            this.audio.playSfx('finish_fanfare', 0.95);
+            this.world.signalDispatch(this.raceTime);
+            this.audio.dispatchBell();this.audio.playSfx('finish_fanfare', 0.64);
             this.ui.showToast('LIGNE D’ARRIVÉE FRANCHIE !', '', false, 2.0);
           }
           break;

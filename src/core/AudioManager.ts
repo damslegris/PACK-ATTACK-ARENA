@@ -150,6 +150,9 @@ export class AudioManager {
     src.start(0);
   }
 
+  /** Dispatch acknowledgement: two struck metal partials, damped before results. */
+  public dispatchBell(){const c=this.ctx,b=this.sfxGain;if(!c||!b||c.state!=='running')return;
+    for(const [dt,hz] of [[0,492],[.22,656]])for(const ratio of [1,2.69]){const t=c.currentTime+dt,o=c.createOscillator(),g=c.createGain();o.frequency.value=hz*ratio;o.type='sine';g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.083/ratio,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+.63/Math.sqrt(ratio));o.connect(g);g.connect(b);o.onended=()=>{o.disconnect();g.disconnect();};o.start(t);o.stop(t+.65);}}
   /** Two quiet relay chirps, mixed through SFX (never a new transport or music bus). */
   public workSignal(double:boolean){const ctx=this.ctx,bus=this.sfxGain;if(!ctx||!bus||ctx.state!=='running')return;
     for(let i=0;i<(double?2:1);i++){const t=ctx.currentTime+.12*i,o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.setValueAtTime(double?480:365,t);o.frequency.exponentialRampToValueAtTime(double?380:510,t+.078);
