@@ -166,7 +166,7 @@ export const FACTIONS: FactionSpec[] = [
     modelFile: 'assets/models/manufacture09/corps_06.glb',
     heightMeters: 1.65,
     widthMeters: 1.10,
-    accessoryAttachY: 1.67,
+    accessoryAttachY: 1.64,
     accessoryScale: 1.04,
     materialSfx: 'impact_foil_bag',
     animStyle: { bounceFreq: 9.6, bounceAmp: 0.095, tiltSharpness: 8.8, squashAmount: 0.26, wobbleDecay: 4.8 },

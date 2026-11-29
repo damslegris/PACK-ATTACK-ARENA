@@ -134,9 +134,11 @@ export class UIManager {
           <button class="faction-card ${idx===factionIdx?'active':''}" style="--team:${f.colorHex}" data-fac="${idx}" aria-pressed="${idx===factionIdx}">
             <img src="${localAsset(`assets/art/roster/${f.id}.webp`)}" width="48" height="52" alt=""><div class="fac-meta"><small>FACTION ${f.id}</small><strong>${f.name}</strong></div></button>`).join('')}
         </div></section>
-      <div class="inspection"><div class="inspect-title"><span>FICHE TECHNIQUE &nbsp; / &nbsp; F—${curFac.id}</span><h1>${curFac.name.replace('THE ','')}</h1><small>${curFac.frenchSubtitle}</small></div>
-        <div class="inspect-base">${icon('rotate')} <span>INSPECTION 360°</span></div></div>
-      <section class="garage-panel garage-tune"><div class="garage-eyebrow">02 &nbsp;/&nbsp; PRÉPARATION</div><h2>ÉQUIPEMENT</h2>
+      <div class="inspection"><div class="inspect-base">${icon('rotate')} <span>INSPECTION 360°</span></div></div>
+      <section class="garage-panel garage-tune">
+        <header class="dossier-pilote"><div><span>FICHE TECHNIQUE</span><b>F—${curFac.id}</b></div>
+          <h1>${curFac.name}</h1><p>${curFac.frenchSubtitle}</p><small>LIVRÉE &nbsp; / &nbsp; <strong>${curFac.skinNames[skinIdx]}</strong></small></header>
+        <div class="garage-eyebrow">02 &nbsp;/&nbsp; PRÉPARATION</div><h2>ÉQUIPEMENT</h2>
         <h3>Livrée <span>04</span></h3><div class="skin-btn-grid">${curFac.skinNames.map((name,i)=>`<button class="option-chip skin-choice ${i===skinIdx?'active':''}" aria-pressed="${i===skinIdx}" data-skin="${i}"><i class="swatch swatch-${i}"></i>${name}</button>`).join('')}</div>
         <h3>Accessoire <span>08</span></h3><div class="skin-btn-grid">${ACCESSORIES.map((acc,i)=>`<button class="option-chip ${i===accIdx?'active':''}" data-acc="${i}" aria-pressed="${i===accIdx}">${acc.label}</button>`).join('')}</div>
         <div class="citeo-box"><strong>CONSIGNE CITEO</strong><div>${curFac.behaviorRule}</div>

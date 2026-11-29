@@ -160,7 +160,7 @@ export function buildCharacterVisual(
             roughness: 0.12,
             // Coloured container glass: a thin transparent shell over the
             // rolled lip, no full-scene transmission rerender per frame.
-            transparent: true,opacity: .89,depthWrite: false,
+            transparent: true,opacity: .79,depthWrite: false,
             metalness: 0.02,
             clearcoat: 1.0,
             clearcoatRoughness: 0.08,
@@ -169,10 +169,11 @@ export function buildCharacterVisual(
           });
         } else if (src.name.startsWith('Mat_Foil_Silver')) {
           const std = src.clone();
-          std.metalness = 0.84;
+          std.map=assets.envTextures.get('opercule_'+(skinIndex%4))??null;
+          std.metalness = 0.74;
           std.roughness = 0.33;
           std.normalMap = foilNorm;
-          std.normalScale = new THREE.Vector2(0.28, 0.28);
+          std.normalScale = new THREE.Vector2(0.077, 0.077);
           std.envMapIntensity = 1.54;
           return std;
         } else if (src.name.startsWith('Mat_Raw_Alu')) {
@@ -209,9 +210,10 @@ export function buildCharacterVisual(
         if (/^Mat_Glass_(Clear|Rim)/.test(source.name)) mesh.castShadow = mesh.receiveShadow = false;
         let variants = printLibrary.get(source);
         if (!variants) printLibrary.set(source, variants = new Map());
-        const key = source.name.startsWith('Mat_Body_Wrap') ? skinKey : '';
+        const isWrap=source.name.startsWith('Mat_Body_Wrap');
+        const key = isWrap || source.name.startsWith('Mat_Foil_Silver') ? skinKey : '';
         let material = variants.get(key);
-        if (!material){material=applyMat(source);if(key){const m=material as THREE.MeshStandardMaterial;
+        if (!material){material=applyMat(source);if(isWrap){const m=material as THREE.MeshStandardMaterial;
           if(faction.slug!=='xxl'){m.normalMap=micro;m.normalScale.setScalar(faction.slug==='jar'?.32:.19);}
           // Screen ink is microscopically rougher than exposed lacquer. Reuse the
           // sampled print colour; do not allocate 24 extra full-size masks.

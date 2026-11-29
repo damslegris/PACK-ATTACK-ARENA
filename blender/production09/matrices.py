@@ -29,8 +29,8 @@ def can():
     for a in [-.35,2.7]:wire('Nervure de cuvette',[(.167*cos(a+j*.085),.167*sin(a+j*.085),.979) for j in range(12)],.0032,roll)
 
 def pump():
-    blue=mat('PEHD soufflé bleu',(.011,.061,.41),.025,.30,.27);deep=mat('POM anthracite',(.018,.029,.048),.015,.34);col=mat('PP injecté ultramarin',(.025,.19,.70),.05,.27,.31);satin=mat('Piston POM naturel',(.59,.70,.74),.23,.27,.16)
-    travel=float(os.getenv('PACK_PISTON','0.155')); top=1.093-travel
+    blue=mat('PEHD soufflé bleu',(.011,.061,.41),.025,.30,.27);deep=mat('POM anthracite',(.018,.029,.048),.015,.34);col=mat('PP injecté ultramarin',(.025,.19,.70),.05,.27,.31);satin=mat('Piston POM naturel',(.26,.46,.59),.32,.255,.16)
+    travel=float(os.getenv('PACK_PISTON','0.128')); top=1.093-travel
     loft('Flacon à pans galbés, fond repoussé',[(.035,.001,1),(.032,.174,1),(.001,.224,1),(0,.246,1),(.011,.267,1),(.036,.297,1),(.062,.307),(.118,.31),(.574,.315),(.639,.312),(.680,.30,1),(.715,.273,1),(.74,.229,1),(top-.165,.154,1),(top-.147,.116,1),(top-.099,.111,1),(top-.094,.093,1)], [wrap(),blue],76,3.65,.83,(.057,.685))
     loft('Col fileté / épaulement positif',[(top-.157,.11),(top-.143,.122),(top-.133,.119),(top-.13,.106),(top-.122,.106),(top-.12,.125),(top-.111,.125),(top-.103,.108)],[col],64)
     loft('Écrou de pompe cannelé',[(top-.116,.121),(top-.11,.145),(top-.1,.15),(top-.09,.15),(top-.086,.144),(top-.081,.148),(top-.028,.148),(top-.021,.144),(top-.017,.126),(top-.014,.123),(top-.013,.077),(top-.019,.069)],[col],144,mod=lambda x,y,z,a,j:(x*(1+.036*cos(36*a)) if j in (5,6) else x,y*(1+.036*cos(36*a)) if j in (5,6) else y,z));
