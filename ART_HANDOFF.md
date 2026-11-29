@@ -1,4 +1,15 @@
-# Production 04 — Postes en mouvement
+# Production 05 — Cadences croisées
+
+**Le geste d’abord.** Une même galerie doit changer de lecture entre son entrée et sa sortie. Ne pas remplacer les charges par des caisses de couleur ou repeindre les sols : les cartonnages et leurs flancs, fentes, rabats et mandrins sont du stock physique ; les fûts, flasques, durites et tiges gardent leur langage d’atelier. L’ajout graphique est un atlas local de seize plaques d’équipement. [Feuille des douze combinaisons](review/production05/parcours.md) · [caméra, films et réserves](review/production05/README.md).
+
+- `src/config/sequenceBook.ts` installe le poste à la cote du véritable lit. `workPose` entraîne les pièces, la prévision des conducteurs et les contacts ; `crossRoll` donne la vitesse **et** le déplacement du rouleau transversal. Ne pas dissocier leurs horloges.
+- Une machine de transfert a un plateau, une charge et un entraînement **sous** le lit ; une presse ou un pendule se lit en profil. Les passages dans les lisses doivent correspondre à la hauteur du stock. Les galeries en ciseaux ont deux niveaux occupés : la dépêche du dessous ne frappe pas le quai du dessus.
+- Les joues latérales de la pointe finale ont une cote de pied dans les données du tablier. Garder leur face et leur réponse physique ensemble. Tester l’entrée **de côté, plus bas que le tapis**, pas seulement le saut par-dessus.
+- Les extensions de la recette 03 et le réceptacle du balancier 06 sont des trajets de récupération réels. Ne pas y réinstaller un pilier. Les plaques et films du dossier `review` ne sont jamais des dépendances du joueur.
+
+---
+
+# Archive — Production 04 · Postes en mouvement
 
 **Titre du jeu : `PRODUCTION 04 · 4743b677`.** [Lancer](README.md) · [registre d’art et de jeu](review/production04/README.md) · [feuille de marche](review/production04/plan-de-course.md) · [témoin 03 reçu sur Mac](review/production04/checkpoint.md).
 

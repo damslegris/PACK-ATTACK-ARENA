@@ -60,6 +60,7 @@ OLD=http://127.0.0.1:8098/
 D=scripts/production04
 node scripts/production03/receipt.cjs "$PLAYER" "$URL" "$OUT/recu" 05
 node "$D/installed.cjs" "$URL" "$OUT/organes" audit
+node scripts/production05/sousQuai.cjs "$URL" "$OUT/quai-bas"
 node scripts/review_paddock.cjs "$URL" "$OUT/ui" --interaction-only
 node scripts/production02/provenance/native-drive.cjs "$URL" "$OUT/natif"
 

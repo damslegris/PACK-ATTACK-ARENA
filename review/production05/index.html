@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Cadences croisées · Carnet de course 05</title>
+    <link rel="stylesheet" href="carnet.css" />
+    <script src="carnet.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <a href="../../" class="brand">PACK ATTACK<span>®</span></a
+      ><span>TRI OR DIE <b>/</b> ARÈNE 01</span
+      ><a href="#projection">Projection ↓</a>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <p class="kicker">
+            <i></i> DIRECTION DE COURSE &nbsp; / &nbsp; FEUILLE 05
+          </p>
+          <h1>Cadences<br /><em>croisées.</em></h1>
+          <p class="lead">
+            Une galerie à négocier. Une table à prendre au vol. Un dernier boost
+            à disputer. Du convoyeur à la ligne, la sortie d’une machine prépare
+            l’entrée de la suivante.
+          </p>
+          <a class="play" href="../../">Prendre le départ <b>↗</b></a>
+        </div>
+        <aside>
+          <small>RÉCEPTION TECHNIQUE</small><strong>05<span>/04</span></strong>
+          <dl>
+            <dt>Parcours</dt>
+            <dd>9 secteurs</dd>
+            <dt>Grille</dt>
+            <dd>1 + 11</dd>
+            <dt>Séquences liées</dt>
+            <dd>12</dd>
+            <dt>Source exécutée</dt>
+            <dd>3a473da9</dd>
+          </dl>
+        </aside>
+      </section>
+      <section id="comparateur" class="bay">
+        <div class="heading">
+          <p class="kicker">01 &nbsp; / &nbsp; CAMÉRA DE JEU</p>
+          <h2>Lire la trajectoire.</h2>
+          <p>
+            Quinze instants du témoin 04. Même horloge, mêmes emballages et même
+            objectif en 05. Basculez d’une édition à l’autre sans déplacer la
+            caméra.
+          </p>
+        </div>
+        <div class="toolbar">
+          <label
+            >Station
+            <select id="stations" aria-label="Station du comparatif"></select
+          ></label>
+          <div class="switch" aria-label="Édition affichée">
+            <button id="old" aria-pressed="false">04 · Témoin</button
+            ><button id="new" aria-pressed="true">05 · Course</button>
+          </div>
+          <div class="nav">
+            <button id="prev" aria-label="Station précédente">←</button
+            ><button id="next" aria-label="Station suivante">→</button>
+          </div>
+        </div>
+        <figure>
+          <a
+            id="original"
+            href="apres/01-magasin.jpg"
+            title="Ouvrir la prise originale"
+            ><img
+              id="plate"
+              src="apres/01-magasin.jpg"
+              width="1280"
+              height="720"
+              alt="Magasin alterné en caméra de poursuite"
+          /></a>
+          <figcaption>
+            <b id="badge">05</b><span id="meter">162 m</span> / STATION
+            LONGITUDINALE
+          </figcaption>
+        </figure>
+        <div class="caption" aria-live="polite">
+          <strong id="stitle">Magasin alterné</strong>
+          <p id="snote"></p>
+        </div>
+      </section>
+      <section id="projection" class="bay">
+        <div class="heading">
+          <p class="kicker">02 &nbsp; / &nbsp; PROJECTION</p>
+          <h2>Du départ à la ligne.</h2>
+          <p>
+            Caméra et HUD du joueur ; touches ordinaires du clavier envoyées par
+            le banc. Jamais de pilote IA pour ce joueur, de déplacement imposé
+            ni de coupe. 1 min 38,6 s de la grille aux résultats, P11 sur 12.
+            Capture silencieuse à dix images par seconde de jeu.
+          </p>
+        </div>
+        <video
+          id="film"
+          controls
+          playsinline
+          preload="metadata"
+          poster="depart-convoyeurs.jpg"
+          src="course-integrale.mp4"
+        ></video>
+        <nav id="chapters" aria-label="Chapitres de la course"></nav>
+        <p class="files">
+          <a href="course-integrale.mp4">Ouvrir le film continu ↗</a> ·
+          <a href="qa/film.json">Entrées clavier et chronologie</a>
+        </p>
+        <p class="files">
+          Sur l’autre niveau :
+          <a href="quai-bas/entree.jpg">entrée de la dépêche</a> ·
+          <a href="quai-bas/charge.jpg">charge en rive</a> ·
+          <a href="quai-bas/remontee.jpg">retour sur le quai</a>. Trois prises
+          au passage du même rival.
+        </p>
+        <div class="duo">
+          <div>
+            <p class="kicker">CAMÉRA PELOTON</p>
+            <h3>Au contact.</h3>
+            <p>
+              Quatre fenêtres d’une autre grille. Cette fois, la caméra suit
+              l’emballage touché ; l’horloge et le solveur ne changent pas.
+            </p>
+            <a href="peloton.mp4">Ouvrir les quatre reprises ↗</a>
+          </div>
+          <video
+            id="reel"
+            controls
+            playsinline
+            preload="metadata"
+            poster="contact-mandrins.jpg"
+            src="peloton.mp4"
+          ></video>
+        </div>
+      </section>
+      <section class="bay">
+        <div class="heading">
+          <p class="kicker">03 &nbsp; / &nbsp; DÉPOUILLEMENT</p>
+          <h2>Ce que dit la course.</h2>
+          <p>
+            Six graines identiques par édition. Douze arrivées sur chacune, sept
+            checkpoints dans l’ordre par concurrent. Un dépassement constaté au
+            fil de la course n’est pas nécessairement acquis sur la ligne.
+          </p>
+        </div>
+        <table id="board">
+          <caption>
+            Six grilles appariées · onze rivaux par grille
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Mesure de course</th>
+              <th scope="col">04</th>
+              <th scope="col">05</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+        <p class="reading">
+          À la sortie des portiques, les rivaux échangent plus souvent leurs
+          places. Dans les 48 derniers mètres, le classement peut encore
+          changer, mais les inversions acquises sur la ligne ne sont pas plus
+          fréquentes qu’en 04.
+        </p>
+        <div class="tiles">
+          <a href="chronometrage.md"
+            ><b>01</b><strong>Chronométrage</strong
+            ><span>Temps, passes réelles, chocs et reprises.</span></a
+          ><a href="parcours.md"
+            ><b>02</b><strong>Feuille de marche</strong
+            ><span>Douze combinaisons et leurs échappatoires.</span></a
+          ><a href="mesures.md"
+            ><b>03</b><strong>Coût du rendu</strong
+            ><span>Mesures disponibles et limites du poste.</span></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a href="README.md">Compte rendu de direction</a
+      ><a href="../production04/">Registre 04</a
+      ><span>ATELIER 3R &nbsp; / &nbsp; 05</span>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,188 @@
+{
+  "browser": "131.0.6778.0",
+  "method": "Sequential software/hardware renderer as reported below. Sync grid: 1 warm + 3 hot draws with pixel readback; sync stations: 2 warm + 3 hot. Native callbacks measured separately (6 warm + 20). Fixed camera measurements are not display FPS.",
+  "errors": [],
+  "loadToReadyMs": 8213,
+  "device": {
+    "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "initialQuality": "PERFORMANCE"
+  },
+  "build": {
+    "production": "05",
+    "sourceRevision": "3a473da9434a08985b5e89843bd9237472171e5f"
+  },
+  "costSamples": [
+    {
+      "station": "grid",
+      "quality": "PERFORMANCE",
+      "buffer": [
+        751,
+        425
+      ],
+      "synchronousFrameMs": [
+        615.5,
+        865.6,
+        594.6
+      ],
+      "calls": 325,
+      "triangles": 256878
+    },
+    {
+      "station": "grid",
+      "quality": "HIGH",
+      "buffer": [
+        848,
+        480
+      ],
+      "synchronousFrameMs": [
+        6994.4,
+        6838.7,
+        6726
+      ],
+      "calls": 484,
+      "triangles": 1027389
+    }
+  ],
+  "callbackSample": {
+    "description": "Native RAF drives real updateFrame and WebGL. Warmup 6, 20 intervals. Not display/compositor feedback.",
+    "quality": "PERFORMANCE",
+    "n": 20,
+    "callbackHz": 1.0283199308969009,
+    "p50ms": 999.8999999999942,
+    "p95ms": 1216.5999999999913,
+    "maxMs": 1649.8999999999942,
+    "meanCalls": 312.75,
+    "meanTriangles": 313664.5,
+    "endStation": -93.31639691678548
+  },
+  "matchedJunctions": [
+    {
+      "id": "05-06",
+      "z": -592.3915604849818,
+      "quality": "PERFORMANCE",
+      "buffer": [
+        751,
+        425
+      ],
+      "calls": 149,
+      "triangles": 123897,
+      "synchronousFrameMs": [
+        686.5,
+        771.7,
+        468.8
+      ]
+    },
+    {
+      "id": "08-09",
+      "z": -1146.06574993449,
+      "quality": "PERFORMANCE",
+      "buffer": [
+        751,
+        425
+      ],
+      "calls": 263,
+      "triangles": 226262,
+      "synchronousFrameMs": [
+        691.7,
+        536.8,
+        741.7
+      ]
+    },
+    {
+      "id": "02-double-effet",
+      "z": -199.24366877985076,
+      "quality": "PERFORMANCE",
+      "buffer": [
+        751,
+        425
+      ],
+      "calls": 269,
+      "triangles": 265867,
+      "synchronousFrameMs": [
+        927.8,
+        637.8,
+        916.1
+      ]
+    },
+    {
+      "id": "07-etiqueteuse",
+      "z": -570.357286693809,
+      "quality": "PERFORMANCE",
+      "buffer": [
+        751,
+        425
+      ],
+      "calls": 205,
+      "triangles": 166510,
+      "synchronousFrameMs": [
+        621.5,
+        898,
+        590.4
+      ]
+    },
+    {
+      "id": "09-tandem",
+      "z": -631.1550806073489,
+      "quality": "PERFORMANCE",
+      "buffer": [
+        751,
+        425
+      ],
+      "calls": 195,
+      "triangles": 176794,
+      "synchronousFrameMs": [
+        541.8,
+        645.6,
+        485.7
+      ]
+    },
+    {
+      "id": "10-echappement",
+      "z": -754.1991528665512,
+      "quality": "PERFORMANCE",
+      "buffer": [
+        751,
+        425
+      ],
+      "calls": 179,
+      "triangles": 189386,
+      "synchronousFrameMs": [
+        985.8,
+        531.9,
+        651.6
+      ]
+    },
+    {
+      "id": "15-photo-finish",
+      "z": -1315.4324734994705,
+      "quality": "PERFORMANCE",
+      "buffer": [
+        751,
+        425
+      ],
+      "calls": 230,
+      "triangles": 220784,
+      "synchronousFrameMs": [
+        600.9,
+        473.6,
+        430.1
+      ]
+    },
+    {
+      "id": "09-tandem / 1080 Haute",
+      "z": -631.1550806073489,
+      "quality": "HIGH",
+      "buffer": [
+        1920,
+        1080
+      ],
+      "calls": 318,
+      "triangles": 346053,
+      "synchronousFrameMs": [
+        11195.4,
+        11660.4,
+        9893.7
+      ]
+    }
+  ]
+}

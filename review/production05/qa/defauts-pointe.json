@@ -1,0 +1,205 @@
+{
+  "method": "Placed, identical steering and timing rules, not free grids or Production 04. Only the three approaches that reset in the earlier candidate. beforeStation is the step entry; afterStation, X, Y are the post-step body.",
+  "earlierSource": "fbdbb6ad3bc60505df17743049e7efae57df6354",
+  "deliveredSource": "3a473da9434a08985b5e89843bd9237472171e5f",
+  "trialCases": 44,
+  "failuresBefore": 3,
+  "failuresAfter": 0,
+  "cases": [
+    {
+      "route": "X9 / courrier gauche",
+      "clock": 2.41,
+      "earlier": {
+        "name": "X9 / courrier gauche",
+        "clock": 2.41,
+        "reset": true,
+        "seconds": 3.233,
+        "beds": {
+          "s9_rise": 10,
+          "s9_aile_-1": 2,
+          "s9_belt_courrier_-1": 43
+        },
+        "hits": [
+          "F9_sacoche",
+          "F9_sacoche"
+        ],
+        "jumps": 2,
+        "pads": 1
+      },
+      "diagnosticEvents": [
+        {
+          "event": "OBSTACLE_HIT",
+          "machine": "F9_sacoche",
+          "beforeStation": 1316.022,
+          "afterStation": 1316.373,
+          "afterX": -5.476,
+          "afterY": 5.098
+        },
+        {
+          "event": "OBSTACLE_HIT",
+          "machine": "F9_sacoche",
+          "beforeStation": 1316.373,
+          "afterStation": 1316.373,
+          "afterX": -2.611,
+          "afterY": 4.178
+        },
+        {
+          "event": "RESPAWN",
+          "machine": null,
+          "beforeStation": 1320.791,
+          "afterStation": 1150.037,
+          "afterX": -2.902,
+          "afterY": 2.598
+        }
+      ],
+      "current": {
+        "name": "X9 / courrier gauche",
+        "clock": 2.41,
+        "reset": false,
+        "seconds": 3.583,
+        "beds": {
+          "s9_rise": 10,
+          "s9_aile_-1": 5,
+          "s9_belt_courrier_-1": 56,
+          "s9_finish": 45
+        },
+        "hits": [
+          "F9_sacoche",
+          "F9_sacoche"
+        ],
+        "jumps": 2,
+        "pads": 1
+      }
+    },
+    {
+      "route": "X9 / gauche à plat",
+      "clock": 2.41,
+      "earlier": {
+        "name": "X9 / gauche à plat",
+        "clock": 2.41,
+        "reset": true,
+        "seconds": 3.2,
+        "beds": {
+          "s9_rise": 10,
+          "s9_aile_-1": 2,
+          "s9_belt_courrier_-1": 80
+        },
+        "hits": [
+          "F9_sacoche",
+          "F9_sacoche"
+        ],
+        "jumps": 1,
+        "pads": 1
+      },
+      "diagnosticEvents": [
+        {
+          "event": "OBSTACLE_HIT",
+          "machine": "F9_sacoche",
+          "beforeStation": 1316.046,
+          "afterStation": 1316.373,
+          "afterX": -5.543,
+          "afterY": 5.098
+        },
+        {
+          "event": "OBSTACLE_HIT",
+          "machine": "F9_sacoche",
+          "beforeStation": 1316.373,
+          "afterStation": 1316.373,
+          "afterX": -2.909,
+          "afterY": 4.179
+        },
+        {
+          "event": "RESPAWN",
+          "machine": null,
+          "beforeStation": 1320.791,
+          "afterStation": 1150.037,
+          "afterX": -2.902,
+          "afterY": 2.598
+        }
+      ],
+      "current": {
+        "name": "X9 / gauche à plat",
+        "clock": 2.41,
+        "reset": false,
+        "seconds": 3.567,
+        "beds": {
+          "s9_rise": 10,
+          "s9_aile_-1": 6,
+          "s9_belt_courrier_-1": 93,
+          "s9_finish": 45
+        },
+        "hits": [
+          "F9_sacoche",
+          "F9_sacoche"
+        ],
+        "jumps": 1,
+        "pads": 1
+      }
+    },
+    {
+      "route": "X9 / gauche à plat",
+      "clock": 3.62,
+      "earlier": {
+        "name": "X9 / gauche à plat",
+        "clock": 3.62,
+        "reset": true,
+        "seconds": 2.367,
+        "beds": {
+          "s9_rise": 10,
+          "s9_aile_-1": 7,
+          "s9_belt_courrier_-1": 42
+        },
+        "hits": [
+          "courrier_09",
+          "courrier_09"
+        ],
+        "jumps": 0,
+        "pads": 0
+      },
+      "diagnosticEvents": [
+        {
+          "event": "OBSTACLE_HIT",
+          "machine": "courrier_09",
+          "beforeStation": 1298.198,
+          "afterStation": 1298.225,
+          "afterX": -5.187,
+          "afterY": 3.491
+        },
+        {
+          "event": "OBSTACLE_HIT",
+          "machine": "courrier_09",
+          "beforeStation": 1298.218,
+          "afterStation": 1298.208,
+          "afterX": -2.091,
+          "afterY": 3.425
+        },
+        {
+          "event": "RESPAWN",
+          "machine": null,
+          "beforeStation": 1302.519,
+          "afterStation": 1150,
+          "afterX": -2.9,
+          "afterY": 2.6
+        }
+      ],
+      "current": {
+        "name": "X9 / gauche à plat",
+        "clock": 3.62,
+        "reset": false,
+        "seconds": 3.567,
+        "beds": {
+          "s9_rise": 10,
+          "s9_aile_-1": 7,
+          "s9_belt_courrier_-1": 84,
+          "s9_finish": 55
+        },
+        "hits": [
+          "courrier_09",
+          "F9_sacoche"
+        ],
+        "jumps": 1,
+        "pads": 1
+      }
+    }
+  ]
+}

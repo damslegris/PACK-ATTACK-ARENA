@@ -1,4 +1,10 @@
-# PACK ATTACK — Production 04 · Postes en mouvement
+# PACK ATTACK — Production 05 · Cadences croisées
+
+Branche `arena/8ffc9ed8-pack-attack-arena`, PR #1 ouverte, sans fusion. **Source `3a473da9`, lecteur `894ce43`, bundle `80578d8aba165519`.** [Lancer le jeu](README.md) · [carnet de réception 05](review/production05/README.md) · [résultats des six grilles](review/production05/chronometrage.md) · [reçu d’exécution du clone GitHub](review/production05/qa/recu.json).
+
+Le tag `production-04-postes-en-mouvement` conserve `9690e53` et le dossier 04 complet. Aucun changement au roster, aux contrôles ou aux règles du tri. Jugement humain et validation GPU/Mac restent distincts de la réception automatisée.
+
+## Archive — Production 04 · Postes en mouvement
 
 PR #1, branche `arena/8ffc9ed8-pack-attack-arena` ; aucune fusion dans `main`. Programme `4743b677`, lecteur compilé `2e37b2d`, bundle `98f2fa3c05305073`. Les commits de preuves qui suivent ne changent pas l’identifiant exécutable. [Jouer](README.md) · [dossier de réception 04](review/production04/README.md) · [données de course](review/production04/qa/peloton.json).
 

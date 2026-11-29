@@ -4,9 +4,9 @@
 
 Dans l’arène monumentale en plein air **TRI OR DIE**, **12 emballages iconiques** répartis en **6 factions officielles** s’affrontent à travers chicanes, tapis roulants, plateformes mobiles, usine de tri robotisée CITEO, ascension mécanique et descente écrasante jusqu’à la ligne d’arrivée.
 
-## Édition actuelle — Production 04 · Postes en mouvement
+## Édition actuelle — Production 05 · Cadences croisées
 
-L’architecture à étages de la 03 reste en place. Cette fois, essayez trois gestes de course : **sauter le bout du peigne orange** en 05, **couper derrière le balancier** avant la montée, et **changer de bande après le dernier tri** pour prendre celle qui accélère. Les galeries latérales restent continues ; le joueur et les onze autres emballages rencontrent les mêmes outils à la même phase.
+Essayez **la gauche après les trois portiques** : prendre de la hauteur sur la première table, sauter la pesée et viser le pad de la deuxième, avant le palan. Au compacteur, la longue matrice et le court détourage prennent des rives différentes. Dans les derniers mètres, choisir entre la pointe centrale, le courrier gauche et le dernier cliquet à droite. Les douze emballages courent sur les mêmes surfaces et rencontrent les mêmes outils ; aucune commande supplémentaire.
 
 **Jouer depuis GitHub Desktop (Mac).** Si le dépôt n’est pas encore sur le Mac, utiliser **File → Clone Repository → URL** avec `https://github.com/damslegris/PACK-ATTACK-ARENA.git`. Dans le dépôt cloné, sélectionner `arena/8ffc9ed8-pack-attack-arena` dans **Current Branch**, puis **Fetch origin** et **Pull origin** si proposé. Dans **Repository → Open in Terminal**, depuis le dossier qui contient `index.html` :
 
@@ -16,8 +16,10 @@ python3 scripts/serve.py 8097
 
 Ouvrir **http://127.0.0.1:8097/** dans un navigateur WebGL 2 avec accélération matérielle. Laisser le terminal ouvert ; `Ctrl-C` arrête le serveur. Si ce port est occupé, changer le port dans la commande **et** dans l’adresse. Le bundle est déjà compilé : **ni npm ni Blender ne sont nécessaires pour jouer**. Ne pas double-cliquer sur le `index.html` du dépôt.
 
-**Vérifier ce qui tourne.** En bas à gauche du titre, le jeu doit afficher **`PRODUCTION 04 · 4743b677`**. C’est la révision *source du programme exécuté*, pas le dernier commit de documentation. Le terminal doit annoncer la même révision et `bundle 98f2fa3c05305073`. Une galerie à jour, seule, ne garantit pas que le bon jeu tourne. Après un Pull, arrêter l’ancien serveur (`Ctrl-C`), relancer la commande puis **recharger la page du jeu** (un onglet déjà ouvert continue son ancien programme). Aucun effacement manuel du cache n’est nécessaire avec le serveur corrigé.
+**Vérifier ce qui tourne.** En bas à gauche du titre, le jeu doit afficher **`PRODUCTION 05 · 3a473da9`**. C’est la révision *source du programme exécuté*, pas le dernier commit de documentation. Le terminal doit annoncer la même révision et `bundle 80578d8aba165519`. Une galerie à jour, seule, ne garantit pas que le bon jeu tourne. Après un Pull, arrêter l’ancien serveur (`Ctrl-C`), relancer la commande puis **recharger la page du jeu** (un onglet déjà ouvert continue son ancien programme). Aucun effacement manuel du cache n’est nécessaire avec le serveur corrigé.
 
+- **[Carnet 05 : bilan de conduite, chiffres et films](review/production05/README.md)** · **http://127.0.0.1:8097/review/production05/**. [Course au clavier sans coupe](review/production05/course-integrale.mp4) · [reprises du peloton](review/production05/peloton.mp4) · [12 combinaisons et issues](review/production05/parcours.md) · [six grilles comparées](review/production05/chronometrage.md).
+- **Point de retour 04 :** tag `production-04-postes-en-mouvement`, commit `9690e53`. Le tag préserve la version ; il ne certifie pas une réception Mac.
 - **[Registre 04 : quatorze avant/après, bibliothèque de machines, courses et mesures](review/production04/README.md)**. Lecteur interactif local : **http://127.0.0.1:8097/review/production04/**. [Course intégrale](review/production04/course-integrale.mp4) · [quatre contacts rejoués](review/production04/reprises.mp4) · [carte des neuf secteurs](review/production04/plan-de-course.md).
 - [Production 03 acceptée sur Mac : point de retour `ba8da29a`](review/production04/checkpoint.md).
 - **[Archives 03 : avant/après des huit seuils, six essais de voie, trafic et course intégrale](review/production03/README.md)** — après lancement local : **http://127.0.0.1:8097/review/production03/**. [Film MP4](review/production03/course-integrale.mp4).

@@ -154,6 +154,19 @@ assert all(
     any(r["beds"].get(id, 0) >= 6 for r in t)
     for id in ("s5_table_recue", "s5_retour_pesee", "s9_belt_reception")
 )
+defects = qa("defauts-pointe")
+assert (
+    defects["deliveredSource"] == source
+    and defects["failuresBefore"] == len(defects["cases"]) == 3
+    and defects["failuresAfter"] == 0
+)
+for pair in defects["cases"]:
+    assert (
+        pair["earlier"]["reset"]
+        and pair["diagnosticEvents"][-1]["event"] == "RESPAWN"
+        and pair["current"] in t
+    )
+
 e = trials["ejection"]
 assert (
     e["backOnDock"]
@@ -194,6 +207,15 @@ assert (
         for r in ui["races"]
     )
 )
+lower = load(D / "quai-bas/observations.json")
+assert lower["start"]["build"] == stamp and not lower["errors"]
+assert [p["id"] for p in lower["rows"]] == ["entree", "charge", "remontee"]
+for row, mark in zip(lower["rows"], [1148, 1154, 1163], strict=True):
+    assert (
+        mark <= -row["z"] < mark + 1
+        and row["y"] < 0
+        and (D / "quai-bas" / (row["id"] + ".jpg")).is_file()
+    )
 native = qa("natif/native")
 assert (
     not native["errors"]
@@ -268,7 +290,8 @@ if not bootstrap:
         carnet["checkout"] == http["checkout"]
         and not carnet["errors"]
         and carnet["pairs"] == 15
-        and carnet["matchedFiles"] == 36
+        and carnet["matchedFiles"] == 37
+        and carnet["scoreRows"] == 6
     )
     assert (
         carnet["keyboardToggle"]

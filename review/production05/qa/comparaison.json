@@ -1,0 +1,1797 @@
+{
+  "04": {
+    "grids": [
+      {
+        "seed": 2026,
+        "finish": 12,
+        "ranks": 12,
+        "cp": 84,
+        "cpuHits": 25,
+        "cpuResets": 1,
+        "maxResetsSameDriverAtCP": 1,
+        "first": 78.083,
+        "last": 85.833,
+        "permanentPairReversals": {
+          "1249": 4,
+          "1287": 4,
+          "1320": 2
+        },
+        "concurrentStacks": 1
+      },
+      {
+        "seed": 2027,
+        "finish": 12,
+        "ranks": 12,
+        "cp": 84,
+        "cpuHits": 35,
+        "cpuResets": 0,
+        "maxResetsSameDriverAtCP": 0,
+        "first": 77.083,
+        "last": 89.333,
+        "permanentPairReversals": {
+          "1320": 2,
+          "1249": 4,
+          "1287": 3
+        },
+        "concurrentStacks": 0
+      },
+      {
+        "seed": 2028,
+        "finish": 12,
+        "ranks": 12,
+        "cp": 84,
+        "cpuHits": 28,
+        "cpuResets": 2,
+        "maxResetsSameDriverAtCP": 1,
+        "first": 76.675,
+        "last": 90.3,
+        "permanentPairReversals": {
+          "1249": 1,
+          "1287": 1
+        },
+        "concurrentStacks": 0
+      },
+      {
+        "seed": 2029,
+        "finish": 12,
+        "ranks": 12,
+        "cp": 84,
+        "cpuHits": 23,
+        "cpuResets": 0,
+        "maxResetsSameDriverAtCP": 0,
+        "first": 76.625,
+        "last": 85.892,
+        "permanentPairReversals": {
+          "1249": 4,
+          "1287": 3,
+          "1320": 1
+        },
+        "concurrentStacks": 1
+      },
+      {
+        "seed": 2030,
+        "finish": 12,
+        "ranks": 12,
+        "cp": 84,
+        "cpuHits": 24,
+        "cpuResets": 3,
+        "maxResetsSameDriverAtCP": 1,
+        "first": 77.183,
+        "last": 91.458,
+        "permanentPairReversals": {
+          "1249": 3
+        },
+        "concurrentStacks": 2
+      },
+      {
+        "seed": 2031,
+        "finish": 12,
+        "ranks": 12,
+        "cp": 84,
+        "cpuHits": 41,
+        "cpuResets": 3,
+        "maxResetsSameDriverAtCP": 1,
+        "first": 78.525,
+        "last": 90.8,
+        "permanentPairReversals": {
+          "1249": 3,
+          "1287": 1
+        },
+        "concurrentStacks": 1
+      }
+    ],
+    "tablesObservedAtLeast3Ticks": {
+      "mp_short_shuttle": 0,
+      "mp_dock_drawer": 14,
+      "mp_short_lift": 0
+    },
+    "latePairs": [
+      {
+        "seed": 2026,
+        "drivers": [
+          "ALU_TURBO",
+          "VERRE_VITESSE"
+        ],
+        "at1287": [
+          76.3,
+          75.783
+        ],
+        "atFinish": [
+          78.2,
+          78.375
+        ],
+        "ranks": [
+          2,
+          3
+        ]
+      },
+      {
+        "seed": 2026,
+        "drivers": [
+          "VERRE_VITESSE",
+          "SILO_SPRINT"
+        ],
+        "at1287": [
+          75.783,
+          75.983
+        ],
+        "atFinish": [
+          78.375,
+          78.083
+        ],
+        "ranks": [
+          3,
+          1
+        ]
+      },
+      {
+        "seed": 2026,
+        "drivers": [
+          "RETOUR_PRO",
+          "ZERO_CARTON"
+        ],
+        "at1287": [
+          81.717,
+          80.683
+        ],
+        "atFinish": [
+          83.4,
+          83.742
+        ],
+        "ranks": [
+          8,
+          9
+        ]
+      },
+      {
+        "seed": 2026,
+        "drivers": [
+          "GRAIN_FORCE",
+          "ULTRA_SACHET"
+        ],
+        "at1287": [
+          83.2,
+          83.267
+        ],
+        "atFinish": [
+          85.833,
+          85.25
+        ],
+        "ranks": [
+          12,
+          11
+        ]
+      },
+      {
+        "seed": 2027,
+        "drivers": [
+          "GRAIN_FORCE",
+          "MAXI_PACK"
+        ],
+        "at1287": [
+          80.467,
+          80.933
+        ],
+        "atFinish": [
+          83.158,
+          82.808
+        ],
+        "ranks": [
+          8,
+          7
+        ]
+      },
+      {
+        "seed": 2027,
+        "drivers": [
+          "SILO_SPRINT",
+          "MAXI_PACK"
+        ],
+        "at1287": [
+          80.65,
+          80.933
+        ],
+        "atFinish": [
+          83.425,
+          82.808
+        ],
+        "ranks": [
+          9,
+          7
+        ]
+      },
+      {
+        "seed": 2027,
+        "drivers": [
+          "PUMP_PULSE",
+          "RETOUR_PRO"
+        ],
+        "at1287": [
+          87.35,
+          87.067
+        ],
+        "atFinish": [
+          89.3,
+          89.333
+        ],
+        "ranks": [
+          11,
+          12
+        ]
+      },
+      {
+        "seed": 2028,
+        "drivers": [
+          "ZERO_CARTON",
+          "MINI_POT"
+        ],
+        "at1287": [
+          80.65,
+          80.333
+        ],
+        "atFinish": [
+          82.558,
+          82.875
+        ],
+        "ranks": [
+          5,
+          6
+        ]
+      },
+      {
+        "seed": 2029,
+        "drivers": [
+          "VERRE_VITESSE",
+          "MINI_POT"
+        ],
+        "at1287": [
+          78.783,
+          79.317
+        ],
+        "atFinish": [
+          81.258,
+          81.092
+        ],
+        "ranks": [
+          6,
+          5
+        ]
+      },
+      {
+        "seed": 2029,
+        "drivers": [
+          "PUMP_PULSE",
+          "GRAIN_FORCE"
+        ],
+        "at1287": [
+          83.267,
+          83.133
+        ],
+        "atFinish": [
+          85.15,
+          85.792
+        ],
+        "ranks": [
+          9,
+          11
+        ]
+      },
+      {
+        "seed": 2029,
+        "drivers": [
+          "HYDRO_FLOW",
+          "GRAIN_FORCE"
+        ],
+        "at1287": [
+          83.433,
+          83.133
+        ],
+        "atFinish": [
+          85.342,
+          85.792
+        ],
+        "ranks": [
+          10,
+          11
+        ]
+      },
+      {
+        "seed": 2031,
+        "drivers": [
+          "RETOUR_PRO",
+          "GRAIN_FORCE"
+        ],
+        "at1287": [
+          88.15,
+          88.117
+        ],
+        "atFinish": [
+          89.867,
+          90.458
+        ],
+        "ranks": [
+          10,
+          11
+        ]
+      }
+    ],
+    "finishTimes": {
+      "n": 66,
+      "min": 76.625,
+      "p50": 82.15,
+      "p90": 89.3,
+      "max": 91.458
+    },
+    "cpuImpacts": 176,
+    "cpuResets": 9,
+    "resetsByCP": {
+      "5": 4,
+      "1": 3,
+      "7": 1,
+      "0": 1
+    },
+    "recoveryEnds": {
+      "racing": 158,
+      "second impact": 18
+    },
+    "groundAnd80pcRunAfterHitS": {
+      "n": 158,
+      "min": 0.233,
+      "p50": 0.566,
+      "p90": 1.583,
+      "max": 5.183
+    },
+    "displacedSidewaysAtLeast1_5m": 100,
+    "raisedAtLeast0_5m": 51,
+    "unsupportedDuringEpisode": 0,
+    "rankLossOnRecoveredImpact": 84,
+    "impactsByMachine": {
+      "sw_s2_1": 19,
+      "battant_D4": 4,
+      "sertisseuse_04": 7,
+      "pb_s5_2": 2,
+      "sw_s6_E": 40,
+      "pb_s6_C": 3,
+      "sw_s6_W": 26,
+      "balancier_06": 4,
+      "sw_s8_2": 21,
+      "courrier_09": 9,
+      "rob_s5_1": 1,
+      "rob_s5_2": 6,
+      "rob_s5_4": 3,
+      "pb_s7_1": 2,
+      "pb_s7_3": 4,
+      "peigne_X9": 8,
+      "sw_s2_2": 4,
+      "pb_s2_2": 3,
+      "sw_s3_R": 3,
+      "pb_s7_2": 1,
+      "pb_s2_1": 2,
+      "rob_s5_3": 1,
+      "pb_s5_1": 1,
+      "transbordeur_05": 1,
+      "emboutisseuse_06": 1
+    },
+    "profiles": {
+      "AGGRESSIVE": {
+        "runs": 18,
+        "hits": 34
+      },
+      "RISK_TAKER": {
+        "runs": 12,
+        "hits": 40
+      },
+      "BALANCED": {
+        "runs": 18,
+        "hits": 55
+      },
+      "CAUTIOUS": {
+        "runs": 12,
+        "hits": 27
+      },
+      "INCONSISTENT": {
+        "runs": 6,
+        "hits": 20
+      }
+    },
+    "galleryAndQuay": {
+      "325": {
+        "G": 30,
+        "D": 32,
+        "C": 4
+      },
+      "351": {
+        "G": 31,
+        "D": 33,
+        "C": 2
+      },
+      "382": {
+        "G": 22,
+        "C": 31,
+        "D": 13
+      },
+      "1167": {
+        "bas": 38,
+        "haut": 28
+      },
+      "1320": {
+        "G": 23,
+        "D": 32,
+        "C": 11
+      }
+    },
+    "supportedLines": {
+      "s6_return_drum": 16,
+      "s6_transfer_pit": 50,
+      "s7_crown_lip": 51,
+      "s7_stairs_left": 13,
+      "s7_stairs_right": 2,
+      "s8_mail_in": 36,
+      "s8_runoff": 28
+    },
+    "partialLines": 2,
+    "rankGainsOnLine": {
+      "s6_return_drum": 7,
+      "s6_transfer_pit": 2,
+      "s7_crown_lip": 8,
+      "s7_stairs_left": 5,
+      "s7_stairs_right": 0,
+      "s8_mail_in": 6,
+      "s8_runoff": 1
+    },
+    "intervals": {
+      "sprint48": {
+        "n": 66,
+        "min": 1.666,
+        "p50": 2.016,
+        "p90": 2.6,
+        "max": 3.067
+      },
+      "apresTri": {
+        "n": 66,
+        "min": 3.467,
+        "p50": 4.533,
+        "p90": 5.217,
+        "max": 5.883
+      },
+      "s6_return_drum": {
+        "n": 16,
+        "min": 1.15,
+        "p50": 1.208,
+        "p90": 1.45,
+        "max": 1.467
+      },
+      "s6_transfer_pit": {
+        "n": 50,
+        "min": 0.967,
+        "p50": 1.55,
+        "p90": 1.9,
+        "max": 1.95
+      },
+      "s7_crown_lip": {
+        "n": 51,
+        "min": 3.117,
+        "p50": 3.433,
+        "p90": 3.633,
+        "max": 3.9
+      },
+      "s7_stairs_left": {
+        "n": 13,
+        "min": 3.533,
+        "p50": 3.75,
+        "p90": 4.1,
+        "max": 4.417
+      },
+      "s7_stairs_right": {
+        "n": 2,
+        "min": 4.2,
+        "p50": 4.525,
+        "p90": 4.85,
+        "max": 4.85
+      },
+      "s8_mail_in": {
+        "n": 36,
+        "min": 3.467,
+        "p50": 3.658,
+        "p90": 4.117,
+        "max": 4.15
+      },
+      "s8_runoff": {
+        "n": 28,
+        "min": 3.517,
+        "p50": 4.0,
+        "p90": 4.333,
+        "max": 4.8
+      }
+    },
+    "pairReversalsToFinish": {
+      "1249": 19,
+      "1287": 12,
+      "1320": 5
+    },
+    "observedPasses": [
+      {
+        "seed": 2026,
+        "all": 368,
+        "rivals": 319,
+        "sameLevel": 282,
+        "finish48": 4,
+        "playerRank": 7
+      },
+      {
+        "seed": 2027,
+        "all": 272,
+        "rivals": 219,
+        "sameLevel": 193,
+        "finish48": 4,
+        "playerRank": 3
+      },
+      {
+        "seed": 2028,
+        "all": 234,
+        "rivals": 198,
+        "sameLevel": 173,
+        "finish48": 1,
+        "playerRank": 12
+      },
+      {
+        "seed": 2029,
+        "all": 167,
+        "rivals": 142,
+        "sameLevel": 113,
+        "finish48": 3,
+        "playerRank": 8
+      },
+      {
+        "seed": 2030,
+        "all": 311,
+        "rivals": 277,
+        "sameLevel": 250,
+        "finish48": 0,
+        "playerRank": 5
+      },
+      {
+        "seed": 2031,
+        "all": 147,
+        "rivals": 125,
+        "sameLevel": 107,
+        "finish48": 1,
+        "playerRank": 9
+      }
+    ],
+    "windows": {
+      "Convoyeurs": {
+        "all": 224,
+        "rivals": 188,
+        "sameLevel": 147,
+        "jumps": 209,
+        "dashes": 259,
+        "hits": 3,
+        "seconds": {
+          "n": 66,
+          "p50": 7.784,
+          "p90": 9.267,
+          "max": 15.15,
+          "min": 6.917
+        }
+      },
+      "Galeries": {
+        "all": 115,
+        "rivals": 105,
+        "sameLevel": 101,
+        "jumps": 83,
+        "dashes": 297,
+        "hits": 11,
+        "seconds": {
+          "n": 66,
+          "p50": 7.3,
+          "p90": 8.0,
+          "max": 8.984,
+          "min": 6.366
+        }
+      },
+      "Sortie des trois portiques": {
+        "all": 23,
+        "rivals": 22,
+        "sameLevel": 22,
+        "jumps": 0,
+        "dashes": 135,
+        "hits": 1,
+        "seconds": {
+          "n": 66,
+          "p50": 3.084,
+          "p90": 3.234,
+          "max": 4.017,
+          "min": 2.433
+        }
+      },
+      "Batterie de presses": {
+        "all": 154,
+        "rivals": 130,
+        "sameLevel": 123,
+        "jumps": 94,
+        "dashes": 122,
+        "hits": 41,
+        "seconds": {
+          "n": 66,
+          "p50": 5.05,
+          "p90": 6.817,
+          "max": 7.9,
+          "min": 3.967
+        }
+      },
+      "Balanciers et retour": {
+        "all": 30,
+        "rivals": 27,
+        "sameLevel": 25,
+        "jumps": 41,
+        "dashes": 87,
+        "hits": 4,
+        "seconds": {
+          "n": 66,
+          "p50": 3.033,
+          "p90": 3.517,
+          "max": 3.817,
+          "min": 2.617
+        }
+      },
+      "Descente–ligne": {
+        "all": 96,
+        "rivals": 80,
+        "sameLevel": 64,
+        "jumps": 130,
+        "dashes": 412,
+        "hits": 17,
+        "seconds": {
+          "n": 66,
+          "p50": 12.858,
+          "p90": 13.767,
+          "max": 18.667,
+          "min": 11.5
+        }
+      },
+      "Après le dernier tri": {
+        "all": 16,
+        "rivals": 13,
+        "sameLevel": 13,
+        "jumps": 10,
+        "dashes": 97,
+        "hits": 9,
+        "seconds": {
+          "n": 66,
+          "p50": 2.016,
+          "p90": 2.6,
+          "max": 3.067,
+          "min": 1.666
+        }
+      },
+      "Photo-finish": {
+        "all": 4,
+        "rivals": 4,
+        "sameLevel": 4,
+        "jumps": 0,
+        "dashes": 63,
+        "hits": 0,
+        "seconds": {
+          "n": 66,
+          "p50": 0.65,
+          "p90": 0.884,
+          "max": 1.033,
+          "min": 0.616
+        }
+      }
+    },
+    "positionChanges48": {
+      "gained": 11,
+      "lost": 11,
+      "unchanged": 44,
+      "largestGain": 2,
+      "largestLoss": 3
+    },
+    "supportsAtLeastSixTicks": {},
+    "supportAtStation": {
+      "567": {
+        "s5_hall_gates": 66
+      },
+      "583": {
+        "s5_exit_ramp": 66
+      },
+      "1314": {
+        "s9_belt_courrier_1": 27,
+        "s9_belt_courrier_-1": 19,
+        "s9_rise": 20
+      }
+    },
+    "usage": {},
+    "byFamily": {},
+    "addedContacts": {
+      "n": 0,
+      "end": {},
+      "recovery": {
+        "n": 0
+      },
+      "lateral": 0,
+      "lostRank": 0
+    },
+    "afterReset": {
+      "ready": {
+        "n": 9,
+        "p50": 0.217,
+        "p90": 0.234,
+        "max": 0.234,
+        "min": 0.183
+      },
+      "regain": {
+        "n": 9,
+        "p50": 5.534,
+        "p90": 6.433,
+        "max": 6.433,
+        "min": 2.6
+      }
+    }
+  },
+  "05": {
+    "grids": [
+      {
+        "seed": 2026,
+        "finish": 12,
+        "ranks": 12,
+        "cp": 84,
+        "cpuHits": 35,
+        "cpuResets": 0,
+        "maxResetsSameDriverAtCP": 0,
+        "first": 74.225,
+        "last": 89.592,
+        "permanentPairReversals": {
+          "1249": 2,
+          "1287": 2
+        },
+        "concurrentStacks": 2
+      },
+      {
+        "seed": 2027,
+        "finish": 12,
+        "ranks": 12,
+        "cp": 84,
+        "cpuHits": 40,
+        "cpuResets": 0,
+        "maxResetsSameDriverAtCP": 0,
+        "first": 75.775,
+        "last": 85.242,
+        "permanentPairReversals": {
+          "1249": 4,
+          "1287": 3
+        },
+        "concurrentStacks": 2
+      },
+      {
+        "seed": 2028,
+        "finish": 12,
+        "ranks": 12,
+        "cp": 84,
+        "cpuHits": 41,
+        "cpuResets": 0,
+        "maxResetsSameDriverAtCP": 0,
+        "first": 75.617,
+        "last": 89.5,
+        "permanentPairReversals": {
+          "1249": 1,
+          "1287": 1
+        },
+        "concurrentStacks": 2
+      },
+      {
+        "seed": 2029,
+        "finish": 12,
+        "ranks": 12,
+        "cp": 84,
+        "cpuHits": 48,
+        "cpuResets": 0,
+        "maxResetsSameDriverAtCP": 0,
+        "first": 75.3,
+        "last": 89.642,
+        "permanentPairReversals": {
+          "1249": 1
+        },
+        "concurrentStacks": 0
+      },
+      {
+        "seed": 2030,
+        "finish": 12,
+        "ranks": 12,
+        "cp": 84,
+        "cpuHits": 49,
+        "cpuResets": 0,
+        "maxResetsSameDriverAtCP": 0,
+        "first": 75.333,
+        "last": 87.517,
+        "permanentPairReversals": {
+          "1249": 4,
+          "1287": 5
+        },
+        "concurrentStacks": 1
+      },
+      {
+        "seed": 2031,
+        "finish": 12,
+        "ranks": 12,
+        "cp": 84,
+        "cpuHits": 49,
+        "cpuResets": 1,
+        "maxResetsSameDriverAtCP": 1,
+        "first": 76.442,
+        "last": 90.283,
+        "permanentPairReversals": {
+          "1249": 1
+        },
+        "concurrentStacks": 0
+      }
+    ],
+    "tablesObservedAtLeast3Ticks": {
+      "mp_dock_drawer": 25,
+      "mp_short_shuttle": 3,
+      "mp_short_lift": 1
+    },
+    "latePairs": [
+      {
+        "seed": 2026,
+        "drivers": [
+          "RETOUR_PRO",
+          "SILO_SPRINT"
+        ],
+        "at1287": [
+          76.467,
+          75.6
+        ],
+        "atFinish": [
+          78.725,
+          79.242
+        ],
+        "ranks": [
+          5,
+          7
+        ]
+      },
+      {
+        "seed": 2026,
+        "drivers": [
+          "SILO_SPRINT",
+          "ZERO_CARTON"
+        ],
+        "at1287": [
+          75.6,
+          77.017
+        ],
+        "atFinish": [
+          79.242,
+          78.967
+        ],
+        "ranks": [
+          7,
+          6
+        ]
+      },
+      {
+        "seed": 2027,
+        "drivers": [
+          "ALU_TURBO",
+          "VERRE_VITESSE"
+        ],
+        "at1287": [
+          76.333,
+          75.383
+        ],
+        "atFinish": [
+          79.242,
+          79.325
+        ],
+        "ranks": [
+          4,
+          5
+        ]
+      },
+      {
+        "seed": 2027,
+        "drivers": [
+          "VERRE_VITESSE",
+          "ZERO_CARTON"
+        ],
+        "at1287": [
+          75.383,
+          75.4
+        ],
+        "atFinish": [
+          79.325,
+          77.725
+        ],
+        "ranks": [
+          5,
+          3
+        ]
+      },
+      {
+        "seed": 2027,
+        "drivers": [
+          "RETOUR_PRO",
+          "GRAIN_FORCE"
+        ],
+        "at1287": [
+          81.767,
+          80.4
+        ],
+        "atFinish": [
+          83.892,
+          84.45
+        ],
+        "ranks": [
+          10,
+          11
+        ]
+      },
+      {
+        "seed": 2028,
+        "drivers": [
+          "ZERO_CARTON",
+          "MINI_POT"
+        ],
+        "at1287": [
+          75.533,
+          75.833
+        ],
+        "atFinish": [
+          77.942,
+          77.608
+        ],
+        "ranks": [
+          6,
+          4
+        ]
+      },
+      {
+        "seed": 2030,
+        "drivers": [
+          "ALU_TURBO",
+          "MINI_POT"
+        ],
+        "at1287": [
+          75.817,
+          75.733
+        ],
+        "atFinish": [
+          77.483,
+          77.608
+        ],
+        "ranks": [
+          3,
+          4
+        ]
+      },
+      {
+        "seed": 2030,
+        "drivers": [
+          "ALU_TURBO",
+          "SILO_SPRINT"
+        ],
+        "at1287": [
+          75.817,
+          75.433
+        ],
+        "atFinish": [
+          77.483,
+          79.208
+        ],
+        "ranks": [
+          3,
+          6
+        ]
+      },
+      {
+        "seed": 2030,
+        "drivers": [
+          "PUMP_PULSE",
+          "SILO_SPRINT"
+        ],
+        "at1287": [
+          76.8,
+          75.433
+        ],
+        "atFinish": [
+          78.858,
+          79.208
+        ],
+        "ranks": [
+          5,
+          6
+        ]
+      },
+      {
+        "seed": 2030,
+        "drivers": [
+          "SILO_SPRINT",
+          "MINI_POT"
+        ],
+        "at1287": [
+          75.433,
+          75.733
+        ],
+        "atFinish": [
+          79.208,
+          77.608
+        ],
+        "ranks": [
+          6,
+          4
+        ]
+      },
+      {
+        "seed": 2030,
+        "drivers": [
+          "HYDRO_FLOW",
+          "GRAIN_FORCE"
+        ],
+        "at1287": [
+          78.617,
+          78.833
+        ],
+        "atFinish": [
+          82.033,
+          81.233
+        ],
+        "ranks": [
+          10,
+          9
+        ]
+      }
+    ],
+    "finishTimes": {
+      "n": 66,
+      "min": 74.225,
+      "p50": 79.671,
+      "p90": 85.242,
+      "max": 90.283
+    },
+    "cpuImpacts": 262,
+    "cpuResets": 1,
+    "resetsByCP": {
+      "0": 1
+    },
+    "recoveryEnds": {
+      "racing": 231,
+      "second impact": 31
+    },
+    "groundAnd80pcRunAfterHitS": {
+      "n": 231,
+      "min": 0.233,
+      "p50": 0.483,
+      "p90": 1.116,
+      "max": 3.484
+    },
+    "displacedSidewaysAtLeast1_5m": 138,
+    "raisedAtLeast0_5m": 73,
+    "unsupportedDuringEpisode": 1,
+    "rankLossOnRecoveredImpact": 96,
+    "impactsByMachine": {
+      "sw_s2_1": 19,
+      "cargo_s3_merge": 2,
+      "C3_allotir": 13,
+      "sertisseuse_04": 6,
+      "rob_s5_1": 2,
+      "rob_s5_4": 6,
+      "rob_s5_3": 3,
+      "T5_baluchon": 10,
+      "T5_mandrins": 13,
+      "P6_reprise": 14,
+      "sw_s6_E": 34,
+      "P6_detourage": 1,
+      "sw_s6_W": 24,
+      "B6_volant": 3,
+      "sw_s8_2": 10,
+      "F9_lest": 6,
+      "F9_bascule": 7,
+      "courrier_09": 11,
+      "rob_s5_2": 7,
+      "pb_s6_C": 4,
+      "rol_s7_2": 1,
+      "balancier_06": 3,
+      "pb_s7_3": 3,
+      "F9_affranchir": 3,
+      "peigne_X9": 2,
+      "F9_sacoche": 18,
+      "sw_s2_2": 4,
+      "pb_s2_2": 3,
+      "G4_pied": 2,
+      "battant_D4": 6,
+      "G4_cloche": 1,
+      "G4_verrou": 3,
+      "pb_s5_2": 1,
+      "P6_ebauche": 1,
+      "pb_s2_1": 2,
+      "sw_s3_R": 3,
+      "pb_s5_1": 2,
+      "emboutisseuse_06": 1,
+      "B6_contrepoids": 4,
+      "F8_languette": 1,
+      "C3_piston_G": 1,
+      "transbordeur_05": 1,
+      "pb_s7_1": 1
+    },
+    "profiles": {
+      "AGGRESSIVE": {
+        "runs": 18,
+        "hits": 67
+      },
+      "BALANCED": {
+        "runs": 18,
+        "hits": 74
+      },
+      "RISK_TAKER": {
+        "runs": 12,
+        "hits": 53
+      },
+      "CAUTIOUS": {
+        "runs": 12,
+        "hits": 41
+      },
+      "INCONSISTENT": {
+        "runs": 6,
+        "hits": 27
+      }
+    },
+    "galleryAndQuay": {
+      "325": {
+        "D": 46,
+        "G": 17,
+        "C": 3
+      },
+      "351": {
+        "D": 44,
+        "G": 19,
+        "C": 3
+      },
+      "382": {
+        "C": 42,
+        "G": 12,
+        "D": 12
+      },
+      "1167": {
+        "bas": 33,
+        "haut": 33
+      },
+      "1320": {
+        "D": 39,
+        "C": 9,
+        "G": 18
+      }
+    },
+    "supportedLines": {
+      "s6_return_drum": 18,
+      "s6_transfer_pit": 48,
+      "s7_crown_lip": 45,
+      "s7_stairs_left": 21,
+      "s8_mail_in": 33,
+      "s8_runoff": 29
+    },
+    "partialLines": 4,
+    "rankGainsOnLine": {
+      "s6_return_drum": 7,
+      "s6_transfer_pit": 6,
+      "s7_crown_lip": 5,
+      "s7_stairs_left": 0,
+      "s8_mail_in": 3,
+      "s8_runoff": 0
+    },
+    "intervals": {
+      "sprint48": {
+        "n": 66,
+        "min": 1.55,
+        "p50": 2.149,
+        "p90": 3.25,
+        "max": 4.05
+      },
+      "apresTri": {
+        "n": 66,
+        "min": 3.35,
+        "p50": 4.316,
+        "p90": 5.266,
+        "max": 6.466
+      },
+      "s6_return_drum": {
+        "n": 18,
+        "min": 1.167,
+        "p50": 1.175,
+        "p90": 1.417,
+        "max": 1.483
+      },
+      "s6_transfer_pit": {
+        "n": 48,
+        "min": 1.067,
+        "p50": 1.55,
+        "p90": 1.917,
+        "max": 2
+      },
+      "s7_crown_lip": {
+        "n": 45,
+        "min": 3.05,
+        "p50": 3.417,
+        "p90": 3.65,
+        "max": 3.767
+      },
+      "s7_stairs_left": {
+        "n": 21,
+        "min": 3.433,
+        "p50": 3.8,
+        "p90": 4.067,
+        "max": 4.333
+      },
+      "s8_mail_in": {
+        "n": 33,
+        "min": 3.117,
+        "p50": 3.517,
+        "p90": 4,
+        "max": 4.083
+      },
+      "s8_runoff": {
+        "n": 29,
+        "min": 3.733,
+        "p50": 4,
+        "p90": 4.283,
+        "max": 4.8
+      }
+    },
+    "pairReversalsToFinish": {
+      "1249": 13,
+      "1287": 11
+    },
+    "observedPasses": [
+      {
+        "seed": 2026,
+        "all": 343,
+        "rivals": 296,
+        "sameLevel": 248,
+        "finish48": 2,
+        "playerRank": 4
+      },
+      {
+        "seed": 2027,
+        "all": 258,
+        "rivals": 208,
+        "sameLevel": 179,
+        "finish48": 3,
+        "playerRank": 2
+      },
+      {
+        "seed": 2028,
+        "all": 302,
+        "rivals": 236,
+        "sameLevel": 201,
+        "finish48": 1,
+        "playerRank": 5
+      },
+      {
+        "seed": 2029,
+        "all": 179,
+        "rivals": 141,
+        "sameLevel": 114,
+        "finish48": 0,
+        "playerRank": 6
+      },
+      {
+        "seed": 2030,
+        "all": 307,
+        "rivals": 287,
+        "sameLevel": 256,
+        "finish48": 5,
+        "playerRank": 8
+      },
+      {
+        "seed": 2031,
+        "all": 134,
+        "rivals": 117,
+        "sameLevel": 101,
+        "finish48": 0,
+        "playerRank": 12
+      }
+    ],
+    "windows": {
+      "Convoyeurs": {
+        "all": 247,
+        "rivals": 195,
+        "sameLevel": 150,
+        "jumps": 233,
+        "dashes": 251,
+        "hits": 19,
+        "seconds": {
+          "n": 66,
+          "p50": 7.858,
+          "p90": 10.017,
+          "max": 11.816,
+          "min": 7.083
+        }
+      },
+      "Galeries": {
+        "all": 163,
+        "rivals": 135,
+        "sameLevel": 125,
+        "jumps": 108,
+        "dashes": 278,
+        "hits": 18,
+        "seconds": {
+          "n": 66,
+          "p50": 7.4,
+          "p90": 8.3,
+          "max": 8.934,
+          "min": 6.184
+        }
+      },
+      "Sortie des trois portiques": {
+        "all": 59,
+        "rivals": 53,
+        "sameLevel": 44,
+        "jumps": 42,
+        "dashes": 118,
+        "hits": 24,
+        "seconds": {
+          "n": 66,
+          "p50": 2.841,
+          "p90": 3.317,
+          "max": 6.866,
+          "min": 2.066
+        }
+      },
+      "Batterie de presses": {
+        "all": 126,
+        "rivals": 109,
+        "sameLevel": 106,
+        "jumps": 99,
+        "dashes": 125,
+        "hits": 51,
+        "seconds": {
+          "n": 66,
+          "p50": 4.834,
+          "p90": 6.15,
+          "max": 8.367,
+          "min": 3.55
+        }
+      },
+      "Balanciers et retour": {
+        "all": 15,
+        "rivals": 13,
+        "sameLevel": 12,
+        "jumps": 40,
+        "dashes": 87,
+        "hits": 10,
+        "seconds": {
+          "n": 66,
+          "p50": 3.083,
+          "p90": 3.55,
+          "max": 4.433,
+          "min": 2.766
+        }
+      },
+      "Descente–ligne": {
+        "all": 72,
+        "rivals": 61,
+        "sameLevel": 39,
+        "jumps": 206,
+        "dashes": 402,
+        "hits": 48,
+        "seconds": {
+          "n": 66,
+          "p50": 12.25,
+          "p90": 13.866,
+          "max": 14.866,
+          "min": 10.55
+        }
+      },
+      "Après le dernier tri": {
+        "all": 14,
+        "rivals": 11,
+        "sameLevel": 11,
+        "jumps": 49,
+        "dashes": 69,
+        "hits": 36,
+        "seconds": {
+          "n": 66,
+          "p50": 2.149,
+          "p90": 3.25,
+          "max": 4.05,
+          "min": 1.55
+        }
+      },
+      "Photo-finish": {
+        "all": 2,
+        "rivals": 1,
+        "sameLevel": 1,
+        "jumps": 2,
+        "dashes": 51,
+        "hits": 7,
+        "seconds": {
+          "n": 66,
+          "p50": 0.683,
+          "p90": 0.883,
+          "max": 1.016,
+          "min": 0.467
+        }
+      }
+    },
+    "positionChanges48": {
+      "gained": 9,
+      "lost": 6,
+      "unchanged": 51,
+      "largestGain": 2,
+      "largestLoss": 3
+    },
+    "supportsAtLeastSixTicks": {
+      "s3_recette": 9,
+      "s3_recette_sortie": 11,
+      "s5_alimenteur": 54,
+      "s5_retour_pesee": 59,
+      "s5_degroupage": 8,
+      "s5_table_appel": 6,
+      "s5_rouleau_recue": 8,
+      "s5_table_recue": 28,
+      "s5_table_sortie": 35,
+      "s5_aval_pesee": 31,
+      "s5_recuperation": 2,
+      "s9_belt_photo_1": 27,
+      "s9_belt_pointe": 10,
+      "s9_belt_photo_-1": 16,
+      "s9_belt_reception": 1
+    },
+    "supportAtStation": {
+      "567": {
+        "s5_alimenteur": 52,
+        "s5_degroupage": 8,
+        "s5_table_appel": 6
+      },
+      "583": {
+        "s5_table_recue": 27,
+        "s5_aval_pesee": 30,
+        "en vol / sans appui mesuré": 9
+      },
+      "1314": {
+        "s9_belt_courrier_1": 35,
+        "en vol / sans appui mesuré": 11,
+        "s9_belt_courrier_-1": 16,
+        "s9_aile_1": 2,
+        "s9_aile_-1": 2
+      }
+    },
+    "usage": {
+      "C3_carton": {
+        "group": "Magasin alterné",
+        "kind": "feed",
+        "passages": 66,
+        "inStroke": 24,
+        "airInStroke": 6,
+        "recentJumpInStroke": 6,
+        "struckDrivers": 0,
+        "impacts": 0
+      },
+      "C3_cliquet": {
+        "group": "Magasin alterné",
+        "kind": "comb",
+        "passages": 66,
+        "inStroke": 5,
+        "airInStroke": 3,
+        "recentJumpInStroke": 3,
+        "struckDrivers": 0,
+        "impacts": 0
+      },
+      "C3_piston_G": {
+        "group": "Double effet",
+        "kind": "ram",
+        "passages": 66,
+        "inStroke": 6,
+        "airInStroke": 1,
+        "recentJumpInStroke": 1,
+        "struckDrivers": 1,
+        "impacts": 1
+      },
+      "C3_piston_D": {
+        "group": "Double effet",
+        "kind": "ram",
+        "passages": 66,
+        "inStroke": 13,
+        "airInStroke": 3,
+        "recentJumpInStroke": 3,
+        "struckDrivers": 0,
+        "impacts": 0
+      },
+      "C3_allotir": {
+        "group": "Double effet",
+        "kind": "feed",
+        "passages": 66,
+        "inStroke": 66,
+        "airInStroke": 14,
+        "recentJumpInStroke": 15,
+        "struckDrivers": 7,
+        "impacts": 13
+      },
+      "G4_pied": {
+        "group": "Galeries opposées",
+        "kind": "press",
+        "passages": 66,
+        "inStroke": 7,
+        "airInStroke": 1,
+        "recentJumpInStroke": 1,
+        "struckDrivers": 1,
+        "impacts": 2
+      },
+      "G4_cloche": {
+        "group": "Galeries opposées",
+        "kind": "hammer",
+        "passages": 66,
+        "inStroke": 12,
+        "airInStroke": 2,
+        "recentJumpInStroke": 1,
+        "struckDrivers": 1,
+        "impacts": 1
+      },
+      "G4_verrou": {
+        "group": "Saut du verrou",
+        "kind": "comb",
+        "passages": 66,
+        "inStroke": 20,
+        "airInStroke": 13,
+        "recentJumpInStroke": 16,
+        "struckDrivers": 3,
+        "impacts": 3
+      },
+      "G4_convoyage": {
+        "group": "Saut du verrou",
+        "kind": "feed",
+        "passages": 66,
+        "inStroke": 66,
+        "airInStroke": 9,
+        "recentJumpInStroke": 12,
+        "struckDrivers": 0,
+        "impacts": 0
+      },
+      "T5_baluchon": {
+        "group": "Tables de dégroupage",
+        "kind": "feed",
+        "passages": 66,
+        "inStroke": 28,
+        "airInStroke": 1,
+        "recentJumpInStroke": 1,
+        "struckDrivers": 7,
+        "impacts": 10
+      },
+      "T5_mandrins": {
+        "group": "Tables de dégroupage",
+        "kind": "feed",
+        "passages": 66,
+        "inStroke": 36,
+        "airInStroke": 18,
+        "recentJumpInStroke": 25,
+        "struckDrivers": 11,
+        "impacts": 13
+      },
+      "P6_ebauche": {
+        "group": "Batterie de compression",
+        "kind": "press",
+        "passages": 66,
+        "inStroke": 29,
+        "airInStroke": 0,
+        "recentJumpInStroke": 0,
+        "struckDrivers": 1,
+        "impacts": 1
+      },
+      "P6_reprise": {
+        "group": "Double matrice",
+        "kind": "press",
+        "passages": 66,
+        "inStroke": 40,
+        "airInStroke": 0,
+        "recentJumpInStroke": 0,
+        "struckDrivers": 14,
+        "impacts": 14
+      },
+      "P6_detourage": {
+        "group": "Double matrice",
+        "kind": "press",
+        "passages": 66,
+        "inStroke": 4,
+        "airInStroke": 0,
+        "recentJumpInStroke": 0,
+        "struckDrivers": 1,
+        "impacts": 1
+      },
+      "B6_contrepoids": {
+        "group": "Échappement à trois temps",
+        "kind": "hammer",
+        "passages": 66,
+        "inStroke": 16,
+        "airInStroke": 1,
+        "recentJumpInStroke": 1,
+        "struckDrivers": 2,
+        "impacts": 4
+      },
+      "B6_volant": {
+        "group": "Échappement à trois temps",
+        "kind": "hammer",
+        "passages": 66,
+        "inStroke": 55,
+        "airInStroke": 2,
+        "recentJumpInStroke": 17,
+        "struckDrivers": 3,
+        "impacts": 3
+      },
+      "F8_languette": {
+        "group": "Détente de quai",
+        "kind": "comb",
+        "passages": 66,
+        "inStroke": 8,
+        "airInStroke": 1,
+        "recentJumpInStroke": 0,
+        "struckDrivers": 1,
+        "impacts": 1
+      },
+      "F8_oblitere": {
+        "group": "Détente de quai",
+        "kind": "press",
+        "passages": 66,
+        "inStroke": 7,
+        "airInStroke": 0,
+        "recentJumpInStroke": 0,
+        "struckDrivers": 0,
+        "impacts": 0
+      },
+      "F8_depiler": {
+        "group": "Détente de quai",
+        "kind": "feed",
+        "passages": 66,
+        "inStroke": 1,
+        "airInStroke": 0,
+        "recentJumpInStroke": 0,
+        "struckDrivers": 0,
+        "impacts": 0
+      },
+      "F9_lest": {
+        "group": "Trois voies express",
+        "kind": "hammer",
+        "passages": 66,
+        "inStroke": 15,
+        "airInStroke": 3,
+        "recentJumpInStroke": 3,
+        "struckDrivers": 6,
+        "impacts": 6
+      },
+      "F9_pli": {
+        "group": "Trois voies express",
+        "kind": "feed",
+        "passages": 66,
+        "inStroke": 32,
+        "airInStroke": 14,
+        "recentJumpInStroke": 14,
+        "struckDrivers": 0,
+        "impacts": 0
+      },
+      "F9_affranchir": {
+        "group": "Portique lancé",
+        "kind": "press",
+        "passages": 66,
+        "inStroke": 24,
+        "airInStroke": 0,
+        "recentJumpInStroke": 0,
+        "struckDrivers": 3,
+        "impacts": 3
+      },
+      "F9_sacoche": {
+        "group": "Photo-finish",
+        "kind": "feed",
+        "passages": 66,
+        "inStroke": 28,
+        "airInStroke": 13,
+        "recentJumpInStroke": 14,
+        "struckDrivers": 8,
+        "impacts": 18
+      },
+      "F9_bascule": {
+        "group": "Photo-finish",
+        "kind": "comb",
+        "passages": 66,
+        "inStroke": 39,
+        "airInStroke": 22,
+        "recentJumpInStroke": 18,
+        "struckDrivers": 7,
+        "impacts": 7
+      }
+    },
+    "byFamily": {
+      "feed": {
+        "passages": 528,
+        "inStroke": 281,
+        "impacts": 54,
+        "struckDrivers": 33,
+        "recentJumpInStroke": 87,
+        "units": 8
+      },
+      "comb": {
+        "passages": 264,
+        "inStroke": 72,
+        "impacts": 11,
+        "struckDrivers": 11,
+        "recentJumpInStroke": 37,
+        "units": 4
+      },
+      "ram": {
+        "passages": 132,
+        "inStroke": 19,
+        "impacts": 1,
+        "struckDrivers": 1,
+        "recentJumpInStroke": 4,
+        "units": 2
+      },
+      "press": {
+        "passages": 396,
+        "inStroke": 111,
+        "impacts": 21,
+        "struckDrivers": 20,
+        "recentJumpInStroke": 1,
+        "units": 6
+      },
+      "hammer": {
+        "passages": 264,
+        "inStroke": 98,
+        "impacts": 14,
+        "struckDrivers": 12,
+        "recentJumpInStroke": 22,
+        "units": 4
+      }
+    },
+    "addedContacts": {
+      "n": 101,
+      "end": {
+        "racing": 85,
+        "second impact": 16
+      },
+      "recovery": {
+        "n": 85,
+        "p50": 0.4,
+        "p90": 1.016,
+        "max": 2.417,
+        "min": 0.233
+      },
+      "lateral": 38,
+      "lostRank": 22
+    },
+    "afterReset": {
+      "ready": {
+        "n": 1,
+        "p50": 0.217,
+        "p90": 0.217,
+        "max": 0.217,
+        "min": 0.217
+      },
+      "regain": {
+        "n": 1,
+        "p50": 3.35,
+        "p90": 3.35,
+        "max": 3.35,
+        "min": 3.35
+      }
+    }
+  }
+}

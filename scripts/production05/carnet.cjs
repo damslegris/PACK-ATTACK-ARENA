@@ -161,6 +161,7 @@ const { execFileSync } = require("node:child_process"),
       "prises.json",
       "chapitres.json",
       "qa/film.json",
+      "qa/comparaison.json",
     ])
       await bytes(file);
     const links = await p
@@ -172,7 +173,10 @@ const { execFileSync } = require("node:child_process"),
     assert.deepEqual([...origins], [url.origin]);
     assert.deepEqual(errors, []);
     assert.equal(git("status", "--porcelain", "--ignored"), "");
+    const scoreRows = await p.locator("#board tbody tr").count();
+    assert.equal(scoreRows, 6);
     const report = {
+      scoreRows,
       checkout: git("rev-parse", "HEAD"),
       browser: b.version(),
       pairs: takes.length,
