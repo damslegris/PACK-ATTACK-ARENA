@@ -2,6 +2,8 @@
 
 Branche `arena/8ffc9ed8-pack-attack-arena`, PR #1 ouverte, sans fusion. **Source `3a473da9`, lecteur `894ce43`, bundle `80578d8aba165519`.** [Lancer le jeu](README.md) · [carnet de réception 05](review/production05/README.md) · [résultats des six grilles](review/production05/chronometrage.md) · [reçu d’exécution du clone GitHub](review/production05/qa/recu.json).
 
+Le dossier `053f515` a été cloné depuis GitHub et relancé sans npm. Le [carnet reçu](review/production05/qa/carnet.json) a comparé 30 originaux et lu les deux vidéos par plage HTTP ; le [reçu du jeu](review/production05/qa/recu.json) concerne le JavaScript exécuté, pas celui de la galerie.
+
 Le tag `production-04-postes-en-mouvement` conserve `9690e53` et le dossier 04 complet. Aucun changement au roster, aux contrôles ou aux règles du tri. Jugement humain et validation GPU/Mac restent distincts de la réception automatisée.
 
 ## Archive — Production 04 · Postes en mouvement

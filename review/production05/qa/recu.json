@@ -1,5 +1,5 @@
 {
-  "checkout": "894ce43190e4973eb8c8982649c94107ee2c8f59",
+  "checkout": "053f5155c85b9d7822d4cd357bc60d5014c370b9",
   "browser": "131.0.6778.0",
   "badge": "PRODUCTION 05 · 3a473da9",
   "scriptURL": "http://127.0.0.1:8097/runtime/pack-attack.bundle.js?v=80578d8aba165519",
@@ -16,11 +16,11 @@
     ],
     "end": [
       "RACING",
-      -62.18983178439204
+      -62.03190229913336
     ],
     "autopilot": false,
-    "seed": 22412,
-    "rank": 7,
+    "seed": 37356,
+    "rank": 4,
     "field": 12,
     "quality": "PERFORMANCE",
     "groups": 33
