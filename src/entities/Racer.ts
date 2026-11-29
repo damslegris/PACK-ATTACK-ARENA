@@ -261,6 +261,7 @@ export class RacerEntity {
   public readonly animPivot: THREE.Group;
   public readonly shadowMesh: THREE.Mesh;
   private playerRing: THREE.Mesh | null = null;
+  private folds:number[][]=[];private filmWave=0;private filmVelocity=0;private lastPower=false;
   private runCycle = 0;
   private thrust=0;private landing=0;private wasGrounded=true;
 
@@ -270,6 +271,7 @@ export class RacerEntity {
     this.root = built.root;
     this.animPivot = built.animPivot;
     scene.add(this.root);
+    if(state.faction.slug==='xxl')this.animPivot.traverse(o=>{if(o instanceof THREE.Mesh && o.morphTargetInfluences?.length)this.folds.push(o.morphTargetInfluences);});
 
     // Ground Contact AO Shadow Disc
     const shGeo = new THREE.PlaneGeometry(state.faction.widthMeters * 1.55, state.faction.widthMeters * 1.55);
@@ -325,7 +327,7 @@ export class RacerEntity {
         this.runCycle * 0.9,
         Math.cos(this.runCycle) * 0.14
       );
-      this.animPivot.scale.set(1, 1, 1);
+      this.animPivot.scale.set(1, 1, 1);for(const f of this.folds)f[0]=0;
     } else {
       if (s.grounded && horizSpeed > 0.6) {
         this.runCycle += dt * style.bounceFreq * (0.58 + 0.56 * speedNorm);
@@ -346,8 +348,15 @@ export class RacerEntity {
       const powered=s.dashTimer>0||s.boostTimer>0;
       this.thrust=THREE.MathUtils.damp(this.thrust,powered?1:0,powered?19:6.4,dt);
       if(!this.wasGrounded&&s.grounded)this.landing=.95;else this.landing*=Math.exp(-dt*13);
-      this.wasGrounded=s.grounded;
-      const angle=[1.37,1.10,1.27,.93,1.11,1.23][s.faction.index],inv=1/Math.max(1,horizSpeed),rock=s.grounded?Math.sin(this.runCycle)*.057:0;
+      if(this.folds.length){
+        if(powered!==this.lastPower)this.filmVelocity+=powered?8:-4;
+        if(!this.wasGrounded&&s.grounded)this.filmVelocity+=6;
+        const delta=Math.min(.035,dt);this.filmVelocity+=(-91*this.filmWave-7.9*this.filmVelocity)*delta;
+        this.filmWave+=this.filmVelocity*delta;
+        for(const f of this.folds)f[0]=THREE.MathUtils.clamp(this.filmWave+s.impactWobble*.4,-.85,1);
+      }
+      this.lastPower=powered;this.wasGrounded=s.grounded;
+      const angle=[1.43,1.16,1.28,.96,1.16,1.30][s.faction.index],inv=1/Math.max(1,horizSpeed),rock=s.grounded?Math.sin(this.runCycle)*.057:0;
       const targetPitch=THREE.MathUtils.lerp(-MathUtilsClamped(fwdVel*.019,.33)+(s.onDownhill?-.1:0)+MathUtilsClamped(s.vy*.023,.14),-angle*fwdVel*inv,this.thrust);
       const targetRoll=THREE.MathUtils.lerp(-MathUtilsClamped(latVel*.037,.36)+rock, -angle*latVel*inv,this.thrust);
       // Rigid vessels ring on their weighted heel; flexible packs absorb

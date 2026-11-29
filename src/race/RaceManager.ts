@@ -494,7 +494,7 @@ export class RaceManager {
     coursePoint(this.flowAim,player.x+player.vx*.47,player.y+1.15+(player.grounded?0:player.vy*.12),player.z+Math.min(-6,player.vz*.8)).project(this.engine.camera);
     lens.target.set(THREE.MathUtils.clamp(.5+.5*this.flowAim.x,.28,.72),THREE.MathUtils.clamp(.5+.5*this.flowAim.y,.38,.67));
     const power=canMove&&!player.finished?Math.max(player.dashTimer>0?.86:0,player.boostTimer>0?1:0,player.onDownhill?THREE.MathUtils.smoothstep(playerSpd,15,28)*.58:0):0;
-    lens.strength=THREE.MathUtils.damp(lens.strength,power,power>lens.strength?23:6,dt);lens.time=this.raceTime;
+    lens.strength=THREE.MathUtils.damp(lens.strength,power,power>lens.strength?32:7.3,dt);lens.time=this.raceTime;
     this.engine.setDepthOfField('race', gridCue, playerSpd);
     // Use the next working throat: the specification is grouped by family,
     // not sorted in race order. Don't let a distant press mask a near warning.
@@ -586,7 +586,7 @@ export class RaceManager {
           break;
         case 'RESPAWN':
           if (ev.racerIndex === player.index) {
-            this.arcadeCam.snapBehindRacer(r);this.audio.playSfx('respawn', 0.8);
+            this.engine.slipstream.strength=0;this.arcadeCam.snapBehindRacer(r);this.audio.playSfx('respawn', 0.8);
             this.ui.showToast('RETOUR AU CHECKPOINT', '', true, 1.6);
           }
           break;

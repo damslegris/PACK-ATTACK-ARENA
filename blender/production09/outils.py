@@ -19,8 +19,18 @@ def wire(name,pts,r,m):
             t=j/4;path.append(.5*(2*b+(c-a)*t+(2*a-5*b+4*c-d)*t*t+(-a+3*b-3*c+d)*t**3))
     return tube(name,path+[pts[-1]],r,m,10)
 
+def pack_flex(objects):
+    # Captive creases; neither the sealed ends nor cosmetic sockets deform.
+    for o in objects:
+        if o.type!='MESH':continue
+        o.shape_key_add(name='Repos');fold=o.shape_key_add(name='Pli de rappel');mat=o.matrix_world;inv=mat.inverted_safe()
+        for v,new in zip(o.data.vertices,fold.data):
+            p=mat@v.co;x,y,z=p;t=min(1,max(0,(z-.035)/1.46));env=sin(pi*t)**2
+            p.x+=.035*env*sin(1.5*pi*t+.9*x);p.y+=copysign(.043,y)*env*(.40*cos(5*t)+.6*sin(9*x+2.4*t));p.z-=.018*env*(.2+abs(x))
+            new.co=inv@p
 def save(name,body=True):
     if '--masters' in sys.argv:
+        if name=='corps_06':pack_flex(bpy.context.scene.objects)
         d=src/'masters';d.mkdir(exist_ok=True);bpy.context.preferences.filepaths.save_version=0
         for m in bpy.data.materials:
             if not m.name.startswith('Mat_Body_Wrap'):continue
@@ -30,4 +40,5 @@ def save(name,body=True):
         bpy.context.scene.unit_settings.system='METRIC';bpy.ops.wm.save_as_mainfile(filepath=str(d/(name+'.blend')),compress=True,relative_remap=False);return
     if body:
         objs=list(bpy.context.scene.objects);g=bpy.data.meshes.new('Origine de sertissage');o=bpy.data.objects.new('Corps '+name,g);bpy.context.collection.objects.link(o);unite([o]+objs,'Assemblage '+name)
-    bpy.ops.export_scene.gltf(filepath=str(out/(name+'.glb')),export_format='GLB',export_yup=True,export_apply=True,export_animations=False,export_materials='EXPORT',export_normals=True)
+    if name=='corps_06':pack_flex(bpy.context.scene.objects)
+    bpy.ops.export_scene.gltf(export_morph_normal=False,filepath=str(out/(name+'.glb')),export_format='GLB',export_yup=True,export_apply=True,export_animations=False,export_materials='EXPORT',export_normals=True)

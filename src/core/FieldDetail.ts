@@ -24,6 +24,7 @@ export async function loadFieldIndices() {
     if (!row) return;
     const hi = obj.geometry as THREE.BufferGeometry, lo = new THREE.BufferGeometry();
     for (const [k, v] of Object.entries(hi.attributes)) lo.setAttribute(k, v);
+    lo.morphAttributes=hi.morphAttributes;lo.morphTargetsRelative=hi.morphTargetsRelative;
     const [at, n, size] = row;
     const indices = size === 2 ? new Uint16Array(data, offset + at, n) : new Uint32Array(data, offset + at, n);
     lo.setIndex(new THREE.BufferAttribute(indices, 1));

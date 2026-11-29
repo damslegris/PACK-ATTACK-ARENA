@@ -52,7 +52,7 @@ export class PressureWake {
         blending: T.AdditiveBlending,
         uniforms: { energy: mat.uniforms.energy, time: mat.uniforms.time },
         vertexShader: `varying vec3 n,v;varying vec2 st;void main(){st=uv;vec4 p=modelViewMatrix*vec4(position,1.);n=normalMatrix*normal;v=-p.xyz;gl_Position=projectionMatrix*p;}`,
-        fragmentShader: `varying vec3 n,v;varying vec2 st;uniform float energy,time;void main(){float rim=pow(1.-abs(dot(normalize(n),normalize(v))),2.4);float band=pow(.5+.5*cos(24.*st.y-time*25.),9.);gl_FragColor=vec4(1.,.71+.24*band,.08+.33*band,energy*rim*(.4+.6*band));}`,
+        fragmentShader: `varying vec3 n,v;varying vec2 st;uniform float energy,time;void main(){float rim=pow(1.-abs(dot(normalize(n),normalize(v))),2.4);float band=pow(.5+.5*cos(20.*st.y-time*21.),12.);gl_FragColor=vec4(1.,.71+.24*band,.08+.33*band,energy*rim*(.25+.36*band));}`,
       }),
     );
     this.sleeve.name = "Enveloppe de pression";
@@ -141,7 +141,7 @@ export class PressureWake {
           h.y +
           0.06 * Math.abs(lane) +
           u * 0.085 * Math.cos(t * 15 + s + i * 0.5);
-        const half = (lane === 0 ? 0.25 : 0.088) * (1 - u * 0.74) * this.glow;
+        const half = (lane === 0 ? 0.19 : 0.060) * (1 - u * 0.74) * this.glow;
         for (let j = 0; j < 2; j++) {
           const off = side + (j ? half : -half);
           this.pos.setXYZ(
@@ -161,7 +161,7 @@ export class PressureWake {
     this.jet.scale.set(
       radius * 0.89,
       radius * 0.83,
-      (1.26 + speed * 0.054) * (0.43 + 0.57 * this.glow),
+      (1.32 + speed * 0.061) * (0.43 + 0.57 * this.glow),
     );
     this.sleeve.position.copy(this.p);
     this.sleeve.position.x -= Math.sin(yaw) * 0.28;
