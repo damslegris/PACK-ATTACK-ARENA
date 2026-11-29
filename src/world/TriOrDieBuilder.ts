@@ -35,6 +35,7 @@ import {
 import { Jig, C, part, millFinish } from './mill/Fabrication';
 import { registerBedDetail } from '../core/FieldDetail';
 import { buildCampus } from './mill/Campus';
+import { landscape } from './mill/Estate';
 import { installDrives } from './mill/DriveChains';
 import { installSubworks } from './mill/Subworks';
 import { installLine } from './mill/ProductionLine';
@@ -172,7 +173,7 @@ export class TriOrDieWorld {
     this.skyDome = this.buildSkyDome(assets);
     scene.add(this.skyDome);
 
-    this.buildIndustrialBasinAndGround(assets);
+    this.buildIndustrialBasinAndGround();
     this.buildDecksAndGuardrails(assets);
     this.buildStartingGridComplex(assets);
     this.buildSortingFactoryComplex(assets);
@@ -374,34 +375,19 @@ export class TriOrDieWorld {
     return dome;
   }
 
-  private buildIndustrialBasinAndGround(assets: LoadedAssets) {
+  private buildIndustrialBasinAndGround() {
     const outerGeo = new THREE.PlaneGeometry(3100, 3100);
     outerGeo.rotateX(-Math.PI * 0.5);
     const outerMat = new THREE.MeshStandardMaterial({
-      color: 0x81938a,
+      color: 0x899b7f,
       roughness: 0.90,
       metalness: 0.04,
     });
     const outerGround = new THREE.Mesh(outerGeo, outerMat);
-    outerGround.position.set(0, -10.65, -680);
+    outerGround.position.set(160, -12.50, -210);
     this.root.add(outerGround);
 
-    const yardAlb = this.cloneTiledTexture(assets.envTextures.get('concrete_wall')!, 31, 108, false);
-    const yardNrm = this.cloneTiledTexture(assets.envTextures.get('concrete_wall_norm')!, 31, 108, true);
-    const yardMat = new THREE.MeshStandardMaterial({
-      map: yardAlb,
-      normalMap: yardNrm,
-      normalScale: new THREE.Vector2(0.45, 0.45),
-      color: 0x9ea79c,
-      roughness: 0.94,
-      metalness: 0.08,
-    });
-    const yardGeo = new THREE.PlaneGeometry(1400, 1100);
-    yardGeo.rotateX(-Math.PI * 0.5);
-    const yard = new THREE.Mesh(yardGeo, yardMat);
-    yard.position.set(160, -10.5, -210);
-    yard.receiveShadow = true;
-    this.root.add(yard);
+    landscape(this.root,this.millPaint);
   }
 
   private buildDecksAndGuardrails(assets: LoadedAssets) {

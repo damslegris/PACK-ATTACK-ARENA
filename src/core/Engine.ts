@@ -190,6 +190,9 @@ export class Engine {
     coursePoint(this.sunLight.target.position, sx, sy, sz);
     this.sunLight.target.updateMatrixWorld();
     const startLight = THREE.MathUtils.smoothstep(focusZ, -44, -13);
+    // Retain the validated grid atmosphere, but do not wash the working
+    // district out behind the plunge. Parallax there comes from real meshes.
+    (this.scene.fog as THREE.FogExp2).density=THREE.MathUtils.lerp(.00225,.0036,startLight);
     this.sunLight.position.copy(this.sunOffset).lerp(this.startSunOffset, startLight);
     this.sunLight.position.add(this.sunLight.target.position);
     this.sunLight.color.copy(this.sunBaseColor).lerp(this.startSunColor, startLight);
