@@ -7,8 +7,8 @@ import { Jig, P } from './Fabrication';
 export function stockroom(material:T.Material){
   const templates=[0,1,2].map(k=>{
     const j=new Jig(),kraft=0xc89961,cut=0x9a6e40,glue=0xdcc397,t=.012;
-    function flap(a:P,b:P,c:P,d:P,tile:number){const back=(p:P):P=>[p[0],p[1]-t,p[2]];j.quad(a,b,c,d,0xffffff,0,tile);j.quad(back(d),back(c),back(b),back(a),cut);for(const [p,q] of [[a,b],[b,c],[c,d],[d,a]])j.quad(p,back(p),back(q),q,glue);}
-    const xmin=-.497,xmax=.497,back=-.496,front=.496,y=-.49,top=k===1?.33:.461;
+    function flap(a:P,b:P,c:P,d:P,tile:number){if((b[2]-a[2])*(d[0]-a[0])-(b[0]-a[0])*(d[2]-a[2])<0){[b,d]=[d,b];}const back=(p:P):P=>[p[0],p[1]-t,p[2]];j.quad(a,b,c,d,0xffffff,0,tile);j.quad(back(d),back(c),back(b),back(a),cut);for(const [p,q] of [[a,b],[b,c],[c,d],[d,a]])j.quad(p,back(p),back(q),q,glue);}
+    const xmax=.497,front=.496,y=-.49,top=k===1?.33:.461;
     j.box(0,y+.018,0,.98,.037,.98,cut,2);
     // The side seam stays visible at the fold, without double-sided materials.
     for(const sign of [-1,1]){

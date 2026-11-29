@@ -45,4 +45,4 @@ im=Image.new('RGB',(W,H),'#e8e4d7');d=ImageDraw.Draw(im);type_(d,19,15,'QUAI',48
 # Four solid white lookup blocks: satin enamel, zinc, EPDM and warm glass.
 d=ImageDraw.Draw(orm)
 for k,(r,m) in enumerate([(134,35),(84,183),(212,4),(55,70)]):d.rectangle(((3+k/4)*W,3*H,(3+(k+1)/4)*W-1,4*H-1),fill=(255,r,m))
-atlas.save(OUT/'mill-transfers.webp',quality=94,method=6);orm.save(OUT/'mill-finish.png',optimize=True)
+atlas.save(OUT/'mill-transfers.webp',quality=94,method=6);orm.resize((64,32),Image.Resampling.NEAREST).save(OUT/'mill-finish.png',optimize=True)

@@ -9,7 +9,7 @@ export function surveyPaddock(manager:any) {
   const works:any[]=[], leaves:any[]=[];
   for(const g of root.children){
     const isBaler=g.children.some((o:any)=>o.name.includes('PC02'));
-    if(!isBaler&&!/^(Halle |Transport aérien|Collecteur segmenté|Batterie de lavage|Réserve matières|Voie de retour|Accès service)/.test(g.name))continue;
+    if(!isBaler&&!/^(Usine02|Campus02|Mobile02|Flux hors piste|Manipulateur cell|Halle |Transport aérien|Collecteur segmenté|Batterie de lavage|Réserve matières|Voie de retour|Accès service)/.test(g.name))continue;
     const label=isBaler?'Presse PC02':g.name, inverse=new Matrix4().copy(g.matrixWorld).invert(),local=new Box3();
     g.traverse((m:any)=>{if(!m.isMesh)return;
       m.geometry.computeBoundingBox();const b=m.geometry.boundingBox;

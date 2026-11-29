@@ -222,7 +222,15 @@ export const DECK_SEGMENTS: DeckSegment[] = [
   deck('s6_approach', 6, -604, -640, 0.9, 14.3, 9, 9.5),
   deck('s6_cross_A', 6, -640, -652, 0.9, 14.3, 9.5, 9.7, 0, 'LR', false, -3.6),
   deck('s6_collar', 6, -652, -689, 2.3, 13.5, 9.7, 10.2),
-  deck('s6_transfer_pit', 6, -689, -716, 0, 17, 10.2, 10.5),
+  // The press bolster splits at the inspection well. The broad right bed
+  // retains the original tangent; the narrow left return dips 1.4 m and is
+  // powered back onto the common apron. Navigation reads these same decks.
+  deck('s6_pit_apron', 6, -689, -694, 0, 17, 10.2, 10.2 + 5/90),
+  deck('s6_transfer_pit', 6, -694, -710.8, 2.05, 12.9, 10.2 + 5/90, 10.2 + 21.8/90, 0, 'R'),
+  deck('s6_return_in', 6, -694, -700, -6.8, 3.4, 10.2 + 5/90, 8.96, -1.8, 'L'),
+  deck('s6_return_drum', 6, -700, -704.8, -6.8, 3.4, 8.96, 8.96, -2.8, 'L'),
+  deck('s6_return_out', 6, -704.8, -710.8, -6.8, 3.4, 8.96, 10.2 + 21.8/90, -2, 'L'),
+  deck('s6_pit_merge', 6, -710.8, -716, 0, 17, 10.2 + 21.8/90, 10.5),
   deck('s6_cross_B', 6, -716, -729, -1.3, 14.5, 10.5, 10.6, 0, 'LR', false, 4.0),
   deck('s6_outfeed', 6, -729, -765, -1.3, 13.5, 10.6, 11),
   deck('s6_service_dock', 6, -765, -796, 0, 15.8, 11, 11),

@@ -120,10 +120,38 @@ for x in [-1.03,1.03]:
         cylinder('Dashpot',(x,.47,z),(x,-.31,z),.245,.245,1,24,.023);cylinder('Chrome piston',(x,-.30,z),(x,-.57,z),.148,.148,4,24)
     for dx in [-.31,.31]:
         for y in [-.47,.47]:disc(.20,.255,.055,.055,4,6,x+dx,y)
-cube('Impact crosshead',(0,-.52,.84),(2.92,.19,1.15),1,.07)
-for x in [-.93,0,.93]:cube('Elastomer insert',(x,-.638,.79),(.74,.125,.70),5,.067)
-for x in [-.86,.86]:cube('Reflector',(x,-.63,1.31),(.95,.023,.102),6,.021)
-text('FREIN   /   02',0,-.703,.8,.105,6);freeze('Buffer_H2')
+cube('Bottom crosshead',(0,-.49,.47),(2.88,.20,.49),1,.065)
+for x in [-1.03,1.03]:
+    cube('Raised cheek',(x,-.52,.96),(.84,.19,.95),1,.104)
+    cube('Replaceable buffer',(x,-.633,.93),(.56,.12,.56),5,.086)
+    cylinder('Damping sleeve',(x,-.46,1.2),(x,-.65,1.2),.22,.20,4,24,.014)
+    cylinder('Crosshead lock',(x,-.65,1.2),(x,-.69,1.2),.13,.13,2,6)
+for x in [-.54,.54]:cube('Reflector',(x,-.605,.53),(.36,.022,.09),6,.016)
+cylinder('Visible tie rod',(-1.02,-.29,.93),(1.02,-.29,.93),.081,.081,4,20)
+text('FREIN   /   02',0,-.595,.36,.14,2);freeze('Buffer_H2')
+# Low check rollers at the mouths of transfer tables. Captive shaft & two
+# shock rings, not the tall crash stop compressed into a brown rectangle.
+for d in [-1,1]:
+    x=d*1.23;cube('Bolted sole',(x,.0,.11),(.52,.78,.22),2,.04)
+    shell([(-.34,.16),(.32,.16),(.23,.66),(.08,.79),(-.12,.77),(-.26,.59)],x-.15,x+.15,0,.033)
+cylinder('Arresting drum',(-1.34,0,.51),(1.34,0,.51),.24,.24,4,24,.02)
+for x in [-.79,0,.79]:
+    cylinder('Urethane wheel',(x-.27,0,.51),(x+.27,0,.51),.308,.308,1,28,.046)
+    cylinder('Tread',(x-.18,0,.51),(x+.13,0,.51),.311,.311,5,28,.01)
+freeze('Stop_CV')
+# Spring-loaded deflector. Two bent bumpers and open sides for the crash
+# cartridges to read from the elevated approach to the downhill curve.
+cube('Anvil',(0,.10,.13),(2.86,1.24,.26),2,.071)
+for x in [-.98,.98]:
+    shell([(-.48,.2),(.59,.2),(.52,.83),(.23,1.43),(-.05,1.44),(-.39,.91)],x-.25,x+.25,0,.038)
+    cylinder('Coil core',(x,.44,.66),(x,-.26,1.19),.11,.11,4,20)
+    for k in range(6):
+        v=k/6;cylinder('Elastomer spring ring',(x,.39-.61*v,.70+.46*v),(x,.33-.61*v,.75+.46*v),.20,.20,1,24,.012)
+for x in [-.72,.72]:
+    ob=cube('Chamfered deflector',(x,-.37,.84),(1.49,.35,1.07),1,.10);ob.rotation_euler=(.25,0,(1 if x<0 else -1)*.22)
+    for k in range(3):
+        ob=cube('Guard strip',(x,-.50-(k-1)*.07,.55+.25*k),(1.39,.18,.12),5,.045);ob.rotation_euler.z=(1 if x<0 else -1)*.22
+freeze('Deflector_D8')
 # One sweeper wing, unit radius on installation, hub and keyed blade separate.
 turn([(0,.63),(.08,.72),(.18,.72),(.21,.60),(.37,.55),(.54,.54),(.59,.63),(.67,.63)],0);bolts(.18,.64,8,.056);freeze('Bearing_DR')
 turn([(-.20,.54),(-.13,.69),(.10,.69),(.22,.50),(.30,.45),(.33,.28)],1);bolts(.30,.37,6,.05);freeze('Rotor_DR')

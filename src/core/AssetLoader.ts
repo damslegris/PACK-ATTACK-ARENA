@@ -55,13 +55,7 @@ export class AssetLoader {
       { key: 'sweeper_zone_decal', file: 'assets/textures/env/sweeper_zone_decal.png' },
       { key: 'sky_atmosphere', file: 'assets/art/plant/valley-dome.webp', clampV: true },
       { key: 'plant_atlas', file: 'assets/art/plant/enamel-atlas.webp', clampV: true },
-      { key: 'parcel_stock', file: 'assets/art/plant/parcel-stock.webp' },
-      { key: 'finish_checkered', file: 'assets/textures/env/finish_checkered.png' },
-      { key: 'conveyor_belt', file: 'assets/art/plant/rollers-drive.webp' },
-      { key: 'conveyor_belt_norm', file: 'assets/art/plant/rollers-normal.png', linear: true },
-      { key: 'conveyor_reverse', file: 'assets/art/plant/rollers-return.webp' },
       { key: 'boost_pad', file: 'assets/textures/env/boost_pad.png' },
-      { key: 'hazard_stripes', file: 'assets/textures/env/hazard_stripes.png' },
       { key: 'sign_chevrons', file: 'assets/textures/env/sign_chevrons.png' },
       { key: 'billboard_pack_attack', file: 'assets/textures/env/billboard_pack_attack.png' },
     ];

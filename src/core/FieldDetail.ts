@@ -4,6 +4,9 @@ import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 
 const fieldIndex = new WeakMap<THREE.BufferGeometry, THREE.BufferGeometry>();
 
+// Procedural running-stock silhouettes keep their near mesh even on Fluide.
+export function registerBedDetail(full:THREE.BufferGeometry,distant:THREE.BufferGeometry){fieldIndex.set(full,distant);full.userData.bed=true;}
+
 /** Build a second index stream, not a second model. Material slots, UVs,
  * normals and vertex paint are still the originals from the glTF. */
 export async function loadFieldIndices() {
@@ -67,7 +70,7 @@ export class FieldDetail {
     const hi = mesh.geometry as THREE.BufferGeometry, lo = fieldIndex.get(hi);
     if (!lo) return null;
     const sphere = hi.boundingSphere!;
-    return {mesh, hi, lo, center: sphere.center.clone().applyMatrix4(mesh.matrixWorld), distance: 35 + sphere.radius * 1.4};
+    return {mesh, hi, lo, center: sphere.center.clone().applyMatrix4(mesh.matrixWorld), distance: hi.userData.bed ? 34+sphere.radius : 35+sphere.radius*1.4};
   }
 
   plant(group: THREE.Object3D) {
@@ -128,7 +131,7 @@ export class FieldDetail {
 
   update(camera: THREE.Camera) {
     for (const s of this.staticSlots) s.mesh.geometry =
-      this.fluid || camera.position.distanceToSquared(s.center) > s.distance ** 2 ? s.lo : s.hi;
+      (this.fluid && !s.hi.userData.bed) || camera.position.distanceToSquared(s.center) > s.distance ** 2 ? s.lo : s.hi;
     for (const s of this.actorSlots) s.mesh.geometry = !this.portrait &&
       (this.fluid || camera.position.distanceToSquared(s.center) > s.distance ** 2) ? s.lo : s.hi;
   }
