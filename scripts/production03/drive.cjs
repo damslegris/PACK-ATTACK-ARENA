@@ -50,6 +50,7 @@ const plans = [
     const run = (s) =>
       p.evaluate(`(()=>{const {engine:e,manager:m}=__PACK_ATTACK__;${s}})()`);
     await run("e.setQuality('HIGH')");
+    const identity=await run("return __PACK_ATTACK__.build");
     const full = await run("return QA.whole(m,e)");
     console.log("course", full.phase, full.hits.length);
     for (const [site, alt, stops] of plans) {
@@ -79,7 +80,7 @@ const plans = [
       );
       await fs.writeFile(
         path.join(out, "conduite.json"),
-        JSON.stringify({ full, trials, errors }) + "\n",
+        JSON.stringify({build:identity,viewport:[1440,810],quality:"HIGH", full, trials, errors }) + "\n",
       );
     }
     assert.deepEqual(errors, []);

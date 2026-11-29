@@ -20,7 +20,7 @@ const [url, out] = process.argv.slice(2);
     p.on("pageerror", (e) => errors.push(e.message));
     await p.addInitScript(() => (requestAnimationFrame = () => 0));
     await p.goto(url);
-    await p.waitForFunction(() => __PACK_ATTACK__?.ready, null, {
+    await p.waitForFunction(() => window.__PACK_ATTACK__?.ready, null, {
       polling: 200,
       timeout: 180000,
     });

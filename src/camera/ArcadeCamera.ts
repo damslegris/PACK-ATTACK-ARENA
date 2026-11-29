@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import {clearDispatchLens} from './DispatchClearance';
 import { RacerPhysicsState, sampleDeckHeightAt } from '../physics/ArenaPhysics';
 import { coursePoint } from '../config/courseSpace';
 
@@ -20,6 +21,8 @@ export class ArcadeCamera {
   private bank = 0;
   private desiredFocus = new THREE.Vector3();
   private desiredPos = new THREE.Vector3();
+  private safeEye = new THREE.Vector3();
+  private shoulder = new THREE.Vector3();
   private worldFocus = new THREE.Vector3();
 
   public triggerImpactShake(intensity = 0.22, duration = 0.18) {
@@ -118,7 +121,9 @@ export class ArcadeCamera {
 
     const floorBehind = sampleDeckHeightAt(this.smoothPos.x, this.smoothPos.z, raceTime, r.y + 4.1);
     const viewY = floorBehind.found ? Math.max(this.smoothPos.y, floorBehind.y + 1.0) : this.smoothPos.y;
-    coursePoint(camera.position, this.smoothPos.x, viewY, this.smoothPos.z);
+    const eye=this.safeEye.set(this.smoothPos.x,viewY,this.smoothPos.z);
+    const reframing=clearDispatchLens(r,eye);
+    coursePoint(camera.position,eye.x,eye.y,eye.z);
 
     if (this.shakeTimer > 0) {
       this.shakeTimer = Math.max(0, this.shakeTimer - dt);
@@ -129,6 +134,7 @@ export class ArcadeCamera {
     }
 
     coursePoint(this.worldFocus, this.smoothFocus.x, this.smoothFocus.y, this.smoothFocus.z);
+    if(reframing>0)this.worldFocus.lerp(coursePoint(this.shoulder,r.x,r.y+.91,r.z),reframing);
     camera.lookAt(this.worldFocus);
     const bank = THREE.MathUtils.clamp(r.vx * -0.0025, -0.022, 0.022);
     this.bank = THREE.MathUtils.damp(this.bank, bank, 5, dt);

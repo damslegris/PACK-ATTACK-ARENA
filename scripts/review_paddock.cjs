@@ -27,7 +27,7 @@ const url=process.argv[2]||'http://127.0.0.1:8080',out=path.resolve(process.argv
     const surveyJS=await require('esbuild').build({entryPoints:[path.join(__dirname,'survey_paddock.ts')],write:false,bundle:true,platform:'browser',format:'iife',globalName:'PackSurvey',minify:true});
     await page.addScriptTag({content:surveyJS.outputFiles[0].text});
     const site=await run('return PackSurvey.surveyPaddock(m)');await fs.writeFile(path.join(out,'site-survey.json'),JSON.stringify(site)+'\n');
-    report.clearance={installations:site.footprints.length,lines:site.lines,hits:site.hits,first:site.spotHits[0]};console.log('Installed field survey:',JSON.stringify(report.clearance));if(production02)assert.equal(site.hits,0);
+    report.clearance={installations:site.footprints.length,lines:site.lines,hits:site.hits,first:site.spotHits[0]};console.log('Installed field survey:',JSON.stringify(report.clearance));if(production02||process.argv.includes('--production03'))assert.equal(site.hits,0);
     if(url.startsWith('file:')){
       const {fileURLToPath}=require('node:url');const wanted=JSON.parse(await fs.readFile(path.join(path.dirname(fileURLToPath(url)),'asset-sha256.json'),'utf8'));
       const proof=await page.evaluate(async wanted=>{let count=0,bytes=0;const bad=[];for(const [name,url] of __PACK_DISK_ASSETS__){const ab=await (await fetch(url)).arrayBuffer();
