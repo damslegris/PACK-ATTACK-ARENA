@@ -60,6 +60,8 @@ export function buildCharacterVisual(
   const model = template.clone(true);
   const skinKey = `${faction.id}_${skinIndex % 4}`;
   const skinTex = assets.skinTextures.get(skinKey) ?? null;
+  const finishKey=['satin','moule','satin','papier','moule','satin'][faction.index];
+  const micro=assets.envTextures.get('fini_'+finishKey)??null;
   const foilNorm = assets.envTextures.get('foil_crinkle_norm') ?? null;
 
   model.traverse((child) => {
@@ -210,7 +212,13 @@ export function buildCharacterVisual(
         if (!variants) printLibrary.set(source, variants = new Map());
         const key = source.name.startsWith('Mat_Body_Wrap') ? skinKey : '';
         let material = variants.get(key);
-        if (!material) variants.set(key, material = applyMat(source));
+        if (!material){material=applyMat(source);if(key){const m=material as THREE.MeshStandardMaterial;
+          if(faction.slug!=='xxl'){m.normalMap=micro;m.normalScale.setScalar(faction.slug==='jar'?.32:.19);}
+          // Screen ink is microscopically rougher than exposed lacquer. Reuse the
+          // sampled print colour; do not allocate 24 extra full-size masks.
+          m.onBeforeCompile=sh=>{sh.fragmentShader=sh.fragmentShader.replace('#include <roughnessmap_fragment>',`#include <roughnessmap_fragment>
+          roughnessFactor=clamp(roughnessFactor+(0.46-dot(diffuseColor.rgb,vec3(.21,.72,.07)))*.21,.14,.84);`);};
+        }variants.set(key,material);}
         return material;
       };
       if (Array.isArray(mesh.material)) {

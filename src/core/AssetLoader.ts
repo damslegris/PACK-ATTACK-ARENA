@@ -41,6 +41,7 @@ export class AssetLoader {
 
     const envFiles: Array<{ key: string; file: string; linear?: boolean; clampV?: boolean }> = [
       ...INDUSTRIAL_TEXTURE_FILES,
+      ...['satin','papier','moule'].map(key=>({key:'fini_'+key,file:'assets/textures/atelier08/'+key+'.png',linear:true})),
       {key:'mill_transfers',file:'assets/art/plant/mill-transfers.webp'},
       {key:'sequence_enamels',file:'assets/art/plant/cadences-05.webp',clampV:true},
       {key:'work_enamels',file:'assets/art/plant/organes-04.webp',clampV:true},
@@ -82,7 +83,7 @@ export class AssetLoader {
 
     // 2. Load Accessories, Hero Machinery & Modular Industrial Kit GLBs
     const [accGltf, toolGltf, kitGltf, receiverGltf, granulatorGltf, banksGltf, archGltf, robotsGltf, cycloneGltf, balerGltf] = await Promise.all([
-      this.gltfLoader.loadAsync('assets/models/accessories.glb').then((g) => (tick('Accessoires'), g)),
+      this.gltfLoader.loadAsync('assets/models/atelier08/equipements.glb').then((g) => (tick('Accessoires'), g)),
       this.gltfLoader.loadAsync('assets/models/toolroom_02.glb').then((g) => (tick('Outillages articulés'), g)),
       this.gltfLoader.loadAsync('assets/models/industrial_kit.glb').then((g) => (tick('Architecture Industrielle'), g)),
       this.gltfLoader.loadAsync('assets/models/descent_receiving_drum.glb').then((g) => (tick('Tambour de réception'), g)),
@@ -117,9 +118,8 @@ export class AssetLoader {
     for (const f of FACTIONS) {
       for (let s = 0; s < 4; s++) {
         const key = `${f.id}_${s}`;
-        const filename = f.slug === 'can' && s === 0 ? 'skin_01_hero08.png' : `skin_${key}.png`;
         skinJobs.push(
-          this.texLoader.loadAsync(`assets/textures/skins/${filename}`).then((tex) => {
+          this.texLoader.loadAsync(`assets/textures/atelier08/film_${key}.webp`).then((tex) => {
             tex.colorSpace = THREE.SRGBColorSpace;
             tex.flipY = false;
             tex.wrapS = THREE.RepeatWrapping;
