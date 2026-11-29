@@ -1,7 +1,7 @@
 {
   "production": "09",
-  "sourceRevision": "e609226fe62d52e26c6c931380d8a4798f9afeb6",
-  "sourceDigest": "56f71951d2e0b97076023a531d88a41a3f35978ea9ab53a528b4db3a13ecc318",
+  "sourceRevision": "34784765f8838f0a63fe35e5d3111a39f7a59caf",
+  "sourceDigest": "5e7cf2ead833da0cf7af3a19b67058f5ad37f5da3bf438dbbacd0abd7e0d309e",
   "bundlePath": "runtime/pack-attack.bundle.js",
   "files": {
     "assets/art/plant/aiguillages-03.webp": "550a627173a141a7cd62d56ebd455c46b9bca98c0844bee8b77ebc636dbb9805",
@@ -179,6 +179,7 @@
     "assets/textures/manufacture09/opercule_1.webp": "1f966d493ba29f082c5d9c350b7c2eb094ee0a7db032c6438a364f58f35d012d",
     "assets/textures/manufacture09/opercule_2.webp": "30df2c85b3e686d71bfbc5479fd4b08817bdfccf65e7f6a0e6dd3892238624a1",
     "assets/textures/manufacture09/opercule_3.webp": "f211ce4c542ee7528c0a777cdf870e26259c05f65eb9c3fbe339922c8e685511",
+    "assets/textures/manufacture09/reception.webp": "e61ac6333bb23f6fade0727e37c0676a68172600a6a0fcedb54b209ed24b750b",
     "assets/textures/skins/skin_01_0.png": "53bb19ddb754fae59db212bb198cd4ea82fae90adbff1b0962cc157de485a9ea",
     "assets/textures/skins/skin_01_1.png": "ffc7d499e57273a87d9dd9cae996cccdd21edffa98a1b15bd140317ae3eaf075",
     "assets/textures/skins/skin_01_2.png": "1e1d620ecde28d13f249814ddcc51101ec3c20994964bc3a37d480f087bc567f",
@@ -204,8 +205,8 @@
     "assets/textures/skins/skin_06_1.png": "52beeae1dad9ba22e693d297026dae0803c031881fd8b963604822d36a038335",
     "assets/textures/skins/skin_06_2.png": "3ad0f751794bbf9bedd65f28bcfb31c90a9db47f8b3a367b416020eed7e2cea5",
     "assets/textures/skins/skin_06_3.png": "eb9121308b52d51e27f9831da52fd82c484372645f30fb860f1221a9529f93ea",
-    "index.html": "379c18a6f549e9472f62188c48f23975b65500f1c84159bb0ac1fdf15bb5f77b",
-    "runtime/pack-attack.bundle.js": "280ae716d8e5f57309500a89efdcf702097b76a9eba608b541ec1f4eaec1f862",
+    "index.html": "925a793307c9126ad8b588e27b5ea0ce743ea5a6f4b96ce3fc4a7867e0ec020a",
+    "runtime/pack-attack.bundle.js": "ea6a19fc513deb28f91de6a573b2eb7f3daa0d6705395a8dbe6cac03a1c6b0a1",
     "styles/main.css": "0ed97598b1956f82ea8931611906f3dfed2cbbb28115325c75096612c70fe5f4",
     "styles/paddock.css": "00bdc1d7f5502f9f04d9d1c3200ee902c734b9896e585f80aac77e54619af0d8"
   }
