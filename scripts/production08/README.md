@@ -16,7 +16,7 @@ npm ci && npm run compile && python3 scripts/serve.py --verify-only
 git diff --exit-code -- index.html runtime assets styles
 ```
 
-`npm run compile` contrôle TypeScript et scelle le SHA des fichiers. Pour contrôler les recettes DCC, les exécuter **dans une autre copie**, puis `node scripts/build_field_lods.mjs` et `npm run compile`. Comparer d’abord l’inventaire HTTP et les empreintes. Si Blender réordonne les indices, comparer les primitives avec `reconstruire.py` *avant* de remettre les GLB de référence. `python3 scripts/production08/reconstruire.py "$OUT"` compare `OUT/lecteur` et `OUT/reconstruction` puis écrit `OUT/reconstruction.json`. Dans la reconstruction seulement, rétablir les GLB livrés, recalculer les LOD et recompiler, puis ajouter `--depuis-glb-livres` à la commande pour vérifier l’identité binaire du lecteur sans effacer la première comparaison. Les .blend éditables ne sont pas téléchargés en jeu.
+`npm run compile` contrôle TypeScript et scelle le SHA des fichiers. Pour contrôler les recettes DCC, les exécuter **dans une autre copie**, puis `node scripts/build_field_lods.mjs` et `npm run compile`. Comparer d’abord l’inventaire HTTP et les empreintes. Si Blender réordonne les indices, comparer les primitives avec `reconstruire.py` *avant* de remettre les GLB de référence. `python3 scripts/production08/reconstruire.py "$OUT"` compare `OUT/lecteur` et `OUT/reconstruction` puis écrit `OUT/reconstruction.json`. Dans la reconstruction seulement, rétablir les GLB livrés, recalculer les LOD et recompiler, puis ajouter `--depuis-glb-livres` à la commande pour vérifier l’identité binaire du lecteur sans effacer la première comparaison. `python3 -B scripts/production08/masters.py "$OUT/masters.json"` ouvre les sept maîtres avec `bpy` et vérifie géométries, UV et liens relatifs. Les .blend éditables ne sont pas téléchargés en jeu.
 
 ## Physique, contrôles et tournages
 
@@ -25,7 +25,7 @@ Depuis `BUILD`, un banc WebGL à la fois en cas de mémoire limitée. Les script
 ```sh
 mkdir -p "$OUT/bancs08"; PACK_THROATS=1 node scripts/test_race.mjs > "$OUT/bancs08/course-08.jsonl"
 cmp "$OUT/bancs08/course-08.jsonl" review/production07/qa/course-07.jsonl
-sh scripts/production06/bancs.sh "$OUT/bancs08"
+sh scripts/production06/bancs.sh "$OUT/bancs08" && cp "$OUT/bancs08/orbit.json" "$OUT/bancs08/orbite-bord.json"
 for s in production06/traversees production07/paires; do
   n=${s##*/}; node_modules/.bin/esbuild scripts/$s.ts --bundle --platform=node --outfile="$OUT/bancs08/$n.cjs"
   node "$OUT/bancs08/$n.cjs" > "$OUT/bancs08/$n.json"
@@ -72,6 +72,6 @@ node scripts/production03/receipt.cjs "$PLAYER" "$U" "$OUT/recu08" 08
 node scripts/production08/galerie.cjs "$PLAYER" "$U" "$OUT/salon"
 ```
 
-Le coût d’obturation nécessite la **somme** des appels de scène et des passes terminales ; ne pas lire uniquement le compteur remis à zéro par le dernier triangle plein écran. Les quatre lectures par vue (une chauffe puis trois chronométrées), les 90 ticks CPU sans dessin et les intervalles natifs courts ne mesurent pas la même chose. Ne jamais convertir ces lectures synchrones en « FPS Mac ».
+`python3 scripts/production08/couts.py "$OUT"` collecte ces relevés et compose le tableau de coûts (pour l’essai publié, `--monocoeur`, lecteurs successifs sur un même vCPU séparé de l’encodeur). Le coût d’obturation nécessite la **somme** des appels de scène et des passes terminales ; ne pas lire uniquement le compteur remis à zéro par le dernier triangle plein écran. Les quatre lectures par vue (une chauffe puis trois chronométrées), les 90 ticks CPU sans dessin et les intervalles natifs courts ne mesurent pas la même chose. Ne jamais convertir ces lectures synchrones en « FPS Mac ».
 
 Le dossier est assemblé dans `BUILD` par `python3 scripts/production08/dossier.py "$OUT" TACHE` (`regie`, `roulage`, `atelier`, `peaux`, `projection`, `tournette`, `qa`). `regie` prend la prise A, `qa` collecte les reçus nommés dans le script ; ne pas remplacer un résultat manquant par un fichier d’une autre version. `media.py --write` décode intégralement les médias et inscrit leurs empreintes ; `media.py` sans option les revérifie. **Contrôle du dossier publié sans installation :** `python3 -B scripts/production08/validate.py --publication`. Le reçu du clone indique l’arbre déjà publié qui a été testé ; le commit ajoutant ce reçu ne constitue pas une nouvelle édition du lecteur.

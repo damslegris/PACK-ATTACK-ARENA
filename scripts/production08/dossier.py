@@ -112,6 +112,51 @@ if t == "roulage":
             "gains": regions,
         },
     )
+    # Equal-pixel windows, not a paint-over. One row per gain; exact same
+    # crop geometry across rows (left wing, protected centre, lower right).
+    crops = [(0, 170, 120, 330), (340, 170, 560, 330), (776, 280, 896, 460)]
+    gains = [
+        ("0", "obturation-0"),
+        (".55", "obturation-0.55"),
+        ("1.15", "super"),
+        ("1.45", "obturation-1.45"),
+    ]
+    sheet = Image.new("RGB", (666, 40 + 4 * 194), bg)
+    painter = ImageDraw.Draw(sheet)
+    for x, tag in [
+        (12, "GAIN"),
+        (104, "BORD G."),
+        (246, "CENTRE PROTÉGÉ"),
+        (502, "BORD D."),
+    ]:
+        painter.text((x, 10), tag, font=font(15), fill=yellow)
+    for row, (value, name) in enumerate(gains):
+        y = 39 + row * 194
+        im = Image.open(w / "tirage-final" / (name + ".jpg"))
+        painter.text((12, y + 62), value, font=font(23), fill=paper)
+        for x, box in zip((104, 246, 502), crops):
+            sheet.paste(im.crop(box), (x, y))
+    (dest / "planches").mkdir(parents=True, exist_ok=True)
+    sheet.save(dest / "planches/obturation.png")
+    if (w / "roulageB/conduite.json").exists():
+        middle = obj("roulageB/conduite.json")
+        assert (
+            all(a[k] == middle[k] for k in ["events", "timeline", "changes"])
+            and not middle["errors"]
+        )
+        for name in ["regime", "impulsion", "super"]:
+            put("roulageB/" + name + ".jpg", "prototype-B/" + name + ".jpg")
+        save(
+            "prototype-B.json",
+            {
+                "build": middle["build"],
+                "comparison": "Contre le tour de roulage07, mêmes changements de touches, événements complets et échantillons.",
+                "changes": len(middle["changes"]),
+                "events": len(middle["events"]),
+                "samples": len(middle["timeline"]),
+                "result": middle["timeline"][-1],
+            },
+        )
     put("tirage-final/conduite.json", "qa/conduite.json")
     put("roulage07/conduite.json", "qa/temoin-07.json")
 if t == "atelier":

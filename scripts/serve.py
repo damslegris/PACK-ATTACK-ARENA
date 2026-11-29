@@ -75,7 +75,7 @@ class PackAttackHandler(http.server.SimpleHTTPRequestHandler):
                 src.seek(start)
                 self.range_remaining = end - start + 1
             self.send_response(206 if partial else 200)
-            self.send_header('Content-Type', 'video/mp4')
+            self.send_header('Content-Type', 'audio/mp4' if file.suffix == '.m4a' else 'video/mp4')
             self.send_header('Accept-Ranges', 'bytes')
             if partial:
                 self.send_header('Content-Range', f'bytes {start}-{end}/{size}')
@@ -109,7 +109,7 @@ class PackAttackHandler(http.server.SimpleHTTPRequestHandler):
         # for the entry document. no-store alone cannot fix that first request.
         if 'If-Modified-Since' in self.headers:
             del self.headers['If-Modified-Since']
-        if not self.server.preview and urlsplit(self.path).path.endswith('.mp4'):
+        if not self.server.preview and urlsplit(self.path).path.endswith(('.mp4', '.m4a')):
             file = Path(self.translate_path(self.path)).resolve()
             if file.is_relative_to(ROOT / 'review') and file.is_file():
                 return self.send_review_movie(file)

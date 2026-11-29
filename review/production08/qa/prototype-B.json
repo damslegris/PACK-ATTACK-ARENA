@@ -1,0 +1,24 @@
+{
+  "build": {
+    "production": "08",
+    "sourceRevision": "9d4f05105a57beff718099ee2439870506b5d16f"
+  },
+  "comparison": "Contre le tour de roulage07, mêmes changements de touches, événements complets et échantillons.",
+  "changes": 498,
+  "events": 146,
+  "samples": 1134,
+  "result": {
+    "phase": "RESULTS",
+    "t": 109.85,
+    "x": 4.67120222292429,
+    "vx": 0,
+    "z": -1348.0231052443119,
+    "ground": true,
+    "finished": true,
+    "b": 0,
+    "d": 0.1166666666666667,
+    "sorts": 3,
+    "cp": 7,
+    "rank": 12
+  }
+}

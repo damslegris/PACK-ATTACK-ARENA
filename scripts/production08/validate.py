@@ -155,7 +155,7 @@ if "--publication" in sys.argv:
         and g["mobile"] == 390
     )
     assert {p["file"] for p in g["plays"]} == set(q("media")) and all(
-        p.get("range") == 206 for p in g["plays"] if p["dimensions"]
+        p.get("range") == 206 and p.get("invalid") == 416 for p in g["plays"]
     )
 print(
     "08 : programme, tirages, navigation, course appariée, films, coûts et réception cohérents."

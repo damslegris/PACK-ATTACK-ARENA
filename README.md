@@ -20,7 +20,7 @@ Ouvrir **http://127.0.0.1:8097/** dans un navigateur WebGL 2 avec accélération
 
 **Vérifier ce qui tourne.** En bas à gauche du titre, le jeu doit afficher **`PRODUCTION 08 · d0083996`**. C’est la révision *source du programme exécuté*, pas le dernier commit de documentation. Le terminal doit annoncer la même révision et `bundle 4759d526262051bb`. Une galerie à jour, seule, ne garantit pas que le bon jeu tourne. Après un Pull, arrêter l’ancien serveur (`Ctrl-C`), relancer la commande puis **recharger la page du jeu** (un onglet déjà ouvert continue son ancien programme). Aucun effacement manuel du cache n’est nécessaire avec le serveur corrigé.
 
-- **[Dossier 08 : propulsion, atelier et régie](review/production08/README.md)** · [film de navigation continue](review/production08/regie/navigation.mp4).
+- **[Réception 08 : course, propulsion, atelier et régie](review/production08/README.md)** · salle interactive locale : **http://127.0.0.1:8097/review/production08/** · [tri 07/08 en mouvement](review/production08/cinema/tri.mp4) · [film de navigation continue](review/production08/regie/navigation.mp4).
 - **Point de retour 07 :** `production-07-lignes-jumelles` → `7c6ac195`, lecteur et dossier complets.
 - **[Revue 07 : trois paires et God Camera](review/production07/README.md)** · **http://127.0.0.1:8097/review/production07/** · [film de survol](review/production07/camera-dieu.mp4) · [validation et limites](review/production07/validation.md).
 - **Point de retour 06 :** tag `production-06-regie-de-piste` → `f1f1e5d5` (lecteur et dossier complets).
@@ -62,12 +62,13 @@ Puis ouvrez `http://127.0.0.1:8097/` dans un navigateur prenant en charge WebGL 
 npm ci
 npm run compile
 
-# Régénérer les 24 skins personnages + textures environnementales (Python + Pillow)
-python3 blender/generate_textures.py
-
-# Régénérer les 11 modèles 3D .glb dans Blender 4.3 headless
-blender --background --python blender/build_characters.py
-blender --background --python blender/build_machinery.py
+# Facultatif, dans une copie de fabrication avec bpy/Pillow : tirages actuels 08
+python3 -B blender/production08/tampographie.py
+python3 -B blender/production08/finition.py
+python3 -B blender/production08/emballages.py
+python3 -B blender/production08/equipements.py
+node scripts/build_field_lods.mjs
+npm run compile
 
 # Régénérer les 20 pistes et effets audio .mp3 (Python + NumPy/SciPy + FFmpeg)
 python3 blender/generate_audio.py
@@ -77,6 +78,8 @@ python3 scripts/audit_size.py
 ```
 
 ---
+
+[Maîtres éditables, versions et consignes de réexport 08](blender/production08/README.md) · [reproduction des essais](scripts/production08/README.md). Les anciens générateurs de personnages restent archivés ; ils ne produisent pas les emballages 08.
 
 ## Les 6 Factions Officielles & Règle d’Or Artistique
 

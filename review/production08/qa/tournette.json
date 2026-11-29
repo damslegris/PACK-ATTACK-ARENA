@@ -1,0 +1,44 @@
+{
+  "before": {
+    "build": {
+      "production": "07",
+      "sourceRevision": "d924d034a15b149ce3fa661b793a14ecbb9893ca"
+    },
+    "angles": 32,
+    "frames": 192,
+    "fps": 10,
+    "light": {
+      "key": [
+        -34,
+        33,
+        25
+      ],
+      "intensity": 3.05,
+      "probe": 0.53,
+      "rotation": -1.34,
+      "exposure": 1.06
+    },
+    "errors": []
+  },
+  "after": {
+    "build": {
+      "production": "08",
+      "sourceRevision": "d0083996c21bdb5955a3a54ee684136b3d8570a5"
+    },
+    "angles": 32,
+    "frames": 192,
+    "fps": 10,
+    "light": {
+      "key": [
+        -34,
+        33,
+        25
+      ],
+      "intensity": 3.05,
+      "probe": 0.53,
+      "rotation": -1.34,
+      "exposure": 1.06
+    },
+    "errors": []
+  }
+}

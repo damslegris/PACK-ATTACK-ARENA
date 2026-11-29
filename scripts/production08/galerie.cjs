@@ -160,26 +160,34 @@ const sha = (b) => createHash("sha256").update(b).digest("hex");
       assert(Math.abs(result.seconds - lib[file].seconds) < 0.12);
       if (result.dimensions) assert(result.dimensions.every((n) => n > 0));
       await check(file);
-      let range;
-      if (result.dimensions) {
-        const h = await p.request.get(result.src, {
-          headers: { Range: "bytes=10-74" },
-        });
-        range = h.status();
-        assert.equal(range, 206);
-        assert(
-          (await h.body()).equals(
-            (await fs.readFile(path.join(dir, file))).subarray(10, 75),
-          ),
-        );
-        await h.dispose();
-      }
+      const h = await p.request.get(result.src, {
+        headers: { Range: "bytes=10-74" },
+      });
+      const range = h.status();
+      assert.equal(range, 206);
+      assert.equal(
+        h.headers()["content-type"],
+        result.dimensions ? "video/mp4" : "audio/mp4",
+      );
+      assert(
+        (await h.body()).equals(
+          (await fs.readFile(path.join(dir, file))).subarray(10, 75),
+        ),
+      );
+      await h.dispose();
+      const bad = await p.request.get(result.src, {
+        headers: { Range: "bytes=999999999-" },
+      });
+      const invalid = bad.status();
+      await bad.dispose();
+      assert.equal(invalid, 416);
       plays.push({
         file,
         seconds: result.seconds,
         time: result.t,
         dimensions: result.dimensions,
         range,
+        invalid,
       });
     }
     for (const [i, k] of ["regime", "manuel", "tri", "course"].entries()) {

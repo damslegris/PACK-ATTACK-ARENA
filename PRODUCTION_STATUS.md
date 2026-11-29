@@ -1,6 +1,8 @@
 # PACK ATTACK — Production 08 · Matière et propulsion
 
-Lecteur `4efa968b`, source `d0083996`, bundle `4759d526262051bb`, **168 fichiers vérifiés**. [Jouer](README.md) · [réception 08](review/production08/README.md) · [reçu HTTP/V8 du clone sans compilation](review/production08/qa/recu-lecteur.json). Jalons A–F jouables publiés sur la branche active, [PR #1](https://github.com/damslegris/PACK-ATTACK-ARENA/pull/1) non fusionnée. G : cadrage mesuré et contrôle des épreuves. Pas de validation humaine Mac en 08.
+**Lecteur publié : `4efa968b`, source affichée `d0083996`, bundle `4759d526262051bb`, 168 fichiers vérifiés.** [Jouer sur Mac](README.md) · [salle des tirages](review/production08/README.md) · [réception, réserves et contrôles](review/production08/validation.md). Branche `arena/8ffc9ed8-pack-attack-arena`, [PR #1](https://github.com/damslegris/PACK-ATTACK-ARENA/pull/1) ouverte, sans fusion dans `main`. Retour 07 : `production-07-lignes-jumelles` (`7c6ac195`).
+
+La régie A conserve cible et échelle en passant du plan orthographique à la perspective. En course, Maj et tri optimal changent la pose, la poursuite, le sillage et le son sans modifier les trajectoires. Les modèles et tirages du garage sont ceux des douze concurrents. L’usinage vise des organes existants, sans nouveau secteur. Les six grilles ont la même télémétrie qu’en 07 ; le contrôle de cadrage G rejoue 7 776 visées. [Empreinte du programme effectivement exécuté](review/production08/qa/recu-lecteur.json). Mesures WebGL logicielles, pas de validation humaine ni de certification de cadence sur GPU Mac.
 
 ## Archive — Production 07 · Lignes jumelles
 
