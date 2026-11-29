@@ -43,8 +43,10 @@ async function measure(page,run,report){
       // Measure where the new material actually sits, not only on the grid.
       // Both editions see the same recorded bodies, direction and FOV.
       const witness=JSON.parse(await fs.readFile(path.join(__dirname,'../review/production03/before/observations.json')));
+      const poses=witness.rows.filter(r=>r.id==='05-06'||r.id==='08-09');
+      if(process.argv.includes('--postes'))poses.push(...JSON.parse(await fs.readFile(path.join(__dirname,'../review/production04/avant/observations.json'))).rows.filter(r=>['02-poussoir','05-balayeuse','08-matrice','11b-peigne','12-dernier-tri'].includes(r.id)));
       report.matchedJunctions=[];
-      for(const s of witness.rows.filter(r=>r.id==='05-06'||r.id==='08-09'))report.matchedJunctions.push(await page.evaluate(s=>{
+      for(const s of poses)report.matchedJunctions.push(await page.evaluate(s=>{
         const {manager:m,engine:e}=__PACK_ATTACK__;m.startRace(2026);e.setQuality('PERFORMANCE');m.phase='RACING';m.raceTime=s.time;
         m.racers.forEach((r,i)=>{const {usedPortals,collectedTokens,...state}=s.racers[i];Object.assign(r,state);r.usedPortals=new Set(usedPortals);r.collectedTokens=new Set(collectedTokens);});
         const p=m.getPlayerState();for(const ent of m.racerEntities)ent.syncVisuals(s.time,1/60);

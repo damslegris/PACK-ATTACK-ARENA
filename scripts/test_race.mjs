@@ -9,6 +9,7 @@ const test = `
 import assert from 'node:assert/strict';
 import { ArenaPhysics, getPusherPose, sampleDeckHeightAt } from './src/physics/ArenaPhysics';
 import { testScissor } from './scripts/production03/overlap';
+import { FieldBook } from './scripts/production04/fieldBook';
 import { Traffic } from './scripts/production03/traffic';
 import { BotBrain } from './src/entities/BotAI';
 import { BOT_TEMPLATES, FACTIONS } from './src/config/brand';
@@ -44,7 +45,7 @@ for (let playerFaction = 0; playerFaction < FACTIONS.length; playerFaction++) {
     ));
   }
 
-  const traffic=new Traffic(), profiles=brains.map(b=>b.profile);
+  const book=new FieldBook(),traffic=new Traffic(), profiles=brains.map(b=>b.profile);
   const events = {};
   const lowerReturn=new Set();
   for (let tick = 1; tick <= raceLimit / dt && racers.some(racer => !racer.finished); tick++) {
@@ -52,6 +53,7 @@ for (let playerFaction = 0; playerFaction < FACTIONS.length; playerFaction++) {
     for(const r of racers)if(r.grounded&&r.z < -699.8&&r.z > -705&&Math.abs(r.x+6.8)<1.7&&r.y<9.35)lowerReturn.add(r.index);
     const inputs = racers.map((racer, i) => brains[i].computeInput(racer, racers, time, dt, physics));
     const contacts=physics.step(racers, inputs, time, dt, true);
+    book.sample(racers,profiles,time,contacts);
     traffic.sample(racers,profiles,time,contacts);
     for (const event of contacts) {
       events[event.kind] = (events[event.kind] ?? 0) + 1;
@@ -66,7 +68,7 @@ for (let playerFaction = 0; playerFaction < FACTIONS.length; playerFaction++) {
   const uniqueRanks = new Set(ranks).size;
   const botTimes = racers.filter(racer => !racer.isPlayer && racer.finished).map(racer => racer.finishTime).sort((a, b) => a - b);
   console.log(JSON.stringify({
-    seed, passages:traffic.rows, simultaneous:traffic.overlaps, playerFaction: playerFaction + 1, lowerReturnUsers:lowerReturn.size, finishes: ranks.length, uniqueRanks,
+    seed, drive:{tables:book.tables,impacts:book.impacts,resets:book.resets,passages:book.passages,jumps:book.jumps,launches:book.launches,finishers:book.finishers}, passages:traffic.rows, simultaneous:traffic.overlaps, playerFaction: playerFaction + 1, lowerReturnUsers:lowerReturn.size, finishes: ranks.length, uniqueRanks,
     botMedianSeconds: Number(botTimes[5].toFixed(2)),
     firstBotSeconds: Number(botTimes[0].toFixed(2)),
     lastFinishSeconds: Number(Math.max(...racers.map(racer => racer.finishTime)).toFixed(2)),
