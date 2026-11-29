@@ -35,6 +35,7 @@ import {
 import { Jig, C, part, millFinish } from './mill/Fabrication';
 import { registerBedDetail } from '../core/FieldDetail';
 import { buildCampus } from './mill/Campus';
+import { installDrives } from './mill/DriveChains';
 import { installSubworks } from './mill/Subworks';
 import { installLine } from './mill/ProductionLine';
 import { buildLineBed, beltStock } from './mill/LineBeds';
@@ -127,6 +128,7 @@ export class TriOrDieWorld {
   public readonly root = new THREE.Group();
   public readonly skyDome: THREE.Mesh;
 
+  private readonly driveBeds:ReturnType<typeof installDrives>;
   private readonly driveReturn: ReturnType<typeof installSubworks>;
   private readonly drivePlant: ReturnType<typeof installLine>;
   private readonly cullCampus: ReturnType<typeof buildCampus>;
@@ -197,6 +199,7 @@ export class TriOrDieWorld {
         this.distanceGroups.push({object,center:sphere.center,reach:sphere.radius+(sphere.radius<3?66:sphere.radius<9?108:185)});
       }
     }
+    this.driveBeds=installDrives(this.root,this.millPaint);
     this.cullDistrict = buildFoundryDistrict(this.root,assets);
     this.cullCampus=buildCampus(this.root,this.millPaint,assets);
   }
@@ -989,11 +992,11 @@ export class TriOrDieWorld {
   public update(raceTime: number, dt: number, cameraPos: THREE.Vector3, playerCollectedTokens?: Set<string>, station = cameraPos.z) {
     this.skyDome.position.set(cameraPos.x, cameraPos.y * 0.35, cameraPos.z);
     this.cullDistrict(cameraPos);this.cullCampus(cameraPos);
-    this.drivePlant(raceTime,station);this.driveReturn(raceTime,station);
+    this.driveBeds(raceTime,station);this.drivePlant(raceTime,station);this.driveReturn(raceTime,station);
     for (const {object,center,reach} of this.distanceGroups) object.visible = cameraPos.distanceToSquared(center) < reach*reach;
 
     for (const ct of this.conveyorTextures) {
-      ct.tex.offset.y = (ct.tex.offset.y + ct.speed * dt) % 1.0;
+      ct.tex.offset.y = (ct.speed * raceTime) % 1.0;
     }
 
     for (const sw of this.animatedSweepers) {
