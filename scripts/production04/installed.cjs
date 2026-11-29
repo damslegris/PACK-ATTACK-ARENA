@@ -42,7 +42,14 @@ const { chromium } = require("playwright-core"),
         JSON.stringify(info) + "\n",
       );
       assert.equal(info.phase, "RESULTS");
-      assert(info.align.every((a) => a.maxM < 0.002));
+      assert(
+        info.align.length === 14 && info.align.every((a) => a.maxM < 0.002),
+      );
+      assert.equal(
+        info.blocked.length,
+        0,
+        "Machine between player and the chase lens",
+      );
       console.log(
         info.samples,
         "sightlines",
@@ -56,7 +63,10 @@ const { chromium } = require("playwright-core"),
       );
       const list = await run("return QA.shots.length"),
         images = [];
+      const filter = process.env.PACK_PHOTOS?.split(",");
       for (let i = 0; i < list; i++) {
+        if (filter && !filter.includes(await run(`return QA.shots[${i}][0]`)))
+          continue;
         const row = await run("return QA.photo(m,e," + i + ")");
         await p.screenshot({
           path: path.join(out, row.id + ".jpg"),

@@ -9,6 +9,8 @@ const { chromium } = require("playwright-core"),
     });
   try {
     const p = await b.newPage({ viewport: { width: 848, height: 480 } });
+    const errors = [];
+    p.on("pageerror", (err) => errors.push(err.message));
     await p.addInitScript(() => (requestAnimationFrame = () => 0));
     await p.goto(url);
     await p.waitForFunction(() => window.__PACK_ATTACK__?.ready, null, {
@@ -20,8 +22,7 @@ const { chromium } = require("playwright-core"),
       m.startRace(2026);
       m.autoPilotPlayer = true;
       e.render = () => {};
-      const total = {},
-        samples = {};
+      const total = {};
       function wrap(obj, k, group = k) {
         if (!obj?.[k]) return;
         const call = obj[k].bind(obj);
@@ -62,11 +63,15 @@ const { chromium } = require("playwright-core"),
       }
       return {
         build,
+        seed: 2026,
+        viewport: [innerWidth, innerHeight],
         windows,
         method:
           "instrumented updateFrame; no drawing; 90 fixed ticks per window; world includes driveBeds",
       };
     });
+    if (errors.length) throw Error(errors.join("; "));
+    report.browser = b.version();
     fs.writeFileSync(out, JSON.stringify(report, null, 2) + "\n");
   } finally {
     await b.close();

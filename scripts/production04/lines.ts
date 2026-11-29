@@ -16,6 +16,7 @@ const routes = [
   ["G4", -294, -433, -4.45],
   ["D4", -294, -433, 4.83],
   ["P4", -294, -433, 0],
+  ["P4 tiroir", -294, -433, 0],
   ["Q9 bas", -1114, -1186, -4.75],
   ["Q9 haut", -1114, -1186, 2.65],
   ["X9 express", -1184, -1254, 0],
@@ -43,7 +44,7 @@ for (const [name, start, end, x] of routes)
         look = r.z - 3;
       if (name === "G4") aim = s < 341 ? -3.35 : s < 402 ? -5.33 : -5.9;
       if (name === "D4") aim = s > 345 && s < 360 ? 2.84 : 4.91;
-      if (name === "P4")
+      if (name.startsWith("P4"))
         aim =
           s < 326
             ? getMovingPlatformPose(MOVING_PLATFORMS[0], time + 0.16).x * 0.5
@@ -62,7 +63,11 @@ for (const [name, start, end, x] of routes)
       }
       if (name === "X9 express") aim = s > 1221 && s < 1235 ? -1.08 : 0;
       const jump = [
-        ...(name === "P4" ? [320, 337, 350.3, 374.7] : []),
+        ...(name === "P4"
+          ? [320, 337, 350.3, 374.7]
+          : name === "P4 tiroir"
+            ? [320, 337, 350.3]
+            : []),
         ...(name === "X9 express" ? [1187.6, 1243.3] : []),
       ].some((m) => s >= m && -previous < m);
       previous = r.z;
@@ -115,4 +120,10 @@ for (const [name, start, end, x] of routes)
       events: ev,
     });
   }
+assert(
+  report.some(
+    (s) => s.name === "P4 tiroir" && s.tables.includes("mp_dock_drawer"),
+  ),
+  "the catch must actually carry a runner",
+);
 console.log(JSON.stringify(report));

@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PACK ATTACK — Registre des postes 04</title>
+    <link rel="stylesheet" href="registre.css" />
+    <script defer src="registre.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="mast">
+        <span>PACK ATTACK®</span><span>ARÈNE 01 / BUREAU DES MÉTHODES</span>
+      </div>
+      <nav aria-label="Sommaire">
+        <a href="#rouler">Course</a><a href="#observer">Comparaisons</a
+        ><a href="#reprises">Contacts</a><a href="#parcours">Plan de piste</a>
+      </nav>
+    </header>
+    <main>
+      <div class="strap">DOSSIER DE RÉCEPTION &nbsp; / &nbsp; SÉRIE 04</div>
+      <h1>POSTES EN<br /><i>MOUVEMENT.</i></h1>
+      <p class="intro">
+        Un atelier qui se traverse à pleine vitesse. Sauter le peigne, lire la
+        descente du piston, prendre le tapis au bon moment.
+      </p>
+      <a class="play" href="../../">Jouer au lecteur 04 →</a
+      ><small>PRODUCTION 04 · 4743b677</small>
+      <section id="rouler">
+        <div class="kicker">01 / ESSAI DE LIGNE</div>
+        <h2>La course, sans coupe.</h2>
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster="apres/04-sertissage.jpg"
+          src="course-integrale.mp4"
+        >
+          Télécharger <a href="course-integrale.mp4">la course MP4</a>.
+        </video>
+        <p class="note">
+          Caméra de jeu, grille 2026, pilote automatique de contrôle, douze
+          concurrents. Capture muette à 10 images par seconde de simulation. Ce
+          n’est pas une mesure de fluidité.
+        </p>
+        <div
+          id="chapitres"
+          class="actions"
+          aria-label="Chapitres du film"
+        ></div>
+      </section>
+      <section id="observer">
+        <div class="kicker">02 / REGISTRE PHOTOGRAPHIQUE</div>
+        <h2>Avant / après le poste.</h2>
+        <div class="bar">
+          <label for="station">Prise de vue</label
+          ><select id="station"></select
+          ><button id="prev" aria-label="Prise précédente">←</button
+          ><button id="next" aria-label="Prise suivante">→</button>
+        </div>
+        <article>
+          <div class="photo" id="pair">
+            <img
+              id="avant"
+              alt="Édition témoin 03, rendue dans le même navigateur de contrôle"
+            /><img id="apres" alt="Version 04 au même instant" />
+            <div class="fence"></div>
+            <b>03</b><b>04</b>
+          </div>
+          <label class="range" for="split"
+            >Balayer entre les éditions
+            <input
+              id="split"
+              type="range"
+              min="0"
+              max="100"
+              value="50"
+              aria-label="Part de l’image Production 03"
+          /></label>
+          <div class="caption">
+            <div>
+              <strong id="sector"></strong>
+              <h3 id="title"></h3>
+              <p id="comment"></p>
+            </div>
+            <div class="originals">
+              <a id="old" target="_blank" rel="noopener">Original 03 ↗</a
+              ><a id="full" target="_blank" rel="noopener">Original 04 ↗</a>
+            </div>
+          </div>
+          <details>
+            <summary>Ouvrir la vue d’atelier du mécanisme</summary>
+            <img id="organe" alt="Détail installé, hors caméra de course" />
+          </details>
+        </article>
+        <p class="note">
+          Même instant, concurrents, focale et lentille pour les deux éditions.
+          Les vues latérales désignées repositionnent le joueur pour la photo
+          seulement. Les films et les chronos n’utilisent pas ces poses.
+        </p>
+      </section>
+      <section id="reprises">
+        <div class="kicker">03 / QUATRE CONTACTS</div>
+        <h2>Ce qui frappe vraiment.</h2>
+        <video
+          controls
+          playsinline
+          preload="metadata"
+          poster="atelier/battant.jpg"
+          src="reprises.mp4"
+        >
+          Télécharger <a href="reprises.mp4">les reprises MP4</a>.
+        </video>
+        <p class="note">
+          Quatre fenêtres d’une course rejouée depuis la grille. Caméra
+          d’observation et cartouche éditorial sur le pilote nommé ; aucun
+          déplacement de concurrent pour la prise de vues. 12 images par seconde
+          de simulation, muet.
+        </p>
+      </section>
+      <section id="parcours">
+        <div class="kicker">04 / FEUILLE DE MARCHE</div>
+        <h2>Choisir sa ligne.</h2>
+        <a href="partition.svg"
+          ><img
+            class="partition"
+            alt="Partition des neuf secteurs : appareils de la 04, équipements hérités, pads, tri et relances"
+            src="partition.svg"
+        /></a>
+        <div class="actions">
+          <a href="plan-de-course.md">Décisions et cycles, poste par poste ↗</a
+          ><a href="outillage.jpg">Planche des organes installés ↗</a
+          ><a href="contacts.jpg">Les quatre impacts en douze images ↗</a>
+        </div>
+      </section>
+      <footer>
+        <div class="kicker">05 / CONTRÔLES</div>
+        <h2>Feuilles d’essais.</h2>
+        <div class="links">
+          <a href="README.md">Compte rendu artistique et de conduite</a
+          ><a href="qa/peloton.json">Temps, contacts, choix de voie, rangs</a
+          ><a href="qa/banc.json">Banc de synchronisme et de franchissement</a
+          ><a href="mesures.md">Coût des postes : témoin 03 / lecteur 04</a
+          ><a href="qa/recu.json">Octets effectivement exécutés</a
+          ><a href="checkpoint.md"
+            >Rejouer la Production 03 approuvée sur Mac</a
+          >
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>

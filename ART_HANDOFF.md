@@ -1,4 +1,25 @@
-# Production 03 — Raccords de ligne
+# Production 04 — Postes en mouvement
+
+**Titre du jeu : `PRODUCTION 04 · 4743b677`.** [Lancer](README.md) · [registre d’art et de jeu](review/production04/README.md) · [feuille de marche](review/production04/plan-de-course.md) · [témoin 03 reçu sur Mac](review/production04/checkpoint.md).
+
+### Construire autour du geste
+
+- **Poussoir** : carter et bloc moteur immobiles sur massif ; deux tiges rentrent côté extérieur. La semelle mord une ligne, jamais tout le tablier. La lisse supérieure reste continue au-dessus du passage des tiges.
+- **Presse** : les deux joues ouvertes en C laissent voir la route. Fonte crème, traverse émaillée, tiges chromées, semelle sombre, accumulateur et flexibles. La courte descente de préparation précède le coup ; maintenir une rive de dépassement. **Balancier** : deux flasques sur palier, sangles et tambour à jantes, masse identifiable au bout de l’arc. Ce ne sont pas deux variantes d’une caisse rayée.
+- **Tri robotisé** : peignes et pinces ne racontent pas le même geste. On saute le bout du premier, pas son montant ; on passe *sous* le retour du second. Les bielles joignent les véritables paliers dans le virage. Le colis de transfert fait partie du volume de contact.
+- **Galeries et expédition** : ne pas déduire la vitesse d’un motif qui défile. `drumDrive` donne à la fois la vitesse du sol et sa primitive pour les UV. La vanne affleurante ne fait pas trébucher. Préserver le tiroir de réception et les deux galeries : ils évitent que la pénalité ordinaire soit un retour de 100 m.
+- **Soufflage** : le diffuseur V7 est boulonné sur un plénum descendant jusqu’au massif. Les quatre autres anciens ventilateurs à sphères ont aussi été remplacés ; les deux turbines de descente conservent leur rotor dans une volute avec fondation. Le vent traversier V7 et le rotor de piste ne sont pas des ornements et restent en service.
+- **Matière** : modification des lits de course, pas de l’exposition générale. Les plaques de pesée, tôles de quai, grilles et joints d’emboutissage ont des valeurs différentes. Le poli n’est pas uniforme ; les bords usés, joints creux et semelles caoutchouc ne réfléchissent pas comme les fûts en alu. Ne pas ré-éclairer les emballages ou changer le paddock pour embellir une photo de piste.
+
+### Où intervenir sans casser le jeu
+
+`src/config/shiftWorks.ts` — postes, horloge, sections occupées et cabestans. `sorterCycle.ts` — portée, cinématique des deux familles de bras et enveloppes d’outil. `world/mill/WorkingCells.ts` et `SortingHead.ts` — fonderie, intégration, entraînements et pièces mobiles ; `blender/production04/enamels.py` — plaques imprimées. `ArenaPhysics.ts` et `TrackNavigation.ts` partagent ces données ; ne jamais régler une collision à l’œil sur une autre sinusoïde. `camera/ToolClearance.ts` ne raccourcit que la perche caméra, jamais la trajectoire du pilote. Son échantillonnage ne remplace pas la physique.
+
+La revue distingue **planche appariée**, **vue de maintenance**, **banc volontairement initialisé** et **course partie de la grille**. Les résultats de six grilles et d’un Chromium logiciel ne sont ni une réception artistique indépendante ni un test 1080p/60 sur le Mac du directeur. Rejouer notamment le G4, le battant, le quai supérieur et les départs du sprint au clavier sur le matériel cible. [Limites et mesures détaillées](review/production04/README.md).
+
+---
+
+# Archive — Production 03 · Raccords de ligne
 
 **Source affichée : `1739a2ea`. [Carnet 03 et mesures](review/production03/README.md) · [coupes des trois appareils](review/production03/profils.svg) · [lancer le lecteur publié](README.md).** La base Mac `258e1ab` est conservée. Les presses, les ateliers réussis, les emballages et le paddock ne sont pas à refaire.
 

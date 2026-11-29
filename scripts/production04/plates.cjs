@@ -1,4 +1,4 @@
-// Photography of all eight sector joints. The witness runs from the grid.
+// Photography of the working stations. The witness runs from the grid.
 // Matched plates restore that exact race instant (including shells and lens),
 // NOT a claim that a new AI race drove through identical coordinates.
 const fs = require("node:fs/promises"),
@@ -6,7 +6,7 @@ const fs = require("node:fs/promises"),
   assert = require("node:assert/strict"),
   { chromium } = require("playwright-core");
 const [url, out, record] = process.argv.slice(2);
-// Six designated lanes plus unmodified race views. Recorded and restored
+// Designated lanes plus unmodified race views. Recorded and restored
 // poses have the same bodies, lens, clock and HUD in both editions.
 const stops = JSON.parse(
   require("node:fs").readFileSync(path.join(__dirname, "stations.json")),
@@ -46,6 +46,12 @@ const stops = JSON.parse(
       return build;
     });
     const ref = record ? JSON.parse(await fs.readFile(record)) : null;
+    if (ref)
+      for (const [id] of stops)
+        assert(
+          ref.rows.some((v) => v.id === id),
+          `Missing witness pose ${id}`,
+        );
     for (const [i, [id, z, lane]] of stops.entries()) {
       const row = await page.evaluate(
         ({ id, z, s, lane }) => {

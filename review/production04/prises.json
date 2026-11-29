@@ -1,0 +1,16 @@
+[
+ ["01-aiguilleur","03 → 04","Après la porte droite","L’aiguille sort du magasin de cartouches. Anticiper sa poussée pour choisir sa galerie.","aiguille"],
+ ["02-poussoir","04 · gauche","Le sabot bas","Un vérin attaque depuis l’extérieur ; l’intérieur reste franchissable même à pleine course.","poussoir"],
+ ["03-tiroir","04 · droite","À contre-temps","Le tapis change réellement de sens. Le battant remonte en bout d’arc : chercher la fenêtre, pas le hasard.","battant"],
+ ["03b-reception","04 · centre","Recevoir le saut","Le tiroir et le bec abaissé reprennent une partie des sauts courts au lieu de renvoyer systématiquement au checkpoint.","tiroir"],
+ ["04-sertissage","04 · sortie","Sertir à la volée","Le double piston descend sur la ligne du pad. La rive droite contourne le tablier sans attendre.","sertisseuse"],
+ ["05-balayeuse","05 · ligne basse","Sauter le peigne","Deux longues bielles portent un racleur bas. Sauter la semelle ; contourner son poignet vertical.","peigne-rotatif"],
+ ["06-prehenseur","05 · transfert haut","Sous la charge","Le colis occupe véritablement le volume balayé ; le retour haut libère une fenêtre au sol.","pince"],
+ ["07-transbordeur","05 → 06","Un colis traverse","Le palan quitte les rouleaux de rive. Charge haute et étroite ici, basse et longue au sprint.","palan"],
+ ["08-matrice","06 · entrée","Lire la presse","Les joues en C et les deux tiges montrent le trajet vertical. On peut attaquer sous la matrice ouverte ou rester à gauche.","matrice"],
+ ["09-contreflux","06 · sortie","Derrière le balancier","Après le tambour de sortie, croiser derrière la masse ; le palier libre relance la montée.","balancier"],
+ ["10-soufflerie","07 · ascension","Un caisson, pas une roue","Le ventilateur de la référence 11 disparaît au profit d’une bouche sur massif. Le répartiteur et le vent restent actifs.","plenum"],
+ ["11-quai","09 · tablier","Au-dessus du courrier","Le taquet sort du poste amont, sur l’étage haut seulement. Chercher le pad ou garder l’intérieur.","taquet"],
+ ["11b-peigne","09 · express","Une demi-voie de précision","Sur la voie surélevée suivante, la vanne affleure puis se lève. Le côté gauche et les deux lignes basses restent libres.","vanne"],
+ ["12-dernier-tri","09 · sprint","La dernière dépêche","Après le tri, lire le colis bas et la bande qui accélère. Trois départs possibles, puis un dernier sprint libre.","courrier"]
+]

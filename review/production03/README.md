@@ -1,6 +1,6 @@
 # PACK ATTACK — Production 03 · Jonctions en course
 
-**À jouer : `PRODUCTION 03 · 1739a2ea` au titre.** Dans GitHub Desktop, faire *Fetch / Pull origin* sur `arena/8ffc9ed8-pack-attack-arena`. Arrêter l’ancien serveur. Depuis le dossier du dépôt :
+**Archive de la version reçue sur Mac : `PRODUCTION 03 · 1739a2ea` au titre.** Pour rejouer cette édition, ouvrir une copie distincte du tag [`production-03-mac-verifie`](../production04/checkpoint.md), pas la tête actuelle de la branche. La [livraison courante](../../README.md) est la 04. Depuis le dossier du témoin 03, après arrêt de l’ancien serveur :
 
 ```sh
 python3 scripts/serve.py 8097

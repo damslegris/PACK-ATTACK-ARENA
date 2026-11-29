@@ -1,0 +1,188 @@
+{
+  "method": "Unique HTTP resources that were received, by content key. Drawing counters are the matched HIGH 1280x720 exposures, not FPS.",
+  "bytes03": 49482108,
+  "bytes04": 49380111,
+  "unchanged": 101,
+  "changed": [
+    {
+      "path": "assets/art/plant/organes-04.webp",
+      "bytes03": 0,
+      "bytes04": 163648,
+      "difference": 163648
+    },
+    {
+      "path": "assets/models/fan_propeller.glb",
+      "bytes03": 288056,
+      "bytes04": 0,
+      "difference": -288056
+    },
+    {
+      "path": "index.html",
+      "bytes03": 1534,
+      "bytes04": 1534,
+      "difference": 0
+    },
+    {
+      "path": "runtime/pack-attack.bundle.js",
+      "bytes03": 878843,
+      "bytes04": 901254,
+      "difference": 22411
+    }
+  ],
+  "plates": [
+    {
+      "id": "01-aiguilleur",
+      "calls": [
+        479,
+        496
+      ],
+      "triangles": [
+        598472,
+        618662
+      ]
+    },
+    {
+      "id": "02-poussoir",
+      "calls": [
+        491,
+        507
+      ],
+      "triangles": [
+        577970,
+        601978
+      ]
+    },
+    {
+      "id": "03-tiroir",
+      "calls": [
+        499,
+        504
+      ],
+      "triangles": [
+        561232,
+        583390
+      ]
+    },
+    {
+      "id": "03b-reception",
+      "calls": [
+        486,
+        502
+      ],
+      "triangles": [
+        536846,
+        563743
+      ]
+    },
+    {
+      "id": "04-sertissage",
+      "calls": [
+        459,
+        479
+      ],
+      "triangles": [
+        560460,
+        583917
+      ]
+    },
+    {
+      "id": "05-balayeuse",
+      "calls": [
+        416,
+        437
+      ],
+      "triangles": [
+        479969,
+        480330
+      ]
+    },
+    {
+      "id": "06-prehenseur",
+      "calls": [
+        378,
+        395
+      ],
+      "triangles": [
+        452238,
+        436393
+      ]
+    },
+    {
+      "id": "07-transbordeur",
+      "calls": [
+        232,
+        240
+      ],
+      "triangles": [
+        279203,
+        290055
+      ]
+    },
+    {
+      "id": "08-matrice",
+      "calls": [
+        218,
+        223
+      ],
+      "triangles": [
+        242473,
+        252305
+      ]
+    },
+    {
+      "id": "09-contreflux",
+      "calls": [
+        256,
+        253
+      ],
+      "triangles": [
+        355990,
+        358138
+      ]
+    },
+    {
+      "id": "10-soufflerie",
+      "calls": [
+        369,
+        355
+      ],
+      "triangles": [
+        512747,
+        517273
+      ]
+    },
+    {
+      "id": "11-quai",
+      "calls": [
+        343,
+        369
+      ],
+      "triangles": [
+        413814,
+        426582
+      ]
+    },
+    {
+      "id": "11b-peigne",
+      "calls": [
+        348,
+        371
+      ],
+      "triangles": [
+        405391,
+        423705
+      ]
+    },
+    {
+      "id": "12-dernier-tri",
+      "calls": [
+        349,
+        375
+      ],
+      "triangles": [
+        401239,
+        426099
+      ]
+    }
+  ]
+}
