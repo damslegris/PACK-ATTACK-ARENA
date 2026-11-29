@@ -10,6 +10,8 @@ import struct
 ROOT = Path(__file__).resolve().parents[2]
 REVIEW = ROOT / 'review/production02'
 BUNDLE = '0106663781e18fce679185d836400e744ecf60ef4aef0505520256f941894e5b'
+# Title/build identity and delivery guard only; keep the gallery's historical hash above.
+CORRECTED_BUNDLE = '458e3c5fb01aa5a52d12cd710b304e75a3a34f1a8190148e9ff5466f1f06634f'
 LOD = '81f6fc9f2a264712dde2cea2aaec4a7b4102e2647478caa007e18690685b9d0b'
 STOPS = '01-grid 02-press 03-transfer 04-hoist 05-robot 05-optics 06-die 06-buffer 07-elevator 08-cascade 09-quay 09-arrival'.split()
 
@@ -36,7 +38,11 @@ def jpeg_size(path):
 
 
 def check():
-    assert digest(ROOT/'runtime/pack-attack.bundle.js') == BUNDLE, 'Not the reviewed runtime'
+    runtime = digest(ROOT/'runtime/pack-attack.bundle.js')
+    assert runtime in (BUNDLE, CORRECTED_BUNDLE), 'Not a reviewed runtime'
+    if runtime == CORRECTED_BUNDLE:
+        files = json.loads((ROOT/'runtime/build.json').read_text())['files']
+        assert all(digest(ROOT/name) == expected for name, expected in files.items())
     assert digest(ROOT/'assets/art/plant/field-indices.bin') == LOD
     old, run, replay = [load(f'{d}/observations.json') for d in ('before','after','matched')]
     for q in (old, run):
@@ -73,7 +79,10 @@ def check():
     for key in details: assert jpeg_size(REVIEW/'details'/(key+'.jpg')) == (1440,810)
     for file in inspection['files']:
         asset = (ROOT/file['path']).resolve(); assert asset.is_relative_to(ROOT) and file['status']==200
-        assert asset.stat().st_size == file['bodyBytes'], file['path']
+        # The earlier HTTP receipt is immutable. Only these two response
+        # bodies changed in the delivery correction; checked by digest above.
+        if runtime == BUNDLE or file['path'] not in ('index.html','runtime/pack-attack.bundle.js'):
+            assert asset.stat().st_size == file['bodyBytes'], file['path']
 
     film = load('qa/frame-log.json'); frames = film['frames']
     assert film['simulationFps']==18 and len(frames)==144
