@@ -66,6 +66,7 @@ function indexed<T>(objects: readonly T[], span: (item: T) => [number, number]) 
 }
 
 const deckAt = indexed(DECK_SEGMENTS, s => [s.zStart + 0.18, s.zEnd - 0.18]);
+const cheekAt=indexed(DECK_SEGMENTS.filter(d=>d.cheekFoot),d=>[d.zStart,d.zEnd]);
 const platformAt = indexed(MOVING_PLATFORMS, p => [p.zStart + 0.18, p.zEnd - 0.18]);
 const barrierAt = indexed(STATIC_BARRIERS, b => [b.z + b.depth / 2 + 0.9, b.z - b.depth / 2 - 0.9]);
 const pusherAt = indexed(PUSHER_BLOCKS, b => [b.z + b.depth / 2 + 1.0, b.z - b.depth / 2 - 1.0]);
@@ -124,6 +125,10 @@ function floorAt(x: number, z: number, time: number, ceiling: number): Ground | 
 // hazard is treated as blocked for planning, but never changes actual physics.
 function obstacleHeight(x: number, y: number, z: number, time: number): number {
   let height = 0;
+  for(const e of cheekAt(z))if(inSpan(z,e)){
+    const d=e.source,u=clamp((d.zStart-z)/(d.zStart-d.zEnd),0,1),top=d.yStart+(d.yEnd-d.yStart)*u;
+    if(y<top-.058&&Math.abs(Math.abs(x-deckCenterAt(d,z))-d.width*.5)<.53)height=Math.max(height,top-y);
+  }
   for (const entry of barrierAt(z)) {
     const b = entry.source;
     if (inSpan(z, entry) && Math.abs(x - b.x) < b.width / 2 + 0.63 && y + 1.2 >= b.yBase) {

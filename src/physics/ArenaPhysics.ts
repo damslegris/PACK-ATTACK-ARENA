@@ -549,6 +549,18 @@ export class ArenaPhysics {
         const spanZ = seg.zStart - seg.zEnd;
         const t = spanZ > 0.001 ? Math.min(1, Math.max(0, (seg.zStart - r.z) / spanZ)) : 0;
         const segY = seg.yStart + t * (seg.yEnd - seg.yStart);
+        if(seg.cheekFoot){
+          // A side impact may drive the capsule into the raised wedge BELOW
+          // its top. Slide along its actual closed cheek instead of selecting
+          // no floor with maxY. Approaches above the lip still land normally.
+          const foot=seg.cheekFoot[0]+(seg.cheekFoot[1]-seg.cheekFoot[0])*t;
+          const centre=deckCenterAt(seg,r.z),dx=r.x-centre,hw=seg.width/2;
+          if(r.y<segY-(r.grounded?.40:.058)&&r.y+PHYSICS_CONFIG.colliderHeight>foot&&
+             Math.abs(dx)<hw+rad&&Math.abs(dx)>hw-1.02){
+            const side=Math.sign(dx);r.x=centre+side*(hw+rad+.005);
+            if(r.vx*side<0)r.vx*=-.13;
+          }
+        }
         if (r.y >= segY - 0.5 && r.y <= segY + 2.2) {
           const center = deckCenterAt(seg,r.z);
           const leftLim = center - seg.width * 0.5 + rad;

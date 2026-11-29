@@ -23,6 +23,15 @@ export function buildLineBed(d:DeckSegment,paint:T.Material,far=false){
   for(const side of [-1,1]){
     const x=side*(half-.10);plate(x-.097,x+.097,0,length,-.029,depth,edge);plate(x-.14,x+.14,0,length,-depth,.11,C.ink);
   }
+  if(d.cheekFoot){ // Pressed side cheeks close the accelerating wedge down to
+    // the two mail belts. Their top is FLUSH; these are not new guardrails.
+    const count=Math.ceil(length/1.7);for(const side of [-1,1])for(let i=0;i<count;i++){
+      const a=length*i/count,b=length*(i+1)/count,x=side*(half-.008),
+        low=(s:number)=>mix(d.cheekFoot![0]-d.yStart,d.cheekFoot![1]-d.yEnd,s/length);
+      const corners=[at(x,a,-.016),at(x,b,-.016),at(x,b,low(b)),at(x,a,low(a))] as [P,P,P,P];
+      if(side>0)corners.reverse();j.quad(...corners,i%3===0?C.iron:C.jade,1);
+      j.span(at(x,a,-.105),at(x,b,-.105),.042,.079,C.gold);
+    }}
   if(!overlay&&!far)for(let s=.38;s<length;s+=3.3)j.span(at(-half+.08,s,-depth+.10),at(half-.08,s,-depth+.10),.22,.28,C.iron);
   if(family==='grate'){
     // Open maintenance grating: flat bearings, cross ties and periodic tread

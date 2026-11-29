@@ -13,6 +13,8 @@ export interface DeckSegment {
   surface: 'concrete' | 'start_ramp' | 'start_grid' | 'conveyor_fwd' | 'conveyor_rev' | 'downhill' | 'finish';
   driveKey?: DriveKey;
   crossDrive?: 'index' | 'weigh';
+  /** Solid side cheeks between a raised transfer and its neighbouring floor. */
+  cheekFoot?: [number,number];
   conveyorVelZ?: number;
   conveyorVelX?: number;
   hasLeftRail?: boolean;
@@ -324,10 +326,10 @@ export const DECK_SEGMENTS: DeckSegment[] = [
   ...([-1,1] as const).map(k=>({...deck(`s9_belt_courrier_${k}`,9,-1291,-1319,k*5.1,3.65,3.26,4.038,-3.7,''),driveKey:k<0?'port' as const:'starboard' as const})),
   // Raised acceleration bridge inside the two reversing mail belts. A short
   // or missed jump spills onto the common apron; no hole in the finish gate.
-  deck('s9_belt_pointe',9,-1290.2,-1305.7,0,4.6,3.19,5.12,-6.4,''),
+  {...deck('s9_belt_pointe',9,-1290.2,-1305.7,0,4.6,3.19,5.12,-6.4,''),cheekFoot:[3,3.40]},
   deck('s9_sous_ligne',9,-1305.7,-1310.1,0,4.64,3.41,3.46,1.6,''),
-  deck('s9_nez_recue',9,-1310.1,-1313.8,0,4.64,3.46,5.16,-2.3,''),
-  deck('s9_belt_reception',9,-1313.8,-1320,0,4.62,5.16,4,-7.4,''),
+  {...deck('s9_nez_recue',9,-1310.1,-1313.8,0,4.64,3.46,5.16,-2.3,''),cheekFoot:[3.27,3.59]},
+  {...deck('s9_belt_reception',9,-1313.8,-1320,0,4.62,5.16,4,-7.4,''),cheekFoot:[3.59,3.79]},
   ...([-1,1] as const).map(k=>({...deck(`s9_belt_photo_${k}`,9,-1320,-1332.2,k*5.1,3.76,4.06,4.06,-3.7,''),driveKey:k<0?'port' as const:'starboard' as const})),
   { ...deck('s9_finish', 9, -1320, -1385, 0, 22, 4, 4), surface: 'finish' },
 ];
