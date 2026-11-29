@@ -1,9 +1,10 @@
 {
-  "production": "02",
-  "sourceRevision": "db413ce143c7cb9be442dd33619b853233f4d268",
-  "sourceDigest": "eeab4a39a719fd14824d8d8cf757b3ddab62ec72748a7adbb56a7031d60c68cb",
+  "production": "03",
+  "sourceRevision": "35dd9c6507f125aa580af46b22768abb0eb28874",
+  "sourceDigest": "8c31e4a0e39699ef4b8442a17fa31fa34e77461082e359c3a126a8188c23dc63",
   "bundlePath": "runtime/pack-attack.bundle.js",
   "files": {
+    "assets/art/plant/aiguillages-03.webp": "550a627173a141a7cd62d56ebd455c46b9bca98c0844bee8b77ebc636dbb9805",
     "assets/art/plant/enamel-atlas.webp": "aea190f791cfec520ac82574d61cce45a854bbaae1ee680e43b47575824e33da",
     "assets/art/plant/field-indices.bin": "81f6fc9f2a264712dde2cea2aaec4a7b4102e2647478caa007e18690685b9d0b",
     "assets/art/plant/mill-finish.png": "9ee6adb9f786836d227d94794283c617a4f8f4ae8e2dc21484c274463bd4db37",
@@ -130,8 +131,8 @@
     "assets/textures/skins/skin_06_1.png": "52beeae1dad9ba22e693d297026dae0803c031881fd8b963604822d36a038335",
     "assets/textures/skins/skin_06_2.png": "3ad0f751794bbf9bedd65f28bcfb31c90a9db47f8b3a367b416020eed7e2cea5",
     "assets/textures/skins/skin_06_3.png": "eb9121308b52d51e27f9831da52fd82c484372645f30fb860f1221a9529f93ea",
-    "index.html": "38c9a50fda8af47bde82c728f680ec028ed664edd8973635875fc5e16f88d91b",
-    "runtime/pack-attack.bundle.js": "458e3c5fb01aa5a52d12cd710b304e75a3a34f1a8190148e9ff5466f1f06634f",
+    "index.html": "7fbb6a133805d8781d8a8adf9a5e5cfdf1d98359cdd19be39bd1e93303ad8eee",
+    "runtime/pack-attack.bundle.js": "6f238215502ce760b7fa48b5556b386366540a21d46988fc6b1b962040144fdd",
     "styles/main.css": "0ed97598b1956f82ea8931611906f3dfed2cbbb28115325c75096612c70fe5f4",
     "styles/paddock.css": "a9e9f08d7b585257b7042787b37f11139a71a80deb3d19feb5830ccda00ac131"
   }
