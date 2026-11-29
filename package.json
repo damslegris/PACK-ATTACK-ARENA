@@ -1,0 +1,20 @@
+{
+  "name": "pack-attack-citeo",
+  "version": "2.0.0",
+  "private": true,
+  "description": "PACK ATTACK — Competitive 3D Arcade Obstacle Racing Game for CITEO (TRI OR DIE Demonstration)",
+  "scripts": {
+    "compile": "node scripts/build.mjs",
+    "start": "python3 scripts/serve.py 8080",
+    "test:race": "node scripts/test_race.mjs",
+    "audit:size": "python3 scripts/audit_size.py"
+  },
+  "dependencies": {
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "@types/three": "^0.170.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.2"
+  }
+}

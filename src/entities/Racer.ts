@@ -1,0 +1,374 @@
+import * as THREE from 'three';
+import { coursePoint, courseYaw } from '../config/courseSpace';
+import { ACCESSORIES, FactionSpec } from '../config/brand';
+import { LoadedAssets } from '../core/AssetLoader';
+import { RacerPhysicsState, sampleDeckHeightAt } from '../physics/ArenaPhysics';
+
+let sharedShadowTex: THREE.CanvasTexture | null = null;
+let sharedPlayerRingTex: THREE.CanvasTexture | null = null;
+
+function getContactShadowTexture(): THREE.CanvasTexture {
+  if (sharedShadowTex) return sharedShadowTex;
+  const c = document.createElement('canvas');
+  c.width = 128;
+  c.height = 128;
+  const ctx = c.getContext('2d')!;
+  // Dual-falloff ambient occlusion contact disc: crisp dark core right under base + soft penumbra
+  const grad = ctx.createRadialGradient(64, 64, 4, 64, 64, 61);
+  grad.addColorStop(0.0, 'rgba(5, 8, 12, 0.78)');
+  grad.addColorStop(0.38, 'rgba(8, 12, 16, 0.52)');
+  grad.addColorStop(0.72, 'rgba(10, 14, 20, 0.18)');
+  grad.addColorStop(1.0, 'rgba(10, 14, 20, 0.0)');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 128, 128);
+  sharedShadowTex = new THREE.CanvasTexture(c);
+  return sharedShadowTex;
+}
+
+function getPlayerRingTexture(): THREE.CanvasTexture {
+  if (sharedPlayerRingTex) return sharedPlayerRingTex;
+  const c = document.createElement('canvas');
+  c.width = 128;
+  c.height = 128;
+  const ctx = c.getContext('2d')!;
+  ctx.strokeStyle = '#F4FF00';
+  ctx.lineWidth = 6;
+  ctx.setLineDash([20, 11]);
+  ctx.beginPath();
+  ctx.arc(64, 64, 52, 0, Math.PI * 2);
+  ctx.stroke();
+  sharedPlayerRingTex = new THREE.CanvasTexture(c);
+  return sharedPlayerRingTex;
+}
+
+export function buildCharacterVisual(
+  assets: LoadedAssets,
+  faction: FactionSpec,
+  skinIndex: number,
+  accessoryIndex: number
+): { root: THREE.Group; animPivot: THREE.Group } {
+  const root = new THREE.Group();
+  const animPivot = new THREE.Group();
+  root.add(animPivot);
+
+  const template = assets.characterTemplates.get(faction.id);
+  if (!template) return { root, animPivot };
+
+  const model = template.clone(true);
+  const skinKey = `${faction.id}_${skinIndex % 4}`;
+  const skinTex = assets.skinTextures.get(skinKey) ?? null;
+  const foilNorm = assets.envTextures.get('foil_crinkle_norm') ?? null;
+
+  model.traverse((child) => {
+    if ((child as THREE.Mesh).isMesh) {
+      const mesh = child as THREE.Mesh;
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+
+      const applyMat = (srcMat: THREE.Material): THREE.Material => {
+        const src = srcMat as THREE.MeshStandardMaterial;
+        if (src.name.startsWith('Mat_Body_Wrap')) {
+          if (faction.slug === 'can') {
+            const printedAluminum = src.clone();
+            printedAluminum.map = skinTex;
+            printedAluminum.envMapIntensity = 1.24;
+            return printedAluminum;
+          } else if (faction.slug === 'xxl') {
+            // Flexible metallized snack pouch film with subtle crinkle normal shimmer
+            return new THREE.MeshPhysicalMaterial({
+              name: src.name,
+              map: skinTex,
+              color: 0xffffff,
+              metalness: 0.23,
+              roughness: 0.34,
+              normalMap: foilNorm,
+              normalScale: new THREE.Vector2(0.17, 0.17),
+              anisotropy: 0.37,
+              anisotropyRotation: Math.PI * 0.5,
+              clearcoat: 0.57,
+              clearcoatRoughness: 0.20,
+              envMapIntensity: 1.32,
+            });
+          } else if (faction.slug === 'bottle') {
+            return new THREE.MeshPhysicalMaterial({
+              name: src.name,
+              map: skinTex,
+              color: 0xffffff,
+              metalness: 0.035,
+              roughness: 0.26,
+              clearcoat: 0.64,
+              clearcoatRoughness: 0.13,
+              envMapIntensity: 1.40,
+            });
+          } else if (faction.slug === 'jar') {
+            // Uncoated paper band against the glossy foot and shoulder of the jar.
+            return new THREE.MeshStandardMaterial({
+              name: src.name,
+              map: skinTex,
+              roughness: 0.73,
+              envMapIntensity: 0.74,
+            });
+          } else {
+            // Molded rigid and thermoformed packaging plastic
+            return new THREE.MeshPhysicalMaterial({
+              name: src.name,
+              map: skinTex,
+              color: 0xffffff,
+              metalness: 0.02,
+              roughness: 0.39,
+              clearcoat: 0.31,
+              clearcoatRoughness: 0.24,
+              envMapIntensity: 1.15,
+            });
+          }
+        } else if (src.name.startsWith('Mat_Glass_Clear') || src.name.startsWith('Mat_Glass_Rim')) {
+          const thickRim = src.name.startsWith('Mat_Glass_Rim');
+          const glass = new THREE.MeshPhysicalMaterial({
+            name: src.name,
+            color: thickRim ? 0xc5ded8 : 0xe1f1ed,
+            transparent: true,
+            opacity: thickRim ? 0.46 : 0.15,
+            roughness: 0.085,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.055,
+            ior: 1.5,
+            depthWrite: false,
+            envMapIntensity: 1.48,
+          });
+          // The surface is clearest straight on, leaving the legumes tinted only at
+          // grazing angles. The clear edge stays readable against the arena.
+          glass.onBeforeCompile = (shader) => {
+            shader.fragmentShader = shader.fragmentShader.replace(
+              '#include <normal_fragment_begin>',
+              `#include <normal_fragment_begin>
+              float grazing = 1.0 - clamp(dot(normalize(vViewPosition), normal), 0.0, 1.0);
+              diffuseColor.a += (1.0 - diffuseColor.a) * 0.74 * grazing * grazing;`
+            );
+          };
+          mesh.castShadow = false;
+          mesh.receiveShadow = false;
+          return glass;
+        } else if (src.name.startsWith('Mat_Glass_Emerald')) {
+          return new THREE.MeshPhysicalMaterial({
+            name: src.name,
+            color: 0x007431,
+            roughness: 0.12,
+            transmission: 0.32,
+            thickness: 0.08,
+            attenuationColor: new THREE.Color(0x138444),
+            attenuationDistance: 0.19,
+            metalness: 0.02,
+            clearcoat: 1.0,
+            clearcoatRoughness: 0.08,
+            ior: 1.51,
+            envMapIntensity: 1.62,
+          });
+        } else if (src.name.startsWith('Mat_Foil_Silver')) {
+          const std = src.clone();
+          std.metalness = 0.84;
+          std.roughness = 0.33;
+          std.normalMap = foilNorm;
+          std.normalScale = new THREE.Vector2(0.28, 0.28);
+          std.envMapIntensity = 1.54;
+          return std;
+        } else if (src.name.startsWith('Mat_Raw_Alu')) {
+          const std = src.clone();
+          std.metalness = 0.82;
+          std.roughness = 0.27;
+          std.envMapIntensity = 1.44;
+          return std;
+        } else if (src.name.startsWith('Mat_Gold_Lid')) {
+          const std = src.clone();
+          std.color.setHex(0xffc522);
+          std.metalness = 0.62;
+          std.roughness = 0.32;
+          std.envMapIntensity = 1.42;
+          return std;
+        } else if (src.name.startsWith('Mat_Bag_Seal')) {
+          return new THREE.MeshPhysicalMaterial({
+            name: src.name,
+            color: src.color.clone(),
+            metalness: 0.28,
+            roughness: 0.34,
+            normalMap: foilNorm,
+            normalScale: new THREE.Vector2(0.24, 0.24),
+            clearcoat: 0.55,
+            envMapIntensity: 1.32,
+          });
+        }
+        const cloned = src.clone();
+        cloned.envMapIntensity = 1.15;
+        return cloned;
+      };
+
+      if (Array.isArray(mesh.material)) {
+        mesh.material = mesh.material.map(applyMat);
+      } else if (mesh.material) {
+        mesh.material = applyMat(mesh.material);
+      }
+    }
+  });
+
+  model.rotation.y = Math.PI;
+  animPivot.add(model);
+
+  // Attach modular cosmetic accessory if selected (zero humanoid faces!)
+  const accSpec = ACCESSORIES[accessoryIndex] ?? ACCESSORIES[0];
+  if (accSpec.nodeName) {
+    const accTpl = assets.accessoryTemplates.get(accSpec.id);
+    if (accTpl) {
+      const accClone = accTpl.clone(true);
+      accClone.traverse((c) => {
+        if ((c as THREE.Mesh).isMesh) {
+          c.castShadow = true;
+          c.receiveShadow = true;
+        }
+      });
+      accClone.position.set(0, faction.accessoryAttachY, 0);
+      accClone.rotation.y = Math.PI;
+      accClone.scale.setScalar(faction.accessoryScale);
+      animPivot.add(accClone);
+    }
+  }
+
+  return { root, animPivot };
+}
+
+export class RacerEntity {
+  public readonly state: RacerPhysicsState;
+  public readonly root: THREE.Group;
+  public readonly animPivot: THREE.Group;
+  public readonly shadowMesh: THREE.Mesh;
+  private playerRing: THREE.Mesh | null = null;
+  private runCycle = 0;
+
+  constructor(assets: LoadedAssets, state: RacerPhysicsState, scene: THREE.Scene) {
+    this.state = state;
+    const built = buildCharacterVisual(assets, state.faction, state.skinIndex, state.accessoryIndex);
+    this.root = built.root;
+    this.animPivot = built.animPivot;
+    scene.add(this.root);
+
+    // Ground Contact AO Shadow Disc
+    const shGeo = new THREE.PlaneGeometry(state.faction.widthMeters * 1.55, state.faction.widthMeters * 1.55);
+    shGeo.rotateX(-Math.PI * 0.5);
+    const shMat = new THREE.MeshBasicMaterial({
+      map: getContactShadowTexture(),
+      transparent: true,
+      depthWrite: false,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+    });
+    this.shadowMesh = new THREE.Mesh(shGeo, shMat);
+    scene.add(this.shadowMesh);
+
+    if (state.isPlayer) {
+      const ringGeo = new THREE.PlaneGeometry(1.48, 1.48);
+      ringGeo.rotateX(-Math.PI * 0.5);
+      const ringMat = new THREE.MeshBasicMaterial({
+        map: getPlayerRingTexture(),
+        transparent: true,
+        opacity: 0.78,
+        depthWrite: false,
+        polygonOffset: true,
+        polygonOffsetFactor: -3,
+      });
+      this.playerRing = new THREE.Mesh(ringGeo, ringMat);
+      scene.add(this.playerRing);
+    }
+
+    this.syncVisuals(0, 0);
+  }
+
+  public syncVisuals(raceTime: number, dt: number, gridCue = 0) {
+    const s = this.state;
+    const style = s.faction.animStyle;
+    const horizSpeed = Math.hypot(s.vx, s.vz);
+    const speedNorm = Math.min(1.5, horizSpeed / 12.6);
+
+    coursePoint(this.root.position, s.x, s.y, s.z);
+    const raceYaw = courseYaw(s.z);
+    this.root.rotation.y = s.facingYaw + raceYaw;
+    const featuredCan = s.isPlayer && s.faction.slug === 'can';
+    this.root.scale.setScalar(featuredCan ? 1 + 0.14 * gridCue : 1);
+
+    if (s.finished) {
+      this.runCycle += dt * 9.5;
+      const hop = Math.abs(Math.sin(this.runCycle)) * 0.36;
+      this.animPivot.position.y = hop;
+      this.animPivot.rotation.set(
+        Math.sin(this.runCycle * 2) * 0.12,
+        this.runCycle * 0.9,
+        Math.cos(this.runCycle) * 0.14
+      );
+      this.animPivot.scale.set(1, 1, 1);
+    } else {
+      if (s.grounded && horizSpeed > 0.6) {
+        this.runCycle += dt * style.bounceFreq * (0.58 + 0.56 * speedNorm);
+      } else if (!s.grounded) {
+        this.runCycle += dt * 4.2;
+      }
+
+      const hopY = s.grounded && horizSpeed > 0.6
+        ? Math.abs(Math.sin(this.runCycle)) * style.bounceAmp * Math.min(1.22, speedNorm)
+        : 0;
+
+      const cosY = Math.cos(s.facingYaw);
+      const sinY = Math.sin(s.facingYaw);
+      const fwdVel = -s.vx * sinY - s.vz * cosY;
+      const latVel = s.vx * cosY - s.vz * sinY;
+
+      // Expressive packaging physics tilt: forward sprint lean, lateral cornering bank, dash lunge & impact wobble
+      const dashLean = s.dashTimer > 0 ? -0.14 : 0;
+      const targetPitch = -Math.max(-0.22, Math.min(0.32, fwdVel * 0.016)) + (s.onDownhill ? -0.15 : 0) + dashLean;
+      const targetRoll = -Math.max(-0.32, Math.min(0.32, latVel * 0.026)) +
+        (s.grounded && horizSpeed > 1.2 ? Math.sin(this.runCycle) * 0.082 : 0);
+
+      const wob = s.impactWobble * 0.36;
+      const wobPitch = Math.sin(raceTime * 28.0 + s.index) * wob;
+      const wobRoll = Math.cos(raceTime * 25.0 + s.index) * wob;
+
+      this.animPivot.position.y += (hopY - this.animPivot.position.y) * Math.min(1, dt * 18 + 0.25);
+      this.animPivot.rotation.x += (targetPitch + wobPitch - this.animPivot.rotation.x) * Math.min(1, dt * style.tiltSharpness + 0.2);
+      this.animPivot.rotation.z += (targetRoll + wobRoll - this.animPivot.rotation.z) * Math.min(1, dt * style.tiltSharpness + 0.2);
+      this.animPivot.rotation.y = 0;
+
+      const runSquash = s.grounded && horizSpeed > 1.0
+        ? Math.cos(this.runCycle * 2.0) * style.squashAmount * 0.30 * Math.min(1, speedNorm)
+        : 0;
+      const totalSquash = Math.max(-0.32, Math.min(0.34, s.squash * (style.squashAmount / 0.14) + runSquash));
+      const scaleY = 1.0 - totalSquash;
+      const scaleXZ = 1.0 / Math.sqrt(Math.max(0.55, scaleY));
+      this.animPivot.scale.set(scaleXZ, scaleY, scaleXZ);
+    }
+
+    const surf = sampleDeckHeightAt(s.x, s.z, raceTime, s.y + 0.16);
+    if (surf.found && s.y >= surf.y - 0.5) {
+      const hAbove = Math.max(0, s.y - surf.y);
+      const shrink = Math.max(0.35, 1.0 - hAbove * 0.14);
+      this.shadowMesh.visible = true;
+      coursePoint(this.shadowMesh.position, s.x, surf.y + 0.03, s.z);
+      this.shadowMesh.rotation.order = 'YXZ';
+      this.shadowMesh.rotation.y = raceYaw;
+      this.shadowMesh.rotation.x = -Math.atan(surf.slopeDyDz);
+      this.shadowMesh.scale.setScalar(shrink);
+      (this.shadowMesh.material as THREE.MeshBasicMaterial).opacity = Math.max(0.20, 0.92 - hAbove * 0.16);
+    } else {
+      this.shadowMesh.visible = false;
+    }
+
+    if (this.playerRing) {
+      this.playerRing.visible = this.shadowMesh.visible && gridCue < 0.75;
+      coursePoint(this.playerRing.position, s.x, (surf.found ? surf.y : s.y) + 0.045, s.z);
+      this.playerRing.rotation.order = 'YXZ';
+      this.playerRing.rotation.x = this.shadowMesh.rotation.x;
+      this.playerRing.rotation.y = raceYaw + raceTime * 1.4;
+    }
+  }
+
+  public dispose(scene: THREE.Scene) {
+    scene.remove(this.root);
+    scene.remove(this.shadowMesh);
+    if (this.playerRing) scene.remove(this.playerRing);
+  }
+}

@@ -1,0 +1,90 @@
+# PACK ATTACK® — ARÈNE 01 : TRI OR DIE (CITEO)
+
+**PACK ATTACK®** est un jeu vidéo d’arcade compétitif 3D à la troisième personne (`16:9`, jouable immédiatement dans le navigateur) conçu pour **CITEO** afin de promouvoir les **3R** (*Réduire, Réemployer, Recycler*) auprès des 18–35 ans à travers l’action, l’humour visuel et le défi sportif — jamais de manière moralisatrice.
+
+Dans l’arène monumentale en plein air **TRI OR DIE**, **12 emballages iconiques** répartis en **6 factions officielles** s’affrontent à travers chicanes, tapis roulants, plateformes mobiles, usine de tri robotisée CITEO, ascension mécanique et descente écrasante jusqu’à la ligne d’arrivée.
+
+---
+
+La [passe 09](presentation/pass09/README.md) documente les trajectoires aux portiques, le Super Boost et les tests de course. La [passe de finition 04](docs/PRODUCTION_PASS_04.md), la [passe 03](docs/PRODUCTION_PASS_03.md) et le [dossier V2](docs/PRODUCTION_V2.md) documentent les versions antérieures.
+
+## Démarrage Rapide (Local & Autonome)
+
+Le projet est **100 % autonome** : tous les modèles 3D `.glb`, textures `.png`, polices SIL OFL `.ttf`, musiques/effets sonores `.mp3` et le moteur compilé `runtime/pack-attack.bundle.js` sont inclus localement sans aucune dépendance réseau externe ni CDN.
+
+### Option A — Lancer immédiatement (aucune installation requise)
+
+Depuis le dossier `pack-attack` :
+
+```bash
+# Lancer le serveur HTTP/1.1 multi-thread dédié (port 8080, MIME .glb/.ttf/.mp3/.js configurés)
+npm start
+# ou directement : python3 scripts/serve.py 8080
+```
+
+Puis ouvrez `http://localhost:8080` dans un navigateur prenant en charge WebGL 2. Le navigateur vérifié pour la V2 est Chrome. Si 8080 est déjà utilisé, exécutez `python3 scripts/serve.py 8096` et ouvrez `http://127.0.0.1:8096`.
+
+### Option B — Recompiler le code TypeScript ou régénérer les assets sources
+
+```bash
+# Rétablir les dépendances verrouillées, puis vérifier et compiler TypeScript
+npm ci
+npm run compile
+
+# Régénérer les 24 skins personnages + textures environnementales (Python + Pillow)
+python3 blender/generate_textures.py
+
+# Régénérer les 11 modèles 3D .glb dans Blender 4.3 headless
+blender --background --python blender/build_characters.py
+blender --background --python blender/build_machinery.py
+
+# Régénérer les 20 pistes et effets audio .mp3 (Python + NumPy/SciPy + FFmpeg)
+python3 blender/generate_audio.py
+
+# Consulter la répartition indicative de l’empreinte disque
+python3 scripts/audit_size.py
+```
+
+---
+
+## Les 6 Factions Officielles & Règle d’Or Artistique
+
+> **RÈGLE D’OR :** *L’emballage lui-même EST le personnage.* Aucun œil, aucune bouche, aucun visage, aucun bras ni aucune jambe n’est modélisé ou peint. Toute la personnalité provient de la silhouette industrielle authentique, des matériaux physiques (aluminium froissé, verre translucide, plastique moulé, film souple gonflé) et de l’animation physique dynamique.
+
+| # | Faction | Emballage Héros | Gabarit Visuel | Geste Responsable CITEO | Portique Optimal |
+|---|---|---|---|---|---|
+| `01` | **THE RECYCLERS** | Canette Aluminium 330 mL (`#F4FF00`) | `100 % H / 100 % L` | Déposer les emballages en métal, en plastique et en carton et les papiers dans le bac de tri | **BAC JAUNE** |
+| `02` | **THE RELOADERS** | Flacon Pompe Rechargeable (`#1062FF`) | `118 % H / 95 % L` | Recharger dans le même flacon pour limiter le plastique | **RÉEMPLOI** |
+| `03` | **THE COMEBACKS** | Bouteille Verre Consignée (`#00B878`) | `145 % H / 95 % L` | Rapporter le verre consigné au réemploi (*verre jamais au bac jaune*) | **RÉEMPLOI** |
+| `04` | **THE BULKERS** | Bocal Verre pour le Vrac (`#FF7E0C`) | `124 % H / 130 % L` | Réutiliser son propre bocal pour le vrac zéro déchet | **RÉEMPLOI** |
+| `05` | **THE NAKED PACKS** | Pot Individuel Sans Suremballage (`#FA58A8`) | `66 % H / 105 % L` | Éviter le carton inutile ; pot et opercule séparés au bac jaune | **BAC JAUNE** |
+| `06` | **THE BIG ONES** | Sachet Souple Grand Format XXL (`#8838FF`) | `165 % H / 166 % L` | Grands formats adaptés ; sachets et films souples au bac jaune | **BAC JAUNE** |
+
+Chaque faction dispose de **4 skins distincts** (**24 skins au total**) et de **8 options d’accessoires modulaires non-humanoïdes** (cornes électriques, casquette 3R, casque audio pro, couronne or, haut-de-forme, bandeau sport, ailes aéro).
+
+---
+
+## Contrôles Clavier & Souris
+
+| Action | Touches Principales | Alternatives |
+|---|---|---|
+| **Avancer / Reculer / Diriger** | `Flèches directionnelles` | `ZQSD` (AZERTY) ou `WASD` (QWERTY) |
+| **Sauter** | `Espace` | — |
+| **Dash / Turbo 3R** | `Maj (Shift)` | `E` |
+| **Orienter la caméra** | `Souris` (glisser ou survoler) | Recentrage souple automatique |
+| **Recommencer immédiatement** | `R` | Menu Pause &rarr; Recommencer |
+| **Pause / Options** | `Échap` ou `P` | — |
+
+---
+
+## Documentation et archives de la version initiale
+
+- [`docs/PASS2_VISUAL_UPGRADE_REVIEW.md`](docs/PASS2_VISUAL_UPGRADE_REVIEW.md) — Rapport complet de la **Seconde Passe de Production Artistique** (diagnostic racine, refonte architecturale multi-niveaux, matériaux PBR, ciel FBM, itérations *Gauntlet* et auto-évaluation honnête).
+- [`docs/CREATIVE_DIRECTION.md`](docs/CREATIVE_DIRECTION.md) — Direction artistique *Electric Emerald*, fidélité à la bible graphique et portail qualité (*Artistic Benchmark Gate*).
+- [`docs/GAME_DESIGN.md`](docs/GAME_DESIGN.md) — Conception des 9 sections de **TRI OR DIE**, équilibrage compétitif des 12 coureurs, IA à 5 profils et pédagogie CITEO par le gameplay.
+- [`docs/CONTROLS_AND_GAMEPLAY.md`](docs/CONTROLS_AND_GAMEPLAY.md) — Guide joueur complet, physique d’arcade, caméra et barème de score.
+- [`docs/TECHNICAL_ARCHITECTURE.md`](docs/TECHNICAL_ARCHITECTURE.md) — Architecture TypeScript / Three.js, physique déterministe 120 Hz, pipeline Blender `.glb` et synthèse Web Audio.
+- [`docs/ASSET_MANIFEST_AND_LICENSES.md`](docs/ASSET_MANIFEST_AND_LICENSES.md) — Inventaire exhaustif des assets 3D, textures, polices SIL OFL et pistes audio avec licences vérifiées.
+- [`docs/PERFORMANCE_AND_QA_REPORT.md`](docs/PERFORMANCE_AND_QA_REPORT.md) — Rapport des boucles d’itération *Gauntlet*, télémétrie WebGL et validation sur 5 courses complètes à 12 participants.
+- [`docs/SIZE_BUDGET_AUDIT.md`](docs/SIZE_BUDGET_AUDIT.md) — Inventaire indicatif de l’empreinte disque.
+- [`presentation/`](presentation/) — 12 captures authentiques `1920×1080` Pass 2, archives `presentation/before_pass1/` et 6 planches comparatives côte à côte `presentation/comparisons/`.

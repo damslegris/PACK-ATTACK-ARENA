@@ -1,0 +1,634 @@
+import { START_GRID_ORDER, START_SLOTS } from '../config/courseData';
+import * as THREE from 'three';
+import { ArcadeCamera } from '../camera/ArcadeCamera';
+import { BOT_TEMPLATES, FACTIONS } from '../config/brand';
+import { PHYSICS_CONFIG } from '../config/physicsConfig';
+import { LoadedAssets } from '../core/AssetLoader';
+import { AudioManager } from '../core/AudioManager';
+import { Engine } from '../core/Engine';
+import { BotBrain } from '../entities/BotAI';
+import { PlayerController } from '../entities/PlayerController';
+import { buildCharacterVisual, RacerEntity } from '../entities/Racer';
+import { ArenaPhysics, PhysicsEvent, RacerInput, RacerPhysicsState } from '../physics/ArenaPhysics';
+import { UIManager } from '../ui/UIManager';
+import { ParticleSystem } from '../vfx/ParticleSystem';
+import { TriOrDieWorld } from '../world/TriOrDieBuilder';
+
+export type GamePhase = 'TITLE' | 'GARAGE' | 'COUNTDOWN' | 'RACING' | 'PAUSED' | 'RESULTS' | 'SHOWCASE';
+
+export class RaceManager {
+  public phase: GamePhase = 'TITLE';
+  public selectedFactionIdx = 0; // Default: 01 THE RECYCLERS (Aluminium Can)
+  public selectedSkinIdx = 0;
+  public selectedAccessoryIdx = 0;
+
+  public readonly engine: Engine;
+  public readonly assets: LoadedAssets;
+  public readonly audio: AudioManager;
+  public readonly world: TriOrDieWorld;
+  public readonly physics = new ArenaPhysics();
+  public readonly arcadeCam = new ArcadeCamera();
+  public readonly particles: ParticleSystem;
+  public readonly controller: PlayerController;
+  public readonly ui: UIManager;
+
+  public racers: RacerPhysicsState[] = [];
+  public racerEntities: RacerEntity[] = [];
+  public botBrains: Array<BotBrain | null> = [];
+  public autoPilotPlayer = false; // Optional for automated full-race bot+player tests
+  private playerTestBrain: BotBrain | null = null;
+
+  public raceTime = 0;
+  public countdownTimer = 0;
+  private lastCountdownBeep = 4;
+  private accumulator = 0;
+  private raceSeed = 2026;
+
+  // 3D Garage turntable group
+  private garageGroup: THREE.Group | null = null;
+  private garagePedestal: THREE.Mesh | null = null;
+  private garageOrbitYaw = 0.35;
+  private garageDragging = false;
+  private garageLastX = 0;
+
+  // Showcase temporary group (6-character roster / 24-skin showcase in real engine)
+  private showcaseGroup: THREE.Group | null = null;
+
+  // Telemetry metrics for Performance Report
+  public frameTimesMs: number[] = [];
+  public cpuStepMs: number[] = [];
+
+  constructor(
+    engine: Engine,
+    assets: LoadedAssets,
+    audio: AudioManager,
+    ui: UIManager,
+    canvas: HTMLCanvasElement
+  ) {
+    this.engine = engine;
+    this.assets = assets;
+    this.audio = audio;
+    this.ui = ui;
+    this.world = new TriOrDieWorld(assets, engine.scene);
+    this.particles = new ParticleSystem(engine.scene);
+    this.controller = new PlayerController(canvas);
+
+    this.ui.onPlayClicked = () => this.enterGarage();
+    this.ui.onGarageChanged = (f, s, a) => {
+      this.selectedFactionIdx = f;
+      this.selectedSkinIdx = s;
+      this.selectedAccessoryIdx = a;
+      this.rebuildGarageAvatar();
+    };
+    this.ui.onStartRaceClicked = () => this.startRace(Date.now() & 0xffff);
+    this.ui.onBackToTitleClicked = () => this.enterTitle();
+    this.ui.onReplayClicked = () => this.startRace((this.raceSeed + 137) & 0xffff);
+    this.ui.onResumeClicked = () => {
+      if (this.phase === 'PAUSED') {
+        this.phase = 'RACING';
+        this.controller.gameplayActive = true;
+      }
+    };
+
+    this.controller.onRestartRequested = () => {
+      if (this.phase === 'RACING' || this.phase === 'COUNTDOWN') {
+        this.startRace((this.raceSeed + 31) & 0xffff);
+      }
+    };
+    this.controller.onPauseRequested = () => {
+      if (this.phase === 'RACING') {
+        this.phase = 'PAUSED';
+        this.controller.gameplayActive = false;
+        this.ui.showPauseModal();
+      } else if (this.phase === 'PAUSED') {
+        this.ui.hidePauseModal();
+        this.phase = 'RACING';
+        this.controller.gameplayActive = true;
+      }
+    };
+
+    // Garage mouse drag turntable rotation
+    canvas.addEventListener('pointerdown', (e) => {
+      if (this.phase === 'GARAGE') {
+        this.garageDragging = true;
+        this.garageLastX = e.clientX;
+      }
+    });
+    window.addEventListener('pointerup', () => {
+      this.garageDragging = false;
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (this.phase === 'GARAGE' && this.garageDragging) {
+        const dx = e.clientX - this.garageLastX;
+        this.garageLastX = e.clientX;
+        this.garageOrbitYaw += dx * 0.012;
+      }
+    });
+
+    this.enterTitle();
+  }
+
+  private clearActiveRacers() {
+    for (const ent of this.racerEntities) {
+      ent.dispose(this.engine.scene);
+    }
+    this.racerEntities.length = 0;
+    this.racers.length = 0;
+    this.botBrains.length = 0;
+    this.particles.clear();
+  }
+
+  private clearGarageAndShowcase() {
+    if (this.garageGroup) {
+      this.engine.scene.remove(this.garageGroup);
+      this.garageGroup = null;
+    }
+    if (this.garagePedestal) {
+      this.engine.scene.remove(this.garagePedestal);
+      this.garagePedestal = null;
+    }
+    if (this.showcaseGroup) {
+      this.engine.scene.remove(this.showcaseGroup);
+      this.showcaseGroup = null;
+    }
+  }
+
+  public enterTitle() {
+    this.clearActiveRacers();
+    this.clearGarageAndShowcase();
+    this.phase = 'TITLE';
+    this.engine.setDepthOfField('off');
+    this.controller.gameplayActive = false;
+    this.audio.updateSpeedWind(0, false);
+    this.audio.playMusic('music_menu');
+    this.ui.showTitleScreen();
+
+    // Position background camera cleanly at starting arena
+    this.engine.camera.fov = 55;
+    this.engine.camera.updateProjectionMatrix();
+    this.engine.camera.position.set(0, 6.5, 22);
+    this.engine.camera.lookAt(0, 4.0, -18);
+    this.engine.updateSunTarget(0, 2, -6);
+  }
+
+  public enterGarage() {
+    this.clearActiveRacers();
+    this.clearGarageAndShowcase();
+    this.phase = 'GARAGE';
+    this.engine.setDepthOfField('garage');
+    this.controller.gameplayActive = false;
+    this.audio.playMusic('music_menu');
+
+    // Build real-time 3D Competition Pedestal right on the sunlit starting grid!
+    const pedGeo = new THREE.CylinderGeometry(1.15, 1.32, 0.28, 36);
+    const pedMat = new THREE.MeshStandardMaterial({
+      color: 0x15181d,
+      roughness: 0.28,
+      metalness: 0.65,
+    });
+    this.garagePedestal = new THREE.Mesh(pedGeo, pedMat);
+    this.garagePedestal.position.set(0, 0.14, 6.0);
+    this.garagePedestal.receiveShadow = true;
+    this.garagePedestal.castShadow = true;
+
+    const rim = new THREE.Mesh(
+      new THREE.TorusGeometry(1.18, 0.045, 12, 40),
+      new THREE.MeshBasicMaterial({ color: 0xf4ff00 })
+    );
+    rim.rotation.x = Math.PI * 0.5;
+    rim.position.y = 0.13;
+    this.garagePedestal.add(rim);
+    this.engine.scene.add(this.garagePedestal);
+
+    this.garageOrbitYaw = 0.28;
+    this.rebuildGarageAvatar();
+    this.ui.showGarageScreen(this.selectedFactionIdx, this.selectedSkinIdx, this.selectedAccessoryIdx);
+
+    this.engine.camera.fov = 44;
+    this.engine.camera.updateProjectionMatrix();
+    this.engine.camera.position.set(0, 1.45, 9.65);
+    this.engine.camera.lookAt(0, 0.92, 6.0);
+    this.engine.updateSunTarget(0, 1, 5);
+  }
+
+  public rebuildGarageAvatar() {
+    if (this.garageGroup) {
+      this.engine.scene.remove(this.garageGroup);
+      this.garageGroup = null;
+    }
+    const fac = FACTIONS[this.selectedFactionIdx];
+    const built = buildCharacterVisual(this.assets, fac, this.selectedSkinIdx, this.selectedAccessoryIdx);
+    // Rotate by PI inside garage so Front (u=0.25) faces +Z garage camera initially!
+    built.animPivot.rotation.y = Math.PI;
+    built.root.position.set(0, 0.28, 6.0);
+    this.garageGroup = built.root;
+    this.engine.scene.add(this.garageGroup);
+  }
+
+  // =====================================================================
+  // START 12-PARTICIPANT COMPETITION (2 REPRESENTATIVES PER FACTION!)
+  // =====================================================================
+  public startRace(seed = 2026) {
+    this.clearActiveRacers();
+    this.clearGarageAndShowcase();
+    this.raceSeed = seed;
+    this.raceTime = 0;
+    this.countdownTimer = 3.4; // 3.. 2.. 1.. GO!
+    this.lastCountdownBeep = 4;
+    this.accumulator = 0;
+    this.controller.resetCameraOffsets();
+    this.controller.gameplayActive = true;
+
+    // Build exact 12-slot roster: 2 representatives per faction, distinct skins!
+    const rosterSlots: Array<{ factionIdx: number; skinIdx: number; accIdx: number; isPlayer: boolean }> = [];
+    rosterSlots.push({
+      factionIdx: this.selectedFactionIdx,
+      skinIdx: this.selectedSkinIdx,
+      accIdx: this.selectedAccessoryIdx,
+      isPlayer: true,
+    });
+
+    // Second representative of player's faction gets a distinct skin + accessory
+    rosterSlots.push({
+      factionIdx: this.selectedFactionIdx,
+      skinIdx: (this.selectedSkinIdx + 1) % 4,
+      accIdx: ((seed + 2) % 7) + 1,
+      isPlayer: false,
+    });
+
+    // Remaining 5 factions: 2 representatives each with distinct skins!
+    for (let f = 0; f < 6; f++) {
+      if (f === this.selectedFactionIdx) continue;
+      const sA = (seed + f) % 4;
+      const sB = (sA + 1 + (f % 2)) % 4;
+      rosterSlots.push({ factionIdx: f, skinIdx: sA, accIdx: (f % 7) + 1, isPlayer: false });
+      rosterSlots.push({ factionIdx: f, skinIdx: sB, accIdx: 0, isPlayer: false });
+    }
+
+    const gridOrder = START_GRID_ORDER.map(index => rosterSlots[index]);
+    let botTemplateCursor = 0;
+    for (const [slotIdx, slot] of START_SLOTS.entries()) {
+      const entry = gridOrder[slotIdx];
+      const tpl = BOT_TEMPLATES[botTemplateCursor % BOT_TEMPLATES.length];
+      const callsign = entry.isPlayer ? 'PLAYER_01' : tpl.callsign;
+      if (!entry.isPlayer) botTemplateCursor += 1;
+
+      const state = this.physics.createRacerState(
+        slotIdx,
+        entry.isPlayer,
+        callsign,
+        entry.factionIdx,
+        entry.skinIdx,
+        entry.accIdx,
+        slot.x,
+        slot.z
+      );
+      this.racers.push(state);
+      this.racerEntities.push(new RacerEntity(this.assets, state, this.engine.scene));
+      this.botBrains.push(entry.isPlayer ? null : new BotBrain(slotIdx, tpl.profile, seed));
+    }
+
+    this.playerTestBrain = new BotBrain(this.getPlayerState().index, 'AGGRESSIVE', seed + 999);
+
+    const player = this.getPlayerState();
+    this.arcadeCam.snapStartingGrid();
+    this.phase = 'COUNTDOWN';
+    this.audio.playMusic('music_race');
+    this.ui.showGameplayHUD(player.faction);
+  }
+
+  public getPlayerState(): RacerPhysicsState {
+    return this.racers.find((r) => r.isPlayer) ?? this.racers[0];
+  }
+
+  // =====================================================================
+  // MAIN FRAME UPDATE (CALLED AT DISPLAY REFRESH RATE)
+  // =====================================================================
+  public updateFrame(rawDt: number) {
+    const dt = Math.min(0.05, Math.max(0.001, rawDt));
+    const t0 = performance.now();
+
+    if (this.phase === 'TITLE') {
+      this.raceTime += dt;
+      const swayX = Math.sin(this.raceTime * 0.25) * 3.5;
+      this.engine.camera.position.set(swayX, 6.2, 20.0);
+      this.engine.camera.lookAt(0, 4.2, -18.0);
+      this.world.update(this.raceTime, dt, this.engine.camera.position);
+      this.engine.render();
+      return;
+    }
+
+    if (this.phase === 'GARAGE') {
+      this.raceTime += dt;
+      if (!this.garageDragging) {
+        this.garageOrbitYaw += dt * 0.55;
+      }
+      if (this.garageGroup) {
+        this.garageGroup.rotation.y = this.garageOrbitYaw;
+        this.garageGroup.position.y = 0.28 + Math.sin(this.raceTime * 2.4) * 0.025;
+      }
+      const fac = FACTIONS[this.selectedFactionIdx];
+      const lookY = 0.28 + fac.heightMeters * 0.54;
+      this.engine.camera.position.set(0, lookY + 0.36, 9.25 + fac.heightMeters * 0.55);
+      this.engine.camera.lookAt(0, lookY, 6.0);
+      this.world.update(this.raceTime, dt, this.engine.camera.position);
+      this.engine.render();
+      return;
+    }
+
+    if (this.phase === 'SHOWCASE') {
+      this.world.update(this.raceTime, 0, this.engine.camera.position);
+      this.engine.render();
+      return;
+    }
+
+    if (this.phase === 'PAUSED' || this.phase === 'RESULTS') {
+      this.engine.render();
+      return;
+    }
+
+    // COUNTDOWN or ACTIVE RACING
+    const player = this.getPlayerState();
+    let countdownLabel: string | null = null;
+
+    if (this.phase === 'COUNTDOWN') {
+      this.countdownTimer -= dt;
+      const ceilSec = Math.ceil(this.countdownTimer);
+      if (ceilSec >= 1 && ceilSec <= 3) {
+        countdownLabel = String(ceilSec);
+        if (ceilSec < this.lastCountdownBeep) {
+          this.lastCountdownBeep = ceilSec;
+          this.audio.playSfx('countdown_beep', 0.85);
+        }
+      } else if (this.countdownTimer <= 0.4) {
+        countdownLabel = 'GO !';
+        if (this.lastCountdownBeep > 0) {
+          this.lastCountdownBeep = 0;
+          this.audio.playSfx('countdown_go', 0.95);
+        }
+      }
+      if (this.countdownTimer <= 0) {
+        this.phase = 'RACING';
+        countdownLabel = null;
+        this.ui.showToast('TRI OR DIE — C’EST PARTI !', 'Franchissez les bons portiques CITEO pour activer le Super Boost !', false, 2.5);
+      }
+    }
+
+    const canMove = this.phase === 'RACING';
+    this.accumulator += dt;
+    const fixedDt = PHYSICS_CONFIG.fixedDt;
+
+    while (this.accumulator >= fixedDt) {
+      this.accumulator -= fixedDt;
+      if (canMove) {
+        this.raceTime += fixedDt;
+      }
+
+      const inputs: RacerInput[] = this.racers.map((r, idx) => {
+        if (r.isPlayer) {
+          if (this.autoPilotPlayer && this.playerTestBrain) {
+            return this.playerTestBrain.computeInput(r, this.racers, this.raceTime, fixedDt, this.physics);
+          }
+          return this.controller.sampleInput(this.arcadeCam.currentYaw, fixedDt);
+        }
+        return this.botBrains[idx]!.computeInput(r, this.racers, this.raceTime, fixedDt, this.physics);
+      });
+
+      const events = this.physics.step(this.racers, inputs, this.raceTime, fixedDt, canMove);
+      this.handlePhysicsEvents(events, player);
+    }
+
+    // The starting-grid camera emphasizes the selected can cosmetically.
+    const gridCue = this.phase === 'COUNTDOWN'
+      ? THREE.MathUtils.smoothstep(this.countdownTimer, 0.8, 1.55)
+      : 0;
+    for (const ent of this.racerEntities) {
+      ent.syncVisuals(this.raceTime, dt, gridCue);
+    }
+
+    const isPreStart = this.phase === 'COUNTDOWN' && this.countdownTimer > 1.3;
+    this.arcadeCam.updateGameplay(
+      this.engine.camera,
+      player,
+      this.controller.cameraYawOffset,
+      this.controller.cameraPitchOffset,
+      this.phase === 'COUNTDOWN' ? 3.4 - this.countdownTimer : this.raceTime,
+      isPreStart,
+      dt
+    );
+
+    this.engine.updateSunTarget(player.x, player.y, player.z);
+    this.world.update(this.raceTime, canMove ? dt : 0, this.engine.camera.position, player.collectedTokens, player.z);
+    this.particles.update(dt);
+    this.particles.updateBoost(player, this.raceTime, dt);
+
+    const playerSpd = Math.hypot(player.vx, player.vz);
+    this.engine.setDepthOfField('race', gridCue, playerSpd);
+    this.audio.updateSpeedWind(canMove ? playerSpd : 0, player.onDownhill);
+    this.ui.updateHUD(this.racers, player, this.raceTime, countdownLabel);
+
+    // Transition to Official Results 1.8s after Player finishes (unfinished bots never block ending! Section 22!)
+    if (player.finished && this.raceTime - player.finishTime >= 1.75) {
+      this.phase = 'RESULTS';
+      this.controller.gameplayActive = false;
+      this.audio.updateSpeedWind(0, false);
+      this.ui.showResultsScreen(this.racers, player);
+    }
+
+    const cpuEnd = performance.now();
+    this.engine.render();
+    const frameEnd = performance.now();
+
+    if (this.cpuStepMs.length < 600) {
+      this.cpuStepMs.push(cpuEnd - t0);
+      this.frameTimesMs.push(frameEnd - t0);
+    }
+  }
+
+  private handlePhysicsEvents(events: PhysicsEvent[], player: RacerPhysicsState) {
+    for (const ev of events) {
+      const r = this.racers[ev.racerIndex];
+      const distToPlayer = Math.hypot(ev.x - player.x, ev.z - player.z);
+      const audible = ev.racerIndex === player.index || distToPlayer < 16;
+
+      switch (ev.kind) {
+        case 'JUMP':
+          if (ev.racerIndex === player.index) {
+            this.audio.playSfx('jump', 0.68);
+            this.particles.spawnBurst(ev.x, ev.y, ev.z, 0xebece6, 6, 3.8);
+          }
+          break;
+        case 'LAND':
+          if (ev.racerIndex === player.index) {
+            this.audio.playSfx('land', 0.55);
+          }
+          break;
+        case 'DASH':
+          if (audible) {
+            this.audio.playSfx('dash', ev.racerIndex === player.index ? 0.82 : 0.28);
+            this.particles.spawnBurst(ev.x, ev.y + 0.4, ev.z, 0xf4ff00, 10, 6.5);
+          }
+          break;
+        case 'BOOST_PAD':
+          if (audible) {
+            if (ev.racerIndex === player.index) this.audio.playSfx('boost_pad', 0.80);
+            this.particles.spawnShockRing(ev.x, ev.y, ev.z, 0xf4ff00, 3.4);
+          }
+          break;
+        case 'TOKEN':
+          if (ev.racerIndex === player.index) {
+            this.audio.playSfx('ui_click', 0.65, 1.35);
+            this.particles.spawnBurst(ev.x, ev.y, ev.z, 0x00b878, 10, 5.0);
+          }
+          break;
+        case 'OPTIMAL_SORT':
+        case 'OPTIQUE_SORT':
+          this.particles.spawnShockRing(ev.x, ev.y, ev.z, 0x00b878, 4.5);
+          this.particles.spawnBurst(ev.x, ev.y + 1.0, ev.z, 0xf4ff00, 16, 8.0);
+          if (ev.racerIndex === player.index) {
+            this.audio.playSfx('sort_success', 0.92);
+            if (ev.message) this.ui.showToast(ev.message, ev.subMessage ?? '', false, 3.0);
+          }
+          break;
+        case 'WRONG_SORT':
+          if (ev.racerIndex === player.index) {
+            this.audio.playSfx('sort_wrong', 0.85);
+            if (ev.message) this.ui.showToast(ev.message, ev.subMessage ?? '', true, 3.2);
+          }
+          break;
+        case 'CHECKPOINT':
+          if (ev.racerIndex === player.index) {
+            this.audio.playSfx('checkpoint', 0.72);
+            if (ev.message) this.ui.showToast(ev.message, '', false, 1.6);
+          }
+          break;
+        case 'RESPAWN':
+          if (ev.racerIndex === player.index) {
+            this.audio.playSfx('respawn', 0.8);
+            this.ui.showToast('RETOUR AU CHECKPOINT', '', true, 1.6);
+          }
+          break;
+        case 'OBSTACLE_HIT':
+        case 'RACER_BUMP':
+          if (audible) {
+            const vol = ev.racerIndex === player.index ? 0.85 : Math.max(0.15, 0.5 * (1 - distToPlayer / 18));
+            this.audio.playSfx(r.faction.materialSfx, vol, 0.92 + Math.random() * 0.16);
+            this.particles.spawnBurst(ev.x, ev.y + 0.5, ev.z, r.faction.colorInt, 8, 5.5);
+            if (ev.racerIndex === player.index) {
+              this.arcadeCam.triggerImpactShake(ev.kind === 'OBSTACLE_HIT' ? 0.24 : 0.11, 0.18);
+            }
+          }
+          break;
+        case 'FINISH':
+          this.particles.spawnBurst(ev.x, ev.y + 1.2, ev.z, 0xf4ff00, 26, 9.5);
+          this.particles.spawnBurst(ev.x, ev.y + 1.5, ev.z, 0x00b878, 22, 8.5);
+          if (ev.racerIndex === player.index) {
+            this.audio.playSfx('finish_fanfare', 0.95);
+            this.ui.showToast('LIGNE D’ARRIVÉE FRANCHIE !', '', false, 2.0);
+          }
+          break;
+      }
+    }
+  }
+
+  // =====================================================================
+  // REAL-ENGINE PRESENTATION STAGE HELPERS (SECTION 45 DELIVERABLES!)
+  // =====================================================================
+  public stageHeroRoster6() {
+    this.clearActiveRacers();
+    this.clearGarageAndShowcase();
+    this.phase = 'SHOWCASE';
+    this.engine.setDepthOfField('off');
+    document.getElementById('ui-layer')!.innerHTML = '';
+
+    const grp = new THREE.Group();
+    const xs = [-2.95, -1.85, -0.78, 0.35, 1.48, 2.75];
+    FACTIONS.forEach((f, idx) => {
+      const built = buildCharacterVisual(this.assets, f, 0, 0);
+      built.animPivot.rotation.y = Math.PI + (idx - 2.5) * -0.08;
+      built.root.position.set(xs[idx], 0, 4.0);
+      grp.add(built.root);
+    });
+    this.showcaseGroup = grp;
+    this.engine.scene.add(grp);
+
+    this.engine.camera.fov = 42;
+    this.engine.camera.updateProjectionMatrix();
+    this.engine.camera.position.set(0, 1.38, 10.6);
+    this.engine.camera.lookAt(0, 1.46, 3.5);
+    this.engine.updateSunTarget(0, 1, 2);
+    this.world.update(2.4, 0, this.engine.camera.position);
+    this.engine.render();
+  }
+
+  public stageSkinShowcase24() {
+    this.clearActiveRacers();
+    this.clearGarageAndShowcase();
+    this.phase = 'SHOWCASE';
+    this.engine.setDepthOfField('off');
+    document.getElementById('ui-layer')!.innerHTML = '';
+
+    const grp = new THREE.Group();
+    // 6 columns (factions) x 4 tiered rows (all 24 official skins + signature accessories on front row!)
+    const colXs = [-4.2, -2.55, -0.92, 0.72, 2.35, 4.15];
+    for (let s = 0; s < 4; s++) {
+      const z = 5.6 - s * 1.95;
+      const yStep = s * 0.58;
+      // Tiered concrete riser beam
+      const riser = new THREE.Mesh(
+        new THREE.BoxGeometry(10.8, 0.58, 1.85),
+        new THREE.MeshStandardMaterial({ color: s % 2 === 0 ? 0x1a1e24 : 0x262b33, roughness: 0.45 })
+      );
+      riser.position.set(0, yStep - 0.29, z);
+      riser.receiveShadow = true;
+      if (s > 0) grp.add(riser);
+
+      FACTIONS.forEach((f, fIdx) => {
+        const accIdx = s === 0 ? ((fIdx % 7) + 1) : 0;
+        const built = buildCharacterVisual(this.assets, f, s, accIdx);
+        built.animPivot.rotation.y = Math.PI;
+        built.root.position.set(colXs[fIdx], yStep, z);
+        grp.add(built.root);
+      });
+    }
+    this.showcaseGroup = grp;
+    this.engine.scene.add(grp);
+
+    this.engine.camera.fov = 42;
+    this.engine.camera.updateProjectionMatrix();
+    this.engine.camera.position.set(0, 3.85, 13.8);
+    this.engine.camera.lookAt(0, 1.55, 2.6);
+    this.engine.updateSunTarget(0, 2, 2);
+    this.world.update(1.2, 0, this.engine.camera.position);
+    this.engine.render();
+  }
+
+  public fastForwardSimulation(targetSeconds: number) {
+    const step = PHYSICS_CONFIG.fixedDt;
+    this.phase = 'RACING';
+    this.countdownTimer = 0;
+    this.autoPilotPlayer = true;
+    const player = this.getPlayerState();
+
+    while (this.raceTime < targetSeconds && !player.finished) {
+      this.raceTime += step;
+      const inputs = this.racers.map((r, idx) => {
+        if (r.isPlayer) return this.playerTestBrain!.computeInput(r, this.racers, this.raceTime, step, this.physics);
+        return this.botBrains[idx]!.computeInput(r, this.racers, this.raceTime, step, this.physics);
+      });
+      this.physics.step(this.racers, inputs, this.raceTime, step, true);
+    }
+
+    this.autoPilotPlayer = false;
+    for (const ent of this.racerEntities) {
+      ent.syncVisuals(this.raceTime, step);
+    }
+    this.arcadeCam.snapBehindRacer(player);
+    this.arcadeCam.updateGameplay(this.engine.camera, player, 0, 0, this.raceTime, false, 0.1);
+    this.engine.updateSunTarget(player.x, player.y, player.z);
+    this.world.update(this.raceTime, 0.016, this.engine.camera.position, player.collectedTokens, player.z);
+    this.ui.updateHUD(this.racers, player, this.raceTime, null);
+    this.engine.setDepthOfField('race', 0, Math.hypot(player.vx, player.vz));
+    this.engine.render();
+  }
+}

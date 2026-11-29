@@ -1,0 +1,13 @@
+# PACK ATTACK — Pass 10
+
+Base `fea9242` on `creative/starting-grid-trial`. Stable main is `2cd6c69`. Pass 09 human verdict prioritizes a fundamentally different course and genuinely threatening opponents.
+
+- Inspected official plates 01–07 and 09 and all six supplied Seedance stills. Adopt playable narrow roller runs, perpendicular cargo, physical gate approaches, raised branches and close industrial framing.
+- Integrated: folded station-based course with inside/outside travel distances, eight new race situations after the protected grid, lateral transport, elevated routes, physical checkpoint openings, geometry-driven bots and obstacle recovery shared by all racers.
+- Physics regression: six seeds with 12 finishers and 84 checkpoint crossings each; verified 42 faction/gate outcomes, obstacle jump/collision, drafting, checkpoint recovery and bypass rejection.
+- Competition comparison: 18 complete 12-racer fields per version, same three automated player policies; candidate expert median rank 5 instead of 1, 36.3 s in rival range instead of 7.2 s. See `presentation/pass10/AI_COMPARISON.md`.
+- Playable code checkpoint `f162588`. Independent Chrome review reached race results. Advance floor markings and moved feedback toasts address the takeoff visibility findings.
+- Final Chrome QA: 24 skins, 8 accessory choices, input, audio, results and replay. Full rendered run finished in 78.88 s. Continued 60 Hz browser callbacks in the sampled industrial sections and 59.99 Hz compositor feedback over the first three racing seconds. Added an offline WebM recording.
+- Delivered and integrity-tested `~/Desktop/PACK-ATTACK-PASS-10.zip`. The review opens via `index.html` after extraction. Game launch from the repo: `python3 -m http.server 8096 --bind 127.0.0.1`.
+- Next human playtest: compare a continuous side gallery with the shuttle/lift route, check readability of the central sprint jump, and calibrate the AI default. The strongest automated benchmark was winless and the human race-duration target remains unverified.
+- Do not merge to main.
