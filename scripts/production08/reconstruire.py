@@ -11,7 +11,50 @@ old = w / "lecteur"
 new = w / "reconstruction"
 a = json.loads((old / "runtime/build.json").read_text())
 b = json.loads((new / "runtime/build.json").read_text())
-report = json.loads((w / "reconstruction.json").read_text())
+output = w / "reconstruction.json"
+
+
+def write(report):
+    output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")
+
+
+assert (
+    a["sourceRevision"] == b["sourceRevision"]
+    and a["sourceDigest"] == b["sourceDigest"]
+)
+assert a["files"].keys() == b["files"].keys()
+for base, manifest in [(old, a), (new, b)]:
+    for name, expected in manifest["files"].items():
+        assert hashlib.sha256((base / name).read_bytes()).hexdigest() == expected, name
+if "--depuis-glb-livres" in sys.argv:
+    report = json.loads(output.read_text())
+    assert len(report["geometryAudit"]) == 7 and all(
+        x["equalAttributesMaterialsNodesAndOrientedFaces"]
+        for x in report["geometryAudit"]
+    )
+    assert (old / "runtime/build.json").read_bytes() == (
+        new / "runtime/build.json"
+    ).read_bytes()
+    report["signedPlayerRebuild"] = {
+        "input": "GLB livrés, motifs et cartes recalculés, LOD recalculé depuis ces GLB, compilation dans la copie isolée",
+        "lodSame": True,
+        "manifestSame": True,
+        "htmlSame": True,
+        "bundleSame": True,
+        "byteIdenticalInventory": len(a["files"]),
+    }
+    write(report)
+    sys.exit(0)
+bundle = a["bundlePath"]
+report = {
+    "source": a["sourceRevision"],
+    "digest": a["sourceDigest"],
+    "bundle": a["files"][bundle],
+    "sameBundle": a["files"][bundle] == b["files"][bundle],
+    "inventory": len(a["files"]),
+    "different": [n for n in a["files"] if a["files"][n] != b["files"][n]],
+    "method": "Separate archive, npm ci, bpy masters, local printing, meshoptimizer, TypeScript, esbuild. All files compared to SHA-256.",
+}
 proof = []
 
 
@@ -61,6 +104,4 @@ report["note"] = (
     "Indépendamment du lecteur, Blender peut numéroter les faces de pièces jointes dans un autre ordre. Les attributs, matériaux, nœuds et triangles orientés des sept GLB sont identiques. Le LOD dérivé est sensible à cet ordre."
 )
 assert report["sameBundle"]
-(w / "reconstruction.json").write_text(
-    json.dumps(report, indent=2, ensure_ascii=False) + "\n"
-)
+write(report)

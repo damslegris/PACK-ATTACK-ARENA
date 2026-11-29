@@ -1,0 +1,70 @@
+{
+  "blender": "4.3.0",
+  "opened": [
+    {
+      "master": "equipements.blend",
+      "meshes": 19,
+      "images": []
+    },
+    {
+      "master": "tirage_01.blend",
+      "meshes": 7,
+      "images": [
+        "assets/textures/atelier08/film_01_0.webp",
+        "assets/textures/atelier08/film_01_1.webp",
+        "assets/textures/atelier08/film_01_2.webp",
+        "assets/textures/atelier08/film_01_3.webp"
+      ]
+    },
+    {
+      "master": "tirage_02.blend",
+      "meshes": 6,
+      "images": [
+        "assets/textures/atelier08/film_02_0.webp",
+        "assets/textures/atelier08/film_02_1.webp",
+        "assets/textures/atelier08/film_02_2.webp",
+        "assets/textures/atelier08/film_02_3.webp"
+      ]
+    },
+    {
+      "master": "tirage_03.blend",
+      "meshes": 4,
+      "images": [
+        "assets/textures/atelier08/film_03_0.webp",
+        "assets/textures/atelier08/film_03_1.webp",
+        "assets/textures/atelier08/film_03_2.webp",
+        "assets/textures/atelier08/film_03_3.webp"
+      ]
+    },
+    {
+      "master": "tirage_04.blend",
+      "meshes": 5,
+      "images": [
+        "assets/textures/atelier08/film_04_0.webp",
+        "assets/textures/atelier08/film_04_1.webp",
+        "assets/textures/atelier08/film_04_2.webp",
+        "assets/textures/atelier08/film_04_3.webp"
+      ]
+    },
+    {
+      "master": "tirage_05.blend",
+      "meshes": 2,
+      "images": [
+        "assets/textures/atelier08/film_05_0.webp",
+        "assets/textures/atelier08/film_05_1.webp",
+        "assets/textures/atelier08/film_05_2.webp",
+        "assets/textures/atelier08/film_05_3.webp"
+      ]
+    },
+    {
+      "master": "tirage_06.blend",
+      "meshes": 4,
+      "images": [
+        "assets/textures/atelier08/film_06_0.webp",
+        "assets/textures/atelier08/film_06_1.webp",
+        "assets/textures/atelier08/film_06_2.webp",
+        "assets/textures/atelier08/film_06_3.webp"
+      ]
+    }
+  ]
+}

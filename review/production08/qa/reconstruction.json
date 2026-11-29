@@ -69,5 +69,13 @@
       "byteEqual": true
     }
   ],
-  "note": "Indépendamment du lecteur, Blender peut numéroter les faces de pièces jointes dans un autre ordre. Les attributs, matériaux, nœuds et triangles orientés des sept GLB sont identiques. Le LOD dérivé est sensible à cet ordre."
+  "note": "Indépendamment du lecteur, Blender peut numéroter les faces de pièces jointes dans un autre ordre. Les attributs, matériaux, nœuds et triangles orientés des sept GLB sont identiques. Le LOD dérivé est sensible à cet ordre.",
+  "signedPlayerRebuild": {
+    "input": "GLB livrés, motifs et cartes recalculés, LOD recalculé depuis ces GLB, compilation dans la copie isolée",
+    "lodSame": true,
+    "manifestSame": true,
+    "htmlSame": true,
+    "bundleSame": true,
+    "byteIdenticalInventory": 168
+  }
 }

@@ -149,6 +149,37 @@ def bead(name, pos, dims, m, n=18):
 
 
 def write(name):
+    # Keep editable, pre-export dies for the art team without baking three
+    # redundant texture sets into the runtime GLB. This mode never changes a
+    # shipped file. All four print masters travel as relative project links.
+    import sys, os
+
+    if "--masters" in sys.argv:
+        base = Path(__file__).parent / "masters"
+        base.mkdir(exist_ok=True)
+        for m in bpy.data.materials:
+            if not m.name.startswith("Mat_Body_Wrap"):
+                continue
+            surf = m.node_tree.nodes.get("Principled BSDF")
+            surf.location = (100, 100)
+            for k in range(4):
+                file = R / "assets/textures/atelier08" / f"film_{name[-2:]}_{k}.webp"
+                node = m.node_tree.nodes.new("ShaderNodeTexImage")
+                node.image = bpy.data.images.load(str(file), check_existing=True)
+                node.label = f"FILM {k+1} / sélectionner la livrée"
+                node.location = (-420, 320 - k * 220)
+                node.image.filepath = "//" + os.path.relpath(file, base)
+                if not k:
+                    m.node_tree.links.new(
+                        node.outputs["Color"], surf.inputs["Base Color"]
+                    )
+        bpy.context.scene["production"] = (
+            "08 — Atelier des emballages / cotation en mètres"
+        )
+        bpy.ops.wm.save_as_mainfile(
+            filepath=str(base / (name + ".blend")), compress=True, relative_remap=False
+        )
+        return
     bpy.ops.export_scene.gltf(
         filepath=str(OUT / (name + ".glb")),
         export_format="GLB",

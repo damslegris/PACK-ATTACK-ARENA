@@ -1,0 +1,50 @@
+{
+  "build": {
+    "production": "08",
+    "sourceRevision": "d0083996c21bdb5955a3a54ee684136b3d8570a5"
+  },
+  "rate": 44100,
+  "triggers": [
+    [
+      "MAJ",
+      0.2205895691609977
+    ],
+    [
+      "TRI",
+      1.0100680272108844
+    ],
+    [
+      "PRÉAVIS PRESSE",
+      2.0607709750566894
+    ],
+    [
+      "DÉCHARGE",
+      2.5396825396825395
+    ],
+    [
+      "PRÉAVIS BIELLE",
+      3.242086167800453
+    ],
+    [
+      "FRAPPE",
+      3.700680272108844
+    ],
+    [
+      "MUET",
+      4.310204081632653
+    ],
+    [
+      "MAJ MUET",
+      4.600453514739229
+    ]
+  ],
+  "samples": 229376,
+  "rms": {
+    "manual": 0.07014004574946373,
+    "tri": 0.10987619912924061,
+    "press": 0.012722745684138542,
+    "bielle": 0.017393339112828535,
+    "mute": 0
+  },
+  "method": "Bus master Web Audio du lecteur, musique à zéro, stéréo sommée en mono, prise à vitesse réelle. Dernier déclenchement avec MUET."
+}

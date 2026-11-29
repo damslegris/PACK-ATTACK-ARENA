@@ -16,9 +16,72 @@ require("../production07/atelier.cjs")(
       null,
       { polling: 50, timeout: 30000 },
     );
-    const data =
-      await run(`(async()=>{const a=m.audio,c=a.ctx;a.musicVol=0;a.syncGains();await new Promise(r=>setTimeout(r,220));const capture=c.createScriptProcessor(1024,2,1),parts=[],triggers=[];a.masterGain.connect(capture);capture.connect(c.destination);capture.onaudioprocess=ev=>{const l=ev.inputBuffer.getChannelData(0),r=ev.inputBuffer.getChannelData(1);parts.push(Int16Array.from(l,(v,i)=>Math.round(32767*Math.max(-1,Math.min(1,(v+r[i])*.5))))};const t0=c.currentTime;for(const [ms,name] of [[220,'MAJ'],[1030,'TRI'],[2060,'PRÉAVIS PRESSE'],[2540,'DÉCHARGE'],[3240,'PRÉAVIS BIELLE'],[3700,'FRAPPE'],[4310,'MUET'],[4600,'MAJ MUET']]){await new Promise(r=>setTimeout(r,Math.max(0,ms-(c.currentTime-t0)*1000)));triggers.push([name,c.currentTime-t0]);if(name.startsWith('MAJ')){a.playSfx('dash',.82);a.propulsion(false)}else if(name==='TRI'){a.playSfx('sort_success',.78);a.propulsion(true)}else if(name.startsWith('PRÉAVIS'))a.workSignal(name.endsWith('PRESSE'));else if(name==='MUET'){a.muted=true;a.syncGains()}else a.toolStroke(name==='DÉCHARGE',.87);}
- await new Promise(r=>setTimeout(r,630));capture.onaudioprocess=null;a.masterGain.disconnect(capture);capture.disconnect();const pcm=new Int16Array(parts.reduce((s,b)=>s+b.length,0));let n=0;for(const f of parts){pcm.set(f,n);n+=f.length}a.muted=false;a.syncGains();const bytes=new Uint8Array(pcm.buffer);let raw='';for(let i=0;i<bytes.length;i+=4096)raw+=String.fromCharCode(...bytes.subarray(i,i+4096));return {rate:c.sampleRate,pcm:btoa(raw),triggers,samples:n}})()`);
+    const data = await p.evaluate(async () => {
+      const a = window.__PACK_ATTACK__.manager.audio,
+        c = a.ctx;
+      a.musicVol = 0;
+      a.syncGains();
+      await new Promise((r) => setTimeout(r, 220));
+      const capture = c.createScriptProcessor(1024, 2, 1),
+        parts = [],
+        triggers = [];
+      a.masterGain.connect(capture);
+      capture.connect(c.destination);
+      capture.onaudioprocess = (ev) => {
+        const l = ev.inputBuffer.getChannelData(0),
+          r = ev.inputBuffer.getChannelData(1);
+        parts.push(
+          Int16Array.from(l, (v, i) =>
+            Math.round(32767 * Math.max(-1, Math.min(1, (v + r[i]) * 0.5))),
+          ),
+        );
+      };
+      const t0 = c.currentTime;
+      for (const [ms, name] of [
+        [220, "MAJ"],
+        [1030, "TRI"],
+        [2060, "PRÉAVIS PRESSE"],
+        [2540, "DÉCHARGE"],
+        [3240, "PRÉAVIS BIELLE"],
+        [3700, "FRAPPE"],
+        [4310, "MUET"],
+        [4600, "MAJ MUET"],
+      ]) {
+        await new Promise((r) =>
+          setTimeout(r, Math.max(0, ms - (c.currentTime - t0) * 1000)),
+        );
+        triggers.push([name, c.currentTime - t0]);
+        if (name.startsWith("MAJ")) {
+          a.playSfx("dash", 0.82);
+          a.propulsion(false);
+        } else if (name === "TRI") {
+          a.playSfx("sort_success", 0.78);
+          a.propulsion(true);
+        } else if (name.startsWith("PRÉAVIS"))
+          a.workSignal(name.endsWith("PRESSE"));
+        else if (name === "MUET") {
+          a.muted = true;
+          a.syncGains();
+        } else a.toolStroke(name === "DÉCHARGE", 0.87);
+      }
+      await new Promise((r) => setTimeout(r, 630));
+      capture.onaudioprocess = null;
+      a.masterGain.disconnect(capture);
+      capture.disconnect();
+      const pcm = new Int16Array(parts.reduce((s, b) => s + b.length, 0));
+      let n = 0;
+      for (const f of parts) {
+        pcm.set(f, n);
+        n += f.length;
+      }
+      a.muted = false;
+      a.syncGains();
+      const bytes = new Uint8Array(pcm.buffer);
+      let raw = "";
+      for (let i = 0; i < bytes.length; i += 4096)
+        raw += String.fromCharCode(...bytes.subarray(i, i + 4096));
+      return { rate: c.sampleRate, pcm: btoa(raw), triggers, samples: n };
+    });
     const buf = Buffer.from(data.pcm, "base64");
     delete data.pcm;
     const rms = (lo, hi) => {

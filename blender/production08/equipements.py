@@ -1,6 +1,8 @@
 """Same seven approved sockets; machined mounts and tailored trims."""
 
-from emballages import *
+from math import cos, sin, pi, tau
+import bpy
+from emballages import clear, mat, loft, mesh, tor, skin, tube, bead, unite, write
 
 clear()
 gold = mat("Titane anodisé or", (0.85, 0.48, 0.071), 0.78, 0.27)
@@ -194,7 +196,6 @@ for k in [-1, 1]:
         0.023,
         milk,
     )
-    endname = "ribbon"
 end("ribbon")
 # Three folded aerodynamic lamellae per side; roots emerge from the clamp.
 for k in [-1, 1]:

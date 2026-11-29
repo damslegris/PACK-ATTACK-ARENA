@@ -8,7 +8,7 @@ const fs = require("node:fs/promises"),
   { spawn } = require("node:child_process"),
   { once } = require("node:events");
 const [url, out] = process.argv.slice(2);
-const intervals = { regime: [80, 92], manuel: [71, 86], tri: [271, 299] };
+const intervals = require("./coupes.json");
 require("../production07/atelier.cjs")(
   url,
   out,

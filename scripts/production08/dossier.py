@@ -13,7 +13,16 @@ p = argparse.ArgumentParser()
 p.add_argument("raw", type=Path)
 p.add_argument(
     "task",
-    choices=["regie", "roulage", "atelier", "peaux", "projection", "tournette", "qa"],
+    choices=[
+        "regie",
+        "roulage",
+        "atelier",
+        "peaux",
+        "projection",
+        "extraits",
+        "tournette",
+        "qa",
+    ],
 )
 args = p.parse_args()
 w = args.raw.resolve()
@@ -91,6 +100,11 @@ if t == "roulage":
             "flancG": float(delta[170:330, :120].mean()),
             "flancD": float(delta[280:460, -120:].mean()),
         }
+    assert all(r["centre"] < 0.1 for r in regions.values())
+    assert all(
+        regions["0.55"][k] < regions["1.15"][k] < regions["1.45"][k]
+        for k in ("flancG", "flancD")
+    )
     save(
         "obturation.json",
         {
@@ -127,6 +141,14 @@ if t == "peaux":
     a = obj("studio07/peaux.json")
     l = obj("lumiere07/peaux.json")["light"]
     assert l == b["light"]
+    from PIL import ImageChops
+
+    for k in range(4):
+        first = f"1-1-{k}.jpg"
+        assert not ImageChops.difference(
+            Image.open(w / "studio07" / first), Image.open(w / "lumiere07" / first)
+        ).getbbox()
+    assert not a["errors"] and not b["errors"]
     assert len(a["ledger"]) == len(b["ledger"]) == 24
     assert all(x[:3] == y[:3] for x, y in zip(a["ledger"], b["ledger"]))
     for e, folder in [("07", "studio07"), ("08", "studio08-cale")]:
@@ -180,8 +202,14 @@ if t == "projection":
     assert [x["kind"] for x in q["events"]] == [x["kind"] for x in a["events"]]
     put("projection08/course.mp4", "cinema/course.mp4")
     put("projection08/projection.json", "qa/projection.json")
+    assert q["intervals"] == json.loads(
+        Path(__file__).with_name("coupes.json").read_text()
+    )
+if t in ["projection", "extraits"]:
     (dest / "cinema").mkdir(exist_ok=True)
-    for k, (start, end) in q["intervals"].items():
+    for k, (start, end) in json.loads(
+        Path(__file__).with_name("coupes.json").read_text()
+    ).items():
         # Input 0 is the signed 07 film, input 1 the numbered 08 compositor pictures.
         # One-to-one timebase with no interpolated frames or change to the chronology.
         base = w / "tour07/course-integrale.mp4"
@@ -214,6 +242,17 @@ if t == "projection":
             "-movflags",
             "+faststart",
             dest / "cinema" / (k + ".mp4"),
+        )
+        enc(
+            "-ss",
+            (0.9 if k == "tri" else 0.6),
+            "-i",
+            dest / "cinema" / (k + ".mp4"),
+            "-frames:v",
+            "1",
+            "-q:v",
+            "3",
+            dest / "cinema" / (k + ".jpg"),
         )
 if t == "tournette":
     a = obj("tour-studio07/tournette.json")
@@ -266,7 +305,11 @@ if t == "qa":
         ("natif08.json", "natif"),
         ("interface08/browser-qa.json", "interface"),
         ("son08/timbres.json", "son"),
+        ("interface08/site-survey.json", "site"),
+        ("masters.json", "masters"),
     ]:
         put(a, "qa/" + b + ".json")
     put("son08/timbres.m4a", "cinema/timbres.m4a")
     put("recu08/titre.jpg", "regie/version.jpg")
+    for n in range(1, 7):
+        put(f"choix08/depart-{n}.jpg", f"route/poses/depart-{n}.jpg")

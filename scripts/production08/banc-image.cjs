@@ -18,23 +18,74 @@ require("../production07/atelier.cjs")(
       [5, "régime"],
       [24.8, "tri optimal"],
     ];
+    // Sum scene, shadows and any compositor pass; query LOD bindings after the
+    // draw rather than inferring a runtime saving from the offline mesh files.
     const measure = () =>
-      run(
-        `(()=>{const gl=e.renderer.getContext(),pix=new Uint8Array(4),info=e.renderer.info,mode=info.autoReset;const ms=[];try{info.autoReset=false;for(let k=0;k<4;k++){info.reset();const t=performance.now();draw();gl.readPixels(4,4,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pix);if(k)ms.push(+(performance.now()-t).toFixed(1));}return {calls:info.render.calls,triangles:info.render.triangles,textures:info.memory.textures,geometries:info.memory.geometries,programs:info.programs.length,heap:performance.memory?.usedJSHeapSize,buffer:[gl.drawingBufferWidth,gl.drawingBufferHeight],ms,fov:c.fov,eye:c.position.toArray()}}finally{info.autoReset=mode}})()`,
-      );
+      p.evaluate(() => {
+        const { engine: e } = window.__PACK_ATTACK__,
+          gl = e.renderer.getContext(),
+          pix = new Uint8Array(4),
+          info = e.renderer.info,
+          reset = info.autoReset;
+        const ms = [];
+        try {
+          info.autoReset = false;
+          for (let i = 0; i < 4; i++) {
+            info.reset();
+            const from = performance.now();
+            window.draw();
+            gl.readPixels(4, 4, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, pix);
+            if (i) ms.push(+(performance.now() - from).toFixed(1));
+          }
+          const lod = (slots) => ({
+            high: slots.filter((s) => s.mesh.geometry === s.hi).length,
+            field: slots.filter((s) => s.mesh.geometry === s.lo).length,
+          });
+          return {
+            quality: e.quality,
+            calls: info.render.calls,
+            triangles: info.render.triangles,
+            textures: info.memory.textures,
+            geometries: info.memory.geometries,
+            programs: info.programs.length,
+            heap: performance.memory?.usedJSHeapSize,
+            actors: lod(e.detail.actorSlots),
+            plant: lod(e.detail.staticSlots),
+            buffer: [gl.drawingBufferWidth, gl.drawingBufferHeight],
+            ms,
+            fov: e.camera.fov,
+            eye: e.camera.position.toArray(),
+          };
+        } finally {
+          info.autoReset = reset;
+        }
+      });
     for (let i = 0; i < 315 && times.length; i++) {
       const r = await run(
         "({phase:m.phase,z:r.z,x:r.x,vx:r.vx,t:+m.raceTime.toFixed(3),ground:r.grounded,finished:r.finished,b:r.boostTimer,d:r.dashTimer})",
       );
       if (r.t >= times[0][0]) {
         const [_, where] = times.shift();
-        const row = { where, r, sharp: await measure() };
+        const row = { where, r, fluid: await measure() };
         if (where === "tri optimal" && (await run("!!e.slipstream"))) {
           await run("e.reducedMotion=true");
           row.withoutShutter = await measure();
           await run("e.reducedMotion=false");
         }
+        if (where === "tri optimal") {
+          if (row.withoutShutter) {
+            assert.equal(row.fluid.calls, row.withoutShutter.calls + 1);
+            assert.equal(row.fluid.triangles, row.withoutShutter.triangles + 1);
+          }
+          assert(row.fluid.actors.field > 0);
+          await run("e.setQuality('MEDIUM')");
+          row.medium = await measure();
+          await run("e.setQuality('HIGH')");
+          row.high = await measure();
+          assert(row.medium.actors.high > 0 && row.high.actors.high > 0);
+        }
         rows.push(row);
+        console.log(where, r.t, r.z, row.fluid.calls, row.fluid.ms);
       }
       await book.drive(r);
       await run("for(let j=0;j<6;j++)m.updateFrame(1/60)");
