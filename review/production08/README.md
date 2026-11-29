@@ -2,7 +2,7 @@
 
 **À jouer :** [lancement Mac depuis GitHub Desktop](../../README.md). Le titre doit indiquer **`PRODUCTION 08 · d0083996`**. Le lecteur est déjà compilé ; le dossier ci-dessous n’alimente ni le moteur ni l’interface du jeu.
 
-**À regarder :** après lancement de `python3 scripts/serve.py 8097`, ouvrir **http://127.0.0.1:8097/review/production08/**. La salle locale permet de projeter les films, changer de livrée et d’angle, ouvrir les originaux et écouter le bus d’effets. Depuis GitHub, les liens de ce carnet mènent directement aux fichiers.
+**À regarder :** après lancement de `python3 scripts/serve.py 8097`, ouvrir **http://127.0.0.1:8097/review/production08/**. La salle locale permet de projeter les films, changer de livrée et d’angle, ouvrir les originaux et écouter le bus d’effets. Depuis GitHub, les liens de ce carnet mènent directement aux fichiers. [Aperçu de la salle](salon.jpg).
 
 | Pour décider | Ouvrir | Ce que la prise permet de comparer |
 |---|---|---|
@@ -31,4 +31,4 @@
 | D–F | `6b3b720` → `94e8634` | Corrections sur tirages réels, organes et matières, départ, jet. |
 | G | `d008399` → `4efa968` | Garde de cadrage aux jonctions ; lecteur final. |
 
-**Point de retour :** tag `production-07-lignes-jumelles` sur `7c6ac195`. **[Mesures, contrôles négatifs et limites](validation.md)** · [reçu de l’exécutable GitHub](qa/recu-lecteur.json) · [refaire les contrôles](../../scripts/production08/README.md). Les films sont des rendus du jeu à pas fixe ; les essais natifs et les lectures synchrones SwiftShader sont consignés séparément. **La validation du confort au trackpad et de la cadence sur GPU Mac reste à faire.**
+**Point de retour :** tag `production-07-lignes-jumelles` sur `7c6ac195`. **[Mesures, contrôles négatifs et limites](validation.md)** · [jeu exécuté depuis le clone de livraison](qa/recu.json) · [sélecteurs et médias vérifiés](qa/galerie.json) · [refaire les contrôles](../../scripts/production08/README.md). Les films sont des rendus du jeu à pas fixe ; les essais natifs et les lectures synchrones SwiftShader sont consignés séparément. **La validation du confort au trackpad et de la cadence sur GPU Mac reste à faire.**

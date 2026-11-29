@@ -4,6 +4,8 @@
 
 La régie A conserve cible et échelle en passant du plan orthographique à la perspective. En course, Maj et tri optimal changent la pose, la poursuite, le sillage et le son sans modifier les trajectoires. Les modèles et tirages du garage sont ceux des douze concurrents. L’usinage vise des organes existants, sans nouveau secteur. Les six grilles ont la même télémétrie qu’en 07 ; le contrôle de cadrage G rejoue 7 776 visées. [Empreinte du programme effectivement exécuté](review/production08/qa/recu-lecteur.json). Mesures WebGL logicielles, pas de validation humaine ni de certification de cadence sur GPU Mac.
 
+Le jeu et la salle ont été relancés dans le nouveau clone GitHub `6be97532`, sans npm. [Reçu du jeu exécuté](review/production08/qa/recu.json) · [lecture de 265 ressources et des sept médias](review/production08/qa/galerie.json) · [mesures de coût et roulage natif](review/production08/cout.md).
+
 ## Archive — Production 07 · Lignes jumelles
 
 **Checkpoint 07.** Source `d924d034`, lecteur `b6cd001`, bundle `b5cccfc73042b1e0`. Livraison sur `arena/8ffc9ed8-pack-attack-arena`, [PR #1](https://github.com/damslegris/PACK-ATTACK-ARENA/pull/1), sans fusion. [Lancer le jeu](README.md) · [comparaisons 20–23 et films](review/production07/README.md) · [contrôles et limites](review/production07/validation.md) · [contrôle du lecteur GitHub](review/production07/qa/recu.json).
