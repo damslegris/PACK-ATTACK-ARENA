@@ -37,12 +37,15 @@ const [url, file] = process.argv.slice(2);
         buffer: [g.drawingBufferWidth, g.drawingBufferHeight],
       };
     });
+    await p.keyboard.press("F8");
     await p.keyboard.down("ArrowUp");
     await p.waitForFunction(
       () => __PACK_ATTACK__.engine.journal.total.cb.n >= 60,
       null,
       { polling: 250, timeout: 900000 },
     );
+    const panel = await p.locator("#frame-meter").innerText();
+    assert(panel.includes("Soumis") && /\b[1-9]\d* appels/.test(panel), panel);
     const result = await p.evaluate(() => {
       const { engine: e, manager: m } = __PACK_ATTACK__;
       const j = e.journal.report();
@@ -54,7 +57,8 @@ const [url, file] = process.argv.slice(2);
     assert(result.total.submissions > 0);
     await fs.writeFile(
       file,
-      JSON.stringify({ meta, partial: true, result, errors }, null, 2) + "\n",
+      JSON.stringify({ meta, partial: true, panel, result, errors }, null, 2) +
+        "\n",
     );
     console.log(result.total);
   } finally {

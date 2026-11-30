@@ -1,3 +1,7 @@
+# Production 12 · Lire avant de décider
+
+[Prises de jeu 10 / 11 / 12](review/production12/index.html) · [compromis et priorités de lecture](review/production12/politique.md) · [retour demandé au directeur artistique](review/production12/mac.md). **Maîtres, imprimés, architecture, géométrie de course et cinématiques physiques inchangés** ; source du lecteur `7681c9bf`. Conserver la 10 pour la direction artistique et la 11 pour la référence de coût. Ne pas déclarer les profils équivalents à partir d’une miniature ou du seul F8.
+
 # Transmission atelier · Production 10
 
 [Maître de film et outillage](blender/production10/README.md) · [Banc des expositions](review/production10/laboratoire.html) · [inventaire interface](review/production10/interface.md). Toutes les prises « après » sont faites dans le lecteur WebGL, pas dans Blender. Les portraits alpha à l’intérieur du menu sont au contraire des tirages des GLB, pas une photographie de l’écran.

@@ -17,7 +17,9 @@ const marks = new Map([
 require("../production07/atelier.cjs")(
   url,
   out,
-  { width: 704, height: 396 },
+  mode === "definition"
+    ? { width: 1600, height: 925 }
+    : { width: 704, height: 396 },
   async ({ p, b, run, save, errors }) => {
     p.on("console", (m) => {
       if (m.type() === "error" || /INVALID_(OPERATION|ENUM)/.test(m.text()))
@@ -44,7 +46,7 @@ require("../production07/atelier.cjs")(
     };
     const measure = async (k, i) => {
       const data = await run(
-        `(()=>{const rr=e.renderer,g=rr.getContext(),buf=new Uint8Array(4),ms=[],submit=[],prev=rr.info.autoReset;rr.info.autoReset=false;try{for(let j=0;j<4;j++){rr.info.reset();const t=performance.now();draw();const issued=performance.now();g.readPixels(1,1,1,1,g.RGBA,g.UNSIGNED_BYTE,buf);if(j){ms.push(performance.now()-t);submit.push(issued-t);}}const s=ms.slice().sort((a,b)=>a-b);return {buffer:[g.drawingBufferWidth,g.drawingBufferHeight],gl:g.getError(),aa:e.aaLabel??null,t:m.raceTime,eye:c.position.toArray(),rotation:c.quaternion.toArray(),fov:c.fov,actors:m.racers.map(v=>[v.x,v.y,v.z,v.checkpointIndex,v.liveRank]),lens:e.slipstream.strength,calls:rr.info.render.calls,triangles:rr.info.render.triangles,ms,submit,p50:s[1]};}finally{rr.info.autoReset=prev}})()`,
+        `(()=>{const rr=e.renderer,g=rr.getContext(),buf=new Uint8Array(4),ms=[],submit=[],prev=rr.info.autoReset;rr.info.autoReset=false;try{for(let j=0;j<${mode === "definition" ? 2 : mode === "isole" ? 6 : 4};j++){rr.info.reset();const t=performance.now();draw();const issued=performance.now();g.readPixels(1,1,1,1,g.RGBA,g.UNSIGNED_BYTE,buf);if(j){ms.push(performance.now()-t);submit.push(issued-t);}}const s=ms.slice().sort((a,b)=>a-b);return {buffer:[g.drawingBufferWidth,g.drawingBufferHeight],gl:g.getError(),aa:e.aaLabel??null,t:m.raceTime,eye:c.position.toArray(),rotation:c.quaternion.toArray(),fov:c.fov,actors:m.racers.map(v=>[v.x,v.y,v.z,v.checkpointIndex,v.liveRank]),lens:e.slipstream.strength,calls:rr.info.render.calls,triangles:rr.info.render.triangles,ms,submit,p50:s[Math.floor(s.length/2)]};}finally{rr.info.autoReset=prev}})()`,
       );
       assert.equal(data.gl, 0, JSON.stringify({ k, errors }));
       rows.push({ k, i, ...data });
@@ -121,15 +123,20 @@ require("../production07/atelier.cjs")(
           motion.push([i, r.z]);
         }
       } else if (mode === "definition" && [278, 323].includes(i)) {
-        await p.setViewportSize({ width: 1600, height: 925 });
+        // Fixed CSS viewport from browser creation: a late resize must not
+        // silently replace the 730-line manual target with native CSS.
         for (const h of [730, 900, 1080]) {
           await run(
-            `e.handleResize();e.renderer.setPixelRatio(arg/925);e.renderer.setSize(1600,925,false);e.contactLighting.resize(e.renderer.domElement.width,e.renderer.domElement.height);c.updateMatrixWorld()`,
+            `e.handleResize();e.renderer.setDrawingBufferSize(1600,925,(arg+.000001)/925);e.contactLighting.resize(e.renderer.domElement.width,e.renderer.domElement.height);c.updateMatrixWorld()`,
             h,
           );
           await measure((i === 278 ? "tri-" : "grille-") + h, i);
+          assert.equal(rows.at(-1).buffer[1], h);
+          assert.deepEqual(
+            await run("[innerWidth,innerHeight,e.renderer.domElement.height]"),
+            [1600, 925, h],
+          );
         }
-        await p.setViewportSize({ width: 704, height: 396 });
         await run("e.handleResize()");
       } else if (mode === "isole" && [8, 278, 323].includes(i)) {
         await measure(marks.get(i), i);

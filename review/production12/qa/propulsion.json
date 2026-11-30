@@ -1,0 +1,14 @@
+{
+  "gain": 0.913956554304145,
+  "aim": [
+    0.4820712196753023,
+    0.5565372583163701
+  ],
+  "t": 82.09999999999663,
+  "centerMeanAbsRgb": 0.0,
+  "edgeMeanAbsRgb": 44.92356078904992,
+  "centerPixels": 15244,
+  "edgePixels": 72864,
+  "range": 255,
+  "method": "PNG sans perte. Mêmes acteur/caméra/temps ; lentille seule, avec puis sans. Pas un jugement perceptuel."
+}

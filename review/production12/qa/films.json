@@ -1,0 +1,57 @@
+[
+  {
+    "file": "roulage-10.mp4",
+    "size": [
+      704,
+      396
+    ],
+    "framesDecoded": 20,
+    "hzOfSimulation": 10,
+    "sha256": "a42ad999c2d8b842b7c740bd4fea67f86795dfc647a320304e5a1192ab13e304",
+    "bytes": 530622
+  },
+  {
+    "file": "roulage-11.mp4",
+    "size": [
+      704,
+      396
+    ],
+    "framesDecoded": 20,
+    "hzOfSimulation": 10,
+    "sha256": "2c3da75e432ff7049010e3b27a5faf20b2a6773cd8561cc90d48672f1128788b",
+    "bytes": 533167
+  },
+  {
+    "file": "roulage-12.mp4",
+    "size": [
+      704,
+      396
+    ],
+    "framesDecoded": 20,
+    "hzOfSimulation": 10,
+    "sha256": "886ebdd18dcff847fa865db049dbf7b34fecea90b0e365ef862ffa4d33d367ea",
+    "bytes": 469199
+  },
+  {
+    "file": "virage.mp4",
+    "size": [
+      704,
+      396
+    ],
+    "framesDecoded": 72,
+    "hzOfSimulation": 30,
+    "sha256": "08579f8562731bebcfabc7fc48c35866cb20b4eb1c5e6a31df15007ff94044e8",
+    "bytes": 845012
+  },
+  {
+    "file": "bords.mp4",
+    "size": [
+      1104,
+      264
+    ],
+    "framesDecoded": 8,
+    "hzOfSimulation": 10,
+    "sha256": "f33842fa833ed386454924be67deedaed5f36301410cb581787e910ab148dea3",
+    "bytes": 443792
+  }
+]

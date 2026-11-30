@@ -1,0 +1,484 @@
+{
+  "meta": {
+    "build": {
+      "production": "12",
+      "sourceRevision": "7681c9bf051edfc6bf887f7830f7653a8c41c3b6"
+    },
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/131.0.6778.0 Safari/537.36",
+    "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "buffer": [
+      704,
+      396
+    ]
+  },
+  "partial": true,
+  "panel": "RÉGIE · Fluide   [F8]\nCible 60 · rAF 0.5/s\nSoumis 0.5/s · pas de mesure écran\nIntervalle P50 / P95 1799.9 / 5516.5 ms\nCPU soum. 45.3 · GPU 1664.2 ms\n704 × 396 · 1.00× CSS · post directionnel\n374 appels · 631 283 triangles\nCible modifiée",
+  "result": {
+    "format": "pack-attack/cadence-12/v1",
+    "build": {
+      "production": "12",
+      "sourceRevision": "7681c9bf051edfc6bf887f7830f7653a8c41c3b6"
+    },
+    "seed": 2026,
+    "officialFinishSec": 0,
+    "lastSimSec": 2.799999999999995,
+    "scope": "RACING visible, hors pauses/onglet caché. Soumission de scène ≠ présentation écran. GPU asynchrone si disponible. Quantiles histogrammes.",
+    "total": {
+      "callbacks": {
+        "n": 60,
+        "mean": 1887.42,
+        "p50": 2048,
+        "p95": 8192,
+        "p99": 9199.599999999991,
+        "max": 9199.6
+      },
+      "submissions": 60,
+      "intervalMs": {
+        "n": 59,
+        "mean": 1882.13,
+        "p50": 2048,
+        "p95": 8192,
+        "p99": 9199.599999999991,
+        "max": 9199.6
+      },
+      "cpuSubmitMs": {
+        "n": 60,
+        "mean": 45.32,
+        "p50": 8,
+        "p95": 23.5,
+        "p99": 2175.10000000149,
+        "max": 2175.1
+      },
+      "gpuMs": {
+        "n": 5,
+        "mean": 1698.21,
+        "p50": 1961.230263,
+        "p95": 1961.230263,
+        "p99": 1961.230263,
+        "max": 1961.23
+      },
+      "over50": 49,
+      "over1_5Budget": 54,
+      "visibleWallSec": 113.245,
+      "over50msBoundSec": 110.495
+    },
+    "sectors": [
+      {
+        "sector": 1,
+        "callbacks": {
+          "n": 60,
+          "mean": 1887.42,
+          "p50": 2048,
+          "p95": 8192,
+          "p99": 9199.599999999991,
+          "max": 9199.6
+        },
+        "submissions": 60,
+        "intervalMs": {
+          "n": 59,
+          "mean": 1882.13,
+          "p50": 2048,
+          "p95": 8192,
+          "p99": 9199.599999999991,
+          "max": 9199.6
+        },
+        "cpuSubmitMs": {
+          "n": 60,
+          "mean": 45.32,
+          "p50": 8,
+          "p95": 23.5,
+          "p99": 2175.10000000149,
+          "max": 2175.1
+        },
+        "gpuMs": {
+          "n": 5,
+          "mean": 1698.21,
+          "p50": 1961.230263,
+          "p95": 1961.230263,
+          "p99": 1961.230263,
+          "max": 1961.23
+        },
+        "over50": 49,
+        "over1_5Budget": 54,
+        "visibleWallSec": 113.245,
+        "over50msBoundSec": 110.495
+      },
+      {
+        "sector": 2,
+        "callbacks": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "submissions": 0,
+        "intervalMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "cpuSubmitMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "gpuMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "over50": 0,
+        "over1_5Budget": 0,
+        "visibleWallSec": 0,
+        "over50msBoundSec": 0
+      },
+      {
+        "sector": 3,
+        "callbacks": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "submissions": 0,
+        "intervalMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "cpuSubmitMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "gpuMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "over50": 0,
+        "over1_5Budget": 0,
+        "visibleWallSec": 0,
+        "over50msBoundSec": 0
+      },
+      {
+        "sector": 4,
+        "callbacks": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "submissions": 0,
+        "intervalMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "cpuSubmitMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "gpuMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "over50": 0,
+        "over1_5Budget": 0,
+        "visibleWallSec": 0,
+        "over50msBoundSec": 0
+      },
+      {
+        "sector": 5,
+        "callbacks": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "submissions": 0,
+        "intervalMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "cpuSubmitMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "gpuMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "over50": 0,
+        "over1_5Budget": 0,
+        "visibleWallSec": 0,
+        "over50msBoundSec": 0
+      },
+      {
+        "sector": 6,
+        "callbacks": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "submissions": 0,
+        "intervalMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "cpuSubmitMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "gpuMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "over50": 0,
+        "over1_5Budget": 0,
+        "visibleWallSec": 0,
+        "over50msBoundSec": 0
+      },
+      {
+        "sector": 7,
+        "callbacks": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "submissions": 0,
+        "intervalMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "cpuSubmitMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "gpuMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "over50": 0,
+        "over1_5Budget": 0,
+        "visibleWallSec": 0,
+        "over50msBoundSec": 0
+      },
+      {
+        "sector": 8,
+        "callbacks": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "submissions": 0,
+        "intervalMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "cpuSubmitMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "gpuMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "over50": 0,
+        "over1_5Budget": 0,
+        "visibleWallSec": 0,
+        "over50msBoundSec": 0
+      },
+      {
+        "sector": 9,
+        "callbacks": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "submissions": 0,
+        "intervalMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "cpuSubmitMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "gpuMs": {
+          "n": 0,
+          "mean": null,
+          "p50": null,
+          "p95": null,
+          "p99": null,
+          "max": null
+        },
+        "over50": 0,
+        "over1_5Budget": 0,
+        "visibleWallSec": 0,
+        "over50msBoundSec": 0
+      }
+    ],
+    "spikes": [
+      {
+        "ms": 9199.6,
+        "sector": 1,
+        "t": 0.2
+      },
+      {
+        "ms": 6916.3,
+        "sector": 1,
+        "t": 1.78
+      },
+      {
+        "ms": 5516.5,
+        "sector": 1,
+        "t": 0.87
+      },
+      {
+        "ms": 5316.5,
+        "sector": 1,
+        "t": 1.63
+      },
+      {
+        "ms": 4516.4,
+        "sector": 1,
+        "t": 0.35
+      },
+      {
+        "ms": 4366.6,
+        "sector": 1,
+        "t": 0.48
+      },
+      {
+        "ms": 4349.9,
+        "sector": 1,
+        "t": 0.4
+      },
+      {
+        "ms": 3183.2,
+        "sector": 1,
+        "t": 2.35
+      }
+    ],
+    "quality": [
+      {
+        "sec": 0.1,
+        "profile": "PERFORMANCE",
+        "choice": "PERFORMANCE",
+        "hz": 60,
+        "buffer": [
+          704,
+          396
+        ],
+        "reason": "Cible modifiée"
+      }
+    ]
+  },
+  "errors": []
+}

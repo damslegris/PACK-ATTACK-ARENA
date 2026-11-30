@@ -1,3 +1,7 @@
+# Production 12 · Visual Clarity & Adaptive Performance
+
+**`PRODUCTION 12 · 7681c9bf`**, bundle `23285f52862427e6`, 239 fichiers vérifiés. [Lancer le jeu](README.md) · [rapport court](review/production12/README.md) · [sept stations comparables et mouvement](review/production12/index.html) · [comment tester sur Mac](review/production12/mac.md). Le rendu est plafonnable indépendamment des entrées/physique ; les présélections protègent le parcours proche. Dans le test des horloges à 120 callbacks/s, les trois cibles donnent les mêmes douze états et le même temps de jeu. En cas de blocage réel de 120 ms, le plafond historique ne rattrape que 50 ms. **Pas de certification Mac.** Reprises figées : `production-11-performance` et `production-10-showcase`. PR #1, pas de fusion.
+
 # Production 11 · Performance Breakthrough
 
 **Édition client : `PRODUCTION 11 · b31b08b5`.** [Lancer les deux copies](review/production11/README.md) · [salle des comparaisons](review/production11/index.html) · [mesures à conditions égales](review/production11/postes.md) · [cadence native et limites](review/production11/cadence.md). Programme `0079739948ff8840`, 239 fichiers signés. [Clone GitHub `4ba3c3fa` : jeu, quinze paires, quatre médias et reconstruction](review/production11/publication.md). [Points de reprise A–F](review/production11/README.md#points-de-reprise). [PR #1](https://github.com/damslegris/PACK-ATTACK-ARENA/pull/1) ouverte, `main` non modifiée. Le tag `production-10-showcase` protège `f61147a3`, pas une copie appauvrie du rendu.

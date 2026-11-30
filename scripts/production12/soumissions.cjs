@@ -14,6 +14,12 @@ require("../production07/atelier.cjs")(
     await run(
       `window.acc=null;const rr=e.renderer;rr.info.autoReset=false;e.render=()=>{rr.info.reset();draw();if(acc){acc.draws++;acc.calls+=rr.info.render.calls;acc.tris+=rr.info.render.triangles}};const orig=w.update.bind(w);w.update=(...args)=>{if(acc)acc.poses++;return orig(...args)};e.chooseQuality('PERFORMANCE')`,
     );
+    await p.locator("#btn-options").click({ force: true });
+    await p.selectOption("#opt-hz", "30");
+    await p.locator("#opt-log").check({ force: true });
+    assert.deepEqual(await run("[e.pilot.target,e.pilot.log]"), [30, true]);
+    await p.locator("#opt-log").uncheck({ force: true });
+    await p.locator("#btn-opt-close").click({ force: true });
     const rows = [];
     for (const cap of [0, 60, 30]) {
       await run(
@@ -36,7 +42,7 @@ require("../production07/atelier.cjs")(
       rows.push({ target: cap, ...r });
     }
     const corridor = await run(
-      `(()=>{const slot=e.detail.staticSlots.find(v=>v.hi.userData.bed&&v.reach>2),cam=c.clone();cam.position.set(3000,2500,3000);return [[60,0],[60,33],[-100,33]].map(([dz,speed])=>{e.detail.update(cam,false,slot.station+slot.reach+dz,speed);return {dz,speed,hi:slot.mesh.geometry===slot.hi,station:slot.station,half:slot.reach}})})()`,
+      `(()=>{const slot=e.detail.staticSlots.find(v=>v.hi.userData.bed&&v.reach>2),cam=c.clone();cam.position.set(3000,2500,3000);return [[60,0],[60,33],[-1000,33]].map(([dz,speed])=>{e.detail.update(cam,false,slot.station+slot.reach+dz,speed);return {dz,speed,hi:slot.mesh.geometry===slot.hi,station:slot.station,half:slot.reach}})})()`,
     );
     assert.deepEqual(
       corridor.map((v) => v.hi),
