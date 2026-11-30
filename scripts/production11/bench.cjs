@@ -11,7 +11,7 @@ require("../production07/atelier.cjs")(
   size,
   async ({ p, b, run, save, errors, keys }) => {
     p.on("console", (m) => {
-      if (m.type() === "error") errors.push(m.text());
+      if (m.type() === "error" || /GL_INVALID|INVALID_OPERATION/i.test(m.text())) errors.push(m.text());
     });
     const code = await require("esbuild").build({
       entryPoints: [path.resolve(__dirname, "../../src/config/courseSpace.ts")],
@@ -32,9 +32,10 @@ require("../production07/atelier.cjs")(
       const data = await run(
         `(()=>{const gl=e.renderer.getContext(),rr=e.renderer,info=rr.info,buf=new Uint8Array(4),ms=[],submit=[],prev=info.autoReset,targets=[],set=rr.setRenderTarget;info.autoReset=false;let calls,tris;try{for(let i=-1;i<arg;i++){info.reset();let start=performance.now();draw();let issued=performance.now();gl.readPixels(2,2,1,1,gl.RGBA,gl.UNSIGNED_BYTE,buf);if(i>=0){ms.push(+(performance.now()-start).toFixed(2));submit.push(+(issued-start).toFixed(2));}calls=info.render.calls;tris=info.render.triangles;}
  const textures=new Map(),top=new Map();let meshes=0;const kids=[],note=t=>{if(!t?.isTexture||!t.image)return;const a=t.image,w=a.width||0,h=a.height||0;if(w&&h)textures.set(t.source.uuid+':'+t.type,Math.ceil(w*h*(t.type===1016?8:4)*(t.generateMipmaps?4/3:1)))};note(e.scene.environment);e.scene.traverseVisible(o=>{if(!o.isMesh)return;const prev=o.onBeforeRender;kids.push([o,prev]);o.onBeforeRender=function(...a){meshes++;const g=this.geometry;const key=this.name|| (a[4].name||a[4].type);top.set(key,(top.get(key)||0)+(g.index?.count??g.attributes.position.count)/3*(this.isInstancedMesh?this.count:1));Object.values(a[4]).forEach(note);prev.apply(this,a)};});rr.setRenderTarget=function(t,...a){const id=t?.texture?.uuid??'screen';if(id!==targets.at(-1))targets.push(id);return set.call(this,t,...a)};try{draw();gl.readPixels(2,2,1,1,gl.RGBA,gl.UNSIGNED_BYTE,buf)}finally{rr.setRenderTarget=set;for(const [o,f] of kids)o.onBeforeRender=f}
- const s=ms.slice().sort((a,b)=>a-b),q=f=>s[Math.ceil(f*s.length)-1];return {ms,submit,p50:q(.5),p95:q(.95),p99:q(.99),calls,tris,targetPasses:Math.max(1,targets.length),meshDraws:meshes,largest:[...top].sort((a,b)=>b[1]-a[1]).slice(0,8),visibleTextureBytes:[...textures.values()].reduce((a,b)=>a+b,0),residentTextures:info.memory.textures,heap:performance.memory?.usedJSHeapSize??null,eye:c.position.toArray(),rot:c.quaternion.toArray(),fov:c.fov,phase:m.phase,time:m.raceTime,actors:m.racers.map(v=>[v.x,v.y,v.z,v.checkpointIndex,v.liveRank]),buffer:[gl.drawingBufferWidth,gl.drawingBufferHeight],lens:e.slipstream.strength};}finally{info.autoReset=prev}})()`,
+ const s=ms.slice().sort((a,b)=>a-b),q=f=>s[Math.ceil(f*s.length)-1];return {glError:gl.getError(),ms,submit,p50:q(.5),p95:q(.95),p99:q(.99),calls,tris,targetPasses:Math.max(1,targets.length),meshDraws:meshes,largest:[...top].sort((a,b)=>b[1]-a[1]).slice(0,8),visibleTextureBytes:[...textures.values()].reduce((a,b)=>a+b,0),residentTextures:info.memory.textures,heap:performance.memory?.usedJSHeapSize??null,eye:c.position.toArray(),rot:c.quaternion.toArray(),fov:c.fov,phase:m.phase,time:m.raceTime,actors:m.racers.map(v=>[v.x,v.y,v.z,v.checkpointIndex,v.liveRank]),buffer:[gl.drawingBufferWidth,gl.drawingBufferHeight],lens:e.slipstream.strength};}finally{info.autoReset=prev}})()`,
         mode === "isolate" ? 3 : 5,
       );
+      assert.equal(data.glError,0,`${k}/${q}/${test}: WebGL rejected a draw`);
       const id = [k, q, test].join("-");
       if (pic)
         await p.screenshot({

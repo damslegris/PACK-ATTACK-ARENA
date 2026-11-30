@@ -47,8 +47,14 @@ export class HallLight {
     const f = courseFrame(-286);
     m.onBeforeCompile = (s, r) => {
       old(s, r);
+      // r170 caches programs per key, but keeps one latest uniforms object
+      // per material. A reused Medium program must still bind its sampler3D
+      // after a High/studio compile, or it aliases a sampler2D and loses draws.
+      // Inactive uniforms are ignored by WebGLUniforms.seqWithValue.
+      s.uniforms.dayBands = { value: this.probe };
+      s.uniforms.hallField = { value: this.map };
+      s.uniforms.hallLocal = this.local;
       if (this.compact && !this.studio) {
-        s.uniforms.dayBands = { value: this.probe };
         const env = T.ShaderChunk.envmap_physical_pars_fragment
           .replace(
             "textureCubeUV( envMap, envMapRotation * worldNormal, 1.0 )",
@@ -66,8 +72,6 @@ export class HallLight {
           );
       }
       if (this.studio) return;
-      s.uniforms.hallField = { value: this.map };
-      s.uniforms.hallLocal = this.local;
       s.vertexShader =
         "varying vec3 hallPoint;\n" +
         s.vertexShader.replace(
