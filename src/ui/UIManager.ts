@@ -426,10 +426,11 @@ export class UIManager {
               <td>${r.finished?formatRaceTime(r.finishTime):'<em>EN COURSE</em>'}</td><td>${r.triScore}</td></tr>`).join('')}
           </tbody></table></div></div>
         <footer class="finish-foot"><button class="manual-button" id="btn-res-menu">← &nbsp; Accueil</button>
-          <b><i></i> DRAPEAU À DAMIER</b><button class="launch-button" id="btn-res-replay">REJOUER ${icon('arrow',21)}</button></footer>
+          ${this.engine.journal.active ? '<button class="manual-button" id="btn-res-log">↓ Bilan cadence</button>' : '<b><i></i> DRAPEAU À DAMIER</b>'}<button class="launch-button" id="btn-res-replay">REJOUER ${icon('arrow',21)}</button></footer>
       </section>`;
     this.root.appendChild(modal);
 
+    modal.querySelector('#btn-res-log')?.addEventListener('click',()=>this.engine.journal.download());
     this.bindButton('#btn-res-menu', () => this.onBackToTitleClicked?.());
     this.bindButton('#btn-res-replay', () => this.onReplayClicked?.());
   }
@@ -503,7 +504,9 @@ export class UIManager {
           ${(['AUTO','PERFORMANCE','MEDIUM','HIGH'] as QualityChoice[]).map(q=>`<button class="option-chip ${this.engine.pilot.choice===q?'active':''}" aria-pressed="${this.engine.pilot.choice===q}" data-qual="${q}">${labels[q]}</button>`).join('')}
         </div>
       </div>
-      <div class="slider-row definition"><label for="opt-scale">Définition 3D</label><select id="opt-scale" ${this.engine.pilot.choice==='AUTO'?'disabled':''}>${[1,.9,.75].map(n=>`<option value="${n}" ${this.engine.pilot.manual===n?'selected':''}>${Math.round(100*n)} %</option>`).join('')}</select></div>
+      <div class="slider-row definition"><label for="opt-scale">Définition 3D</label><select id="opt-scale" ${this.engine.pilot.choice==='AUTO'?'disabled':''}>${[1,.9,.75,.6].map(n=>`<option value="${n}" ${this.engine.pilot.manual===n?'selected':''}>${Math.round(100*n)} %</option>`).join('')}</select></div>
+      <div class="slider-row definition"><label for="opt-hz">Cadence 3D</label><select id="opt-hz">${([60,0,30] as const).map(n=>`<option value="${n}" ${this.engine.pilot.target===n?'selected':''}>${n?n+' i/s':'Écran · libre'}</option>`).join('')}</select></div>
+      <div class="slider-row"><label for="opt-log">Bilan local à la prochaine arrivée</label><input id="opt-log" type="checkbox" ${this.engine.pilot.log?'checked':''}></div>
       <p class="quality-hint" id="quality-hint">${this.qualityHint()}</p>
     `;
   }
@@ -512,6 +515,8 @@ export class UIManager {
   private wireAudioAndQualityControls(container: HTMLElement) {
     const scale=container.querySelector<HTMLSelectElement>('#opt-scale')!;
     scale.addEventListener('change',()=>{this.engine.pilot.definition(Number(scale.value));this.engine.handleResize();});
+    container.querySelector<HTMLSelectElement>('#opt-hz')!.onchange=ev=>this.engine.pilot.setTarget(Number((ev.target as HTMLSelectElement).value) as 0|30|60);
+    container.querySelector<HTMLInputElement>('#opt-log')!.onchange=ev=>this.engine.pilot.setLog((ev.target as HTMLInputElement).checked);
     const motion=container.querySelector<HTMLButtonElement>('#opt-motion');motion?.addEventListener('click',()=>{this.engine.setMotion(!this.engine.reducedMotion);document.documentElement.dataset.still=String(document.hidden||this.engine.reducedMotion);motion.textContent=this.engine.reducedMotion?'MOUVEMENT RÉDUIT':'DYNAMIQUES';motion.setAttribute('aria-pressed',String(this.engine.reducedMotion));});
     const mIn = container.querySelector('#opt-master') as HTMLInputElement | null;
     const muIn = container.querySelector('#opt-music') as HTMLInputElement | null;

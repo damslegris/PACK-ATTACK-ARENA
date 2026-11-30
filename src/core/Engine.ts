@@ -5,7 +5,8 @@ import { coursePoint } from '../config/courseSpace';
 import { FieldDetail } from './FieldDetail';
 import { ContactLighting } from './ContactLighting';
 
-import {QualityPilot, type QualityPreset,type QualityChoice} from './QualityPilot';
+import {RaceJournal} from './RaceJournal';
+import {definition, QualityPilot, type QualityPreset,type QualityChoice} from './QualityPilot';
 export type {QualityPreset} from './QualityPilot';
 
 /**
@@ -31,9 +32,12 @@ export class Engine {
   public quality: QualityPreset = 'HIGH';
   public readonly detail = new FieldDetail();
   readonly pilot=new QualityPilot();private applied=false;private inspection=false;private still='';
+  readonly journal=new RaceJournal();
+  // Installed by the frame loop, called exactly once around a world submission (not each GL pass).
+  observer?:{begin():void; end():void};
   chooseQuality(q:QualityChoice){this.pilot.select(q);this.setQuality(this.pilot.tier);this.handleResize();}
   qualityBoundary(){if(this.pilot.boundary())this.setQuality(this.pilot.tier);}
-  observeFrame(ms:number,phase:string){if(document.hidden){this.pilot.reset();return;}if(this.pilot.observe(ms,phase))this.handleResize();}
+  observeFrame(ms:number,phase:string,cpu:number,gpu:number|null){if(this.pilot.observe(ms,cpu,gpu,phase))this.handleResize();}
 
   public depthOfFieldEnabled = true;
 
@@ -187,11 +191,8 @@ export class Engine {
     const h = window.innerHeight || 1080;
     this.camera.aspect = w / Math.max(1, h);
     this.camera.updateProjectionMatrix();
-    const maxPR = this.quality === 'HIGH' ? 1.5 : this.quality === 'MEDIUM' ? 1.25 : 1;
-    const pixelBudget=this.quality==='HIGH'?2_949_120:this.quality==='MEDIUM'?1_638_400:921_600;
-    const cap=Math.min(window.devicePixelRatio||1,maxPR,Math.sqrt(pixelBudget/(w*h)));
-    const factor=this.pilot.choice==='AUTO'?this.pilot.scale:this.pilot.manual;
-    const ratio=Math.min(cap,Math.max(cap*factor,Math.min(1,360/Math.min(w,h))));
+    const auto=this.pilot.choice==='AUTO';
+    const ratio=definition(w,h,window.devicePixelRatio||1,this.quality,auto?this.pilot.scale:this.pilot.manual,auto,this.pilot.emergency);
     this.still='';this.renderer.setPixelRatio(ratio);
     this.renderer.setSize(w, h, false);
     if (this.quality === 'HIGH') {
@@ -219,7 +220,8 @@ export class Engine {
   }
 
   public renderStill(phase:string){if(this.still===phase)return;this.render();this.still=phase;}
-  public render() {this.still='';
+  public render() {this.still='';this.observer?.begin();try{this.submitScene();}finally{this.observer?.end();}}
+  private submitScene(){
     if(this.surveyPlan){this.detail.update(this.surveyPlan,true);this.renderer.render(this.scene,this.surveyPlan);return;}
     this.detail.update(this.camera,this.inspection);
     if (this.quality === 'HIGH') {

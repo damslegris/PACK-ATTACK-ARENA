@@ -176,7 +176,7 @@ export class RaceManager {
     }
   }
 
-  public enterTitle() {this.engine.qualityBoundary();
+  public enterTitle() {this.engine.journal.cancel();this.engine.qualityBoundary();
     this.clearActiveRacers();
     this.clearGarageAndShowcase();
     this.phase = 'TITLE';
@@ -238,7 +238,7 @@ export class RaceManager {
     this.nearSignal='';
     this.clearActiveRacers();
     this.clearGarageAndShowcase();
-    this.raceSeed = seed;
+    this.raceSeed = seed;this.engine.journal.start(seed,this.engine.pilot.log);
     this.raceTime = 0;
     this.countdownTimer = 3.4; // 3.. 2.. 1.. GO!
     this.lastCountdownBeep = 4;
@@ -340,7 +340,7 @@ export class RaceManager {
     this.racerEntities[0].setPilotMarker(!d.hidden);
   }
 
-  private updateInspection(dt:number) {
+  private updateInspection(dt:number,submit:boolean) {
     const d=this.desk!,r=this.getPlayerState(),c=this.engine.camera,step=PHYSICS_CONFIG.fixedDt;
     this.accumulator+=dt;
     while(this.accumulator>=step){
@@ -366,7 +366,7 @@ export class RaceManager {
     this.world.update(d.time,d.stopped?0:dt,c.position,r.collectedTokens,p.z,d.free);
     this.particles.update(dt);if(!d.free&&!r.finished)this.particles.updateBoost(r,this.raceTime,dt);
     this.audio.updateSpeedWind(speed,!d.free&&r.onDownhill);
-    this.engine.setDepthOfField(d.free?'off':'race',0,speed);this.refreshDesk(p.z);this.engine.render();
+    this.engine.setDepthOfField(d.free?'off':'race',0,speed);this.refreshDesk(p.z);if(submit)this.engine.render();
   }
 
   public getPlayerState(): RacerPhysicsState {
@@ -376,13 +376,13 @@ export class RaceManager {
   // =====================================================================
   // MAIN FRAME UPDATE (CALLED AT DISPLAY REFRESH RATE)
   // =====================================================================
-  public updateFrame(rawDt: number) {
+  public updateFrame(rawDt: number, submit = true) {
     const dt = Math.min(0.05, Math.max(0.001, rawDt));
     const t0 = performance.now();
 
     // The printed paddock is opaque; don't spend a full race frame beneath it.
     if (this.phase === 'TITLE') return;
-    if (this.phase === 'INSPECTION'){this.updateInspection(dt);return;}
+    if (this.phase === 'INSPECTION'){this.updateInspection(dt,submit);return;}
 
     if (this.phase === 'GARAGE') {
       this.raceTime += dt;
@@ -397,18 +397,18 @@ export class RaceManager {
       else if (ct.view?.enabled) ct.clearViewOffset();
       ct.position.set(0, lookY + dist * .19, 6 + dist);
       ct.lookAt(0, lookY, 6);
-      this.engine.render();
+      if(submit)this.engine.render();
       return;
     }
 
     if (this.phase === 'SHOWCASE') {
       this.world.update(this.raceTime, 0, this.engine.camera.position);
-      this.engine.render();
+      if(submit)this.engine.render();
       return;
     }
 
     if (this.phase === 'PAUSED' || this.phase === 'RESULTS') {
-      this.engine.renderStill(this.phase);
+      if(submit)this.engine.renderStill(this.phase);
       return;
     }
 
@@ -517,7 +517,7 @@ export class RaceManager {
     }
 
     const cpuEnd = performance.now();
-    this.engine.render();
+    if(submit)this.engine.render();
     const frameEnd = performance.now();
 
     if (this.cpuStepMs.length < 600) {

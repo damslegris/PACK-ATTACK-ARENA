@@ -87,12 +87,10 @@ async function bootstrap() {
     Object.assign(window,{pointDuBanc:coursePoint});parent.postMessage('banc-pret',location.origin);return;
   }
   const meter=new FrameMeter(engine);
-  let lastTime = performance.now();
-  const loop = (now: number) => {
-    const dt = (now - lastTime) * 0.001;
-    lastTime = now;
-    engine.observeFrame(dt*1000,manager.phase);
-    meter.frame(now, dt, manager.phase, !!manager.desk?.hidden, ()=>manager.updateFrame(dt));
+  let lastTime = NaN;
+  document.addEventListener('visibilitychange',()=>{lastTime=NaN;});
+  const loop = (now:number) => {
+    if(!document.hidden){if(Number.isFinite(lastTime)&&now>lastTime)meter.frame(now,(now-lastTime)/1000,manager);lastTime=now;}
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);

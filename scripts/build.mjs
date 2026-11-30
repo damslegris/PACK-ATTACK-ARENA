@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
-const production = '11';
+const production = '12';
 const bundlePath = 'runtime/pack-attack.bundle.js';
 const manifestPath = 'runtime/build.json';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
