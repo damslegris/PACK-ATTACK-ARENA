@@ -1,3 +1,4 @@
+import {watershed,pennants} from './mill/Watershed';
 import {installArrival} from './mill/ArrivalHall';
 import { sortingHead } from './mill/SortingHead';
 import { blower,installWorks } from './mill/WorkingCells';
@@ -156,6 +157,8 @@ export class TriOrDieWorld {
   }
   private readonly distanceGroups: Array<{ object: THREE.Object3D; center: THREE.Vector3; reach: number }> = [];
 
+  private readonly banners:ReturnType<typeof pennants>;
+  private readonly startAxes: THREE.Object3D[]=[];
   private readonly dispatch:ReturnType<typeof installArrival>;
   public signalDispatch(time:number){this.dispatch.ack(time);}
   private readonly millPaint: THREE.MeshStandardMaterial;
@@ -195,7 +198,7 @@ export class TriOrDieWorld {
     this.skyDome = this.buildSkyDome(assets);
     scene.add(this.skyDome);
 
-    this.buildIndustrialBasinAndGround();
+    this.buildIndustrialBasinAndGround();watershed(this.root,this.millPaint);this.banners=pennants(this.root,this.millPaint);
     this.buildDecksAndGuardrails(assets);
     this.buildStartingGridComplex(assets);
     this.buildSortingFactoryComplex(assets);
@@ -634,6 +637,7 @@ export class TriOrDieWorld {
     const arch = assets.startingGrid.arch.clone(true);
     arch.position.z = START_ARCH_Z;
     const robots = assets.startingGrid.robots.clone(true);
+    for (const name of ['GMobile','DMobile']){const joint=robots.getObjectByName(name);if(joint)this.startAxes.push(joint);}
     for (const assembly of [banks, arch, robots]) {
       assembly.traverse((object) => {
         if (object instanceof THREE.Mesh) {
@@ -989,8 +993,10 @@ export class TriOrDieWorld {
     }
   }
 
-  public update(raceTime: number, dt: number, cameraPos: THREE.Vector3, playerCollectedTokens?: Set<string>, station = cameraPos.z, survey = false) {
+  public update(raceTime: number, dt: number, cameraPos: THREE.Vector3, playerCollectedTokens?: Set<string>, station = cameraPos.z, survey = false, ceremony= raceTime) {
     this.skyDome.position.set(cameraPos.x, survey ? cameraPos.y : cameraPos.y * 0.35, cameraPos.z);
+    this.banners(ceremony,cameraPos,survey);
+    for(const [i,ring] of this.startAxes.entries())ring.rotation.y=(i?-1:1)*(.29*Math.sin(ceremony*1.54+i*.86)+.11*Math.sin(ceremony*3.08+i*.43));
     this.dispatch.update(raceTime,cameraPos,survey);
     this.cullDistrict(cameraPos,survey);this.cullCampus(cameraPos,survey);this.cullJunctions(station,cameraPos,survey);
     this.works.update(raceTime,station,survey);

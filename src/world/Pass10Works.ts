@@ -169,7 +169,12 @@ export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials,
     for (const side of SIDES) {
       const x = side < 0 ? left : right;
       box(emit, m.concrete, [2.15, 1.68, 3.48], [x, foot + 0.9, z], 0.14);
-      box(emit, m.enamel, [1.76, clear - foot - 1.4, 2.65], [x, (clear + foot + 1.4) * 0.5, z], 0.16);
+      // Cast fork and hollow shoulder, backed by the second load web.
+      const H=clear-foot, sh=new THREE.Shape();const outline=[[-.82,1.44],[.84,1.44],[1.03,2.09],[.66,H-2.15],[1.92,H-.72],[1.87,H+.59],[.91,H+1.1],[-.91,H+.62],[-.84,H-.66],[-.48,2.4]];
+      for(const [i,[u,v]] of outline.entries())i?sh.lineTo(x-side*u,foot+v):sh.moveTo(x-side*u,foot+v);sh.closePath();
+      const hole=new THREE.Path();hole.absellipse(x-side*.14,clear-2.02,.19,.76,0,Math.PI*2,false,0);sh.holes.push(hole);
+      for(const dz of [-.93,.91])emit(new THREE.ExtrudeGeometry(sh,{depth:.53,bevelEnabled:true,bevelSize:.07,bevelThickness:.055,bevelSegments:2,curveSegments:9}),m.enamel,[0,0,z+dz-.27]);
+      box(emit,m.structure,[1.11,.65,2.42],[x,foot+1.83,z],.12);box(emit,m.enamel,[1.14,1.19,2.14],[x,clear-.53,z],.13);
       box(emit, m.structure, [1.17, 2.45, 0.18], [x, e.low + 1.8, z + 1.35], 0.04);
       box(emit, m.safety, [1.61, 0.26, 2.71], [x, e.low + 0.42, z], 0.05);
       for (const dy of [1.62, 2.21, 2.8]) {
@@ -179,10 +184,13 @@ export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials,
       box(emit, signals, [0.34, 0.30, 0.08], [x - side * 0.75, clear - 0.58, z + 1.42], 0.032);
     }
     box(emit, m.structure, [span + 1.25, thickness, beamDepth], [e.x, clear + thickness * 0.5, z], 0.13);
-    box(emit, m.enamel, [span + 1.65, 0.37, beamDepth + 0.40], [e.x, clear + thickness + 0.14, z], 0.07);
+    const face=Math.min(10.8,span*.7),wing=(span+1.65-face-.36)*.5;
+    // Rebate the fascia into two wings. The brow no longer passes through
+    // the printed cassette (including on oblique approach at −801 / −960).
+    for(const hand of SIDES)box(emit,m.enamel,[wing,.52,beamDepth+.46],[e.x+hand*(face*.5+.18+wing*.5),clear+thickness+.14,z],.115);
     box(emit, m.safety, [span + 1.26, 0.17, 0.22], [e.x, clear + thickness - 0.01, z + beamDepth * 0.52], 0.024);
     strip([span * 0.78, 0.09, 0.28], [e.x, clear - 0.035, z + beamDepth * 0.28]);
-    plate([e.x, clear + 0.65, z + beamDepth * 0.51 + 0.15], Math.min(10.8, span * 0.7), index, title, detail);
+    plate([e.x, clear + 0.65, z + beamDepth * .5 + .46], Math.min(10.8, span * 0.7), index, title, detail);
     if (style === 'bridge') {
       const y = clear + thickness + 0.35;
       serviceRail([left, y, z - 1.58], [right, y, z - 1.58]);

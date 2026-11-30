@@ -91,14 +91,14 @@ export class AssetLoader {
       this.gltfLoader.loadAsync('assets/models/industrial_kit.glb').then((g) => (tick('Architecture Industrielle'), g)),
       this.gltfLoader.loadAsync('assets/models/descent_receiving_drum.glb').then((g) => (tick('Tambour de réception'), g)),
       this.gltfLoader.loadAsync('assets/models/descent_granulator.glb').then((g) => (tick('Granulateur'), g)),
-      this.gltfLoader.loadAsync('assets/models/start06_banks.glb').then((g) => (tick('Terrasses de tri'), g)),
+      this.gltfLoader.loadAsync('assets/models/jour10/rives.glb').then((g) => (tick('Terrasses de tri'), g)),
       this.gltfLoader.loadAsync('assets/models/start08_arch.glb').then((g) => (tick('Portique TRI OR DIE'), g)),
-      this.gltfLoader.loadAsync('assets/models/start08_robots.glb').then((g) => (tick('Bras de tri de la grille'), g)),
+      this.gltfLoader.loadAsync('assets/models/jour10/porteurs.glb').then((g) => (tick('Bras de tri de la grille'), g)),
       this.gltfLoader.loadAsync('assets/models/cyclone_cy03.glb').then((g) => (tick('Séparateurs cycloniques'), g)),
       this.gltfLoader.loadAsync('assets/models/baler_pc02.glb').then((g) => (tick('Presses à balles'), g)),
     ]);
 
-    for (const [name,asset] of [['toolroom_02',toolGltf],['start06_banks',banksGltf],['start08_arch',archGltf],['start08_robots',robotsGltf],['cyclone_cy03',cycloneGltf],['baler_pc02',balerGltf],['descent_granulator',granulatorGltf],['descent_receiving_drum',receiverGltf]] as const) bindDetail(name,asset);
+    for (const [name,asset] of [['toolroom_02',toolGltf],['rives',banksGltf],['start08_arch',archGltf],['porteurs',robotsGltf],['cyclone_cy03',cycloneGltf],['baler_pc02',balerGltf],['descent_granulator',granulatorGltf],['descent_receiving_drum',receiverGltf]] as const) bindDetail(name,asset);
 
     for (const acc of ACCESSORIES) {
       if (!acc.nodeName) continue;

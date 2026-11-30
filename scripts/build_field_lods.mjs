@@ -4,7 +4,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {MeshoptSimplifier as s} from 'meshoptimizer/simplifier';
 await s.ready;
 const entries={},parts=[];let bytes=0;
-for(const name of ['toolroom_02','start06_banks','start08_arch','start08_robots','cyclone_cy03','baler_pc02','descent_granulator','descent_receiving_drum',...Array.from({length:6},(_,i)=>`manufacture09/corps_0${i+1}`)]){
+for(const name of ['toolroom_02','jour10/rives','start08_arch','jour10/porteurs','cyclone_cy03','baler_pc02','descent_granulator','descent_receiving_drum',...Array.from({length:6},(_,i)=>`manufacture09/corps_0${i+1}`)]){
   const file=await readFile(new URL(`../assets/models/${name}.glb`,import.meta.url));
   const jsonEnd=20+file.readUInt32LE(12),doc=JSON.parse(file.toString('utf8',20,jsonEnd)),bin=file.subarray(jsonEnd+8);
   function attr(key,Type,components){const a=doc.accessors[key],b=doc.bufferViews[a.bufferView];if(b.byteStride&&b.byteStride!==Type.BYTES_PER_ELEMENT*components)throw Error('Unexpected interleave');return new Type(bin.buffer,bin.byteOffset+(b.byteOffset??0)+(a.byteOffset??0),a.count*components);}

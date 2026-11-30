@@ -484,7 +484,7 @@ export class RaceManager {
     );
 
     this.engine.updateSunTarget(player.x, player.y, player.z);
-    this.world.update(this.raceTime, canMove ? dt : 0, this.engine.camera.position, player.collectedTokens, player.z);
+    this.world.update(this.raceTime, canMove ? dt : 0, this.engine.camera.position, player.collectedTokens, player.z,false,this.phase==='COUNTDOWN'?3.4-this.countdownTimer:this.raceTime+3.4);
     this.particles.update(dt);
     this.particles.updateBoost(player, this.raceTime, dt);
 

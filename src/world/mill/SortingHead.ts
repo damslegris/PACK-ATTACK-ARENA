@@ -21,7 +21,7 @@ export function sortingHead(
   arm.name = "Manipulateur " + spec.id;
   arm.position.set(spec.xBase, spec.yBase, spec.zBase);
   const rake = spec.cycle === "rake",
-    palette = rake ? 0xefab36 : blue,
+    palette = rake ? 0xf4bc22 : 0xefaa28,
     base = new Jig(),
     plates = new Jig(),
     jaw = new Jig(),
@@ -36,16 +36,15 @@ export function sortingHead(
       [1.01, 0.73],
       [1.07, 1.04],
       [0.74, 1.15],
-      [0.71, 1.81],
-      [0.59, 2.24],
-      [0.58, 4.64],
-      [0.81, 4.77],
-      [0.85, 5.18],
-      [0.73, 5.32],
+      [.63, 1.38], [.62, 1.55], [.76, 1.63], [.79,1.78], [.72,1.86],
     ],
     rake ? C.jade : blue,
     32,
   );
+  // Open saddle instead of a five-metre covered pipe. The twin shoulders
+  // transfer bearing load back to the footprint of the original pedestal.
+  for(const hand of [-1,1])base.pressing([[-.68,1.74],[.68,1.74],[.74,2.12],[.37,3.19],[.29,3.84],[.59,4.48],[.83,4.67],[.78,5.07],[.38,5.27],[-.56,5.18],[-.78,4.83],[-.61,3.66]],[[[-.31,2.34],[.32,2.17],[.07,3.14],[-.10,3.84],[-.31,3.62]]],hand*.39,.29,hand===1?palette:blue,.072);
+  base.lathe(0,4.64,0,[[.48,0],[.82,.09],[.84,.31],[.77,.45],[.56,.54]],iron,36);
   for (const y of [1.08, 1.72, 4.68, 5.18])
     base.lathe(
       0,
@@ -61,8 +60,8 @@ export function sortingHead(
       24,
       1,
     );
-  base.box(0, 3.03, 0.6, 0.97, 1.25, 0.21, iron);
-  plates.front(0, 3.08, 0.716, 0.94, 0.41, rake ? 10 : 11);
+  base.cast(0, 2.02, .56, .98, .61, .22, .06, iron);
+  plates.front(0, 2.02, 0.68, 0.94, 0.41, rake ? 10 : 11);
   base.hose(
     [
       [-0.48, 1.32, 0],
@@ -117,8 +116,8 @@ export function sortingHead(
       const x = k * width;
       // Two tapered, pierced cast cheek shells rather than three bars laid
       // over one another. Local z=0..1 is mapped between the actual joints.
-      j.pressing([[.015,-.095],[.015,.22],[.083,.36],[.30,.49],[.49,.46],[.83,.28],[.97,.19],[.985,-.038],[.80,-.108],[.22,-.164]],
-        [[[.21,.07],[.25,.264],[.36,.315],[.63,.196],[.65,.09],[.60,.034],[.29,.014]]],x,.14,k<0?palette:linen,.019,true);
+      j.pressing([[.015,-.095],[.015,.22],[.083,.36],[.30,.73],[.49,.64],[.83,.28],[.97,.19],[.985,-.038],[.80,-.108],[.22,-.164]],
+        [[[.21,.07],[.25,.34],[.36,.48],[.63,.196],[.65,.09],[.60,.034],[.29,.014]]],x,.14,k<0?palette:linen,.019,true);
       j.span([x,.36,.107],[x,.47,.30],.08,.064,C.zinc,1);
     }
     j.hose([[-width*.82,.21,.12],[-width*1.19,.37,.23],[-width*.93,.42,.38],[-width*.65,.18,.77],[-width*.54,.11,.89]],.065,iron,7);

@@ -40,9 +40,9 @@ export class ArcadeCamera {
 
   public snapStartingGrid() {
     this.drawbar=this.drawRate=this.recoil=this.lean=this.grade=this.priorSpeed=this.landing=0;this.toolBoom=1;
-    this.smoothPos.set(0, 2.12, 16.36);
-    this.smoothFocus.set(0, 1.14, -13);
-    this.smoothFov = 50;
+    this.smoothPos.set(0, 3.48, 18.43);
+    this.smoothFocus.set(0, 2.62, -6);
+    this.smoothFov = 53;
   }
 
   public snapBehindRacer(r: RacerPhysicsState) {

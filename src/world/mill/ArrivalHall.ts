@@ -57,6 +57,10 @@ export function installArrival(root:T.Group,finish:T.Material,map:T.Texture,stoc
   for(const x of [-25.6,-8.6,8.6,25.6]){j.box(x,12.9,-60.32,1.73,18.1,1.92,cream);j.box(x,6.64,-59.56,2.38,4.78,1.55,iron);j.box(x,22.3,-65.41,1.1,5.7,15.2,C.zinc);}
   j.box(0,12.14,-78.4,55.2,16.8,1.3,shade);j.box(0,15.2,-60.31,53.44,4.28,2.07,green);p.front(0,15.13,-59.22,21.45,4.20,1);
   j.box(0,19.19,-60.94,53.57,3.92,3.46,C.glass,3);for(let k=-7;k<=7;k++)j.box(k*3.72,19.19,-59.13,.18,4.1,.21,C.zinc);
+  // Sawtooth northlights: a deep profile over each receiving bay. Their
+  // glazing faces the landing camera, behind (not across) the photo eye.
+  for(const x of [-17.1,0,17.1]){for(const zz of [-61,-69.8]){j.web([[x-8.1,22.1],[x+7.9,22.1],[x+6.3,26.15],[x+5.56,26.37]],zz,.44,cream,.10);
+    j.quad([x-8.05,22.22,zz+.19],[x+5.63,26.44,zz+.19],[x+5.63,26.44,zz-7.9],[x-8.05,22.22,zz-7.9],green);j.quad([x+5.63,26.44,zz-7.9],[x+5.63,26.44,zz+.19],[x+7.88,22.19,zz+.19],[x+7.88,22.19,zz-7.9],C.glass,3);}}
   j.box(0,21.61,-68.82,56.6,1.08,20.7,green);j.box(0,21.61,-58.39,56.8,.29,.21,lemon);
   for(let i=0;i<3;i++){
     const x=(i-1)*17.1;j.box(x,10.34,-64.21,15.5,1.09,8.35,cream);j.box(x,12.02,-61.62,14.74,2.36,.75,iron);p.front(x,12.02,-61.21,6.04,2.09,i+2);
