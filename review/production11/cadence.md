@@ -25,3 +25,18 @@ Soit **−34,4 % de transfert** et −35,1 % de temps sur cette ouverture. Un es
 ## Refaire le test là où il compte
 
 Sur le Mac cible, ouvrir les deux copies avec **le même navigateur**, un seul jeu actif, même alimentation, taille de fenêtre, DPR, écran et état thermique. D’abord à froid ; puis refaire un tour de chauffe. Fixer le profil et 100 % ; vérifier **la taille effective dans F8**, pas seulement la taille CSS. Noter le modèle et la version du navigateur, P95, longs intervalles, transitions de qualité, régularité des bras et des lignes en mouvement, transparence du bocal. Ne faire une capture vidéo que dans un deuxième temps. Les objectifs sont 60 i/s (≈16,7 ms) ou 30 i/s stables (≈33,3 ms) selon la machine. **Pas de recette client/hardware tant que ce tour n’a pas eu lieu.**
+
+## Garage en rotation native — Équilibré
+
+Même sélection et accessoire, tampon 704 × 396 ; la caméra et le plateau tournent librement, pas de recherche d’angle favorable. Cinq images de chauffe puis 24 intervalles par matériau et par version. Il s’agit de fenêtres temporelles, pas d’angles exactement superposés ; les plaques du [banc](postes.md) sont le test iso-angle.
+
+| Emballage | P50 / P95 / P99 ms en 10 | En 11 | i/s moyennes 10 → 11 | Intervalles >50 ms 10 → 11 |
+|---|---:|---:|---:|---:|
+| 01 Canette | 100 / 333 / 600 | 250 / 267 / 267 | 5.76 → 6.13 | 13 → 16 |
+| 02 Flacon pompe | 283 / 533 / 600 | 233 / 283 / 433 | 3.76 → 4.65 | 20 → 21 |
+| 03 PET | 267 / 516 / 533 | 217 / 350 / 450 | 3.91 → 4.56 | 20 → 21 |
+| 04 Bocal | 450 / 967 / 967 | 383 / 450 / 617 | 2.62 → 3.26 | 19 → 21 |
+| 05 Pot | 333 / 517 / 950 | 283 / 567 / 767 | 2.72 → 3.22 | 21 → 20 |
+| 06 Sachet XXL | 267 / 617 / 650 | 233 / 550 / 567 | 3.65 → 4.36 | 20 → 20 |
+
+[Rotation 10](qa/tournette-10.json) · [rotation 11](qa/tournette-11.json). La canette illustre la limite de la moyenne : un peu plus d’images par seconde sur la fenêtre, mais un **P50 moins bon : 100 → 250 ms**. La rotation n’est pas encore fluide sur ce renderer logiciel.

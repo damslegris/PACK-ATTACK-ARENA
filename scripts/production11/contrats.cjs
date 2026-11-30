@@ -76,6 +76,15 @@ require("../production07/atelier.cjs")(
       await cd.detach();
     }
     await p.setViewportSize({ width: 704, height: 396 });
+    const control = await run(
+      `(()=>{const gl=e.renderer.getContext(),read=()=>({scale:e.pilot.scale,buffer:[gl.drawingBufferWidth,gl.drawingBufferHeight],hud:document.querySelector('.hud-root').getBoundingClientRect().width});e.chooseQuality('AUTO');const initial=read();for(let i=0;i<240;i++)e.observeFrame(43,'RACING');const trough=read();for(let i=0;i<1100;i++)e.observeFrame(16.65,'RACING');const end=read();return {initial,trough,end}})()`,
+    );
+    assert(
+      control.trough.scale < 1 &&
+        control.trough.buffer[0] < control.initial.buffer[0],
+    );
+    assert.deepEqual(control.end, control.initial);
+    assert.equal(control.trough.hud, control.initial.hud);
     const order = ["PERFORMANCE", "MEDIUM", "HIGH", "AUTO"],
       races = [];
     for (const q of order) {
@@ -106,6 +115,21 @@ require("../production07/atelier.cjs")(
     await run("draw()");
     const spread = await lod();
     assert(spread.low > 0);
+    const hysteresis = await run(
+      `(()=>{const slot=e.detail.actorSlots.find(s=>!s.hero),cam=c.clone(),f=.5*innerHeight*cam.projectionMatrix.elements[5],row=[];for(const k of [.5,1.02,.98,1.02,1.4,.98,1.02,.98,.5]){cam.position.copy(slot.center);cam.position.z+=.85*slot.radius+k*slot.feature*f/1.65;e.detail.update(cam);row.push(slot.mesh.geometry===slot.hi)}return row})()`,
+    );
+    assert.deepEqual(hysteresis, [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true,
+    ]);
+
     await run("m.enterGarage();m.updateFrame(1/60);draw()");
     const studio = await lod();
     assert.equal(studio.low, 0);
@@ -122,7 +146,8 @@ require("../production07/atelier.cjs")(
       identicalFrames: 1520,
       identicalActors: races[0].route.at(-1),
       ai: races[0].brains,
-      lod: { a, b, spread, studio },
+      lod: { a, b, spread, studio, hysteresis },
+      control,
       describe,
       errors,
     });

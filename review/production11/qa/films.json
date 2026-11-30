@@ -1,0 +1,42 @@
+{
+  "affiche.mp4": {
+    "seconds": 8.85,
+    "size": [
+      1088,
+      612
+    ],
+    "frames": 177,
+    "bytes": 183085,
+    "sha256": "3323dfc2e20dd621ca1c096bcf45ac3ff84fb6992a19ceffb20496c1c1931c2d"
+  },
+  "normal.mp4": {
+    "seconds": 3.0,
+    "size": [
+      640,
+      360
+    ],
+    "frames": 30,
+    "bytes": 734014,
+    "sha256": "d7b53b96f98bf401449cbde3d3c35113abb681ece1454b61564751a1e88e2403"
+  },
+  "tri.mp4": {
+    "seconds": 2.3,
+    "size": [
+      640,
+      360
+    ],
+    "frames": 23,
+    "bytes": 932629,
+    "sha256": "be8a57d0274d63e86b2f15c57d7af57896a7c7939fe8e13fa497e6c026c8d372"
+  },
+  "depart.mp4": {
+    "seconds": 3.3,
+    "size": [
+      640,
+      360
+    ],
+    "frames": 33,
+    "bytes": 481648,
+    "sha256": "59ac38ad71c510c7cf23fd8a642045e4cf6e9f4e46681da935f32b7c688bb6c0"
+  }
+}
