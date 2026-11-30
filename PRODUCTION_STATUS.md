@@ -1,8 +1,12 @@
 # Production 10 · Lumière de halle
 
-**A–F intégrés ; contrôle G en cours.** [Lecteur](README.md) · [banc optique](review/production10/laboratoire.html) · [dossier](review/production10/README.md). Source `71b0f82a`, lecteur `a29c1321`, 236 fichiers, retour 09 `production-09-la-manufacture` (`28bf5b98`). 72 arrivées / 6 grilles, 42 épreuves de tri, 40 passages de collecte, deux navettes M6 à gorge libre. Première réception joueur dans le clone GitHub `a29c1321`. Prochaine tâche : comparer les expositions fixes, recevoir la cabine, la prise continue et la salle auprès du même clone. Pas de réception Mac physique, pas de fusion.
+**Jeu et salle reçus depuis GitHub, prêts pour le playtest sur Mac.** [Jouer](README.md) · [salle La Verrière](review/production10/README.md) · [annotations 31–43](review/production10/annotations.md) · [procès-verbal](review/production10/publication.md). La [PR #1](https://github.com/damslegris/PACK-ATTACK-ARENA/pull/1) reste ouverte, sans fusion. Retour 09 : `production-09-la-manufacture` (`28bf5b98`).
 
-# PACK ATTACK — Production 09 · La Manufacture
+Source affichée au titre **`71b0f82a`**, programme et actifs `a29c1321`, bundle `5b8db3c49296b411`, 236 fichiers vérifiés. Sur le checkout complet **`5dc491e8`**, sans npm : [départ réel dans le jeu reçu](review/production10/qa/recu.json) ; [92 paires, 321 ressources et sept films dans la salle](review/production10/qa/salle.json). Prise continue au clavier de 114,6 s ; 72 arrivées et 504 checkpoints sur six grilles simulées. [Validation et contre-épreuves](review/production10/validation.md).
+
+**Réserve de coût :** au départ, sur le rasteriseur logiciel, la médiane par image bloquée en Fluide passe de 545,5 à 1 489,4 ms ; pas de gain de cadence démontré. [Conditions et roulages sans substitution du rAF](review/production10/cout.md). Pas de réception sur Mac physique ni de validation artistique humaine.
+
+## Archive — Production 09 · La Manufacture
 
 **Programme : `33273953` · lecteur et lot d’assets : `7359edc` · bundle : `73bfdd3a88f44968` · 206 fichiers vérifiés.** [Lancer sur Mac](README.md) · [tirages, films et comparaisons](review/production09/README.md) · [réception et réserves](review/production09/validation.md) · [coût](review/production09/cout.md). Livraison sur `arena/8ffc9ed8-pack-attack-arena`, [PR #1](https://github.com/damslegris/PACK-ATTACK-ARENA/pull/1) ouverte, sans fusion. Le tag `production-08-matiere-et-propulsion` préserve `6c980dbb`.
 

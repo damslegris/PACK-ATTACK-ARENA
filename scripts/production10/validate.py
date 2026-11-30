@@ -200,6 +200,19 @@ assert (
     and any(v["dash"] > 0 for v in r["frames"])
 )
 if "--publication" in sys.argv:
+    solo = q("solo")
+    assert solo["build"]["sourceRevision"] == src and not solo["errors"]
+    assert (
+        solo["phase"],
+        solo["roster"],
+        solo["brains"],
+        solo["cp"],
+        solo["rank"],
+    ) == ("INSPECTION", 1, 0, 7, 0)
+    assert solo["finished"] and not solo["recordsChanged"] and not solo["auto"]
+    mounts = q("montage")
+    assert mounts["build"]["sourceRevision"] == src and not mounts["errors"]
+    assert len(mounts["rows"]) == 42 and all(r["touching"] > 0 for r in mounts["rows"])
     s = q("salle")
     assert (
         s["checkout"] == q("recu")["checkout"]
@@ -208,6 +221,9 @@ if "--publication" in sys.argv:
         and s["lab"]["build"]["sourceRevision"] == src
         and s["lab"]["boost"] > 0
         and s["routes"] == {"PERFORMANCE": 13, "MEDIUM": 9, "HIGH": 9}
+        and s["chapterTime"] == q("chapitres")[2]["at"]
+        and len(s["verified"]) >= 321
+        and set(clips).issubset(s["verified"])
         and s["portraits"] == 24
         and s["mobile"] == 390
         and not s["errors"]
