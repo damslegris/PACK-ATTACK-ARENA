@@ -1,9 +1,10 @@
 {
   "production": "11",
-  "sourceRevision": "963d8aa92d4e05bf64346369c9b14657aefcca15",
-  "sourceDigest": "97dd3ee664a5e572b95341c4d454adcd2f825b25cdd1c800cb942963531cc082",
+  "sourceRevision": "592022118d44676151cf83feb576f71dd46f43cc",
+  "sourceDigest": "10433a6e534303cc3d64dfdd0235a58e3ca7d7cdf21720b392da793b09bd02ad",
   "bundlePath": "runtime/pack-attack.bundle.js",
   "files": {
+    "assets/art/client11/chutes.png": "8b783ac4188ca0b1907e02c4ef8d491d49ccfd2aaa8f223f23524c0dd8318dae",
     "assets/art/client11/cube.png": "972a7886577fb4942cd5416e5bf0527ffce857a1af753a68b2d6a217ec92c433",
     "assets/art/client11/octa.png": "95d220476d816d71447028d9615436d44a0e0a401ad3389a3444b7369f866174",
     "assets/art/day10/ciel.webp": "5bd87b1d59e4790defe8430872f557df3e2633c93a963db8da7c5a076b3740a6",
@@ -238,9 +239,9 @@
     "assets/textures/skins/skin_06_1.png": "52beeae1dad9ba22e693d297026dae0803c031881fd8b963604822d36a038335",
     "assets/textures/skins/skin_06_2.png": "3ad0f751794bbf9bedd65f28bcfb31c90a9db47f8b3a367b416020eed7e2cea5",
     "assets/textures/skins/skin_06_3.png": "eb9121308b52d51e27f9831da52fd82c484372645f30fb860f1221a9529f93ea",
-    "index.html": "1a274a9295eaa9f6ad02e7d149c666a31dc30ccad3868e4c9173239d56bf594b",
-    "runtime/pack-attack.bundle.js": "54ad50b8a75964a1a248c1ef42e6ef0eeb996b9766b30077348a3bee8088b197",
+    "index.html": "01b38ee8f83f65039e10a0446bda8ce10537d774c826fce5c8e3bb8e99f309d6",
+    "runtime/pack-attack.bundle.js": "13686f066824798020d83f1b60a0c4a3edd6bfa2843089079d9599be966908db",
     "styles/main.css": "b4ee6223080d90b71146e26dacb5f7eec07a1d94a3e5d3566aba7953ace956e5",
-    "styles/paddock.css": "a801d4feb778460561f8ebfaa363dc739abde022400644a7dc57b4b202e6cecc"
+    "styles/paddock.css": "d3e2fb1c251c5b29c0ba41eb1211115aea6022dee70444a0475ba44fc7aa3a83"
   }
 }
