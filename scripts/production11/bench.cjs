@@ -11,7 +11,11 @@ require("../production07/atelier.cjs")(
   size,
   async ({ p, b, run, save, errors, keys }) => {
     p.on("console", (m) => {
-      if (m.type() === "error" || /GL_INVALID|INVALID_OPERATION/i.test(m.text())) errors.push(m.text());
+      if (
+        m.type() === "error" ||
+        /GL_INVALID|INVALID_OPERATION/i.test(m.text())
+      )
+        errors.push(m.text());
     });
     const code = await require("esbuild").build({
       entryPoints: [path.resolve(__dirname, "../../src/config/courseSpace.ts")],
@@ -35,7 +39,7 @@ require("../production07/atelier.cjs")(
  const s=ms.slice().sort((a,b)=>a-b),q=f=>s[Math.ceil(f*s.length)-1];return {glError:gl.getError(),ms,submit,p50:q(.5),p95:q(.95),p99:q(.99),calls,tris,targetPasses:Math.max(1,targets.length),meshDraws:meshes,largest:[...top].sort((a,b)=>b[1]-a[1]).slice(0,8),visibleTextureBytes:[...textures.values()].reduce((a,b)=>a+b,0),residentTextures:info.memory.textures,heap:performance.memory?.usedJSHeapSize??null,eye:c.position.toArray(),rot:c.quaternion.toArray(),fov:c.fov,phase:m.phase,time:m.raceTime,actors:m.racers.map(v=>[v.x,v.y,v.z,v.checkpointIndex,v.liveRank]),buffer:[gl.drawingBufferWidth,gl.drawingBufferHeight],lens:e.slipstream.strength};}finally{info.autoReset=prev}})()`,
         mode === "isolate" ? 3 : 5,
       );
-      assert.equal(data.glError,0,`${k}/${q}/${test}: WebGL rejected a draw`);
+      assert.equal(data.glError, 0, `${k}/${q}/${test}: WebGL rejected a draw`);
       const id = [k, q, test].join("-");
       if (pic)
         await p.screenshot({

@@ -174,7 +174,7 @@ const git = (...x) =>
         ),
       );
     }
-    if (edition === "10") {
+    if (["10", "11"].includes(edition)) {
       const ks = [...files.keys()];
       assert.equal(
         ks.filter((k) =>
@@ -187,13 +187,13 @@ const git = (...x) =>
       assert(!files.has("assets/models/manufacture09/corps_06.glb"));
     }
     const glbs = [...files.keys()].filter((f) => f.endsWith(".glb"));
-    if (["05", "06", "07", "08", "09", "10"].includes(edition))
+    if (["05", "06", "07", "08", "09", "10", "11"].includes(edition))
       assert(files.has("assets/art/plant/cadences-05.webp"));
     assert.equal(
       glbs.length,
-      ["04", "05", "06", "07", "08", "09", "10"].includes(edition) ? 16 : 17,
+      ["04", "05", "06", "07", "08", "09", "10", "11"].includes(edition) ? 16 : 17,
     );
-    if (["04", "05", "06", "07", "08", "09", "10"].includes(edition)) {
+    if (["04", "05", "06", "07", "08", "09", "10", "11"].includes(edition)) {
       assert(files.has("assets/art/plant/organes-04.webp"));
       assert(!files.has("assets/models/fan_propeller.glb"));
     }
@@ -203,13 +203,13 @@ const git = (...x) =>
       manifest.bundlePath,
       "assets/art/plant/aiguillages-03.webp",
       "assets/models/toolroom_02.glb",
-      ...(["05", "06", "07", "08", "09", "10"].includes(edition)
+      ...(["05", "06", "07", "08", "09", "10", "11"].includes(edition)
         ? ["assets/art/plant/cadences-05.webp"]
         : []),
-      ...(["04", "05", "06", "07", "08", "09", "10"].includes(edition)
+      ...(["04", "05", "06", "07", "08", "09", "10", "11"].includes(edition)
         ? ["assets/art/plant/organes-04.webp"]
         : []),
-      ...(edition === "10"
+      ...(["10", "11"].includes(edition)
         ? [
             "assets/art/day10/ciel.webp",
             "assets/art/day10/verriere.png",
@@ -252,6 +252,15 @@ const git = (...x) =>
         cache: res.headers.get("cache-control"),
         sha256: s,
       });
+    }
+    if(edition==='11') {
+      for(const path of ['assets/art/client11/octa.png','assets/art/client11/cube.png','assets/art/client11/chutes.png'])assert(files.has(path),path);
+      for(const path of ['assets/textures/env/concrete_wall.png','assets/textures/env/concrete_wall_norm.png'])assert(!files.has(path),path);
+      const u=new URL('assets/models/jour10/porteurs.glb',url);
+      const get=async(encoding,etag='"retired-10"')=>fetch(u,{headers:{'Accept-Encoding':encoding,'If-None-Match':etag}});
+      const identity=await get('identity');const a=identity.headers.get('etag');assert.equal(sha(Buffer.from(await identity.arrayBuffer())),manifest.files[u.pathname.slice(1)]);
+      const packed=await get('gzip',a),b=packed.headers.get('etag');assert.equal(packed.status,200);assert.equal(packed.headers.get('content-encoding'),'gzip');assert.equal(sha(Buffer.from(await packed.arrayBuffer())),manifest.files[u.pathname.slice(1)]);assert(a&&b&&a!==b);assert.equal((await get('gzip',b)).status,304);
+      revalidation.push({name:u.pathname,identity:a,gzip:b,match:304});
     }
     assert.equal(git("status", "--porcelain", "--ignored"), "");
     const report = {
