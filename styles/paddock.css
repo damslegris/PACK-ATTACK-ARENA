@@ -56,7 +56,19 @@ button{color:inherit;font:inherit}button:focus-visible,input:focus-visible{outli
 .countdown-banner:before{content:'GRILLE   /   12';font:700 clamp(8px,.83vw,15px)/1.4 var(--mono);text-align:left;letter-spacing:.18em;color:#d9e5dc}.countdown-banner[data-go=true]{font-size:clamp(48px,min(24vh,24vw),240px);color:#fff;background:#05765b;top:30%}
 .sort-ticket{position:absolute;right:clamp(10px,2vw,36px);top:clamp(89px,22vh,233px);display:flex;flex-direction:column;align-items:stretch;transform:skewX(-7deg);border-left:5px solid var(--emerald);pointer-events:none;filter:drop-shadow(2px 3px 0 #162b2580);text-align:left}
 .sort-ticket b{display:block;font:italic 900 clamp(18px,3.1vw,48px)/1 var(--display);padding:.13em .36em .12em .28em;background:var(--yellow);color:#101510}.sort-ticket span{background:#112b21;color:#f2f4e6;padding:3px 9px;font:700 clamp(10px,1.05vw,17px)/1.2 var(--mono);letter-spacing:.09em}.sort-ticket i{color:var(--yellow);float:right}.sort-ticket.hidden{display:none}
-.poster-chips{position:absolute;pointer-events:none;inset:7% 1% 12% 46%;overflow:hidden}.poster-chips i{display:block;position:absolute;left:var(--x);top:var(--y);height:3px;width:8px;background:#e9e680;opacity:0;clip-path:polygon(0 0,100% 20%,81% 100%,12% 75%);animation:paper-drift var(--cycle) linear var(--wait) infinite}.poster-chips i:nth-child(3n){height:7px;width:4px;background:#8bcc9f}.poster-chips i:nth-child(3n+1){width:3px;height:3px;background:#f5eee0}
-@keyframes paper-drift{0%,100%{opacity:0;transform:translate(-11px,19px) rotate(var(--rot))}18%{opacity:.46}74%{opacity:.32}94%{opacity:0;transform:translate(33px,-40px) rotate(calc(var(--rot) + 87deg))}}
-.race-home[inert] .poster-chips i,html[data-still=true] .poster-chips i{animation-play-state:paused;visibility:hidden}@media(prefers-reduced-motion:reduce){.poster-chips i{animation:none}}@media(max-width:600px){.poster-chips{left:54%}.sort-ticket{top:22%;max-width:42vw}}
+/* Three paper/foil offcuts lifted from the actual key art. Six animated
+   transforms on an isolated title layer; never a particle system over the race. */
+.poster-chips{position:absolute;inset:4% 2% 7% 45%;overflow:hidden;pointer-events:none;contain:paint}
+.poster-chips i{position:absolute;left:var(--x);top:var(--y);width:clamp(19px,2.15vw,37px);aspect-ratio:1;background:url('../assets/art/client11/chutes.png') var(--face) center/300% 100% no-repeat;animation:foil-air var(--cycle) ease-in-out var(--wait) infinite;will-change:transform,opacity}
+.poster-chips i:nth-child(3n){width:clamp(15px,1.7vw,29px)}
+@keyframes foil-air{0%,100%{transform:translate(-7px,11px) rotate(var(--rot)) scaleX(.88);opacity:.74}45%{transform:translate(var(--drift),-13px) rotate(calc(var(--rot) + 44deg)) scaleX(.66);opacity:1}76%{transform:translate(6px,-4px) rotate(calc(var(--rot) + 15deg)) scaleX(1);opacity:.9}}
+.race-home[inert] .poster-chips i,html[data-still=true] .poster-chips i{animation-play-state:paused;visibility:hidden}
+@media(prefers-reduced-motion:reduce){.poster-chips i{animation:none;visibility:hidden}}
+@media(max-width:630px) and (min-height:500px){.poster-chips{inset:0 2% 45% 8%}}
+@media(max-width:600px){.sort-ticket{top:22%;max-width:42vw}}
+/* Anchor to the viewport, not the space left over between two HUD shelves. */
+.hud-root .countdown-banner,.hud-root .countdown-banner[data-go=true]{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);padding:0;border:0;background:none;box-shadow:none;z-index:1}
+.countdown-banner svg{position:relative;display:block;width:100%;height:100%;overflow:visible}.countdown-banner text{font:italic 900 100px PackDisplay,sans-serif;fill:currentColor;letter-spacing:0}
+.hud-root .countdown-banner::after{content:'';position:absolute;inset:0;z-index:-1;transform:skewX(-5deg);background:linear-gradient(143deg,#102118ed 0 23%,#13241bd9 23% 83%,#101310 83%);border-left:clamp(3px,.72vw,13px) solid var(--emerald);box-shadow:.017em .017em 0 #fff5}
+.hud-root .countdown-banner[data-go=true]::after{background:#05765b}.hud-root .countdown-banner::before{position:absolute;left:10%;top:1%;font-size:clamp(6px,.75vw,12px)}
 .quality-picks{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.quality-hint{font:11px/1.4 var(--sans);color:#c3cfbe;max-width:48ch;margin:5px 0 12px}.definition select{font:700 12px var(--mono);background:#20352b;color:var(--paper);border:1px solid #6b796c;padding:4px}.definition select:disabled{opacity:.55}.modal-card{max-height:94vh;overflow-y:auto}

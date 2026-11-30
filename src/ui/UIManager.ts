@@ -68,6 +68,19 @@ export class UIManager {
     document.addEventListener('visibilitychange',reflect);reflect();
   }
 
+  private inks=new Map<string,string>();
+  // Ink bounds, not line-box centre: Kanit's italic digits have different
+  // side bearings. Use a fixed 100-unit em; SVG stays sharp at any DPR.
+  private printCount(el:HTMLElement,label:string){
+    if(el.dataset.print===label)return;let box=this.inks.get(label);
+    if(!box){const ctx=document.createElement('canvas').getContext('2d')!;ctx.font='italic 900 100px PackDisplay';
+      const m=ctx.measureText(label),w=m.actualBoundingBoxRight+m.actualBoundingBoxLeft,h=m.actualBoundingBoxAscent+m.actualBoundingBoxDescent;
+      box=`${-m.actualBoundingBoxLeft-10} ${-m.actualBoundingBoxAscent-13} ${w+20} ${h+26}`;this.inks.set(label,box);}
+    const svg=el.querySelector('svg')!;svg.setAttribute('viewBox',box);const dim=box.split(' ').map(Number);
+    el.style.width=dim[2]/100+'em';el.style.height=dim[3]/100+'em';svg.querySelector('text')!.textContent=label;
+    el.setAttribute('aria-label',label);el.dataset.print=label;el.dataset.go=String(label==='GO !');
+  }
+
   private standingsSignature = '';
 
   private clearRoot() {
@@ -214,7 +227,7 @@ export class UIManager {
       </div>
 
       <div class="hud-center-stage">
-        <div class="countdown-banner hidden" id="hud-countdown">3</div>
+        <div class="countdown-banner hidden" id="hud-countdown" role="timer"><svg aria-hidden="true"><text x="0" y="0"></text></svg></div>
         <div id="hud-sort-ticket" class="sort-ticket hidden" role="status"><b>BON GESTE !</b><span>BOOST GAGNÉ <i>↗</i></span></div>
         <div class="feedback-toast hidden" id="hud-toast">
           <div class="ft-main" id="hud-toast-main"></div>
@@ -306,7 +319,7 @@ export class UIManager {
     // Countdown banner
     if (this.hudCountdownEl) {
       if (countdownText) {
-        writeLabel(this.hudCountdownEl, countdownText);if(this.hudCountdownEl.dataset.go!==String(countdownText==='GO !'))this.hudCountdownEl.dataset.go=String(countdownText==='GO !');
+        this.printCount(this.hudCountdownEl,countdownText);
         this.hudCountdownEl.classList.remove('hidden');
       } else {
         this.hudCountdownEl.classList.add('hidden');
@@ -499,7 +512,7 @@ export class UIManager {
   private wireAudioAndQualityControls(container: HTMLElement) {
     const scale=container.querySelector<HTMLSelectElement>('#opt-scale')!;
     scale.addEventListener('change',()=>{this.engine.pilot.definition(Number(scale.value));this.engine.handleResize();});
-    const motion=container.querySelector<HTMLButtonElement>('#opt-motion');motion?.addEventListener('click',()=>{this.engine.reducedMotion=!this.engine.reducedMotion;document.documentElement.dataset.still=String(document.hidden||this.engine.reducedMotion);motion.textContent=this.engine.reducedMotion?'MOUVEMENT RÉDUIT':'DYNAMIQUES';motion.setAttribute('aria-pressed',String(this.engine.reducedMotion));});
+    const motion=container.querySelector<HTMLButtonElement>('#opt-motion');motion?.addEventListener('click',()=>{this.engine.setMotion(!this.engine.reducedMotion);document.documentElement.dataset.still=String(document.hidden||this.engine.reducedMotion);motion.textContent=this.engine.reducedMotion?'MOUVEMENT RÉDUIT':'DYNAMIQUES';motion.setAttribute('aria-pressed',String(this.engine.reducedMotion));});
     const mIn = container.querySelector('#opt-master') as HTMLInputElement | null;
     const muIn = container.querySelector('#opt-music') as HTMLInputElement | null;
     const sfIn = container.querySelector('#opt-sfx') as HTMLInputElement | null;

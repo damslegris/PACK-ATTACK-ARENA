@@ -19,7 +19,10 @@ export class Engine {
   public readonly renderer: THREE.WebGLRenderer;
   public readonly scene: THREE.Scene;
   public readonly slipstream=new SlipstreamLens();
-  public reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  private motionSystem=window.matchMedia('(prefers-reduced-motion: reduce)');
+  public reducedMotion=this.motionSystem.matches;
+  setMotion(reduced:boolean){this.reducedMotion=reduced;try{localStorage.setItem('pack-attack/still/11',String(reduced));}catch{}}
+
   public surveyPlan: THREE.OrthographicCamera | null = null;
   public readonly camera: THREE.PerspectiveCamera;
   public readonly sunLight: THREE.DirectionalLight;
@@ -56,6 +59,8 @@ export class Engine {
   private readonly shadowX=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),this.sunOffset).normalize();
   private readonly shadowY=new THREE.Vector3().crossVectors(this.sunOffset,this.shadowX).normalize();
   constructor(canvas: HTMLCanvasElement) {
+    try{const stored=localStorage.getItem('pack-attack/still/11');if(stored==='true'||stored==='false')this.reducedMotion=stored==='true';}catch{}
+    this.motionSystem.addEventListener('change',ev=>{this.reducedMotion=ev.matches;document.documentElement.dataset.still=String(document.hidden||this.reducedMotion);});
     this.renderer = new THREE.WebGLRenderer({
       canvas,
       // Showcase resolves edges during the HDR composite. No multisampled
