@@ -291,7 +291,7 @@ export class RaceManager {
         slot.z
       );
       this.racers.push(state);
-      this.racerEntities.push(new RacerEntity(this.assets, state, this.engine.scene));
+      this.racerEntities.push(new RacerEntity(this.assets, state, this.engine.scene,()=>this.engine.quality==='PERFORMANCE'));
       this.botBrains.push(entry.isPlayer ? null : new BotBrain(slotIdx, tpl.profile, seed));
     }
 
@@ -310,7 +310,7 @@ export class RaceManager {
     this.phase='INSPECTION';this.raceTime=this.accumulator=0;this.countdownTimer=0;
     this.controller.inspection=true;this.controller.gameplayActive=true;
     const r=this.physics.createRacerState(0,true,'INSPECTION',this.selectedFactionIdx,this.selectedSkinIdx,this.selectedAccessoryIdx,0,10.6);
-    this.racers.push(r);this.racerEntities.push(new RacerEntity(this.assets,r,this.engine.scene));
+    this.racers.push(r);this.racerEntities.push(new RacerEntity(this.assets,r,this.engine.scene,()=>this.engine.quality==='PERFORMANCE'));
     this.engine.detail.cast([this.racerEntities[0].root]);this.ui.showInspection();
     this.desk=new InspectionDesk(this.engine.camera,this.canvas,attached=>{
       this.controller.clearInput();this.controller.gameplayActive=attached;this.accumulator=0;

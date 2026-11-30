@@ -419,6 +419,7 @@ export class TriOrDieWorld {
   }
 
   private buildDecksAndGuardrails(assets: LoadedAssets) {
+    const trackFinish=millFinish(assets,true);
     const concrete=paintRaceSurface('concrete');
     const texTrackNorm = assets.envTextures.get('concrete_track_norm')!;
     const texTrackRough = assets.envTextures.get('concrete_track_rough')!;
@@ -484,8 +485,8 @@ export class TriOrDieWorld {
       const midY = (seg.yStart + seg.yEnd) * 0.5;
 
       const engineered=seg.section>=2;
-      const bed=engineered?buildLineBed(seg,this.millPaint):null;
-      if(bed){registerBedDetail(bed.mesh.geometry,buildLineBed(seg,this.millPaint,true).mesh.geometry);this.root.add(bed.mesh);}
+      const bed=engineered?buildLineBed(seg,trackFinish):null;
+      if(bed){registerBedDetail(bed.mesh.geometry,buildLineBed(seg,trackFinish,true).mesh.geometry);this.root.add(bed.mesh);}
       const slices = Math.max(1, Math.ceil(slopeLen / 2.8));
       const deckQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(pitchRad, 0, 0));
       const localToWorld = (lx: number, ly: number, lz: number): THREE.Vector3 =>

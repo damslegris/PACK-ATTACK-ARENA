@@ -260,12 +260,15 @@ export class RacerEntity {
   public readonly root: THREE.Group;
   public readonly animPivot: THREE.Group;
   public readonly shadowMesh: THREE.Mesh;
+  private readonly solar:THREE.MeshBasicMaterial;
+  private readonly contact:THREE.MeshBasicMaterial;
+  private readonly shadowHeading={value:0};
   private playerRing: THREE.Mesh | null = null;
   private folds:number[][]=[];private filmWave=0;private filmVelocity=0;private lastPower=false;
   private runCycle = 0;
   private thrust=0;private landing=0;private wasGrounded=true;
 
-  constructor(assets: LoadedAssets, state: RacerPhysicsState, scene: THREE.Scene) {
+  constructor(assets: LoadedAssets, state: RacerPhysicsState, scene: THREE.Scene,private readonly fluid=()=>false) {
     this.state = state;
     const built = buildCharacterVisual(assets, state.faction, state.skinIndex, state.accessoryIndex);
     this.root = built.root;
@@ -283,6 +286,14 @@ export class RacerEntity {
       polygonOffset: true,
       polygonOffsetFactor: -2,
     });
+    this.contact=shMat;
+    this.solar=new THREE.MeshBasicMaterial({color:0x192b3c,map:assets.envTextures.get('pack-shadows'),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+    this.solar.onBeforeCompile=shader=>{shader.uniforms.toolAngle=this.shadowHeading;shader.uniforms.toolRow={value:5-state.faction.index};shader.uniforms.contactWidth={value:state.faction.widthMeters};
+      shader.fragmentShader='uniform float toolRow,toolAngle,contactWidth;\n'+shader.fragmentShader.replace('#include <map_fragment>',`
+        vec2 v=vMapUv;float k=floor(toolAngle),w=fract(toolAngle);
+        float shade=mix(texture2D(map,(v+vec2(k,toolRow))/vec2(16.,6.)).r,texture2D(map,(v+vec2(mod(k+1.,16.),toolRow))/vec2(16.,6.)).r,w);
+        float ambient=1.-smoothstep(.12,.75,length(v-.5)*6.8/contactWidth);
+        diffuseColor.a*=max(.54*shade,.67*ambient);`);};
     this.shadowMesh = new THREE.Mesh(shGeo, shMat);
     scene.add(this.shadowMesh);
 
@@ -389,7 +400,14 @@ export class RacerEntity {
       this.shadowMesh.rotation.order = 'YXZ';
       this.shadowMesh.rotation.y = raceYaw;
       this.shadowMesh.rotation.x = -Math.atan(surf.slopeDyDz);
-      this.shadowMesh.scale.setScalar(shrink);
+      // No cast silhouette spans a pit or hangs above a different deck. At
+      // height, or under dynamic PCF, revert to the original contact penumbra.
+      let projected=false;
+      if(this.fluid()&&hAbove<.18&&!s.finished){const h=s.faction.heightMeters,cs=Math.cos(raceYaw),sn=Math.sin(raceYaw),dx=(48*cs+31*sn)*h/34,dz=(48*sn-31*cs)*h/34;
+        const end=sampleDeckHeightAt(s.x+dx,s.z+dz,machineTime,s.y+1.1);projected=end.found&&Math.abs(end.y-surf.y-dz*surf.slopeDyDz)<.20;}
+      this.shadowMesh.material=projected?this.solar:this.contact;
+      this.shadowHeading.value=THREE.MathUtils.euclideanModulo(raceYaw/(Math.PI*2),1)*16;
+      this.shadowMesh.scale.setScalar(projected?6.8/(s.faction.widthMeters*1.55):shrink);
       (this.shadowMesh.material as THREE.MeshBasicMaterial).opacity = Math.max(0.20, 0.92 - hAbove * 0.16);
     } else {
       this.shadowMesh.visible = false;
@@ -405,7 +423,7 @@ export class RacerEntity {
   }
 
   public dispose(scene: THREE.Scene) {
-    scene.remove(this.root);
+    scene.remove(this.root);this.solar.dispose();this.shadowMesh.material=this.contact;
     for (const mesh of [this.shadowMesh, this.playerRing]) {
       if (!mesh) continue;
       scene.remove(mesh);

@@ -188,13 +188,14 @@ export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials,
       box(emit, signals, [0.34, 0.30, 0.08], [x - side * 0.75, clear - 0.58, z + 1.42], 0.032);
     }
     box(emit, m.structure, [span + 1.25, thickness, beamDepth], [e.x, clear + thickness * 0.5, z], 0.13);
-    const face=Math.min(10.8,span*.7),wing=(span+1.65-face-.36)*.5;
+    const face=Math.min(10.8,span*.7),axis=e.x+(title==='ASCENSION'?-2.15:0);
+    const outer=span*.5+.825;
     // Rebate the fascia into two wings. The brow no longer passes through
     // the printed cassette (including on oblique approach at −801 / −960).
-    for(const hand of SIDES)box(emit,m.enamel,[wing,.52,beamDepth+.46],[e.x+hand*(face*.5+.18+wing*.5),clear+thickness+.14,z],.115);
+    for(const hand of SIDES){const inside=axis+hand*(face*.5+.18),outside=e.x+hand*outer;box(emit,m.enamel,[Math.abs(outside-inside),.52,beamDepth+.46],[(inside+outside)*.5,clear+thickness+.14,z],.115);}
     box(emit, m.safety, [span + 1.26, 0.17, 0.22], [e.x, clear + thickness - 0.01, z + beamDepth * 0.52], 0.024);
     strip([span * 0.78, 0.09, 0.28], [e.x, clear - 0.035, z + beamDepth * 0.28]);
-    plate([e.x, clear + 0.65, z + beamDepth * .5 + .46], Math.min(10.8, span * 0.7), index, title, detail);
+    plate([axis, clear + 0.65, z + beamDepth * .5 + .46], Math.min(10.8, span * 0.7), index, title, detail);
     if (style === 'bridge') {
       const y = clear + thickness + 0.35;
       serviceRail([left, y, z - 1.58], [right, y, z - 1.58]);

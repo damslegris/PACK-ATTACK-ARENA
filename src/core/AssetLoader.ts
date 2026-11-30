@@ -41,6 +41,7 @@ export class AssetLoader {
 
     const envFiles: Array<{ key: string; file: string; linear?: boolean; clampV?: boolean }> = [
       ...INDUSTRIAL_TEXTURE_FILES,
+      {key:'pack-shadows',file:'assets/art/day10/penombres.png',linear:true,clampV:true},
       {key:'hall-field',file:'assets/art/day10/verriere.png',linear:true,clampV:true},
       {key:'signal-quai',file:'assets/textures/manufacture09/reception.webp',clampV:true},
       ...Array.from({length:4},(_,i)=>({key:'opercule_'+i,file:`assets/textures/manufacture09/opercule_${i}.webp`,clampV:true})),

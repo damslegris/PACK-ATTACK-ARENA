@@ -18,7 +18,16 @@ export function watershed(root:T.Group,coat:T.Material){
    if(bank||j!==1||i%7===0)continue;for(let k=0;k<9;k++){const t=rand(),s=rand()*.6,where=p.map((f,d)=>T.MathUtils.lerp(T.MathUtils.lerp(f,q[d],t),T.MathUtils.lerp(u[d],v[d],t),s)) as P;tree(...where,2.7+rand()*4.7)}}
  }
  function tree(x:number,y:number,z:number,h:number){const b=h*.54;wood.rod([x,y-.22,z],[x,y+b,z],h*.055,0x716753,h*.036,5);const c=[0x396d56,0x46835c,0x648c5c,0x517e50][Math.floor(rand()*4)];wood.lathe(x,y+b*.67,z,[[.1,0],[h*.23,h*.08],[h*.34,h*.23],[h*.29,h*.41],[h*.18,h*.58],[.03,h*.65]],c,7,6);}
- for(const [x,z,n,dx,dz] of [[-49,-105,34,1.1,-4.7],[112,-322,19,4.2,-.8],[486,-117,30,.45,-4.35],[145,-450,27,5.1,.7],[69,10,18,4.5,-.8]])for(let i=0;i<n;i++)tree(x+dx*i+(rand()-.5)*5,-10.42,z+dz*i+(rand()-.5)*9,3.2+rand()*3.4);
+ for(const [x,z,n,dx,dz] of [[-49,-105,34,1.1,-4.7],[112,-322,19,4.2,-.8],[486,-117,30,.45,-4.35],[145,-450,27,5.1,.7],[69,10,18,4.5,-.8]]){
+   // Raised bioswale, with sloping banks that actually meet yard or valley
+   // grade. Tree roots go into the earth, not straight through shiny paving.
+   const len=Math.hypot(dx,dz),cx=-dz/len,cz=dx/len;
+   for(let i=0;i<n;i++){const a=i-.5,b=i+.5;const pt=(t:number,off:number,y:number):P=>[x+dx*t+cx*off,y,z+dz*t+cz*off];
+     land.quad(pt(a,3.6,-10.15),pt(b,3.6,-10.15),pt(b,-3.6,-10.15),pt(a,-3.6,-10.15),0x718762,6);
+     for(const k of [-1,1]){const pts=[pt(a,k*3.6,-10.15),pt(b,k*3.6,-10.15),pt(b,k*5.55,-12.56),pt(a,k*5.55,-12.56)] as [P,P,P,P];if(k<0)pts.reverse();land.quad(...pts,0x7f9071,6);}
+     const v=(rand()-.5)*4.65;tree(x+dx*i+cx*v,-10.16,z+dz*i+cz*v,3.2+rand()*3.4);
+   }
+ }
  for(const a of [land.finish(coat,'Talus et crêtes du bassin'),wood.finish(coat,'Ripisylve et brise-vent')]){a.castShadow=false;a.userData.horizon=true;root.add(a)}
 }
 type P=[number,number,number];

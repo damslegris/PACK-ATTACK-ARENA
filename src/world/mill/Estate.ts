@@ -8,7 +8,7 @@ export function landscape(root:T.Group,coat:T.Material){const j=new Jig(),base=-
   const canals=[[34,-254,165],[544,-271,206],[148,-518,112]];
   for(const [x,z,w,d,c] of plots){let pads=[[x-w/2,z-d/2,x+w/2,z+d/2]];
     for(const [cx,cz,len] of canals)pads=pads.flatMap(([l,b,r,t])=>{const u=Math.max(l,cx-3.75),v=Math.min(r,cx+3.75),a=Math.max(b,cz-len/2),e=Math.min(t,cz+len/2);if(u>=v||a>=e)return [[l,b,r,t]];return [[l,b,u,t],[v,b,r,t],[u,b,v,a],[u,e,v,t]].filter(([l,b,r,t])=>r-l>.02&&t-b>.02);});
-    for(const [l,b,r,t] of pads)j.box((l+r)/2,base-.81,(b+t)/2,r-l,1.60,t-b,c);for(const side of [-1,1])j.box(x+side*(w/2-.45),base-.022,z,.51,.12,d,C.cream);}
+    for(const [l,b,r,t] of pads)j.box((l+r)/2,base-.81,(b+t)/2,r-l,1.60,t-b,c,6);for(const side of [-1,1])j.box(x+side*(w/2-.45),base-.022,z,.51,.12,d,C.cream);}
   // Two physically recessed canals lie BETWEEN the graded plots, with
   // service bridges, steps and sill markers. Not another race lane.
   for(const [x,z,len] of canals){
@@ -17,7 +17,7 @@ export function landscape(root:T.Group,coat:T.Material){const j=new Jig(),base=-
   // Service roads are below the whole racing envelope. Fix the optical scale
   // with marked stops, lay-bys and drainage lines, not random prop scatter.
   for(const [x,z,depth] of [[15,-269,136],[181,-165,261],[284,-195,227],[462,-329,106],[495,-149,197]]){
-    j.box(x,base+.025,z,7.45,.066,depth,0x76827e);for(const s of [-1,1])j.box(x+s*3.51,base+.065,z,.12,.02,depth,C.cream);
+    j.box(x,base+.025,z,7.45,.066,depth,0x76827e,6);for(const s of [-1,1])j.box(x+s*3.51,base+.065,z,.12,.02,depth,C.cream);
     for(let d=-depth/2+3;d<depth/2-1;d+=8)j.box(x,base+.065,z+d,.12,.018,2.5,C.cream);
   }
   const paving=j.finish(coat,'Campus02 • Sols de service');paving.castShadow=false;root.add(paving);

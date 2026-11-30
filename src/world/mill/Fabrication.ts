@@ -8,17 +8,17 @@ export const C={ink:0x233c3c,iron:0x486269,jade:0x08785b,leaf:0x00aa78,white:0xe
 export const mix=(a:number,b:number,t:number)=>a+(b-a)*t;
 const v=(p:P)=>new T.Vector3(...p);
 const swatches=new Map<number,T.Color>();
-export function millFinish(a:LoadedAssets){
+export function millFinish(a:LoadedAssets, running=false){
   const grain=a.envTextures.get('huit-finissages')!;grain.channel=1;grain.needsUpdate=true;
-  const m=new T.MeshStandardMaterial({name:'Manufacture 09 • huit finissages',vertexColors:true,map:a.envTextures.get('mill_transfers'),normalMap:grain,normalScale:new T.Vector2(.24,.24),metalness:1,roughness:1,envMapIntensity:1.0});
-  m.userData.stockAtlas=true;
+  const m=new T.MeshStandardMaterial({name:'Manufacture 09 • huit finissages',vertexColors:true,map:a.envTextures.get('mill_transfers'),normalMap:grain,normalScale:new T.Vector2().setScalar(running?.115:.24),metalness:1,roughness:1,envMapIntensity:1.0});
+  m.userData.stockAtlas=true;m.userData.running=running;m.customProgramCacheKey=()=>running?'pressings/track10':'pressings/cell10';
   m.onBeforeCompile=sh=>{
     sh.vertexShader='attribute float millStock; varying vec2 toolTile;\n'+sh.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
       toolTile=vec2(mod(millStock,4.),floor(millStock*.25));`);
     sh.fragmentShader='varying vec2 toolTile;\n'+sh.fragmentShader.replace('#include <roughnessmap_fragment>',`
       vec2 stepUV=vec2(.25,.50)*188./192.;vec2 sheet=toolTile*vec2(.25,.5)+vec2(2./768.,2./384.)+fract(vNormalMapUv)*stepUV;
       vec4 finishStock=textureGrad(normalMap,sheet,dFdx(vNormalMapUv)*stepUV,dFdy(vNormalMapUv)*stepUV);
-      float roughnessFactor=finishStock.b;
+      float roughnessFactor=${running?'max(.49,finishStock.b*.87+.12)':'finishStock.b'};
     `).replace('#include <metalnessmap_fragment>','float metalnessFactor=clamp(2.*finishStock.a-1.,0.,1.);').replace('#include <normal_fragment_maps>',`
       vec2 slope=(finishStock.xy*2.-1.)*normalScale;
       normal=normalize(tbn*vec3(slope,sqrt(max(.02,1.-dot(slope,slope)))));`);

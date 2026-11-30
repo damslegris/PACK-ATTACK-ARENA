@@ -149,11 +149,12 @@ const git = (...x) =>
       assert.equal(names.filter(k=>k.startsWith('assets/models/manufacture09/')).length,7);
       assert(!names.some(k=>k.startsWith('assets/models/atelier08/')||k.includes('atelier08/film_')));
     }
+    if(edition==='10'){const ks=[...files.keys()];assert.equal(ks.filter(k=>/^assets\/textures\/manufacture09\/estampe_\d\d_\d\.webp$/.test(k)).length,24);for(const k of ['jour10/porteurs','jour10/rives','jour10/corps_06'])assert(files.has('assets/models/'+k+'.glb'));assert(!files.has('assets/models/manufacture09/corps_06.glb'));}
     const glbs = [...files.keys()].filter((f) => f.endsWith(".glb"));
-    if (["05", "06", "07", "08", "09"].includes(edition))
+    if (["05", "06", "07", "08", "09", "10"].includes(edition))
       assert(files.has("assets/art/plant/cadences-05.webp"));
-    assert.equal(glbs.length, ["04", "05", "06", "07", "08", "09"].includes(edition) ? 16 : 17);
-    if (["04", "05", "06", "07", "08", "09"].includes(edition)) {
+    assert.equal(glbs.length, ["04", "05", "06", "07", "08", "09", "10"].includes(edition) ? 16 : 17);
+    if (["04", "05", "06", "07", "08", "09", "10"].includes(edition)) {
       assert(files.has("assets/art/plant/organes-04.webp"));
       assert(!files.has("assets/models/fan_propeller.glb"));
     }
@@ -163,12 +164,13 @@ const git = (...x) =>
       manifest.bundlePath,
       "assets/art/plant/aiguillages-03.webp",
       "assets/models/toolroom_02.glb",
-      ...(["05", "06", "07", "08", "09"].includes(edition)
+      ...(["05", "06", "07", "08", "09", "10"].includes(edition)
         ? ["assets/art/plant/cadences-05.webp"]
         : []),
-      ...(["04", "05", "06", "07", "08", "09"].includes(edition)
+      ...(["04", "05", "06", "07", "08", "09", "10"].includes(edition)
         ? ["assets/art/plant/organes-04.webp"]
         : []),
+      ...(edition==='10'?['assets/art/day10/ciel.webp','assets/art/day10/verriere.png','assets/art/day10/penombres.png','assets/models/jour10/corps_06.glb']:[]),
       ...(edition==='09'?['assets/models/manufacture09/corps_01.glb','assets/textures/manufacture09/estampe_02_2.webp','assets/textures/manufacture09/huit-finissages.png','assets/textures/manufacture09/reception.webp']:[]),
       ...(edition==='08'?['assets/models/atelier08/tirage_01.glb','assets/textures/atelier08/film_02_2.webp','assets/textures/atelier08/empreintes.png']:[]),
       "styles/paddock.css",

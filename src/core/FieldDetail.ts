@@ -71,9 +71,10 @@ export class FieldDetail {
       polygonOffsetFactor: m.polygonOffsetFactor, polygonOffsetUnits: m.polygonOffsetUnits,
     });
     if(m.userData.stockAtlas){
+      result.customProgramCacheKey=()=>m.userData.running?'fluid/track10':'fluid/cell10';
       result.onBeforeCompile=s=>{
         s.vertexShader='attribute float millStock;varying vec2 stockRM;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
-          vec2 spec[8]=vec2[8](vec2(.41,.12),vec2(.32,.84),vec2(.83,.012),vec2(.87,0.),vec2(.54,.72),vec2(.47,.48),vec2(.81,.01),vec2(.22,.055));stockRM=spec[int(millStock+.5)];`);
+          vec2 spec[8]=vec2[8](vec2(.41,.12),vec2(.32,.84),vec2(.83,.012),vec2(.87,0.),vec2(.54,.72),vec2(.47,.48),vec2(.81,.01),vec2(.22,.055));stockRM=spec[int(millStock+.5)];${m.userData.running?'stockRM.x=max(.49,stockRM.x*.87+.12);':''}`);
         s.fragmentShader='varying vec2 stockRM;\n'+s.fragmentShader.replace('#include <roughnessmap_fragment>','float roughnessFactor=stockRM.x;').replace('#include <metalnessmap_fragment>','float metalnessFactor=stockRM.y;');};}
     this.hall.surface(result,true);
     result.name = m.name + ' / fluide GGX';
