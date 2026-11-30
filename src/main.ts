@@ -1,3 +1,4 @@
+import { FrameMeter } from './core/FrameMeter';
 import {coursePoint} from './config/courseSpace';
 import { DefaultLoadingManager } from 'three';
 import { BUILD, type BuildIdentity } from './core/BuildIdentity';
@@ -71,11 +72,12 @@ async function bootstrap() {
   if (new URLSearchParams(location.search).get('laboratoire')==='10' && parent!==window) {
     Object.assign(window,{pointDuBanc:coursePoint});parent.postMessage('banc-pret',location.origin);return;
   }
+  const meter=new FrameMeter(engine);
   let lastTime = performance.now();
   const loop = (now: number) => {
     const dt = (now - lastTime) * 0.001;
     lastTime = now;
-    manager.updateFrame(dt);
+    meter.frame(now, dt, manager.phase, !!manager.desk?.hidden, ()=>manager.updateFrame(dt));
     requestAnimationFrame(loop);
   };
   requestAnimationFrame(loop);

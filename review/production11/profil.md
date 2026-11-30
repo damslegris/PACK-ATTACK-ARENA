@@ -1,0 +1,5 @@
+# Priorités après démontage du témoin
+
+À la grille A, douze acteurs, Fluide 704 × 396 DPR 1, Chromium 131 SwiftShader : médiane bloquée **1 542 ms** au départ de la série, **1 366 ms** à la répétition. Sans la sonde d’environnement : **703 ms** ; sans le seul champ diffus de halle : **1 462 ms** ; version non éclairée (borne, pas solution) : **532 ms**. Les impressions et l’acier perdent leur réponse sans la sonde. Premier chantier : garder la même lumière filtrée avec une lecture matérielle plus courte ; ne pas supprimer l’éclairage spatial. Les petites différences sont du même ordre que la dérive du témoin ; ces coûts ne s’additionnent pas.
+
+Autre constat : le lot unique de végétation envoie **86 040 triangles** à chaque grille même si seule une fraction des arbres entre dans l’image. Partitionner le lot sans enlever un seul arbre. Dans B Moyen, geler une carte d’ombres déjà rendue fait passer **602 050 → 422 073 triangles**. Éviter les mises à jour redondantes ; garder mobiles les contacts et les obstacles.
