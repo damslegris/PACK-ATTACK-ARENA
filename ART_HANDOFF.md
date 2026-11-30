@@ -1,3 +1,7 @@
+# Transmission atelier · Production 10
+
+[Maître de film et outillage](blender/production10/README.md) · [Banc des expositions](review/production10/laboratoire.html) · [inventaire interface](review/production10/interface.md). Toutes les prises « après » sont faites dans le lecteur WebGL, pas dans Blender. Les portraits alpha à l’intérieur du menu sont au contraire des tirages des GLB, pas une photographie de l’écran.
+
 # Production 09 — La Manufacture
 
 **Lecteur :** `7359edc`, source affichée `33273953`. [Jouer](README.md) · [épreuves et films](review/production09/README.md) · [maîtres et recettes](blender/production09/README.md) · [bancs et provenance](scripts/production09/README.md). Reprendre 08 via `production-08-matiere-et-propulsion`, sans écraser son dossier.

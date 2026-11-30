@@ -1,6 +1,6 @@
-# Production 10 · Lumière de halle — en chantier
+# Production 10 · Lumière de halle
 
-**A : banc optique dans le lecteur ; B–G en cours, non réceptionnés.** [Épreuves en direct](review/production10/laboratoire.html) · [carnet](review/production10/README.md). Retour intégral : tag `production-09-la-manufacture` (`28bf5b98`). B : cuisson de visibilité et GGX Fluide intégrés. Prochaine opération : organes, façades et pièces annotées des neuf secteurs. PR #1 ouverte, pas de fusion.
+**A–F intégrés ; contrôle G en cours.** [Lecteur](README.md) · [banc optique](review/production10/laboratoire.html) · [dossier](review/production10/README.md). Source `71b0f82a`, lecteur `a29c1321`, 236 fichiers, retour 09 `production-09-la-manufacture` (`28bf5b98`). 72 arrivées / 6 grilles, 42 épreuves de tri, 40 passages de collecte, deux navettes M6 à gorge libre. Première réception joueur dans le clone GitHub `a29c1321`. Prochaine tâche : comparer les expositions fixes, recevoir la cabine, la prise continue et la salle auprès du même clone. Pas de réception Mac physique, pas de fusion.
 
 # PACK ATTACK — Production 09 · La Manufacture
 

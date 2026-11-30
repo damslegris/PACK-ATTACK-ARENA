@@ -5,8 +5,14 @@ const fs = require("node:fs/promises"),
   assert = require("node:assert/strict"),
   { spawn } = require("node:child_process"),
   { once } = require("node:events");
-const [url, out] = process.argv.slice(2);
-const intervals = {depart:[4,36],normal:[66,74],propulsion:[75,88],tri:[273,295]};
+const [url, out, mode = "integrale"] = process.argv.slice(2);
+const excerpts = mode === "extraits";
+const intervals = {
+  depart: [4, 36],
+  normal: [66, 74],
+  propulsion: [75, 88],
+  tri: [273, 295],
+};
 require("../production07/atelier.cjs")(
   url,
   out,
@@ -21,43 +27,52 @@ require("../production07/atelier.cjs")(
     await run(
       `e.setQuality('PERFORMANCE');m.startRace(2026);window.events08=[];const step=m.physics.step.bind(m.physics);m.physics.step=(...a)=>{const events=step(...a);for(const ev of events)if(m.racers[ev.racerIndex].isPlayer)events08.push({...ev,t:+m.raceTime.toFixed(3)});return events;}`,
     );
-    const enc = spawn(
-      process.env.FFMPEG || "ffmpeg",
-      [
-        "-loglevel",
-        "error",
-        "-y",
-        "-f",
-        "image2pipe",
-        "-c:v",
-        "mjpeg",
-        "-framerate",
-        "5",
-        "-i",
-        "pipe:0",
-        "-an",
-        "-c:v",
-        "libx264",
-        "-threads",
-        "2",
-        "-preset",
-        "veryfast",
-        "-crf",
-        "24",
-        "-pix_fmt",
-        "yuv420p",
-        "-movflags",
-        "+faststart",
-        path.join(out, "course.mp4"),
-      ],
-      { stdio: ["pipe", "ignore", "inherit"] },
-    );
-    const done = once(enc, "close");
+    const enc = excerpts
+      ? null
+      : spawn(
+          process.env.FFMPEG || "ffmpeg",
+          [
+            "-loglevel",
+            "error",
+            "-y",
+            "-f",
+            "image2pipe",
+            "-c:v",
+            "mjpeg",
+            "-framerate",
+            "5",
+            "-i",
+            "pipe:0",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-threads",
+            "2",
+            "-preset",
+            "veryfast",
+            "-crf",
+            "24",
+            "-pix_fmt",
+            "yuv420p",
+            "-movflags",
+            "+faststart",
+            path.join(out, "course.mp4"),
+          ],
+          { stdio: ["pipe", "ignore", "inherit"] },
+        );
+    const done = enc && once(enc, "close");
     let films = 0,
       finals = 0;
     const rows = [];
     try {
-      for (let i = 0; i < 1600; i++) {
+      for (
+        let i = 0;
+        i <
+        (excerpts
+          ? Math.max(...Object.values(intervals).map((v) => v[1])) + 1
+          : 1600);
+        i++
+      ) {
         const r = await run(
           "({phase:m.phase,z:r.z,x:r.x,vx:r.vx,t:+m.raceTime.toFixed(3),ground:r.grounded,finished:r.finished,rank:r.liveRank,cp:r.checkpointIndex})",
         );
@@ -65,7 +80,7 @@ require("../production07/atelier.cjs")(
         const paired = Object.values(intervals).some(
           ([l, h]) => i >= l && i <= h,
         );
-        if (!(i % 2) || paired) {
+        if ((!excerpts && !(i % 2)) || paired) {
           await run("draw()");
           const { data } = await c.send("Page.captureScreenshot", {
             format: "jpeg",
@@ -78,7 +93,7 @@ require("../production07/atelier.cjs")(
               path.join(out, "cadres", String(i).padStart(4, "0") + ".jpg"),
               buf,
             );
-          if (!(i % 2)) {
+          if (enc && !(i % 2)) {
             if (!enc.stdin.write(buf)) await once(enc.stdin, "drain");
             films++;
           }
@@ -88,8 +103,10 @@ require("../production07/atelier.cjs")(
         await book.drive(r);
         await run("for(let k=0;k<6;k++)m.updateFrame(1/60)");
       }
-      enc.stdin.end();
-      assert.equal((await done)[0], 0);
+      if (enc) {
+        enc.stdin.end();
+        assert.equal((await done)[0], 0);
+      }
       const events = await run("events08");
       await save("projection", {
         build: await run("build"),
@@ -103,15 +120,21 @@ require("../production07/atelier.cjs")(
         changes: book.changes,
         events,
         errors,
-        method:
-          "One complete browser drive / 6 × 1/60 ticks per input / 5 fps uninterrupted. Matched intervals at 10 fps. No audio track. Not frame-time measurement.",
+        method: excerpts
+          ? "Excerpt negative at identical 10 Hz shutter marks. No skips between input steps."
+          : "One complete browser drive / 6 × 1/60 ticks per input / 5 fps uninterrupted. Matched intervals at 10 fps. No audio track. Not frame-time measurement.",
       });
+      if (excerpts) {
+        assert(events.some((e) => e.kind === "OPTIMAL_SORT"));
+        assert.deepEqual(errors, []);
+        return;
+      }
       assert.equal(rows.at(-1)[0], "RESULTS");
-      assert.equal(events.filter(e=>e.kind==="FINISH").length,1);
-      assert.equal(events.filter(e=>e.kind==="CHECKPOINT").length,7);
+      assert.equal(events.filter((e) => e.kind === "FINISH").length, 1);
+      assert.equal(events.filter((e) => e.kind === "CHECKPOINT").length, 7);
       assert.deepEqual(errors, []);
     } finally {
-      if (enc.exitCode === null) {
+      if (enc && enc.exitCode === null) {
         enc.stdin.destroy();
         enc.kill("SIGKILL");
       }

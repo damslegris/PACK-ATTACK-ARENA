@@ -1,0 +1,8 @@
+page.evaluate: TypeError: Cannot read properties of undefined (reading 'collectedTokens')
+    at eval (eval at <anonymous> (eval at evaluate (:234:30)), <anonymous>:1:73)
+    at eval (eval at evaluate (:234:30), <anonymous>:7:18)
+    at UtilityScript.evaluate (<anonymous>:236:17)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at run (/home/user/PACK-ATTACK-ARENA/scripts/production07/atelier.cjs:23:9)
+    at /home/user/PACK-ATTACK-ARENA/scripts/production10/plaques.cjs:4:493
+    at async atelier (/home/user/PACK-ATTACK-ARENA/scripts/production07/atelier.cjs:57:5)

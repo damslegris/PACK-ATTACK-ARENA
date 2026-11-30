@@ -1,0 +1,22 @@
+toolroom_02 40636 → 5477 triangles
+jour10/rives 79048 → 7613 triangles
+start08_arch 95882 → 9134 triangles
+jour10/porteurs 134664 → 13242 triangles
+cyclone_cy03 18757 → 1780 triangles
+baler_pc02 15210 → 1443 triangles
+descent_granulator 9696 → 1122 triangles
+descent_receiving_drum 46928 → 4870 triangles
+manufacture09/corps_01 15024 → 2431 triangles
+manufacture09/corps_02 9024 → 1677 triangles
+manufacture09/corps_03 23928 → 4000 triangles
+manufacture09/corps_04 46672 → 11713 triangles
+manufacture09/corps_05 5592 → 892 triangles
+jour10/corps_06 11644 → 1865 triangles
+
+> pack-attack-citeo@2.0.0 compile
+> node scripts/build.mjs
+
+[PACK ATTACK BUILD] Type-checking TypeScript...
+[PACK ATTACK BUILD] Production 10, source 71b0f82a06524f058926e645d42b30f498d3b8e9
+[PACK ATTACK BUILD] 236 files fingerprinted; bundle 5b8db3c49296b41194f17edcbf0d7406e7f557f5e9e4c7c8366bc3dbe88371f4
+PRODUCTION 10 · source 71b0f82a · bundle 5b8db3c49296b411 — 236 fichiers vérifiés dans /tmp/pack10-wdi5uYsk/repliqueG

@@ -29,8 +29,14 @@
       "strength": 0,
       "field": 12,
       "stats": {
+        "ms": [],
         "calls": 357,
-        "tris": 283962
+        "tris": 283962,
+        "programs": 24,
+        "buffer": [
+          754,
+          424
+        ]
       }
     },
     {
@@ -62,8 +68,14 @@
       "strength": 0,
       "field": 12,
       "stats": {
-        "calls": 357,
-        "tris": 743338
+        "ms": [],
+        "calls": 542,
+        "tris": 1339648,
+        "programs": 42,
+        "buffer": [
+          896,
+          504
+        ]
       }
     },
     {
@@ -95,8 +107,14 @@
       "strength": 0,
       "field": 12,
       "stats": {
-        "calls": 357,
-        "tris": 743338
+        "ms": [],
+        "calls": 531,
+        "tris": 1323548,
+        "programs": 42,
+        "buffer": [
+          896,
+          504
+        ]
       }
     },
     {
@@ -128,8 +146,14 @@
       "strength": 0,
       "field": 12,
       "stats": {
-        "calls": 357,
-        "tris": 743338
+        "ms": [],
+        "calls": 525,
+        "tris": 1315802,
+        "programs": 42,
+        "buffer": [
+          896,
+          504
+        ]
       }
     },
     {
@@ -161,8 +185,14 @@
       "strength": 0,
       "field": 12,
       "stats": {
+        "ms": [],
         "calls": 348,
-        "tris": 312129
+        "tris": 312129,
+        "programs": 45,
+        "buffer": [
+          754,
+          424
+        ]
       }
     },
     {
@@ -194,8 +224,14 @@
       "strength": 0,
       "field": 12,
       "stats": {
-        "calls": 348,
-        "tris": 327471
+        "ms": [],
+        "calls": 459,
+        "tris": 495869,
+        "programs": 51,
+        "buffer": [
+          896,
+          504
+        ]
       }
     },
     {
@@ -227,8 +263,14 @@
       "strength": 0,
       "field": 12,
       "stats": {
-        "calls": 348,
-        "tris": 327471
+        "ms": [],
+        "calls": 462,
+        "tris": 503160,
+        "programs": 51,
+        "buffer": [
+          896,
+          504
+        ]
       }
     },
     {
@@ -260,8 +302,14 @@
       "strength": 0,
       "field": 12,
       "stats": {
-        "calls": 348,
-        "tris": 327471
+        "ms": [],
+        "calls": 486,
+        "tris": 506192,
+        "programs": 51,
+        "buffer": [
+          896,
+          504
+        ]
       }
     },
     {
@@ -293,8 +341,14 @@
       "strength": 0,
       "field": 12,
       "stats": {
+        "ms": [],
         "calls": 303,
-        "tris": 349977
+        "tris": 349977,
+        "programs": 51,
+        "buffer": [
+          754,
+          424
+        ]
       }
     },
     {
@@ -326,10 +380,18 @@
       "strength": 0.9994281687723434,
       "field": 12,
       "stats": {
-        "calls": 1,
-        "tris": 1
+        "ms": [],
+        "calls": 342,
+        "tris": 372904,
+        "programs": 56,
+        "buffer": [
+          754,
+          424
+        ]
       }
     }
   ],
-  "errors": []
+  "errors": [],
+  "browser": "131.0.6778.0",
+  "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
 }

@@ -58,6 +58,13 @@ require("../production07/atelier.cjs")(
           if (k !== "resultats") await set(v.pose);
         }
         await shot(k);
+        if (process.env.PACK_BRACKET === "1" && /^0[1-9]$/.test(k)) {
+          for (const q of ["MEDIUM", "HIGH"]) {
+            await run("e.setQuality(arg)", q);
+            await shot(k + "-" + q);
+          }
+          await run("e.setQuality('PERFORMANCE')");
+        }
         if (old) await set(pose);
         rows.push({ k, i, a, pose });
       }

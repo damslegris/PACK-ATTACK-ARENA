@@ -43,7 +43,7 @@ const { chromium } = require("playwright-core"),
     await wait(() => __PACK_ATTACK__.manager.getPlayerState().z < 4);
     await p.keyboard.up("KeyZ");
     await p.keyboard.press(
-      ["07", "08", "09"].includes(a.build.production) ? "KeyG" : "KeyV",
+      ["07", "08", "09", "10"].includes(a.build.production) ? "KeyG" : "KeyV",
     );
     const parked = await read();
     await p.keyboard.press("KeyP");
@@ -59,7 +59,7 @@ const { chromium } = require("playwright-core"),
     assert.equal(await p.locator(".inspection-desk").isVisible(), false);
     assert.equal((await read()).clock, high.clock);
     let survey;
-    if (["07", "08", "09"].includes(a.build.production)) {
+    if (["07", "08", "09", "10"].includes(a.build.production)) {
       await p.keyboard.press("KeyT");
       await p.keyboard.press("KeyO");
       await wait(() => {
