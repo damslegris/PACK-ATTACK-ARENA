@@ -1,10 +1,11 @@
 {
   "production": "10",
-  "sourceRevision": "8056ca0173a04931a3eb15965f6899056cf06b7f",
-  "sourceDigest": "a7b57b83663692ba0ffef166feaca542fab369f0f3e105b29b8e272202a219e4",
+  "sourceRevision": "71b0f82a06524f058926e645d42b30f498d3b8e9",
+  "sourceDigest": "8ed3249d132949d04a73c16c15d85ddcd046921514bbb03d4b125ea449977e43",
   "bundlePath": "runtime/pack-attack.bundle.js",
   "files": {
     "assets/art/day10/ciel.webp": "5bd87b1d59e4790defe8430872f557df3e2633c93a963db8da7c5a076b3740a6",
+    "assets/art/day10/penombres.png": "128bdcf8595f1b699bfebbfa1a3fc73d139dab6e9fc7f8113b0d3e37349032b4",
     "assets/art/day10/portraits/01-0.webp": "0c0891d54a0ceaf9cef6394486080f01ee6f2589e60750df3baaf7b4fbb6d4db",
     "assets/art/day10/portraits/01-1.webp": "1519db5d2185f40c79cdb77c909f6e2feda9c378fb4cecbef385d3bd73b0da2d",
     "assets/art/day10/portraits/01-2.webp": "8e313a14c0cff1d070fa80dc95acfbb38936d74f7416e8bbd21e8df0d8e2b83a",
@@ -235,8 +236,8 @@
     "assets/textures/skins/skin_06_1.png": "52beeae1dad9ba22e693d297026dae0803c031881fd8b963604822d36a038335",
     "assets/textures/skins/skin_06_2.png": "3ad0f751794bbf9bedd65f28bcfb31c90a9db47f8b3a367b416020eed7e2cea5",
     "assets/textures/skins/skin_06_3.png": "eb9121308b52d51e27f9831da52fd82c484372645f30fb860f1221a9529f93ea",
-    "index.html": "2259037636121747e87dc9135ea6fc1887490cb568f5fc39e5632a4c9bc3705b",
-    "runtime/pack-attack.bundle.js": "8e8e56cb8c5624b279eb4d1a014d095a28a8244b9f3842f0d57b22626b5ec4a1",
+    "index.html": "c2bfb04615f4d95ad4bab5a352769ac0f0e793b4b4c17a31c2d30dc542c29993",
+    "runtime/pack-attack.bundle.js": "5b8db3c49296b41194f17edcbf0d7406e7f557f5e9e4c7c8366bc3dbe88371f4",
     "styles/main.css": "0ed97598b1956f82ea8931611906f3dfed2cbbb28115325c75096612c70fe5f4",
     "styles/paddock.css": "f6b7d2db307ccaee4d1d0f444f79454722a492c92ec6d82959156fd37c19cf16"
   }
