@@ -218,7 +218,7 @@ export class QualityPilot {
       (gpu !== null && gpu > budget * 0.98);
     const room =
       avg <= budget * 1.055 &&
-      p95 <= budget * 1.48 &&
+      p95 <= budget * 1.64 &&
       cost < budget * 0.66 &&
       (gpu === null || gpu < budget * 0.73);
     this.slow = late ? this.slow + 1 : 0;
@@ -239,6 +239,12 @@ export class QualityPilot {
         );
         this.emergency ||= i === 0;
         return this.change("Définition ajustée · protection de la piste");
+      }
+      // Also escape *sustained* moderate overload at the CSS floor, even
+      // before the next material boundary. A 32 ms device isn't a 60 Hz one.
+      if (!this.emergency) {
+        this.emergency = true;
+        return this.change("Secours durable : passage sous le plancher net");
       }
     }
     if (this.fast >= (gpu === null ? 5 : 3)) {

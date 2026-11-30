@@ -483,10 +483,12 @@ export class RaceManager {
       dt
     );
 
-    this.engine.updateSunTarget(player.x, player.y, player.z);
+    // Machine poses use absolute race time. Do not rebuild an unseen presentation;
+    // input, fixed ticks, camera damping, particle state, audio and HUD still run.
+    if(submit){this.engine.updateSunTarget(player.x, player.y, player.z);
     this.world.approachSpeed=this.engine.approachSpeed=Math.hypot(player.vx,player.vz);
     this.world.distantTrim=this.engine.quality==='PERFORMANCE'||this.engine.pilot.trim;
-    this.world.update(this.raceTime, canMove ? dt : 0, this.engine.camera.position, player.collectedTokens, player.z,false,this.phase==='COUNTDOWN'?3.4-this.countdownTimer:this.raceTime+3.4);
+    this.world.update(this.raceTime, canMove ? dt : 0, this.engine.camera.position, player.collectedTokens, player.z,false,this.phase==='COUNTDOWN'?3.4-this.countdownTimer:this.raceTime+3.4);}
     this.particles.update(dt);
     this.particles.updateBoost(player, this.raceTime, dt);
 

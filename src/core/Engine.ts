@@ -185,6 +185,7 @@ export class Engine {
   }
   public restoreSurveyLens(){this.inspection=false;this.contactLighting.setClip(this.camera.near,this.camera.far);}
 
+  private cssWidth=0;private cssHeight=0;
   public handleResize() {
     const w = window.innerWidth || 1920;
     const h = window.innerHeight || 1080;
@@ -192,8 +193,10 @@ export class Engine {
     this.camera.updateProjectionMatrix();
     const auto=this.pilot.choice==='AUTO';
     const ratio=definition(w,h,window.devicePixelRatio||1,this.quality,auto?this.pilot.scale:this.pilot.manual,auto,this.pilot.emergency);
-    this.still='';this.renderer.setPixelRatio(ratio);
-    this.renderer.setSize(w, h, false);
+    this.still='';
+    if(this.cssWidth!==w||this.cssHeight!==h||this.renderer.getPixelRatio()!==ratio){
+      this.renderer.setDrawingBufferSize(w,h,ratio);this.cssWidth=w;this.cssHeight=h;
+    }
     if (this.hdr) {
       const size = this.renderer.getDrawingBufferSize(this.drawingBuffer);
       this.contactLighting.resize(size.x, size.y);

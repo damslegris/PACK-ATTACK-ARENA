@@ -128,3 +128,4 @@ console.log(
     journal: r.total,
   }),
 );
+const moderate=new QualityPilot();for(let i=0;i<1300;i++)moderate.observe(32,6,null,'RACING');assert(moderate.emergency && moderate.scale===.55 && moderate.pending==='PERFORMANCE');
