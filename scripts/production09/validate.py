@@ -18,6 +18,8 @@ bundle = m["files"][m["bundlePath"]]
 assert m["production"] == "09" and len(m["files"]) == 206
 for k in [
     "atelier",
+    "franchissement",
+    "lumiere-09",
     "choix",
     "conduite",
     "navigation",
@@ -143,6 +145,28 @@ assert (
     q("lumiere-G")["build"]["sourceRevision"].startswith("d52513ec")
     and len(q("lumiere-G")["rows"]) == 8
 )
+assert q("lumiere-09")["rows"] == q("lumiere-G")["rows"]
+finish = q("franchissement")
+assert (
+    len(finish["bell"]) == 1 and finish["bell"][0]["t"] == finish["bell"][0]["finish"]
+)
+assert finish["cells"] == 20 and any(
+    row["changed"] == 20 and row["player"] for row in finish["rows"]
+)
+assert any(
+    row["arrived"] == 11 and not row["player"] and not row["changed"]
+    for row in finish["rows"]
+)
+assert finish["rows"][-1]["changed"] == 0
+placement = finish["marks"][0]["placement"]
+assert (
+    0
+    <= placement["ranks"][3]
+    < placement["word"][1]
+    < placement["word"][3]
+    < placement["toast"][1]
+    < 504
+)
 assert q("studio-08")["light"] == q("studio-09")["light"]
 assert (len(q("studio-09")["rows"]), len(q("atelier")["plans"])) == (24, 7)
 for directory, n in [("studio", 48), ("atelier", 7), ("piste", 13)]:
@@ -157,6 +181,13 @@ assert (
     q("roue-libre")["start"]["build"]["sourceRevision"] == source
     and q("roue-libre")["raceIntervals"] >= 18
 )
+n = q("natif")
+assert n["a"]["build"]["sourceRevision"] == source and not n["errors"]
+assert n["survey"]["vertical"]["lens"] == "OrthographicCamera"
+assert n["high"]["r"] == n["parked"]["r"] and n["resumed"]["roster"] == 1
+native = q("roue-libre")
+assert not native["start"]["auto"] and not native["errors"]
+assert native["frames"][-1]["z"] < -23 and any(r["dash"] > 0 for r in native["frames"])
 g = q("obturation")["gains"]
 assert (
     all(v["centre"] < 0.1 for v in g.values())

@@ -1,7 +1,7 @@
 """Collect real negatives of the served editions; full JPEGs stay unretouched.
 Sheet composition, text captions, and H.264 compression are the only edits."""
 
-import argparse, json, os, shutil, subprocess, sys
+import argparse, json, os, shutil, subprocess, tempfile
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from planches import sheet
@@ -12,7 +12,8 @@ prior = R / "review/production08"
 a = argparse.ArgumentParser()
 a.add_argument("raw", type=Path)
 a.add_argument(
-    "task", choices=["negatifs", "controle", "extraits", "cinema", "integrale"]
+    "task",
+    choices=["negatifs", "controle", "extraits", "cinema", "integrale", "supplements"],
 )
 a.add_argument(
     "--negatifs08", type=Path, help="projection08/cadres from continuous 08 reader"
@@ -213,6 +214,26 @@ if args.task == "negatifs":
             gains=values,
         ),
     )
+if args.task == "supplements":
+    # Do not retitle the G proof. A second set uses the signed player at the
+    # same viewpoints and exposure, and is identified independently.
+    jpgs(W / "lumiere-livree", "lumiere/lot", 8)
+    qa(W / "lumiere-livree/lumiere.json", "lumiere-09.json")
+    qa(W / "franchissement/photo-finish.json", "franchissement.json")
+    for k in ["approche-live", "ligne-live"]:
+        put(W / "franchissement" / (k + ".jpg"), "mouvement/" + k + ".jpg")
+    sheet(
+        dest("planches/etude-09.jpg"),
+        [
+            [
+                (n + " / " + k, D / "lumiere/lot" / f"{n}-{k}.jpg")
+                for k in ["diffuse", "rasante", "jour"]
+            ]
+            for n in ["traverse", "tri"]
+        ],
+        360,
+        208,
+    )
 if args.task == "controle":
     for k in [
         "paires",
@@ -271,6 +292,45 @@ if args.task in ("integrale", "cinema"):
     assert not q["errors"]
     put(F / "course.mp4", "cinema/course.mp4")
     qa(F / "projection.json", "projection.json")
+    # Contact print from the encoded film itself, never from the studio, a
+    # different run, or the high-frequency ancillary negatives.
+    archived = q["rows"][::2]
+    assert len(archived) == q["pictures"]
+    picks = (
+        [0]
+        + [
+            next(i for i, r in enumerate(archived) if r[2] <= -s)
+            for s in [292, 600, 1050, 1335]
+        ]
+        + [next(i for i, r in enumerate(archived) if r[0] == "RESULTS")]
+    )
+    labels = ["DÉCOMPTE", "TRI", "TRANSFERT", "DESCENTE", "LIGNE", "RÉSULTATS"]
+    with tempfile.TemporaryDirectory(dir=W) as tmp:
+        files = Path(tmp)
+        filt = "select='" + "+".join(f"eq(n,{i})" for i in picks) + "'"
+        subprocess.run(
+            [
+                ff,
+                "-v",
+                "error",
+                "-xerror",
+                "-i",
+                str(F / "course.mp4"),
+                "-vf",
+                filt,
+                "-fps_mode",
+                "vfr",
+                str(files / "%02d.png"),
+            ],
+            check=True,
+        )
+        stills = sorted(files.glob("*.png"))
+        assert len(stills) == len(picks)
+        strip = [
+            (f"{k}  /  FILM {i/5:05.1f} S", p)
+            for k, i, p in zip(labels, picks, stills, strict=True)
+        ]
+        sheet(dest("planches/course.jpg"), [strip[:3], strip[3:]], 336, 189)
 if args.task in ("extraits", "cinema"):
     # Exact frame indices. The complete take has its own independent acceptance
     # and must never be inferred from the existence of these short intervals.

@@ -12,15 +12,17 @@ node scripts/production09/bat.cjs "$V" "$W/calage08" catalogue
 node scripts/production09/route.cjs "$V" "$W/route08"
 export OUT="$W/lot" ROUTE08="$W/route08/positions.json"
 sh scripts/production09/reception.sh     # un contexte WebGL à la fois, statut explicite de CHAQUE banc
+node scripts/production09/photo-finish.cjs "$U" "$W/franchissement"
+node scripts/production09/developpement.cjs "$U" "$W/lumiere-livree"
 node scripts/production08/cabine.cjs "$U" "$W/projection-livree"
 ```
 
-`reception.sh` accepte `B=chemin/vers/wrapper-node` pour régler un navigateur externe. Sur le banc de publication, réception et projection étaient épinglées sur des vCPU distincts du même hôte ; mémoire et système partagés. Sur un petit poste, faire tourner la projection **après** la réception. Ne pas avancer le git du serveur pendant une prise. La galerie ne remplace jamais `receipt.cjs`, qui lit aussi le programme réellement analysé par V8.
+`reception.sh` accepte `B=chemin/vers/wrapper-node` pour régler un navigateur externe. Sur le banc de publication, réception et projection étaient épinglées sur des vCPU distincts du même hôte ; mémoire et système partagés. Après les mesures et les deux prises supplémentaires, la projection seule a eu accès aux deux vCPU, sans relancer le navigateur ni changer son pas, sa qualité ou son encodage. Sur un petit poste, faire tourner la projection **après** la réception. Ne pas avancer le git du serveur pendant une prise. La galerie ne remplace jamais `receipt.cjs`, qui lit aussi le programme réellement analysé par V8.
 
 - `bat` : quatre angles et une macro sur le premier tirage de chaque corps, vue trois-quarts des trois autres livrées. Pas une lecture du GLB dans un viewer externe.
 - `paddock` + `pixels.py` : cliquer sur les choix, relever la fiche, les projections et **les pixels** dans le pilote après chaque redimensionnement. `emboitements` : grille de 33 × 33 rayons verticaux limitée au diamètre du patin, aux mêmes X/Z dans les deux partenaires de chacune des 42 fixations ; morphing en course, et chargements de la gare à l’arrêt/en marche en inspection.
 - `route` : neuf stations et quatre vues d’arrivée en course clavier. L’option témoin ne remplace la visée qu’**après** le pas de jeu pour la photo, puis la restaure. `tirage` et `cabine` n’écrivent aucune pose du pilote ni de la caméra. `rafale` confronte trois réglages sans avancer le temps entre les obturations et une seconde course avec l’option de réduction réellement engagée.
-- `developpement.cjs URL DOSSIER` : exposition diffuse/rasante/jour aux postes ; deux vues de la gare. La bande lumineuse conservée vient du **jalon G**, pas du dernier film. `atelier-machines` garde les coordonnées de station et le temps gelé. `son` prélève le vrai bus master ; ce n’est pas une musique sous le film.
+- `developpement.cjs URL DOSSIER` : exposition diffuse/rasante/jour aux postes ; deux vues de la gare. Le **jalon G** et la reprise sur **7359edc** sont déposés séparément. `photo-finish` suit une autre course au clavier sans pose substituée : projection des pixels du mot ARRIVÉE, événement de cloche réel et état des vingt cellules. `atelier-machines` garde les coordonnées de station et le temps gelé. `son` prélève le vrai bus master ; ce n’est pas une musique sous le film.
 - `banc-image`, `cout`, `cpu` et `roue-libre` répondent à quatre questions différentes. [Conditions de mesure](../../review/production09/cout.md).
 
 ## Contre-épreuves indépendantes
@@ -49,6 +51,7 @@ Le jeu livré et la salle sont lisibles sans refabrication. Pour refaire les dé
 ```sh
 python3 -B scripts/production09/dossier.py "$W" negatifs
 python3 -B scripts/production09/dossier.py "$W" controle
+python3 -B scripts/production09/dossier.py "$W" supplements
 python3 -B scripts/production09/dossier.py "$W" cinema --negatifs08 "$NEGATIFS08"
 python3 -B scripts/production09/cout.py
 python3 -B scripts/production09/media.py --write  # décode intégralement les médias
@@ -57,5 +60,9 @@ python3 -B scripts/production09/validate.py
 node scripts/production03/receipt.cjs "$PLAYER" "$U" "$W/livraison-jeu" 09
 node scripts/production09/galerie.cjs "$PLAYER" "$U" "$W/livraison-salle"
 ```
+
+En cas de défaut, conserver `lot/statuts.tsv` et les sorties d’origine ; rejouer les *seuls* bancs en défaut sous `W/reprises/` avec les mêmes noms relatifs, et consigner leurs véritables codes de sortie dans `reprises/statuts.tsv` (`nom`, tabulation, `code`). Pour le court départ natif sur SwiftShader lent, `PACK_NATIVE_WAIT_MS=900000` allonge seulement le délai permis au test ; ne pas changer `requestAnimationFrame` ni le preset.
+
+Le serveur Mac ordinaire reste local. Pour une projection hébergée depuis le clone propre, `python3 -B scripts/serve.py 8097 --exposition` ouvre le jeu et les fichiers du dossier courant sur la même origine ; pas de liste de répertoires ni d’exposition du dépôt Git. `--preview` reste réservé au jeu seul.
 
 Vérification de la livraison déjà reçue : `python3 -B scripts/production09/validate.py --publication`. Pour une nouvelle réception indépendante, ne pas recopier les reçus de l’ancien clone ; comparer les octets réellement transférés et le SHA du programme exécuté.

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Serve the checked-out player. Loopback by default; --preview exposes only
-public game files, never the authoring tree, references, Git or reviews."""
+public game files. --exposition adds the current review, not the worktree."""
 import argparse
 import base64
 import errno
@@ -96,12 +96,26 @@ class PackAttackHandler(http.server.SimpleHTTPRequestHandler):
             out.write(chunk)
             self.range_remaining -= len(chunk)
 
+    def list_directory(self, path):
+        if self.server.exposition:
+            self.send_error(404)
+            return None
+        return super().list_directory(path)
+
     def send_head(self):
         self.range_remaining = None  # reset on every request of a keep-alive connection
         if self.server.preview:
             rel = unquote(urlsplit(self.path).path).lstrip('/') or 'index.html'
             parts = Path(rel).parts
             if any(p.startswith('.') for p in parts) or not (rel == 'index.html' or rel.startswith(PUBLIC)) or not (ROOT/rel).resolve().is_relative_to(ROOT) or not (ROOT/rel).is_file():
+                self.send_error(404)
+                return None
+        if self.server.exposition:
+            # Public screening from an unmodified checkout. Keep the desktop
+            # default local, do not publish .git, references or arbitrary docs.
+            p = Path(self.translate_path(self.path)).resolve()
+            target = p / 'index.html' if p.is_dir() else p
+            if target.resolve() not in self.server.screening_files:
                 self.send_error(404)
                 return None
         # Old editions used the very same URL with no-cache + Last-Modified.
@@ -142,7 +156,9 @@ class PlayerServer(socketserver.ThreadingMixIn, http.server.HTTPServer):
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('port', nargs='?', type=int, default=8080)
-    parser.add_argument('--preview', action='store_true')
+    public = parser.add_mutually_exclusive_group()
+    public.add_argument('--preview', action='store_true', help='Aperçu public du jeu uniquement.')
+    public.add_argument('--exposition', action='store_true', help='Aperçu public du jeu et du dossier de l’édition courante.')
     parser.add_argument('--verify-only', action='store_true', help='Vérifier la publication sans ouvrir de port.')
     args = parser.parse_args()
     try:
@@ -153,7 +169,7 @@ if __name__ == '__main__':
     if args.verify_only:
         print(f"{stamp} — {len(release['files'])} fichiers vérifiés dans {ROOT}")
         raise SystemExit(0)
-    host = '0.0.0.0' if args.preview else '127.0.0.1'
+    host = '0.0.0.0' if (args.preview or args.exposition) else '127.0.0.1'
     try:
         httpd = PlayerServer((host, args.port), PackAttackHandler)
     except OSError as exc:
@@ -162,6 +178,16 @@ if __name__ == '__main__':
         raise
     with httpd:
         httpd.preview = args.preview
+        httpd.exposition = args.exposition
+        if args.exposition:
+            label = 'production' + release['production']
+            gallery = ROOT / 'review' / label
+            exports = {'.html', '.css', '.js', '.jpg', '.jpeg', '.webp', '.png', '.mp4', '.m4a', '.json', '.jsonl', '.tsv', '.txt', '.md'}
+            httpd.screening_files = {ROOT / k for k in release['files']}
+            httpd.screening_files.update(p for p in gallery.rglob('*') if p.is_file() and p.suffix in exports
+                                         and not any(k.startswith('.') for k in p.relative_to(gallery).parts))
+            httpd.screening_files.update(ROOT / k for k in ('runtime/build.json', 'README.md',
+                                        f'blender/{label}/README.md', f'scripts/{label}/README.md', 'docs/ASSET_MANIFEST_AND_LICENSES.md'))
         httpd.release = release
         print(f'PACK ATTACK — http://{host}:{args.port}/ — {stamp}\nDossier : {ROOT}', flush=True)
         httpd.serve_forever()

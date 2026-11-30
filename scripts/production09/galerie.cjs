@@ -181,6 +181,22 @@ const [root, base, out] = process.argv.slice(2),
       "../../blender/production09/README.md",
     ])
       await check(f);
+    // Also receive the full local dossier: on-set rejects, source readings,
+    // paired plates, command logs and proof captions, not just their posters.
+    async function inventory(rel) {
+      const entries = await fs.readdir(path.join(D, rel), {
+        withFileTypes: true,
+      });
+      for (const e of entries.sort((a, b) => a.name.localeCompare(b.name))) {
+        const f = path.posix.join(rel, e.name);
+        if (e.isDirectory()) await inventory(f);
+        else {
+          assert(e.isFile(), f);
+          await check(f);
+        }
+      }
+    }
+    await inventory("");
     await choose("collection", "studio");
     await choose("body", 1);
     await choose("proof", 4);

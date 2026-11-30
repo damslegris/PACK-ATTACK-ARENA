@@ -42,6 +42,8 @@ text += [
     "",
     f"Au tri, Fluide : **{f['actors']['field']}** primitives de pilotes sur l’index terrain. Moyen : **{m['actors']['field']} terrain / {m['actors']['high']} proches**. Ce sont des liaisons observées après dessin, pas un comptage théorique de tous les triangles du catalogue. Essai `withoutShutter` : pose et temps figés ; un triangle et une soumission écran de moins. Trois échantillons ne permettent pas d’attribuer l’écart de temps au shader seul.",
     "",
+    f"En Fluide au tri, la médiane **augmente** de {fmt(med(A[-1]['fluid']))} à {fmt(med(f))} ms malgré {A[-1]['fluid']['calls']-f['calls']} appels en moins. À cette même marque le passage Moyen soumet {fmt(A[-1]['medium']['triangles']-m['triangles'])} triangles de moins. Les allègements de géométrie ne sont pas un gain uniforme de temps.",
+    "",
     f"Au même instant en Fluide : {f['geometries']} géométries, {f['textures']} textures et {f['programs']} programmes initialisés ; heap JS signalé {fmt(f['heap'])} octets. Ce n’est pas la mémoire vidéo. En chargement + court roulage du clone : **{fmt(q('recu',prior)['bytes'])} → {fmt(q('recu-lecteur')['bytes'])} octets**. Les maîtres, les films et les épreuves ne sont pas téléchargés pour courir.",
     "",
     "[08 · conduite](../production08/qa/cout-08.json) · [09 · conduite](qa/cout.json). Les poses et vitesses **physiques** concordent ; le champ de la poursuite n’est volontairement plus le même.",
@@ -70,9 +72,12 @@ for u, v in zip(q("cpu-08", prior)["windows"], q("cpu")["windows"], strict=True)
         f"| {v['station']} | {fmt(u['p50'])} → {fmt(v['p50'])} | {fmt(u['p95'])} → {fmt(v['p95'])} |"
     )
 r = q("roue-libre")
+ref = q("roue-libre", prior)
 text += [
     "",
     "90 ticks par fenêtre, automatisme actif, dessin désactivé : [08](../production08/qa/cpu-08.json) · [09](qa/cpu.json).",
+    "",
+    f"Le [départ natif 08 archivé](../production08/qa/roue-libre.json) avait {ref['raceIntervals']} intervalles en course, P50 {fmt(ref['p50'])} ms, P95 {fmt(ref['p95'])} ms. Ces courts départs ordinaires n’imposent pas la même graine aléatoire. Le [premier départ 09](essais/depart-natif-delai.txt) a dépassé le délai de 240 s avant le premier seuil de position. La reprise garde le même seuil, la même commande, le même tampon et la même horloge native ; seul le délai d’attente du banc est porté à {r['waitBudgetMs']//1000} s.",
     "",
     f"**Ordinaire, sans substitution de rAF** : départ clavier, {r['raceIntervals']} intervalles mesurés en course, P50 **{fmt(r['p50'])} ms**, P95 **{fmt(r['p95'])} ms**, fenêtre 800 × 460. [Trace native](qa/roue-libre.json). Le GPU logiciel est lent. Rien ici ne certifie un débit de présentation à 60 Hz, la stabilité thermique, le confort au pavé ou la conformité Metal/Safari sur le Mac cible.",
 ]
