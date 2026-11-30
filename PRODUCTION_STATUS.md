@@ -1,3 +1,7 @@
+# Production 10 · Lumière de halle — en chantier
+
+**A : banc optique dans le lecteur ; B–G en cours, non réceptionnés.** [Épreuves en direct](review/production10/laboratoire.html) · [carnet](review/production10/README.md). Retour intégral : tag `production-09-la-manufacture` (`28bf5b98`). Prochaine opération : cuisson de visibilité statique et confrontation des quatre poses dans le rendu intégré. PR #1 ouverte, pas de fusion.
+
 # PACK ATTACK — Production 09 · La Manufacture
 
 **Programme : `33273953` · lecteur et lot d’assets : `7359edc` · bundle : `73bfdd3a88f44968` · 206 fichiers vérifiés.** [Lancer sur Mac](README.md) · [tirages, films et comparaisons](review/production09/README.md) · [réception et réserves](review/production09/validation.md) · [coût](review/production09/cout.md). Livraison sur `arena/8ffc9ed8-pack-attack-arena`, [PR #1](https://github.com/damslegris/PACK-ATTACK-ARENA/pull/1) ouverte, sans fusion. Le tag `production-08-matiere-et-propulsion` préserve `6c980dbb`.
