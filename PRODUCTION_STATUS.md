@@ -1,6 +1,6 @@
 # Production 10 · Lumière de halle — en chantier
 
-**A : banc optique dans le lecteur ; B–G en cours, non réceptionnés.** [Épreuves en direct](review/production10/laboratoire.html) · [carnet](review/production10/README.md). Retour intégral : tag `production-09-la-manufacture` (`28bf5b98`). Prochaine opération : cuisson de visibilité statique et confrontation des quatre poses dans le rendu intégré. PR #1 ouverte, pas de fusion.
+**A : banc optique dans le lecteur ; B–G en cours, non réceptionnés.** [Épreuves en direct](review/production10/laboratoire.html) · [carnet](review/production10/README.md). Retour intégral : tag `production-09-la-manufacture` (`28bf5b98`). B : cuisson de visibilité et GGX Fluide intégrés. Prochaine opération : organes, façades et pièces annotées des neuf secteurs. PR #1 ouverte, pas de fusion.
 
 # PACK ATTACK — Production 09 · La Manufacture
 

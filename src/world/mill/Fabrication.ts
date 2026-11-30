@@ -10,7 +10,8 @@ const v=(p:P)=>new T.Vector3(...p);
 const swatches=new Map<number,T.Color>();
 export function millFinish(a:LoadedAssets){
   const grain=a.envTextures.get('huit-finissages')!;grain.channel=1;grain.needsUpdate=true;
-  const m=new T.MeshStandardMaterial({name:'Manufacture 09 • huit finissages',vertexColors:true,map:a.envTextures.get('mill_transfers'),normalMap:grain,normalScale:new T.Vector2(.48,.48),metalness:1,roughness:1,envMapIntensity:1.12});
+  const m=new T.MeshStandardMaterial({name:'Manufacture 09 • huit finissages',vertexColors:true,map:a.envTextures.get('mill_transfers'),normalMap:grain,normalScale:new T.Vector2(.24,.24),metalness:1,roughness:1,envMapIntensity:1.0});
+  m.userData.stockAtlas=true;
   m.onBeforeCompile=sh=>{
     sh.vertexShader='attribute float millStock; varying vec2 toolTile;\n'+sh.vertexShader.replace('#include <uv_vertex>',`#include <uv_vertex>
       toolTile=vec2(mod(millStock,4.),floor(millStock*.25));`);

@@ -38,15 +38,17 @@ export class Engine {
     { x: 0, y: 13.36, z: -1123.2, power: 105 },
   ] as const;
   private readonly drawingBuffer = new THREE.Vector2();
-  private readonly sunOffset = new THREE.Vector3(-55, 35, 23);
-  private readonly startSunOffset = new THREE.Vector3(-34, 32, 29);
+  private readonly sunOffset = new THREE.Vector3(-48, 34, 31);
+  private readonly startSunOffset = new THREE.Vector3(-48, 34, 31);
   private readonly sunBaseColor = new THREE.Color(0xffe7c5);
   private readonly startSunColor = new THREE.Color(0xffebce);
-  private readonly skyBaseColor = new THREE.Color(0xecf6ff);
-  private readonly startSkyColor = new THREE.Color(0xd1e6ff);
-  private readonly bounceBaseColor = new THREE.Color(0x94a99b);
+  private readonly skyBaseColor = new THREE.Color(0xc0dcff);
+  private readonly startSkyColor = new THREE.Color(0xcfe5ff);
+  private readonly bounceBaseColor = new THREE.Color(0xb4a48e);
   private readonly startBounceColor = new THREE.Color(0xbbac92);
 
+  private readonly shadowX=new THREE.Vector3().crossVectors(new THREE.Vector3(0,1,0),this.sunOffset).normalize();
+  private readonly shadowY=new THREE.Vector3().crossVectors(this.sunOffset,this.shadowX).normalize();
   constructor(canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({
       canvas,
@@ -74,7 +76,7 @@ export class Engine {
     this.contactLighting = new ContactLighting(this.camera);
 
     // Grounded sky-to-slate fill preserving rich shadow depth in recessed architectural bays
-    this.hemiLight = new THREE.HemisphereLight(0xecf6ff, 0xa0998c, 0.78);
+    this.hemiLight = new THREE.HemisphereLight(0xc0dcff, 0xa0998c, 0.78);
     this.scene.add(this.hemiLight);
 
     // Primary crisp sunny stadium key light
@@ -90,7 +92,7 @@ export class Engine {
     this.sunLight.shadow.camera.top = d;
     this.sunLight.shadow.camera.bottom = -d;
     this.sunLight.shadow.bias = -0.0003;
-    this.sunLight.shadow.normalBias = 0.018;
+    this.sunLight.shadow.normalBias = 0.027;
     this.scene.add(this.sunLight);
     this.scene.add(this.sunLight.target);
 
@@ -99,74 +101,26 @@ export class Engine {
     this.rimLight.position.set(42, 23, -31);
     this.scene.add(this.rimLight, this.practical);
 
-    this.buildProceduralEnvironmentMap();
+
     if (this.softwareGL) this.setQuality('PERFORMANCE');
     else this.handleResize();
     window.addEventListener('resize', () => this.handleResize());
   }
 
-  private buildProceduralEnvironmentMap() {
-    const pmrem = new THREE.PMREMGenerator(this.renderer);
-    pmrem.compileEquirectangularShader();
-
-    const envScene = new THREE.Scene();
-    const skyGeo = new THREE.SphereGeometry(42, 32, 20);
-    const pos = skyGeo.attributes.position;
-    const cols: number[] = [];
-    const cTop = new THREE.Color(0x3778bb);
-    const cMid = new THREE.Color(0x88b5e3);
-    const cHoriz = new THREE.Color(0xdcf0ff);
-    const cGround = new THREE.Color(0x363d45);
-    const cEmerald = new THREE.Color(0x00b878);
-    const tmp = new THREE.Color();
-
-    for (let i = 0; i < pos.count; i++) {
-      const y = pos.getY(i) / 42;
-      const x = pos.getX(i) / 42;
-      if (y >= 0) {
-        if (y < 0.25) {
-          tmp.copy(cHoriz).lerp(cMid, y / 0.25);
-        } else {
-          tmp.copy(cMid).lerp(cTop, Math.pow((y - 0.25) / 0.75, 0.75));
-        }
-      } else {
-        tmp.copy(cHoriz).lerp(cGround, Math.min(1, Math.abs(y) * 3.2));
-        if (Math.abs(x) > 0.52) tmp.lerp(cEmerald, 0.16);
-      }
-      cols.push(tmp.r, tmp.g, tmp.b);
-    }
-    skyGeo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3));
-    const skyMat = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide });
-    envScene.add(new THREE.Mesh(skyGeo, skyMat));
-
-    // Specular sun disc + warm sunlit cloud reflector cards for realistic metallic/glass/satin-floor glints
-    const sunDisc = new THREE.Mesh(
-      new THREE.SphereGeometry(4.4, 16, 12),
-      new THREE.MeshBasicMaterial({ color: new THREE.Color(7.2, 6.6, 5.2) })
-    );
-    sunDisc.position.set(19, 28, 20);
-    envScene.add(sunDisc);
-
-    const cloudCardMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.65, 1.72, 1.82), side: THREE.DoubleSide });
-    for (const [cx, cy, cz, ry] of [
-      [-24, 10, -18, 0.6],
-      [26, 9, -20, -0.6],
-      [0, 12, -32, 0.0],
-    ]) {
-      const card = new THREE.Mesh(new THREE.PlaneGeometry(18, 6), cloudCardMat);
-      card.position.set(cx, cy, cz);
-      card.rotation.y = ry;
-      envScene.add(card);
-    }
-
-    const envRT = pmrem.fromScene(envScene, 0.02);
-    this.scene.environment = envRT.texture;
-    this.scene.environmentIntensity = 0.66;
-
-    skyGeo.dispose();
-    skyMat.dispose();
-    cloudCardMat.dispose();
-    pmrem.dispose();
+  // The visible sky and the reflection probe share orientation and colour.
+  // Only the over-range key and two occluding shed faces are probe-only.
+  public installDaylight(sky:THREE.Texture, field:THREE.Texture){
+    this.detail.hall.setMap(field);
+    const pmrem=new THREE.PMREMGenerator(this.renderer),scene=new THREE.Scene();
+    const g=new THREE.SphereGeometry(40,40,24);g.rotateY(-Math.PI*.35);
+    const dome=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:sky,side:THREE.BackSide}));scene.add(dome);
+    const sun=new THREE.Mesh(new THREE.SphereGeometry(2.2,20,12),new THREE.MeshBasicMaterial({color:new THREE.Color(5.6,4.55,3.55)}));
+    sun.position.copy(this.sunOffset).setLength(33);scene.add(sun);
+    for(const [x,z,yaw] of [[-26,-10,.38],[24,15,-.66]]){
+      const wall=new THREE.Mesh(new THREE.BoxGeometry(2.8,8.1,27),new THREE.MeshBasicMaterial({color:0x415a58}));wall.position.set(x,-2.8,z);wall.rotation.y=yaw;scene.add(wall);}
+    const grade=new THREE.Mesh(new THREE.PlaneGeometry(96,96),new THREE.MeshBasicMaterial({color:0x817e70}));grade.position.y=-8;grade.rotation.x=-Math.PI/2;scene.add(grade);
+    this.scene.environment=pmrem.fromScene(scene,.012).texture;this.scene.environmentIntensity=.92;
+    scene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();o.material.dispose();}});pmrem.dispose();
   }
 
   public setQuality(preset: QualityPreset) {
@@ -188,10 +142,11 @@ export class Engine {
 
   public updateSunTarget(focusX: number, focusY: number, focusZ: number) {
     this.contactLighting.setCourseStation(focusZ);
-    const sx = Math.round(focusX * 2) * 0.5;
-    const sy = Math.round(focusY * 2) * 0.5;
-    const sz = Math.round(focusZ * 2) * 0.5 - 9;
-    coursePoint(this.sunLight.target.position, sx, sy, sz);
+    const at=coursePoint(this.sunLight.target.position,focusX,focusY,focusZ-9);
+    // Quantise on the light's texel grid, not on a 50 cm course-space grid
+    // (that grid rotated at every bend). Preserves smooth camera tracking.
+    const texel=62/this.sunLight.shadow.mapSize.x;
+    for(const axis of [this.shadowX,this.shadowY]){const u=at.dot(axis);at.addScaledVector(axis,Math.round(u/texel)*texel-u);}
     this.sunLight.target.updateMatrixWorld();
     const startLight = THREE.MathUtils.smoothstep(focusZ, -44, -13);
     // Retain the validated grid atmosphere, but do not wash the working
@@ -200,16 +155,16 @@ export class Engine {
     this.sunLight.position.copy(this.sunOffset).lerp(this.startSunOffset, startLight);
     this.sunLight.position.add(this.sunLight.target.position);
     this.sunLight.color.copy(this.sunBaseColor).lerp(this.startSunColor, startLight);
-    this.sunLight.intensity = THREE.MathUtils.lerp(3.03, 3.05, startLight);
+    this.sunLight.intensity = THREE.MathUtils.lerp(3.52, 3.42, startLight);
     this.hemiLight.color.copy(this.skyBaseColor).lerp(this.startSkyColor, startLight);
     // Roofed sorting hall versus sunlit approaches. Only photographic fill
     // changes; inside/outside blend is continuous and leaves the studio rig alone.
     const roof=(1-THREE.MathUtils.smoothstep(Math.abs(focusZ+505),52,89));
-    this.hemiLight.intensity=THREE.MathUtils.lerp(.71+.18*roof,.78,startLight);
-    this.rimLight.intensity=THREE.MathUtils.lerp(.65+.16*roof,.57,startLight);
+    this.hemiLight.intensity=THREE.MathUtils.lerp(.68+.14*roof,.7,startLight);
+    this.rimLight.intensity=THREE.MathUtils.lerp(.35+.11*roof,.39,startLight);
     this.sunLight.intensity*=1-.14*roof;
     // Align the existing reflection probe's bright lobe with the key light.
-    this.scene.environmentRotation.y = THREE.MathUtils.lerp(-.31,-1.34,startLight);
+    this.scene.environmentRotation.y = 0;
     this.hemiLight.groundColor.copy(this.bounceBaseColor).lerp(this.startBounceColor, startLight);
     let closest = this.locations[0] as (typeof this.locations)[number];
     for (const fixture of this.locations) {

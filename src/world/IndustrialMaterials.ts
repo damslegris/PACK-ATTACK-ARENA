@@ -27,7 +27,7 @@ export function createIndustrialMaterials(textures: ReadonlyMap<string, THREE.Te
     name: 'Precast concrete',
     map: texture('precast_color'),
     normalMap: texture('precast_normal'),
-    normalScale: new THREE.Vector2(0.62, 0.62),
+    normalScale: new THREE.Vector2(0.30, 0.30),
     roughness: 1,
     roughnessMap: precastOrm,
     aoMap: precastOrm,
@@ -50,7 +50,7 @@ export function createIndustrialMaterials(textures: ReadonlyMap<string, THREE.Te
     ...paintParameters,
     name: 'Textured charcoal powder coat',
     color: 0x435151,
-    normalScale: new THREE.Vector2(0.68, 0.68),
+    normalScale: new THREE.Vector2(0.30, 0.30),
     roughness: 1,
   });
   const enamel = new THREE.MeshPhysicalMaterial({
@@ -84,12 +84,12 @@ export function createIndustrialMaterials(textures: ReadonlyMap<string, THREE.Te
     color: 0xe1e4e6,
     map: texture('alloy_color'),
     normalMap: texture('alloy_normal'),
-    normalScale: new THREE.Vector2(0.46, 0.68),
+    normalScale: new THREE.Vector2(0.14, 0.22),
     roughness: 0.85,
     roughnessMap: texture('alloy_orm'),
     metalness: 0.92,
     anisotropy: 0.37,
-    envMapIntensity: 1.42,
+    envMapIntensity: 1.18,
   });
   // Use a dark backing and a dielectric lobe. Opaque-backed maintenance
   // glazing does not require a second framebuffer pass for refraction.
@@ -107,7 +107,7 @@ export function createIndustrialMaterials(textures: ReadonlyMap<string, THREE.Te
     name: 'Moulded industrial rubber',
     color: 0x252d2b,
     normalMap: texture('rubber_normal'),
-    normalScale: new THREE.Vector2(0.68, 0.68),
+    normalScale: new THREE.Vector2(0.30, 0.30),
     roughness: 1,
     roughnessMap: texture('rubber_orm'),
     metalness: 0,

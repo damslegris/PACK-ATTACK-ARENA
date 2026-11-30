@@ -1,3 +1,4 @@
+import {HallLight} from './HallLight';
 import { localAsset } from './LocalAssets';
 import * as THREE from 'three';
 import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -42,6 +43,7 @@ interface DetailSlot {
 }
 
 export class FieldDetail {
+  readonly hall=new HallLight();
   private surfaces: Array<{mesh:THREE.Mesh; hi:MaterialSet; lo?:MaterialSet}> = [];
   private proxies = new WeakMap<THREE.Material, THREE.Material>();
   private staticSlots: DetailSlot[] = [];
@@ -54,7 +56,13 @@ export class FieldDetail {
     if (!(m instanceof THREE.MeshStandardMaterial)) return m;
     const found = this.proxies.get(m);
     if (found) return found;
-    const result = new THREE.MeshLambertMaterial({
+    // Single-lobe GGX + the same filtered sky as the hero material. Fluid
+    // omits secondary lobes, per-pixel grain and the full shadow/SSR passes;
+    // printing, F0 and the distinction between metal and dielectric survive.
+    const result = new THREE.MeshStandardMaterial({
+      roughness: THREE.MathUtils.clamp(m.roughness*(m.roughnessMap?.73:1),.23,.97),
+      metalness:m.metalness, envMapIntensity:m.envMapIntensity,
+      aoMap:m.aoMap,aoMapIntensity:m.aoMapIntensity,
       color: m.color, map: m.map, vertexColors: m.vertexColors, emissive: m.emissive,
       emissiveMap: m.emissiveMap, emissiveIntensity: m.emissiveIntensity,
       lightMap: m.lightMap, lightMapIntensity: m.lightMapIntensity,
@@ -62,7 +70,13 @@ export class FieldDetail {
       alphaMap: m.alphaMap, alphaTest: m.alphaTest, polygonOffset: m.polygonOffset,
       polygonOffsetFactor: m.polygonOffsetFactor, polygonOffsetUnits: m.polygonOffsetUnits,
     });
-    result.name = m.name + ' / fluide';
+    if(m.userData.stockAtlas){
+      result.onBeforeCompile=s=>{
+        s.vertexShader='attribute float millStock;varying vec2 stockRM;\n'+s.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+          vec2 spec[8]=vec2[8](vec2(.41,.12),vec2(.32,.84),vec2(.83,.012),vec2(.87,0.),vec2(.54,.72),vec2(.47,.48),vec2(.81,.01),vec2(.22,.055));stockRM=spec[int(millStock+.5)];`);
+        s.fragmentShader='varying vec2 stockRM;\n'+s.fragmentShader.replace('#include <roughnessmap_fragment>','float roughnessFactor=stockRM.x;').replace('#include <metalnessmap_fragment>','float metalnessFactor=stockRM.y;');};}
+    this.hall.surface(result,true);
+    result.name = m.name + ' / fluide GGX';
     this.proxies.set(m, result);
     return result;
   };
@@ -78,6 +92,7 @@ export class FieldDetail {
     group.updateWorldMatrix(true, true);
     group.traverse(m => {
       if (!(m instanceof THREE.Mesh)) return;
+      for(const mat of (Array.isArray(m.material)?m.material:[m.material]))this.hall.surface(mat);
       this.surfaces.push({mesh:m, hi:m.material});
       const slot = this.slot(m);
       if (slot) this.staticSlots.push(slot);
@@ -88,7 +103,7 @@ export class FieldDetail {
   cast(roots: THREE.Object3D[], portrait = false) {
     this.actorSlots = [];
     this.glass.clear();
-    this.portrait = portrait;
+    this.portrait = portrait;this.hall.enable(!portrait);
     for (const root of roots) root.traverse(m => {
       if (!(m instanceof THREE.Mesh)) return;
       const slot = this.slot(m);
@@ -98,6 +113,7 @@ export class FieldDetail {
         this.actorSlots.push(slot);
       }
       for (const mat of (Array.isArray(m.material) ? m.material : [m.material])) {
+        this.hall.surface(mat);
         if (mat instanceof THREE.MeshPhysicalMaterial && (mat.transmission > 0 || mat.userData.clearGlass)) {
           mat.userData.clearGlass ??= mat.transmission;
           this.glass.add(mat);

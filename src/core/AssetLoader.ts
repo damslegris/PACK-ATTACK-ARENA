@@ -41,6 +41,7 @@ export class AssetLoader {
 
     const envFiles: Array<{ key: string; file: string; linear?: boolean; clampV?: boolean }> = [
       ...INDUSTRIAL_TEXTURE_FILES,
+      {key:'hall-field',file:'assets/art/day10/verriere.png',linear:true,clampV:true},
       {key:'signal-quai',file:'assets/textures/manufacture09/reception.webp',clampV:true},
       ...Array.from({length:4},(_,i)=>({key:'opercule_'+i,file:`assets/textures/manufacture09/opercule_${i}.webp`,clampV:true})),
       {key:'huit-finissages',file:'assets/textures/manufacture09/huit-finissages.png',linear:true},
@@ -58,7 +59,7 @@ export class AssetLoader {
       { key: 'window_industrial_glow', file: 'assets/textures/env/window_industrial_glow.png' },
       { key: 'foil_crinkle_norm', file: 'assets/textures/env/foil_crinkle_norm.png', linear: true },
       { key: 'sweeper_zone_decal', file: 'assets/textures/env/sweeper_zone_decal.png' },
-      { key: 'sky_atmosphere', file: 'assets/art/plant/valley-dome.webp', clampV: true },
+      { key: 'sky_atmosphere', file: 'assets/art/day10/ciel.webp', clampV: true },
       { key: 'plant_atlas', file: 'assets/art/plant/enamel-atlas.webp', clampV: true },
       { key: 'boost_pad', file: 'assets/textures/manufacture09/propulseur.webp' },
       { key: 'sign_chevrons', file: 'assets/textures/env/sign_chevrons.png' },
