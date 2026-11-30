@@ -1,0 +1,70 @@
+{
+  "blender": "4.3.0",
+  "opened": [
+    {
+      "master": "corps_01.blend",
+      "meshes": 10,
+      "images": [
+        "assets/textures/manufacture09/estampe_01_0.webp",
+        "assets/textures/manufacture09/estampe_01_1.webp",
+        "assets/textures/manufacture09/estampe_01_2.webp",
+        "assets/textures/manufacture09/estampe_01_3.webp"
+      ]
+    },
+    {
+      "master": "corps_02.blend",
+      "meshes": 9,
+      "images": [
+        "assets/textures/manufacture09/estampe_02_0.webp",
+        "assets/textures/manufacture09/estampe_02_1.webp",
+        "assets/textures/manufacture09/estampe_02_2.webp",
+        "assets/textures/manufacture09/estampe_02_3.webp"
+      ]
+    },
+    {
+      "master": "corps_03.blend",
+      "meshes": 20,
+      "images": [
+        "assets/textures/manufacture09/estampe_03_0.webp",
+        "assets/textures/manufacture09/estampe_03_1.webp",
+        "assets/textures/manufacture09/estampe_03_2.webp",
+        "assets/textures/manufacture09/estampe_03_3.webp"
+      ]
+    },
+    {
+      "master": "corps_04.blend",
+      "meshes": 17,
+      "images": [
+        "assets/textures/manufacture09/estampe_04_0.webp",
+        "assets/textures/manufacture09/estampe_04_1.webp",
+        "assets/textures/manufacture09/estampe_04_2.webp",
+        "assets/textures/manufacture09/estampe_04_3.webp"
+      ]
+    },
+    {
+      "master": "corps_05.blend",
+      "meshes": 2,
+      "images": [
+        "assets/textures/manufacture09/estampe_05_0.webp",
+        "assets/textures/manufacture09/estampe_05_1.webp",
+        "assets/textures/manufacture09/estampe_05_2.webp",
+        "assets/textures/manufacture09/estampe_05_3.webp"
+      ]
+    },
+    {
+      "master": "corps_06.blend",
+      "meshes": 8,
+      "images": [
+        "assets/textures/manufacture09/estampe_06_0.webp",
+        "assets/textures/manufacture09/estampe_06_1.webp",
+        "assets/textures/manufacture09/estampe_06_2.webp",
+        "assets/textures/manufacture09/estampe_06_3.webp"
+      ]
+    },
+    {
+      "master": "equipements.blend",
+      "meshes": 26,
+      "images": []
+    }
+  ]
+}

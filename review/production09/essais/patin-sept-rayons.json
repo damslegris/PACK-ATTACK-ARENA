@@ -1,0 +1,7 @@
+{
+  "checkout": "7359edc1896df844d2537b943c37430c9f022416",
+  "method": "Seven probes near centre; incomplete coverage of annular sole",
+  "negative": {"faction": 1, "trim": "acc_horns", "available": 6, "smallestSampledGapM": 0.006979874031645794},
+  "limitM": 0.006,
+  "followup": "Probe the whole mount from its centre to its outer edge, at matching X/Z on body and underside. Do not loosen the tolerance or move either mesh."
+}
