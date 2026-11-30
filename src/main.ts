@@ -52,7 +52,7 @@ async function bootstrap() {
     document.fonts.load('italic 900 32px PackDisplay'),
   ]);
 
-  engine.installDaylight(assets.envTextures.get('sky_atmosphere')!,assets.envTextures.get('hall-field')!);
+  engine.installDaylight(assets.envTextures.get('hall-field')!,assets.envTextures.get('hdr-cube')!,assets.envTextures.get('hdr-bands')!);
   const ui = new UIManager(uiLayer, speedOverlay, audio, engine);
   const manager = new RaceManager(engine, assets, audio, ui, canvas);
 

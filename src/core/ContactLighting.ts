@@ -165,6 +165,7 @@ const combine = /* glsl */ `
   uniform sampler2D contactLight;
   uniform sampler2D floorReflection;
   uniform vec2 reflectionPixel;
+  uniform bool reflectDeck;
   uniform vec2 contactPixel;
   uniform float nearClip;
   uniform float farClip;
@@ -223,7 +224,8 @@ const combine = /* glsl */ `
     // The seal coat is satin. Broaden the low-resolution reflection lobe
     // instead of exposing isolated ray hits as sharp mirrored markings.
     vec2 spread = reflectionPixel * vec2(2.25, 1.55);
-    vec4 reflected = texture2D(floorReflection, vUv) * 0.28;
+    vec4 reflected = vec4(0.);
+    if(reflectDeck){reflected = texture2D(floorReflection, vUv) * 0.28;
     reflected += texture2D(floorReflection, vUv + vec2(spread.x, 0.0)) * 0.12;
     reflected += texture2D(floorReflection, vUv - vec2(spread.x, 0.0)) * 0.12;
     reflected += texture2D(floorReflection, vUv + vec2(0.0, spread.y)) * 0.12;
@@ -232,7 +234,14 @@ const combine = /* glsl */ `
     reflected += texture2D(floorReflection, vUv - spread) * 0.06;
     reflected += texture2D(floorReflection, vUv + vec2(spread.x, -spread.y)) * 0.06;
     reflected += texture2D(floorReflection, vUv + vec2(-spread.x, spread.y)) * 0.06;
+    }
     vec3 color = colorWithDepthOfField(distance);
+    // Restrained single-resolve AA. Only mix adjacent samples at depth
+    // discontinuities. Screen printing and signage within a face stay sharp.
+    vec3 edgeSum=vec3(0.);float edgeWeight=0.;
+    for(int i=0;i<4;i++){vec2 off=i==0?vec2(depthPixel.x,0.):i==1?vec2(-depthPixel.x,0.):i==2?vec2(0.,depthPixel.y):vec2(0.,-depthPixel.y);
+      float diff=abs(viewDistance(vUv+off)-distance);if(diff>max(.18,.035*distance)){edgeSum+=texture2D(sceneColor,vUv+off).rgb;edgeWeight+=1.;}}
+    color=(color+edgeSum*.095)/(1.+edgeWeight*.095);
     color = color * (1.0 - reflected.a * 0.23) + reflected.rgb * 0.51;
     vec3 shaded = color * mix(vec3(0.96,0.97,1.0), vec3(1.0), ao) * ao;
     gl_FragColor = vec4(shaded, 1.0);
@@ -245,7 +254,7 @@ const combine = /* glsl */ `
 export class ContactLighting {
   private readonly color = new THREE.WebGLRenderTarget(1, 1, {
     type: THREE.HalfFloatType,
-    samples: 4,
+    samples: 0,
     depthTexture: new THREE.DepthTexture(1, 1, THREE.UnsignedIntType),
   });
   private readonly contact = new THREE.WebGLRenderTarget(1, 1, {
@@ -314,7 +323,7 @@ export class ContactLighting {
         sceneColor: { value: this.color.texture }, sceneDepth: { value: this.color.depthTexture },
         contactLight: { value: this.contact.texture }, contactPixel: { value: this.contactPixel },
         floorReflection: { value: this.reflection.texture },
-        reflectionPixel: { value: this.reflectionPixel },
+        reflectionPixel: { value: this.reflectionPixel }, reflectDeck:{value:true},
         nearClip: { value: camera.near }, farClip: { value: camera.far },
         depthPixel: { value: this.depthPixel }, focusBand: { value: this.blurBand },
       },
@@ -371,13 +380,15 @@ export class ContactLighting {
         THREE.MathUtils.smoothstep(this.station, -48, -20);
       renderer.setRenderTarget(this.contact);
       this.ambient.render(renderer);
-      renderer.setRenderTarget(this.reflection);
+      const reflective = this.station > -38 || (this.station < -938 && this.station > -1140);
+      (this.output.material as THREE.ShaderMaterial).uniforms.reflectDeck.value=reflective;
+      if(reflective){renderer.setRenderTarget(this.reflection);
       renderer.getClearColor(this.clearColor);
       const alpha = renderer.getClearAlpha();
       renderer.setClearColor(0, 0);
       renderer.clear();
       renderer.setClearColor(this.clearColor, alpha);
-      if (this.station > -38 || (this.station < -938 && this.station > -1140)) {
+
         const autoClear = renderer.autoClear;
         renderer.autoClear = false;
         try {

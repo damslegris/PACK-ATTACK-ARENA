@@ -5,3 +5,5 @@
 Autre constat : le lot unique de végétation envoie **86 040 triangles** à chaque grille même si seule une fraction des arbres entre dans l’image. Partitionner le lot sans enlever un seul arbre. Dans B Moyen, geler une carte d’ombres déjà rendue fait passer **602 050 → 422 073 triangles**. Éviter les mises à jour redondantes ; garder mobiles les contacts et les obstacles.
 
 En A Élevé, retirer uniquement le multisampling 4× du tampon HDR (garder contact, réflexion, défocalisation et composition) : **7 199 → 2 701 ms** sur ce rasteriseur. Ce n’est pas la preuve que l’AO ou les reflets coûtent chacun la différence mesurée. Conserver le multisampling pour Showcase, ne pas en hériter en Équilibré. En D Fluide l’obturation et les traits ne sont pas le premier poste : les garder.
+
+**B seul ne suffit pas.** À la grille Fluide, les cellules boisées et les regroupements à l’intérieur des articulations ont réduit les triangles (379 105 → 342 115), mais le nombre d’appels net a augmenté (370 → 376) et la médiane ponctuelle n’a pas baissé. Les arbres sortant du champ ne sont plus envoyés ; cette étape seule n’est pas une percée de cadence.

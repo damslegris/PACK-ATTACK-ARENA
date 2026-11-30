@@ -42,6 +42,8 @@ export class AssetLoader {
     const envFiles: Array<{ key: string; file: string; linear?: boolean; clampV?: boolean }> = [
       ...INDUSTRIAL_TEXTURE_FILES,
       {key:'pack-shadows',file:'assets/art/day10/penombres.png',linear:true,clampV:true},
+      {key:'hdr-cube',file:'assets/art/client11/cube.png',linear:true},
+      {key:'hdr-bands',file:'assets/art/client11/octa.png',linear:true},
       {key:'hall-field',file:'assets/art/day10/verriere.png',linear:true,clampV:true},
       {key:'signal-quai',file:'assets/textures/manufacture09/reception.webp',clampV:true},
       ...Array.from({length:4},(_,i)=>({key:'opercule_'+i,file:`assets/textures/manufacture09/opercule_${i}.webp`,clampV:true})),
@@ -64,7 +66,6 @@ export class AssetLoader {
       { key: 'plant_atlas', file: 'assets/art/plant/enamel-atlas.webp', clampV: true },
       { key: 'boost_pad', file: 'assets/textures/manufacture09/propulseur.webp' },
       { key: 'sign_chevrons', file: 'assets/textures/env/sign_chevrons.png' },
-      { key: 'billboard_pack_attack', file: 'assets/textures/env/billboard_pack_attack.png' },
     ];
 
     const totalTasks = FACTIONS.length + 10 + FACTIONS.length * 4 + envFiles.length;

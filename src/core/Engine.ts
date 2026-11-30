@@ -1,3 +1,4 @@
+import { dayProbes } from './DayProbe';
 import {SlipstreamLens} from '../vfx/SlipstreamLens';
 import * as THREE from 'three';
 import { coursePoint } from '../config/courseSpace';
@@ -52,8 +53,8 @@ export class Engine {
   constructor(canvas: HTMLCanvasElement) {
     this.renderer = new THREE.WebGLRenderer({
       canvas,
-      // HIGH resolves its own 4-sample HDR target. No second multisampled
-      // backbuffer, particularly on the low-cost software path.
+      // Showcase resolves edges during the HDR composite. No multisampled
+      // race backbuffer underneath the full-resolution DOM.
       antialias: false,
       powerPreference: 'high-performance',
       preserveDrawingBuffer: false,
@@ -109,22 +110,13 @@ export class Engine {
 
   // The visible sky and the reflection probe share orientation and colour.
   // Only the over-range key and two occluding shed faces are probe-only.
-  public installDaylight(sky:THREE.Texture, field:THREE.Texture){
-    this.detail.hall.setMap(field);
-    const pmrem=new THREE.PMREMGenerator(this.renderer),scene=new THREE.Scene();
-    const g=new THREE.SphereGeometry(40,40,24);g.rotateY(-Math.PI*.35);
-    const dome=new THREE.Mesh(g,new THREE.MeshBasicMaterial({map:sky,side:THREE.BackSide}));scene.add(dome);
-    const sun=new THREE.Mesh(new THREE.SphereGeometry(2.2,20,12),new THREE.MeshBasicMaterial({color:new THREE.Color(5.6,4.55,3.55)}));
-    sun.position.copy(this.sunOffset).setLength(33);scene.add(sun);
-    for(const [x,z,yaw] of [[-26,-10,.38],[24,15,-.66]]){
-      const wall=new THREE.Mesh(new THREE.BoxGeometry(2.8,8.1,27),new THREE.MeshBasicMaterial({color:0x415a58}));wall.position.set(x,-2.8,z);wall.rotation.y=yaw;scene.add(wall);}
-    const grade=new THREE.Mesh(new THREE.PlaneGeometry(96,96),new THREE.MeshBasicMaterial({color:0x817e70}));grade.position.y=-8;grade.rotation.x=-Math.PI/2;scene.add(grade);
-    this.scene.environment=pmrem.fromScene(scene,.012).texture;this.scene.environmentIntensity=.92;
-    scene.traverse(o=>{if(o instanceof THREE.Mesh){o.geometry.dispose();o.material.dispose();}});pmrem.dispose();
+  public installDaylight(field:THREE.Texture, cube:THREE.Texture, bands:THREE.Texture){
+    this.detail.hall.setMap(field);const probe=dayProbes(cube,bands);this.scene.environment=probe.full;
+    this.scene.environmentIntensity=.92;this.detail.hall.setProbe(probe.fast);
   }
 
   public setQuality(preset: QualityPreset) {
-    this.quality = preset;
+    this.quality = preset;this.detail.hall.quality(preset!=='HIGH');
     this.detail.setFluid(preset==='PERFORMANCE');
     if (preset === 'HIGH') {
       this.renderer.shadowMap.enabled = true;
