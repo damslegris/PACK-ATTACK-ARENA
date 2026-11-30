@@ -1,4 +1,10 @@
-# Production 10 · Lumière de halle
+# Production 11 · Performance Breakthrough
+
+**Édition client : `PRODUCTION 11 · b31b08b5`.** [Lancer les deux copies](review/production11/README.md) · [salle des comparaisons](review/production11/index.html) · [mesures à conditions égales](review/production11/postes.md) · [cadence native et limites](review/production11/cadence.md). Programme `0079739948ff8840`, 239 fichiers signés. [Points de reprise A–F](review/production11/README.md#points-de-reprise). [PR #1](https://github.com/damslegris/PACK-ATTACK-ARENA/pull/1) ouverte, `main` non modifiée. Le tag `production-10-showcase` protège `f61147a3`, pas une copie appauvrie du rendu.
+
+Sur le banc logiciel Chromium, la grille Équilibré à définition identique passe de 2 384 à 1 576 ms. Sur la courte conduite native en Fluide, P50 1 300 → 817 ms, P95 9 150 → 3 833 ms ; les intervalles >50 ms ne disparaissent pas. Ces résultats ne sont pas des FPS Mac. Auto est mesuré, manuel disponible. Le décompte et l’affiche sont les deux seules corrections de motion design. [Film de l’affiche](review/production11/films/affiche.mp4) · [contrôles et réserves](review/production11/validation.md).
+
+## Archive — Production 10 · Lumière de halle
 
 **Jeu et salle reçus depuis GitHub, prêts pour le playtest sur Mac.** [Jouer](README.md) · [salle La Verrière](review/production10/README.md) · [annotations 31–43](review/production10/annotations.md) · [procès-verbal](review/production10/publication.md). La [PR #1](https://github.com/damslegris/PACK-ATTACK-ARENA/pull/1) reste ouverte, sans fusion. Retour 09 : `production-09-la-manufacture` (`28bf5b98`).
 

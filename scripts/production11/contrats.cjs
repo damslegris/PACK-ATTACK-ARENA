@@ -44,6 +44,7 @@ require("../production07/atelier.cjs")(
         const r = await run(
           `(()=>{const el=document.querySelector('#hud-countdown'),b=el.getBoundingClientRect(),s=el.querySelector('svg'),g=e.renderer.getContext();return {label:el.textContent,box:[b.x,b.y,b.width,b.height],cx:b.x+b.width/2,cy:b.y+b.height/2,ink:getComputedStyle(s.querySelector('text')).fill,buffer:[g.drawingBufferWidth,g.drawingBufferHeight],css:[innerWidth,innerHeight],dpr:devicePixelRatio}})()`,
         );
+        assert.deepEqual(r.css, [width, height]);
         assert.equal(r.label, want);
         assert(
           Math.abs(r.cx - width / 2) < 0.06 &&
@@ -53,8 +54,24 @@ require("../production07/atelier.cjs")(
         assert.equal(r.dpr, dpr);
         if (want !== "GO !") assert.equal(r.ink, "rgb(244, 255, 0)");
         centers.push(r);
-        if (want === "2" && width === 390)
-          await p.screenshot({path:path.join(out,'encre-2.png'),clip:{x:r.box[0],y:r.box[1],width:r.box[2],height:r.box[3]}});
+        if (want === "2" && width === 390) {
+          // Use the existing emulation session. Playwright's screenshot helper
+          // restores its own 704x396 context viewport after the capture.
+          const { data } = await cd.send("Page.captureScreenshot", {
+            format: "png",
+            clip: {
+              x: r.box[0],
+              y: r.box[1],
+              width: r.box[2],
+              height: r.box[3],
+              scale: 1,
+            },
+          });
+          fs.writeFileSync(
+            path.join(out, "encre-2.png"),
+            Buffer.from(data, "base64"),
+          );
+        }
       }
       await cd.detach();
     }

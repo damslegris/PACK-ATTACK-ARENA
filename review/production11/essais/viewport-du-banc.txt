@@ -1,0 +1,10 @@
+AssertionError [ERR_ASSERTION]: {"label":"1","box":[295.234375,112.390625,113.53125,171.21875],"cx":352,"cy":198,"ink":"rgb(244, 255, 0)","buffer":[704,396],"css":[704,396],"dpr":1}
+    at /home/user/PACK-ATTACK-ARENA/scripts/production11/contrats.cjs:48:9
+    at async atelier (/home/user/PACK-ATTACK-ARENA/scripts/production07/atelier.cjs:57:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
