@@ -99,6 +99,11 @@ def jar():
             # The shoulder gets narrower upwards; a simple polar bound at the
             # kernel centre leaked isolated tips through the window in proof B.
             piece=[Vector(v) for v in vs[start:]]
+            # The punt rises to 51 mm at its centre. Lift the whole lowest
+            # noodle, not its individual tips, clear of this dished floor.
+            if layer==0:
+                lift=max(0,.055-min(p.z for p in piece))
+                for vertex in piece:vertex.z+=lift
             for step in range(13):
                 good=True
                 for x,y,z in piece:

@@ -1,0 +1,8 @@
+{
+  "file": "assets/models/manufacture09/corps_04.glb",
+  "uniquePoints": 17856,
+  "minimumRadialClearanceM": 0.01342562398184688,
+  "minimumBottomClearanceM": -0.02323497086763382,
+  "outside": 32,
+  "method": "Imported GLB, Z up. Exterior-in radial ray at each actual height plus upward ray against the bottom at each XY. Distances to outer glass, not minimum wall thickness."
+}
