@@ -1,0 +1,72 @@
+{
+  "films/affiche.mp4": {
+    "sha256": "ff02a6f354b4e53c946f75aeff8046d11e3c14877034a132ad1b2a290a2a8ae9",
+    "bytes": 107176,
+    "frames": 24,
+    "dimensions": [
+      896,
+      504
+    ],
+    "seconds": 2.4
+  },
+  "films/course.mp4": {
+    "sha256": "c2a62b1ccc4f7d0ae47f5bc56dd98f49f8d23d27660b5454fee8367b9e5c8b2d",
+    "bytes": 16477302,
+    "frames": 573,
+    "dimensions": [
+      640,
+      360
+    ],
+    "seconds": 114.6
+  },
+  "films/depart.mp4": {
+    "sha256": "25f6552dfd9a98bab1b48b1742011782178346b3d779b0bcbbd96e55a25b30dd",
+    "bytes": 790108,
+    "frames": 33,
+    "dimensions": [
+      1280,
+      392
+    ],
+    "seconds": 3.3
+  },
+  "films/normal.mp4": {
+    "sha256": "058b81c5ba2bfcea476661df08740af9b4381c28e4bde64a9834d76b23481406",
+    "bytes": 580211,
+    "frames": 9,
+    "dimensions": [
+      1280,
+      392
+    ],
+    "seconds": 0.9
+  },
+  "films/propulsion.mp4": {
+    "sha256": "6adff7000d9030dbb44e52ab6fdd3635357c7ea9f15001069fa45897701ca800",
+    "bytes": 955912,
+    "frames": 14,
+    "dimensions": [
+      1280,
+      392
+    ],
+    "seconds": 1.4
+  },
+  "films/soufflets.mp4": {
+    "sha256": "645c337923b7a3d0d49b32d9c6ef0e913f9e07dc9527968817c3c29b8d949523",
+    "bytes": 984701,
+    "frames": 128,
+    "dimensions": [
+      640,
+      480
+    ],
+    "seconds": 12.8
+  },
+  "films/tri.mp4": {
+    "sha256": "9d9f4d2b216debc52871105b61dda25eecb4f395dfc074efe8f1f7bc5cc2e4ea",
+    "bytes": 1816300,
+    "frames": 23,
+    "dimensions": [
+      1280,
+      392
+    ],
+    "seconds": 2.3
+  }
+}

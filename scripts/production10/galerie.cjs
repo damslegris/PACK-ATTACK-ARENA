@@ -28,9 +28,12 @@ const [root, base, out] = process.argv.slice(2),
       media = [],
       origins = new Set();
     p.on("pageerror", (e) => errors.push(e.message));
+    p.on("console", (m) => {
+      if (m.type() === "error") errors.push(m.text());
+    });
     p.on("response", (r) => {
       const u = new URL(r.url());
-      if (u.protocol !== "blob:") origins.add(u.origin);
+      if (["http:", "https:"].includes(u.protocol)) origins.add(u.origin);
       if (r.status() >= 400) errors.push(r.status() + " " + u.href);
     });
     await p.goto(url.href);

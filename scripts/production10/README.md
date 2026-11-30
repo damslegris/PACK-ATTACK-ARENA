@@ -15,10 +15,13 @@ $B scripts/production10/lab.cjs "$U" /tmp/pa10-cout10 cout
 $B scripts/production10/course.cjs "$U" /tmp/pa10-cinema
 sh scripts/production10/reception.sh
 OUT=/tmp/pa10-contre sh scripts/production10/contre-epreuve.sh
+PACK_NATIVE_WAIT_MS=900000 $B scripts/production08/roue-libre.cjs "$V" /tmp/pa09-rAF.json
 PACK_NATIVE_WAIT_MS=900000 $B scripts/production08/roue-libre.cjs "$U" /tmp/pa10-rAF.json
 ```
 
 `PLAYER` désigne le clone propre servant `U`. Les bancs qui arrêtent la boucle rAF du navigateur **ne servent pas** à annoncer un débit temps réel. `lab` utilise les mêmes `poses.js` dans le témoin et dans le joueur reçu ; `etude` décline les deux rigues de lumière, `cout` ajoute l’Élevé et mesure les soumissions de toutes les passes. `route` au réglage `PACK_BRACKET=1` expose les trois qualités à la même pose, sans avancer les corps entre les vues. `plaques` vérifie les obstacles dans l’axe normal des cassettes, non la visibilité de toute caméra à chaque instant. `horloge` lit les joints, les chariots et les index réellement attachés. Les cas courts de `rappel` sont placés en amont des lecteurs pour isoler le retour d’interface ; la prise `course` n’a **aucun** déplacement d’acteur imposé.
+
+`dossier.py /tmp/pa10-lot /tmp/pa10-contre /tmp/pa10-cinema /tmp/pa09-rAF.json /tmp/pa10-rAF.json` importe les prises, contrôle leurs sources, développe les films et écrit les chiffres observés. `validate.py` est en lecture seule et ne demande que Python standard. Pour une reconstruction complète du dossier, exécuter aussi `maitre.py` avec bpy et `production09/decoupe.py rapport.json --jour10` ; le nom de la recette ancienne ne sélectionne pas l’ancien GLB.
 
 `montage.py /tmp/pa10-contre/temoinFilm /tmp/pa10-cinema` associe les **mêmes ticks d’entrée** ; le film intégral reste inchangé. `media.py` décode en entier les MP4 avant la réception HTTP. `galerie.cjs CLONE URL SORTIE` interagit avec la salle, relit tous les fichiers, vérifie le défilement mobile, les plages HTTP, l’avance des médias et un vrai Super Boost au banc embarqué.
 

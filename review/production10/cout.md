@@ -17,6 +17,17 @@
 
 [Relevé 09](qa/cout-09.json) · [Relevé 10](qa/cout-10.json) · [contrôle des sélecteurs de détail et du mouvement](validation.md). En première ouverture + court roulage : 52 958 640 → 53 773 688 octets effectivement reçus (deux reçus dans les clones propres, graines ordinaires non identiques). Les vidéos, maîtres et planches ne font pas partie du chargement du jeu.
 
+## Départ sans substitution de l’horloge
+
+Deux navigateurs neufs, successifs, après fermeture des bancs de prise. Menu normal → En piste → flèche haut → Maj ; rAF laissé intact. Les graines ordinaires ne sont pas imposées. Même fenêtre 800 × 460, même tampon **746 × 428**, même pilote logiciel. Les intervalles comprennent la boucle, la présentation et le navigateur, pas seulement le dessin.
+
+| Joueur | Intervalles en course | P50 mural | P95 mural | Dernier z |
+|---|---:|---:|---:|---:|
+| 09 | 58 | 750,0 ms | 4 516,6 ms | -23,45 m |
+| 10 | 58 | 1 600,0 ms | 13 116,1 ms | -23,03 m |
+
+[Temps bruts 09](qa/roue-libre-09.json) · [Temps bruts 10](qa/roue-libre.json). Ce court passage vérifie aussi que le clavier et la progression fonctionnent avec le vrai temporisateur. Une seule session par édition ne fournit pas un intervalle statistique de performance.
+
 ## Contrôle sur Mac à faire
 
 Activer l’accélération matérielle, fermer les autres onglets 3D, noter modèle de Mac/GPU, version du navigateur, dimensions et preset. Comparer surtout la fluidité entre la grille, le double lecteur et l’atelier ; vérifier l’entrée clavier et l’absence de saut au changement de qualité. Ne pas déduire le framerate du Mac de la cadence d’archive (5/10 i/s) ni de la lecture bloquante ci-dessus.

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23101010'/%3E%3Cpolygon points='8,10 58,10 50,54 4,54' fill='%23F4FF00'/%3E%3Ctext x='13' y='42' font-family='sans-serif' font-weight='900' font-style='italic' font-size='28' fill='%23101010'%3EPA%3C/text%3E%3C/svg%3E"
+  /><meta name="viewport" content="width=device-width,initial-scale=1" /><meta
+    name="theme-color"
+    content="#10231e"
+  /><title>La Verrière · PACK ATTACK 10</title
+  ><link rel="stylesheet" href="salle.css" />
+  <body>
+    <header>
+      <a class="logo" href="../../">PACK ATTACK<sup>®</sup></a
+      ><span>ARCHIVES DE PISTE</span><a href="../../" class="go">Jouer ↗</a>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <p class="eyebrow">CITEO ARCADE &nbsp; / &nbsp; PRODUCTION 10</p>
+          <h1>La Verrière<span>.</span></h1>
+          <p class="lead">
+            Un même circuit, deux tirages. Examinez l’ombre portée d’une
+            canette, le satin d’un convoyeur et le passage du soleil à la
+            lumière des lecteurs de tri.
+          </p>
+        </div>
+        <dl>
+          <div>
+            <dt>PROGRAMME</dt>
+            <dd>71b0f82a</dd>
+          </div>
+          <div>
+            <dt>PROCÉDÉ</dt>
+            <dd>WebGL 2</dd>
+          </div>
+          <div>
+            <dt>NÉGATIF</dt>
+            <dd>09 / 33273953</dd>
+          </div>
+        </dl>
+      </div>
+      <section class="lab">
+        <div class="line">
+          <div>
+            <p class="eyebrow">01 &nbsp; / &nbsp; PHOTOMÉTRIE</p>
+            <h2>Banc de comparaison</h2>
+          </div>
+          <a class="link" href="laboratoire.html">Exposer dans le moteur ↗</a>
+        </div>
+        <div class="selectors">
+          <label>Collection<select id="group"></select></label
+          ><label>Épreuve<select id="pick"></select></label>
+        </div>
+        <figure>
+          <div id="screen">
+            <img id="new" alt="Image du joueur 10" /><img
+              id="old"
+              alt="Témoin inchangé du joueur 09"
+            /><b class="tag first">09</b><b class="tag last">10</b>
+            <div id="blade" aria-hidden="true"></div>
+          </div>
+          <figcaption>
+            <span id="label"></span
+            ><span
+              ><a id="orig" href="#">09 en entier</a> ·
+              <a id="final" href="#">10 en entier</a></span
+            >
+          </figcaption>
+          <label class="rule"
+            >Ligne de partage<input
+              id="cut"
+              type="range"
+              min="0"
+              max="100"
+              value="45"
+              aria-label="Part visible du témoin 09"
+          /></label>
+          <p id="explain"></p>
+        </figure>
+      </section>
+      <section>
+        <div class="line">
+          <div>
+            <p class="eyebrow">02 &nbsp; / &nbsp; CABINE DE PROJECTION</p>
+            <h2>La course, sans coupe</h2>
+          </div>
+          <span class="index">GRAINE 2026</span>
+        </div>
+        <p>
+          Une seule conduite aux touches, douze coureurs, du compte à rebours
+          aux résultats. La prise d’archive échantillonne le jeu à 5 images/s ;
+          ce n’est pas le débit de rendu du Mac. Les extraits courts juxtaposent
+          09 et 10 aux mêmes instants d’entrée (10 images/s, sans
+          interpolation).
+        </p>
+        <video
+          id="projector"
+          controls
+          preload="metadata"
+          playsinline
+          src="films/course.mp4"
+          poster="conduite/01.jpg"
+        ></video>
+        <div id="films" class="tabs" aria-label="Bobines"></div>
+        <div id="chapMenu">
+          <p class="eyebrow">REPÈRES DANS LA PRISE CONTINUE</p>
+          <div id="chapters" class="tabs" aria-label="Aller au repère"></div>
+        </div>
+      </section>
+      <section>
+        <div class="line">
+          <div>
+            <p class="eyebrow">03 &nbsp; / &nbsp; MAGASIN DES TIRAGES</p>
+            <h2>Épreuves de roulage</h2>
+          </div>
+        </div>
+        <p>
+          Les neuf secteurs vus par le pilote, pas une suite d’images de
+          synthèse hors jeu. Ouvrir une image pour la lire à sa taille de
+          capture.
+        </p>
+        <div class="selectors">
+          <label
+            >Rendu à la même pose<select id="routeQual">
+              <option value="PERFORMANCE">Fluide</option>
+              <option value="MEDIUM">Moyen</option>
+              <option value="HIGH">Élevé</option>
+            </select></label
+          >
+        </div>
+        <div id="route" class="route"></div>
+      </section>
+      <section>
+        <div class="line">
+          <div>
+            <p class="eyebrow">04 &nbsp; / &nbsp; EMBALLAGES</p>
+            <h2>Quatre livrées, six corps</h2>
+          </div>
+          <span class="index">24 TIRAGES</span>
+        </div>
+        <p>
+          Les tirages transparents du paddock viennent des modèles jouables. Le
+          comparateur montre aussi le sachet dans le moteur ; le film des
+          soufflets expose ses quatre livrées de tout côté, avec et sans
+          équipement.
+        </p>
+        <div id="press" class="press"></div>
+      </section>
+      <footer>
+        <a href="annotations.md">Ordres de poste 32–43 ↗</a
+        ><a href="cout.md">Mesures de coût ↗</a
+        ><a href="publication.md">Réception GitHub ↗</a
+        ><a href="README.md">Carnet technique ↗</a>
+      </footer>
+    </main>
+    <script src="salle.js"></script>
+  </body>
+</html>
