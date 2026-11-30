@@ -62,7 +62,7 @@ function indexed<T>(objects: readonly T[], span: (item: T) => [number, number]) 
     }
   }
   const none:StationObject<T>[]=[];
-  return (z: number) => bins.get(Math.floor(z / 8)) ?? none;
+  return Object.assign((z: number) => bins.get(Math.floor(z / 8)) ?? none, { bins });
 }
 
 const deckAt = indexed(DECK_SEGMENTS, s => [s.zStart + 0.18, s.zEnd - 0.18]);
@@ -123,7 +123,9 @@ function floorAt(x: number, z: number, time: number, ceiling: number): Ground | 
 
 // Values below 1.2 are jumpable once their prediction fits a jump arc. A hard
 // hazard is treated as blocked for planning, but never changes actual physics.
+const occupiedBays=new Set<number>([...cheekAt.bins.keys(),...barrierAt.bins.keys(),...pusherAt.bins.keys(),...rollerAt.bins.keys(),...worksAt.bins.keys(),...robotAt.bins.keys(),...sweeperAt.bins.keys()]);
 function obstacleHeight(x: number, y: number, z: number, time: number): number {
+  if(!occupiedBays.has(Math.floor(z/8)))return 0;
   let height = 0;
   for(const e of cheekAt(z))if(inSpan(z,e)){
     const d=e.source,u=clamp((d.zStart-z)/(d.zStart-d.zEnd),0,1),top=d.yStart+(d.yEnd-d.yStart)*u;

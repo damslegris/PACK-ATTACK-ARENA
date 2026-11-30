@@ -25,6 +25,8 @@ export function formatRaceTime(sec: number): string {
   return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}.${tenths}`;
 }
 
+// Don't replace identical DOM text nodes on every physics/display tick.
+function writeLabel(el: HTMLElement | null, text: string){if(el && el.textContent!==text)el.textContent=text;}
 export class UIManager {
   private root: HTMLElement;
   private speedOverlay: HTMLElement;
@@ -275,13 +277,13 @@ export class UIManager {
     countdownText: string | null
   ) {
     if (this.hudTimerEl) {
-      this.hudTimerEl.textContent = formatRaceTime(raceTime);
+      writeLabel(this.hudTimerEl, formatRaceTime(raceTime));
     }
     if (this.hudPosEl) {
-      this.hudPosEl.textContent = `${String(player.liveRank).padStart(2, '0')} / ${racers.length}`;
+      writeLabel(this.hudPosEl, `${String(player.liveRank).padStart(2, '0')} / ${racers.length}`);
     }
     if (this.hudTriScoreEl) {
-      this.hudTriScoreEl.textContent = `TRI : ${player.triScore} PTS`;
+      writeLabel(this.hudTriScoreEl, `TRI : ${player.triScore} PTS`);
     }
 
     // Active section indicator
@@ -293,7 +295,7 @@ export class UIManager {
           break;
         }
       }
-      this.hudSectionEl.textContent = `0${curSec.id} / 09 · ${curSec.name}`;
+      writeLabel(this.hudSectionEl, `0${curSec.id} / 09 · ${curSec.name}`);
     }
 
     this.hudTimerEl?.closest('.hud-root')?.classList.toggle('on-grid', raceTime <= 0);
@@ -303,7 +305,7 @@ export class UIManager {
     // Countdown banner
     if (this.hudCountdownEl) {
       if (countdownText) {
-        this.hudCountdownEl.textContent = countdownText;this.hudCountdownEl.dataset.go=String(countdownText==='GO !');
+        writeLabel(this.hudCountdownEl, countdownText);if(this.hudCountdownEl.dataset.go!==String(countdownText==='GO !'))this.hudCountdownEl.dataset.go=String(countdownText==='GO !');
         this.hudCountdownEl.classList.remove('hidden');
       } else {
         this.hudCountdownEl.classList.add('hidden');
@@ -372,7 +374,7 @@ export class UIManager {
     }
 
     const speed = Math.hypot(player.vx, player.vz);
-    if (this.hudSpeedEl) this.hudSpeedEl.textContent = String(Math.round(speed*3.6));
+    if (this.hudSpeedEl) writeLabel(this.hudSpeedEl, String(Math.round(speed*3.6)));
     const boosting = player.dashTimer > 0 || player.boostTimer > 0;
     const motion = Math.max(0, Math.min(1, (speed - 15) / 11));
     const intensity = player.finished ? 0 : Math.max(boosting ? 0.47 : 0, motion * 0.64, player.draftStrength * 0.22);

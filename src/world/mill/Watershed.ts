@@ -7,7 +7,7 @@ import {coursePoint,courseYaw} from '../../config/courseSpace';
  * billboard that follows the racer. One crown/trunk batch for the tree belt. */
 export function watershed(root:T.Group,coat:T.Material){
  let seed=113;const rand=()=>((seed=Math.imul(seed,1664525)+1013904223|0)>>>0)/4294967296;
- const land=new Jig(),wood=new Jig();
+ const land=new Jig(),woods=new Map<string,Jig>();
  for(let bank=0;bank<3;bank++){
   const N=108,rings:number[][][]=[];for(let j=0;j<4;j++){const row:number[][]=[];for(let i=0;i<N;i++){
    const a=i/N*2*Math.PI,dx=Math.cos(a),dz=Math.sin(a),ripple=.055*Math.sin(5*a+.8*bank)+.035*Math.sin(12*a+bank*3);
@@ -17,7 +17,7 @@ export function watershed(root:T.Group,coat:T.Material){
   for(let j=0;j<3;j++)for(let i=0;i<N;i++){const n=(i+1)%N,p=rings[j][i],q=rings[j][n],v=rings[j+1][n],u=rings[j+1][i];const color=[0x739570,0x91aa88,0x96b5ac][bank];land.quad(p as P,q as P,v as P,u as P,color,6);
    if(bank||j!==1||i%7===0)continue;for(let k=0;k<9;k++){const t=rand(),s=rand()*.6,where=p.map((f,d)=>T.MathUtils.lerp(T.MathUtils.lerp(f,q[d],t),T.MathUtils.lerp(u[d],v[d],t),s)) as P;tree(...where,2.7+rand()*4.7)}}
  }
- function tree(x:number,y:number,z:number,h:number){const b=h*.54;wood.rod([x,y-.22,z],[x,y+b,z],h*.055,0x716753,h*.036,5);const c=[0x396d56,0x46835c,0x648c5c,0x517e50][Math.floor(rand()*4)];wood.lathe(x,y+b*.67,z,[[.1,0],[h*.23,h*.08],[h*.34,h*.23],[h*.29,h*.41],[h*.18,h*.58],[.03,h*.65]],c,7,6);}
+ function tree(x:number,y:number,z:number,h:number){const cell=`${Math.floor(x/128)},${Math.floor(z/128)}`;let wood=woods.get(cell);if(!wood){wood=new Jig();woods.set(cell,wood);}const b=h*.54;wood.rod([x,y-.22,z],[x,y+b,z],h*.055,0x716753,h*.036,5);const c=[0x396d56,0x46835c,0x648c5c,0x517e50][Math.floor(rand()*4)];wood.lathe(x,y+b*.67,z,[[.1,0],[h*.23,h*.08],[h*.34,h*.23],[h*.29,h*.41],[h*.18,h*.58],[.03,h*.65]],c,7,6);}
  for(const [x,z,n,dx,dz] of [[-49,-105,34,1.1,-4.7],[112,-322,19,4.2,-.8],[486,-117,30,.45,-4.35],[145,-450,27,5.1,.7],[69,10,18,4.5,-.8]]){
    // Raised bioswale, with sloping banks that actually meet yard or valley
    // grade. Tree roots go into the earth, not straight through shiny paving.
@@ -28,7 +28,7 @@ export function watershed(root:T.Group,coat:T.Material){
      const v=(rand()-.5)*4.65;tree(x+dx*i+cx*v,-10.16,z+dz*i+cz*v,3.2+rand()*3.4);
    }
  }
- for(const a of [land.finish(coat,'Talus et crêtes du bassin'),wood.finish(coat,'Ripisylve et brise-vent')]){a.castShadow=false;a.userData.horizon=true;root.add(a)}
+ const belt=new T.Group();belt.name='Ripisylve et brise-vent';belt.userData.horizon=true;for(const [key,wood] of woods){const a=wood.finish(coat,'Boisement '+key);a.castShadow=false;a.matrixAutoUpdate=false;a.userData.horizon=true;belt.add(a);}const grade=land.finish(coat,'Talus et crêtes du bassin');grade.castShadow=false;grade.userData.horizon=true;grade.renderOrder=99;root.add(grade,belt);
 }
 type P=[number,number,number];
 /** Drapeaux industriels. The hoist stays sewn to the mast; deflection grows

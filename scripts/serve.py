@@ -4,6 +4,9 @@ public game files. --exposition adds the current review, not the worktree."""
 import argparse
 import base64
 import errno
+import gzip
+import io
+from functools import lru_cache
 import hashlib
 import http.server
 import json
@@ -37,6 +40,25 @@ def verify_release(root):
     if f'src="./{BUNDLE}?v={digest[:16]}" integrity="sha256-{sri}"' not in entry:
         raise ValueError('index.html ne désigne pas le bundle vérifié')
     return release
+
+
+@lru_cache(maxsize=40)
+def packed_body(path, digest):
+    # Only on demand; PNG/WebP/MP3 and review media are already compressed.
+    # Bound by the small signed set, no cache files in the player's checkout.
+    return gzip.compress(path.read_bytes(), compresslevel=2, mtime=0)
+
+
+def accepts_gzip(header):
+    for field in header.lower().split(','):
+        name, *options = field.strip().split(';')
+        if name != 'gzip':
+            continue
+        try:
+            return all(float(opt.strip()[2:]) > 0 for opt in options if opt.strip().startswith('q='))
+        except ValueError:
+            return False
+    return False
 
 
 class PackAttackHandler(http.server.SimpleHTTPRequestHandler):
@@ -103,6 +125,7 @@ class PackAttackHandler(http.server.SimpleHTTPRequestHandler):
         return super().list_directory(path)
 
     def send_head(self):
+        self.asset_etag, self.vary_encoding = None, False
         self.range_remaining = None  # reset on every request of a keep-alive connection
         if self.server.preview:
             rel = unquote(urlsplit(self.path).path).lstrip('/') or 'index.html'
@@ -127,6 +150,31 @@ class PackAttackHandler(http.server.SimpleHTTPRequestHandler):
             file = Path(self.translate_path(self.path)).resolve()
             if file.is_relative_to(ROOT / 'review') and file.is_file():
                 return self.send_review_movie(file)
+        file = Path(self.translate_path(self.path)).resolve()
+        rel = file.relative_to(ROOT).as_posix() if file.is_relative_to(ROOT) else ''
+        digest = self.server.release['files'].get(rel)
+        if digest and rel.startswith(('assets/', 'styles/', 'runtime/')):
+            packed = file.suffix in ('.glb', '.bin', '.js', '.css')
+            zipped = packed and accepts_gzip(self.headers.get('Accept-Encoding', ''))
+            etag = '"' + digest + ('-gzip' if zipped else '') + '"'
+            if self.headers.get('If-None-Match') == etag:
+                self.send_response(304)
+                self.send_header('ETag', etag)
+                if packed: self.send_header('Vary', 'Accept-Encoding')
+                self.end_headers()
+                return None
+            if zipped:
+                data = packed_body(file, digest)
+                self.send_response(200)
+                self.send_header('Content-Type', self.guess_type(str(file)))
+                self.send_header('Content-Encoding', 'gzip')
+                self.send_header('Content-Length', str(len(data)))
+                self.send_header('ETag', etag)
+                self.send_header('Vary', 'Accept-Encoding')
+                self.end_headers()
+                return io.BytesIO(data)
+            self.asset_etag = etag
+            self.vary_encoding = packed
         return super().send_head()
 
     def end_headers(self):
@@ -135,6 +183,8 @@ class PackAttackHandler(http.server.SimpleHTTPRequestHandler):
         # Revalidation still gets the actual bytes, never an mtime-only 304.
         path = urlsplit(getattr(self, 'path', '')).path
         policy = 'no-cache' if path.startswith(('/assets/', '/styles/')) else 'no-store'
+        if getattr(self, "asset_etag", None): self.send_header("ETag", self.asset_etag)
+        if getattr(self, "vary_encoding", False): self.send_header("Vary", "Accept-Encoding")
         self.send_header('Cache-Control', policy)
         self.send_header('X-Pack-Source', self.server.release['sourceRevision'])
         self.send_header('X-Content-Type-Options', 'nosniff')

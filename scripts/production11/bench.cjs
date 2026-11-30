@@ -99,6 +99,7 @@ require("../production07/atelier.cjs")(
       await save("cpu", profile);
       return;
     }
+    if(mode==='grid'){for(const q of ['PERFORMANCE','MEDIUM']){await plate('A',q);await record('A',q)}return;}
     const quals =
       mode === "quick" ? ["PERFORMANCE"] : ["PERFORMANCE", "MEDIUM", "HIGH"];
     for (const k of ["A", "B"])

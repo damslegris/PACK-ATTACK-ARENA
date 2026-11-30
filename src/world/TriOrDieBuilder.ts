@@ -1,3 +1,4 @@
+import { batchRigidLinks } from '../core/FieldDetail';
 import {watershed,pennants} from './mill/Watershed';
 import {installArrival} from './mill/ArrivalHall';
 import { sortingHead } from './mill/SortingHead';
@@ -377,7 +378,7 @@ export class TriOrDieWorld {
         const merged = mergeGeometries(bucket.geos, false);
         for (const g of bucket.geos) g.dispose();
         const mesh = new THREE.Mesh(merged, mat);
-        mesh.castShadow = bucket.castShadow;
+        mesh.matrixAutoUpdate=false;mesh.castShadow = bucket.castShadow;
         mesh.receiveShadow = true;
         this.root.add(mesh);
       }
@@ -398,7 +399,9 @@ export class TriOrDieWorld {
       toneMapped: false,
     });
     const dome = new THREE.Mesh(geo, mat);
-    dome.renderOrder = -10;
+    // Last opaque: opaque decks write depth first. Neither the dome nor the
+    // ground behind them needs shading through the entire foreground.
+    dome.renderOrder = 102;
     return dome;
   }
 
@@ -412,7 +415,7 @@ export class TriOrDieWorld {
     });
     const outerGround = new THREE.Mesh(outerGeo, outerMat);
     outerGround.position.set(160, -12.50, -210);
-    outerGround.userData.horizon = true;
+    outerGround.renderOrder=100;outerGround.userData.horizon = true;
     this.root.add(outerGround);
 
     landscape(this.root,this.millPaint);
@@ -638,6 +641,7 @@ export class TriOrDieWorld {
     const arch = assets.startingGrid.arch.clone(true);
     arch.position.z = START_ARCH_Z;
     const robots = assets.startingGrid.robots.clone(true);
+    batchRigidLinks(robots);
     for (const name of ['GMobile','DMobile']){const joint=robots.getObjectByName(name);if(joint)this.startAxes.push(joint);}
     for (const assembly of [banks, arch, robots]) {
       assembly.traverse((object) => {

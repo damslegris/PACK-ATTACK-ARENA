@@ -1,4 +1,5 @@
 import {HallLight} from './HallLight';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { localAsset } from './LocalAssets';
 import * as THREE from 'three';
 import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
@@ -35,6 +36,25 @@ export async function loadFieldIndices() {
     fieldIndex.set(hi, lo);
   });
 }
+
+/** Only weld draw *submissions* inside a rigid GLB link. No vertex welding,
+ * transform baking across a joint, material approximation or new bounds for
+ * the whole machine. Keep the two original index streams in the same order. */
+export function batchRigidLinks(root: THREE.Object3D) {
+  const links: THREE.Object3D[] = [];root.traverse(o=>links.push(o));
+  for(const link of links){const buckets = new Map<string, THREE.Mesh[]>();
+    for(const obj of link.children){if(!(obj instanceof THREE.Mesh)||obj.children.length||Array.isArray(obj.material)||obj.material.transparent)continue;
+      obj.updateMatrix(); if(!obj.matrix.equals(identity)||!obj.geometry.index||obj.geometry.morphAttributes.position)continue;
+      const g=obj.geometry;const key=obj.material.uuid+Object.keys(g.attributes).sort().map(k=>k+g.attributes[k].itemSize).join(':');
+      const list=buckets.get(key)??[];list.push(obj);buckets.set(key,list);}
+    for(const parts of buckets.values()){if(parts.length<2)continue;
+      const gs=parts.map(m=>m.geometry as THREE.BufferGeometry);const hi=mergeGeometries(gs);if(!hi)continue;
+      let offset=0;const ix:number[]=[];for(const g of gs){const index=(fieldIndex.get(g)??g).index!;for(let i=0;i<index.count;i++)ix.push(offset+index.getX(i));offset+=g.attributes.position.count;}
+      hi.computeBoundingSphere();const lo=new THREE.BufferGeometry();for(const [key,a] of Object.entries(hi.attributes))lo.setAttribute(key,a);lo.setIndex(ix);lo.boundingSphere=hi.boundingSphere;fieldIndex.set(hi,lo);
+      const m=new THREE.Mesh(hi,parts[0].material);m.name='Garnitures solidaires · '+(parts[0].material as THREE.Material).name;link.remove(...parts);link.add(m);}
+  }
+}
+const identity=new THREE.Matrix4();
 
 type MaterialSet = THREE.Material | THREE.Material[];
 interface DetailSlot {

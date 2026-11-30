@@ -61,8 +61,12 @@ export function coursePoint<T extends { set(x: number, y: number, z: number): un
 
 // One real metre on the inside lane passes through more stations than one metre
 // on the outside lane. Base running, dash and conveyor speeds remain in m/s.
+// The planner evaluates many candidate x on the exact same cross section.
+// Cache only the derivative, never quantise a station or a racer's trajectory.
+let previousSection=NaN, slopeOfHeading=0;
 export function courseStationScale(x: number, z: number): number {
-  const yawPerMetre = (courseYaw(z - 0.35) - courseYaw(z + 0.35)) / 0.70;
+  if(z!==previousSection){slopeOfHeading=(courseYaw(z - 0.35) - courseYaw(z + 0.35)) / 0.70;previousSection=z;}
+  const yawPerMetre=slopeOfHeading;
   return Math.max(0.55, 1 + x * yawPerMetre);
 }
 

@@ -148,6 +148,10 @@ const deckBins = new Map<number,(typeof DECK_SEGMENTS)>(), noBeds:typeof DECK_SE
 for (const d of DECK_SEGMENTS) for(let i=Math.floor((d.zEnd-.26)/12);i<=Math.floor((d.zStart+.26)/12);i++){
   let bin=deckBins.get(i);if(!bin)deckBins.set(i,bin=[]);bin.push(d);
 }
+const referenceBeds = new Map<number, typeof DECK_SEGMENTS>();
+for (const seg of DECK_SEGMENTS) for(let i=Math.floor((seg.zEnd-12)/12);i<=Math.floor((seg.zStart+12)/12);i++){
+  const bed=referenceBeds.get(i);if(bed)bed.push(seg);else referenceBeds.set(i,[seg]);
+}
 const localBeds=(z:number)=>deckBins.get(Math.floor(z/12))??noBeds;
 export function sampleDeckHeightAt(x: number, z: number, raceTime: number, maxY = Infinity): {
   found: boolean;
@@ -999,8 +1003,7 @@ export class ArenaPhysics {
 
   private estimateReferenceFloorY(z: number): number {
     let minY = 9999;
-    for (let i = 0; i < DECK_SEGMENTS.length; i++) {
-      const seg = DECK_SEGMENTS[i];
+    for (const seg of referenceBeds.get(Math.floor(z/12))??noBeds) {
       if (z <= seg.zStart + 12 && z >= seg.zEnd - 12) {
         const y = Math.min(seg.yStart, seg.yEnd);
         if (y < minY) minY = y;
