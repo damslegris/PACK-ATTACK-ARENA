@@ -1,0 +1,52 @@
+{
+  "picturesDecoded": 49,
+  "movies": [
+    {
+      "name": "virage",
+      "seconds": 2.4,
+      "size": [
+        704,
+        396
+      ],
+      "seek": 1.2
+    },
+    {
+      "name": "roulage-10",
+      "seconds": 2,
+      "size": [
+        704,
+        396
+      ],
+      "seek": 1
+    },
+    {
+      "name": "roulage-11",
+      "seconds": 2,
+      "size": [
+        704,
+        396
+      ],
+      "seek": 1
+    },
+    {
+      "name": "roulage-12",
+      "seconds": 2,
+      "size": [
+        704,
+        396
+      ],
+      "seek": 1
+    },
+    {
+      "name": "bords",
+      "seconds": 0.8,
+      "size": [
+        1104,
+        264
+      ],
+      "seek": 0.4
+    }
+  ],
+  "status": 206,
+  "errors": []
+}
