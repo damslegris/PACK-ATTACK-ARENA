@@ -1,0 +1,20 @@
+{
+  "build": {
+    "production": "11",
+    "sourceRevision": "b31b08b53d6840fa4fddb3d1dcae35b754c78542"
+  },
+  "allowed": [
+    true,
+    true,
+    true
+  ],
+  "bootPoster": [
+    "hidden",
+    "paused"
+  ],
+  "sector": 10.6,
+  "crew": 1,
+  "brains": 0,
+  "hidden": true,
+  "meterHidden": true
+}

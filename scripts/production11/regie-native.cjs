@@ -9,7 +9,19 @@ const [url, file] = process.argv.slice(2);
   });
   try {
     const p = await b.newPage({ viewport: { width: 640, height: 360 } });
-    await p.addInitScript(()=>{const observer=new MutationObserver(()=>{if(document.querySelector('.boot-status')&&document.querySelector('.poster-chips i')){const s=getComputedStyle(document.querySelector('.poster-chips i'));window.bootPoster=[s.visibility,s.animationPlayState];observer.disconnect();}});observer.observe(document,{subtree:true,childList:true});});
+    await p.addInitScript(() => {
+      const observer = new MutationObserver(() => {
+        if (
+          document.querySelector(".boot-status") &&
+          document.querySelector(".poster-chips i")
+        ) {
+          const s = getComputedStyle(document.querySelector(".poster-chips i"));
+          window.bootPoster = [s.visibility, s.animationPlayState];
+          observer.disconnect();
+        }
+      });
+      observer.observe(document, { subtree: true, childList: true });
+    });
     await p.goto(url);
     await p.waitForFunction(() => window.__PACK_ATTACK__?.ready, null, {
       polling: 100,
@@ -47,7 +59,8 @@ const [url, file] = process.argv.slice(2);
       );
       return {
         build: __PACK_ATTACK__.build,
-        allowed,bootPoster:window.bootPoster,
+        allowed,
+        bootPoster: window.bootPoster,
         sector: m.getPlayerState().z,
         crew: m.racers.length,
         brains: m.botBrains.filter(Boolean).length,
@@ -55,7 +68,7 @@ const [url, file] = process.argv.slice(2);
         meterHidden: document.querySelector("#frame-meter").hidden,
       };
     });
-    assert.deepEqual(result.bootPoster,["hidden","paused"]);
+    assert.deepEqual(result.bootPoster, ["hidden", "paused"]);
     assert(
       result.allowed.every(Boolean) && result.crew === 1 && !result.brains,
     );

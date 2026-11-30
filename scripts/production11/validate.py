@@ -105,6 +105,15 @@ for name, spec in films.items():
         and spec["seconds"] > 2
     )
 if "--publication" in sys.argv:
+    mark = q("masquage")
+    assert (
+        mark["bootPoster"] == ["hidden", "paused"]
+        and mark["allowed"] == [True] * 3
+        and mark["hidden"]
+        and mark["meterHidden"]
+        and mark["crew"] == 1
+        and mark["brains"] == 0
+    )
     hall = q("salle")
     re = q("reconstruction")
     assert (

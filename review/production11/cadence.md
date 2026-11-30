@@ -40,3 +40,7 @@ Même sélection et accessoire, tampon 704 × 396 ; la caméra et le plateau tou
 | 06 Sachet XXL | 267 / 617 / 650 | 233 / 550 / 567 | 3.65 → 4.36 | 20 → 20 |
 
 [Rotation 10](qa/tournette-10.json) · [rotation 11](qa/tournette-11.json). La canette illustre la limite de la moyenne : un peu plus d’images par seconde sur la fenêtre, mais un **P50 moins bon : 100 → 250 ms**. La rotation n’est pas encore fluide sur ce renderer logiciel.
+
+## Contre-lecture réseau du lot final
+
+Nouveau processus Chromium pour chaque version, visite froide puis rechargement dans le même profil. [10](qa/visite-10.json), [11 finale](qa/visite-11.json). Corps encodés à froid : **53 596 018 → 35 171 895 octets** ; titre prêt en **8,20 → 6,41 s** sur cette seconde paire. Le serveur et le cache OS ne sont pas redémarrés. Au rechargement, 10 : 114 réponses 200, taille de transfert rapportée 53,63 Mo ; 11 : 112 réponses 304 et deux 200, 0,37 Mo de transfert rapporté par Resource Timing. Le temps jusqu’au titre n’est **pas** proportionnel au transfert : 8,79 s en 10 et 8,56 s en 11 dans cette reprise. Décodage, construction du monde et allocations restent présents. Les tailles encodées d’entités conservées en cache ne sont pas des octets retransmis.

@@ -1,6 +1,6 @@
 # Production 11 · Performance Breakthrough
 
-**[Banc comparatif et quatre films](index.html)** · [23 postes chiffrés](postes.md) · [cadence native et chargement](cadence.md) · [choix de rendu / différences visibles](choix.md) · [contrôles et réserves](validation.md).
+**[Banc comparatif et quatre films](index.html)** · [23 postes chiffrés](postes.md) · [cadence native et chargement](cadence.md) · [choix de rendu / différences visibles](choix.md) · [contrôles et réserves](validation.md) · [reçu du clone GitHub](publication.md).
 
 La 10 reste l’édition artistique de référence, la 11 l’édition client. Sur SwiftShader, en **Équilibré**, le temps médian par image bloquée diminue de **34 % à la grille**, **32 % à l’atelier**, **30 % à la sortie d’un Super Boost**, **34 % à l’arrivée** et **46 % devant le bocal**. En roulage réellement cadencé par Chromium, Fluide, le P50 passe de **1 300 à 817 ms**. Cela justifie les optimisations, **pas une certification de 30/60 FPS sur Mac**. Le poste de revue ne dispose pas d’un Mac ou d’un GPU de jeu.
 
