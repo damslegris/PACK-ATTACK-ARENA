@@ -71,16 +71,18 @@ require("../production07/atelier.cjs")(
           await photo("m" + i);
           motion.push([i, r.z]);
         }
-      } else if (mode === "definition" && i === 323) {
+      } else if (mode === "definition" && [278,323].includes(i)) {
         await p.setViewportSize({ width: 1600, height: 925 });
         for (const h of [730, 900, 1080]) {
           await run(
             `e.handleResize();e.renderer.setPixelRatio(arg/925);e.renderer.setSize(1600,925,false);e.contactLighting.resize(e.renderer.domElement.width,e.renderer.domElement.height);c.updateMatrixWorld()`,
             h,
           );
-          await measure("h" + h, i);
+          await measure((i===278?"tri-":"grille-")+h, i);
         }
-      } else if (mode === "aa" && i >= 321 && i <= 328) {
+        await p.setViewportSize({width:704,height:396});await run('e.handleResize()');
+      } else if(mode==='isole' && [8,278,323].includes(i)){await measure(marks.get(i),i);}
+      else if (mode === "aa" && i >= 321 && i <= 328) {
         for (const n of ["edge", "post", "2", "4"]) {
           const aa = await run(`e.contactLighting.setAA(arg,e.renderer)`, n);
           if (i === 321) motion.push(aa);
