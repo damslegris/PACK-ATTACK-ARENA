@@ -248,6 +248,7 @@ for p in [
     D / "README.md",
     D / "validation.md",
     D / "cout.md",
+    *([D / "publication.md"] if "--publication" in sys.argv else []),
     R / "scripts/production09/README.md",
     R / "blender/production09/README.md",
 ]:

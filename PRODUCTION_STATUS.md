@@ -4,6 +4,8 @@
 
 Six corps refabriqués et 24 impressions sur les acteurs jouables ; fiches dans le panneau d’équipement, outillage et finissages de la manufacture, gare au-delà de la ligne, propulsion visuelle et sonore. Pas de changement de règles de course. La séquence au clavier et les six grilles conservent la télémétrie 08. Le lot a été reçu dans un clone GitHub sans npm : [reçu du programme et des assets](review/production09/qa/recu-lecteur.json). Contrôles Chromium/SwiftShader, pas de signature d’un spécialiste humain ni de certification GPU Mac.
 
+Le dossier complet `921f78a3` a été cloné depuis GitHub et relancé sans dépendances de fabrication : [procès-verbal](review/production09/publication.md), [jeu](review/production09/qa/recu.json), [salle](review/production09/qa/galerie.json). 68 paires contrôlées, 254 ressources comparées et six médias lus, dont la prise continue de 114,6 s. Les reçus postérieurs ne remplacent pas le numéro du programme affiché au titre.
+
 ## Archive — Production 08 · Matière et propulsion
 
 **Lecteur publié : `4efa968b`, source affichée `d0083996`, bundle `4759d526262051bb`, 168 fichiers vérifiés.** [Jouer sur Mac](README.md) · [salle des tirages](review/production08/README.md) · [réception, réserves et contrôles](review/production08/validation.md). Branche `arena/8ffc9ed8-pack-attack-arena`, [PR #1](https://github.com/damslegris/PACK-ATTACK-ARENA/pull/1) ouverte, sans fusion dans `main`. Retour 07 : `production-07-lignes-jumelles` (`7c6ac195`).
