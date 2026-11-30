@@ -4,7 +4,8 @@ import { brandLockup, homeMarkup, icon } from './Paddock';
 import { ACCESSORIES, FACTIONS, FactionSpec } from '../config/brand';
 import { COURSE_SECTIONS, FINISH_Z, SORTING_PORTALS, START_Z } from '../config/courseData';
 import { AudioManager } from '../core/AudioManager';
-import { Engine, QualityPreset } from '../core/Engine';
+import {labels,type QualityChoice} from '../core/QualityPilot';
+import { Engine } from '../core/Engine';
 import { RacerPhysicsState } from '../physics/ArenaPhysics';
 
 export interface SavedRecord {
@@ -485,23 +486,19 @@ export class UIManager {
       </div>
       <div class="slider-row"><span>Effets de caméra et de vitesse</span><button class="option-chip" id="opt-motion" aria-pressed="${this.engine.reducedMotion}">${this.engine.reducedMotion?'MOUVEMENT RÉDUIT':'DYNAMIQUES'}</button></div>
       <div class="slider-row">
-        <span>Qualité Graphique Temps Réel</span>
-        <div style="display:flex;gap:8px;">
-          ${(['HIGH', 'MEDIUM', 'PERFORMANCE'] as QualityPreset[])
-            .map(
-              (q) => `
-                <button class="option-chip ${this.engine.quality === q ? 'active' : ''}" data-qual="${q}">
-                  ${q === 'HIGH' ? 'HAUTE' : q === 'MEDIUM' ? 'MOYENNE' : 'FLUIDE'}
-                </button>
-              `
-            )
-            .join('')}
+        <span>Rendu 3D</span><div class="quality-picks" role="group" aria-label="Profil graphique">
+          ${(['AUTO','PERFORMANCE','MEDIUM','HIGH'] as QualityChoice[]).map(q=>`<button class="option-chip ${this.engine.pilot.choice===q?'active':''}" aria-pressed="${this.engine.pilot.choice===q}" data-qual="${q}">${labels[q]}</button>`).join('')}
         </div>
       </div>
+      <div class="slider-row definition"><label for="opt-scale">Définition 3D</label><select id="opt-scale" ${this.engine.pilot.choice==='AUTO'?'disabled':''}>${[1,.9,.75].map(n=>`<option value="${n}" ${this.engine.pilot.manual===n?'selected':''}>${Math.round(100*n)} %</option>`).join('')}</select></div>
+      <p class="quality-hint" id="quality-hint">${this.qualityHint()}</p>
     `;
   }
 
+  private qualityHint(){return this.engine.pilot.choice==='AUTO'?`Auto · ${labels[this.engine.quality]}. La définition s’adapte à la cadence mesurée. Le texte reste net.`:'Définition fixe. Équilibré est conseillé sur un ordinateur de présentation.';}
   private wireAudioAndQualityControls(container: HTMLElement) {
+    const scale=container.querySelector<HTMLSelectElement>('#opt-scale')!;
+    scale.addEventListener('change',()=>{this.engine.pilot.definition(Number(scale.value));this.engine.handleResize();});
     const motion=container.querySelector<HTMLButtonElement>('#opt-motion');motion?.addEventListener('click',()=>{this.engine.reducedMotion=!this.engine.reducedMotion;document.documentElement.dataset.still=String(document.hidden||this.engine.reducedMotion);motion.textContent=this.engine.reducedMotion?'MOUVEMENT RÉDUIT':'DYNAMIQUES';motion.setAttribute('aria-pressed',String(this.engine.reducedMotion));});
     const mIn = container.querySelector('#opt-master') as HTMLInputElement | null;
     const muIn = container.querySelector('#opt-music') as HTMLInputElement | null;
@@ -529,10 +526,9 @@ export class UIManager {
 
     container.querySelectorAll('[data-qual]').forEach((btn) => {
       btn.addEventListener('click', () => {
-        const q = (btn as HTMLElement).dataset.qual as QualityPreset;
-        this.engine.setQuality(q);
-        container.querySelectorAll('[data-qual]').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
+        const q = (btn as HTMLElement).dataset.qual as QualityChoice;
+        this.engine.chooseQuality(q);scale.disabled=q==='AUTO';container.querySelector('#quality-hint')!.textContent=this.qualityHint();
+        container.querySelectorAll('[data-qual]').forEach(b=>{b.classList.toggle('active',b===btn);b.setAttribute('aria-pressed',String(b===btn));});
       });
     });
   }

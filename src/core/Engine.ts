@@ -5,7 +5,8 @@ import { coursePoint } from '../config/courseSpace';
 import { FieldDetail } from './FieldDetail';
 import { ContactLighting } from './ContactLighting';
 
-export type QualityPreset = 'HIGH' | 'MEDIUM' | 'PERFORMANCE';
+import {QualityPilot, type QualityPreset,type QualityChoice} from './QualityPilot';
+export type {QualityPreset} from './QualityPilot';
 
 /**
  * Real-Time Sunny Athletic 3D PBR Rendering Pipeline (Pass 2 Art Direction Upgrade)
@@ -26,7 +27,11 @@ export class Engine {
   public readonly hemiLight: THREE.HemisphereLight;
   public quality: QualityPreset = 'HIGH';
   public readonly detail = new FieldDetail();
-  private readonly softwareGL: boolean;
+  readonly pilot=new QualityPilot();private applied=false;private inspection=false;private still='';
+  chooseQuality(q:QualityChoice){this.pilot.select(q);this.setQuality(this.pilot.tier);this.handleResize();}
+  qualityBoundary(){if(this.pilot.boundary())this.setQuality(this.pilot.tier);}
+  observeFrame(ms:number,phase:string){if(document.hidden){this.pilot.reset();return;}if(this.pilot.observe(ms,phase))this.handleResize();}
+
   public depthOfFieldEnabled = true;
 
   private readonly contactLighting: ContactLighting;
@@ -59,9 +64,6 @@ export class Engine {
       powerPreference: 'high-performance',
       preserveDrawingBuffer: false,
     });
-    const gl=this.renderer.getContext(),info=gl.getExtension('WEBGL_debug_renderer_info');
-    const device=info?gl.getParameter(info.UNMASKED_RENDERER_WEBGL):'';
-    this.softwareGL=/swiftshader|llvmpipe|softpipe|software rasterizer/i.test(device);
     this.renderer.outputColorSpace = THREE.SRGBColorSpace;
     this.renderer.toneMapping = THREE.NeutralToneMapping;
     this.renderer.toneMappingExposure = 1.06;
@@ -103,19 +105,20 @@ export class Engine {
     this.scene.add(this.rimLight, this.practical);
 
 
-    if (this.softwareGL) this.setQuality('PERFORMANCE');
-    else this.handleResize();
+    this.setQuality(this.pilot.tier);
+    document.addEventListener('visibilitychange',()=>this.pilot.reset());
     window.addEventListener('resize', () => this.handleResize());
   }
 
   // The visible sky and the reflection probe share orientation and colour.
   // Only the over-range key and two occluding shed faces are probe-only.
   public installDaylight(field:THREE.Texture, cube:THREE.Texture, bands:THREE.Texture){
-    this.detail.hall.setMap(field);const probe=dayProbes(cube,bands);this.scene.environment=probe.full;
+    const gl=this.renderer.getContext() as WebGL2RenderingContext;this.detail.hall.setMap(field,gl.getParameter(gl.MAX_3D_TEXTURE_SIZE)<288);const probe=dayProbes(cube,bands);this.scene.environment=probe.full;
     this.scene.environmentIntensity=.92;this.detail.hall.setProbe(probe.fast);
   }
 
   public setQuality(preset: QualityPreset) {
+    if(this.applied&&preset===this.quality)return;this.applied=true;
     this.quality = preset;this.detail.hall.quality(preset!=='HIGH');
     this.detail.setFluid(preset==='PERFORMANCE');
     if (preset === 'HIGH') {
@@ -168,20 +171,23 @@ export class Engine {
 
   // Inspection only: distance haze intended for a chase lens would erase the
   // plant at 500 m. Keep a trace of aerial perspective without losing the site.
-  public surveyAtmosphere(distance:number) {
+  public surveyAtmosphere(distance:number) {this.inspection=true;
     (this.scene.fog as THREE.FogExp2).density=.18/(760+distance);
     this.contactLighting.setClip(this.camera.near,this.camera.far);
   }
-  public restoreSurveyLens(){this.contactLighting.setClip(this.camera.near,this.camera.far);}
+  public restoreSurveyLens(){this.inspection=false;this.contactLighting.setClip(this.camera.near,this.camera.far);}
 
   public handleResize() {
     const w = window.innerWidth || 1920;
     const h = window.innerHeight || 1080;
     this.camera.aspect = w / Math.max(1, h);
     this.camera.updateProjectionMatrix();
-    const maxPR = this.quality === 'HIGH' ? 2 : this.quality === 'MEDIUM' ? 1.5 : 1;
-    const pixelBudget = this.quality === 'HIGH' ? 3_686_400 : this.quality === 'MEDIUM' ? 2_304_000 : (this.softwareGL ? 320_000 : 1_048_576);
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxPR, Math.sqrt(pixelBudget / (w * h))));
+    const maxPR = this.quality === 'HIGH' ? 1.5 : this.quality === 'MEDIUM' ? 1.25 : 1;
+    const pixelBudget=this.quality==='HIGH'?2_949_120:this.quality==='MEDIUM'?1_638_400:921_600;
+    const cap=Math.min(window.devicePixelRatio||1,maxPR,Math.sqrt(pixelBudget/(w*h)));
+    const factor=this.pilot.choice==='AUTO'?this.pilot.scale:this.pilot.manual;
+    const ratio=Math.min(cap,Math.max(cap*factor,Math.min(1,360/Math.min(w,h))));
+    this.still='';this.renderer.setPixelRatio(ratio);
     this.renderer.setSize(w, h, false);
     if (this.quality === 'HIGH') {
       const size = this.renderer.getDrawingBufferSize(this.drawingBuffer);
@@ -207,9 +213,10 @@ export class Engine {
     );
   }
 
-  public render() {
+  public renderStill(phase:string){if(this.still===phase)return;this.render();this.still=phase;}
+  public render() {this.still='';
     if(this.surveyPlan){this.detail.update(this.surveyPlan,true);this.renderer.render(this.scene,this.surveyPlan);return;}
-    this.detail.update(this.camera);
+    this.detail.update(this.camera,this.inspection);
     if (this.quality === 'HIGH') {
       this.contactLighting.render(this.renderer, this.scene, this.camera, this.depthOfFieldEnabled);
     } else {

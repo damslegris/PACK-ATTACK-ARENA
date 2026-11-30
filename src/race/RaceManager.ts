@@ -176,7 +176,7 @@ export class RaceManager {
     }
   }
 
-  public enterTitle() {
+  public enterTitle() {this.engine.qualityBoundary();
     this.clearActiveRacers();
     this.clearGarageAndShowcase();
     this.phase = 'TITLE';
@@ -194,7 +194,7 @@ export class RaceManager {
     this.engine.updateSunTarget(0, 2, -6);
   }
 
-  public enterGarage() {
+  public enterGarage() {this.engine.qualityBoundary();
     this.clearActiveRacers();
     this.clearGarageAndShowcase();
     this.phase = 'GARAGE';
@@ -234,7 +234,7 @@ export class RaceManager {
   // =====================================================================
   // START 12-PARTICIPANT COMPETITION (2 REPRESENTATIVES PER FACTION!)
   // =====================================================================
-  public startRace(seed = 2026) {
+  public startRace(seed = 2026) {this.engine.qualityBoundary();
     this.nearSignal='';
     this.clearActiveRacers();
     this.clearGarageAndShowcase();
@@ -298,7 +298,7 @@ export class RaceManager {
     this.playerTestBrain = new BotBrain(this.getPlayerState().index, 'AGGRESSIVE', seed + 999);
 
     const player = this.getPlayerState();
-    this.engine.detail.cast(this.racerEntities.map(ent=>ent.root));
+    this.engine.detail.cast(this.racerEntities.map(ent=>ent.root),false,this.racerEntities.find(e=>e.state.isPlayer)?.root);
     this.arcadeCam.snapStartingGrid();
     this.phase = 'COUNTDOWN';
     this.audio.playMusic('music_race');
@@ -408,7 +408,7 @@ export class RaceManager {
     }
 
     if (this.phase === 'PAUSED' || this.phase === 'RESULTS') {
-      this.engine.render();
+      this.engine.renderStill(this.phase);
       return;
     }
 

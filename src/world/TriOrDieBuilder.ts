@@ -1007,7 +1007,7 @@ export class TriOrDieWorld {
     this.works.update(raceTime,station,survey);
     for(const {tex,k} of this.reversing)tex.offset.y=(drumDrive(k,raceTime).distance/2.8)%1;
     this.driveBeds(raceTime,station,survey);this.drivePlant(raceTime,station,survey);this.driveReturn(raceTime,station,survey);
-    for (const {object,center,reach} of this.distanceGroups) object.visible = survey || cameraPos.distanceToSquared(center) < reach*reach;
+    for (const {object,center,reach} of this.distanceGroups) object.visible = survey || cameraPos.distanceToSquared(center) < reach*reach*(object.visible?1.08:.94);
 
     for (const ct of this.conveyorTextures) {
       ct.tex.offset.y = (ct.speed * raceTime) % 1.0;

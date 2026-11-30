@@ -52,10 +52,24 @@ async function bootstrap() {
     document.fonts.load('italic 900 32px PackDisplay'),
   ]);
 
+  if(bootLbl)bootLbl.textContent='PRÉPARATION DES MATIÈRES ET DES LIGNES…';
   engine.installDaylight(assets.envTextures.get('hall-field')!,assets.envTextures.get('hdr-cube')!,assets.envTextures.get('hdr-bands')!);
+  // The uploaded volumes own independent arrays. The source Images need not
+  // remain in the asset bank throughout a race.
+  for(const key of ['hall-field','hdr-cube','hdr-bands']){assets.envTextures.get(key)?.dispose();assets.envTextures.delete(key);}
   const ui = new UIManager(uiLayer, speedOverlay, audio, engine);
   const manager = new RaceManager(engine, assets, audio, ui, canvas);
 
+  // Prepare common factory shader families while the illustrated menu is
+  // idle. Never hold Play, pre-render a hidden track or link an entire world
+  // on one frame. Without parallel compilation, just use normal first draw.
+  if(engine.renderer.extensions.has('KHR_parallel_shader_compile')){
+    const tier=engine.quality;
+    const primes=engine.detail.previews();
+    const warm=()=>{if(manager.phase!=='TITLE'||document.hidden||tier!==engine.quality)return;
+      const mesh=primes.pop();if(mesh)void engine.renderer.compileAsync(mesh,engine.camera,engine.scene).then(()=>setTimeout(warm,120)).catch(()=>{});};
+    setTimeout(warm,500);
+  }
   window.__PACK_ATTACK__ = {
     ready: true,
     build: BUILD,
@@ -77,6 +91,7 @@ async function bootstrap() {
   const loop = (now: number) => {
     const dt = (now - lastTime) * 0.001;
     lastTime = now;
+    engine.observeFrame(dt*1000,manager.phase);
     meter.frame(now, dt, manager.phase, !!manager.desk?.hidden, ()=>manager.updateFrame(dt));
     requestAnimationFrame(loop);
   };
@@ -87,6 +102,6 @@ void bootstrap().catch((error: unknown) => {
   console.error('PACK ATTACK: échec de l’initialisation', error);
   const label = document.getElementById('boot-lbl');
   const bar = document.getElementById('boot-bar');
-  if (label) label.textContent = 'INITIALISATION IMPOSSIBLE · VÉRIFIEZ WEBGL 2 ET RECHARGEZ LA PAGE.';
+  if (label) label.textContent = 'JEU INDISPONIBLE · Activez l’accélération graphique dans votre navigateur, vérifiez WebGL 2 et rechargez. Lancez le jeu via le serveur local, pas depuis le fichier HTML.';
   if (bar) bar.remove();
 });

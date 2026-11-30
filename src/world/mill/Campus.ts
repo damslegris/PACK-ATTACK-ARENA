@@ -121,7 +121,7 @@ export function buildCampus(root:T.Group,paint:T.Material,assets:LoadedAssets){
   return (camera:T.Vector3, survey=false)=>{
     for(const {m,p,far,low,near} of sites){
       const distance=camera.distanceToSquared(p);
-      m.visible=survey || (low ? distance < near! * near! : distance<far*far);
+      const threshold=(near??far)*(m.visible?1.07:.93);m.visible=survey || distance < threshold*threshold;
       if(low)low.visible=!m.visible && distance<far*far;
     }
   };

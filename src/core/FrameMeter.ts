@@ -1,3 +1,4 @@
+import {labels} from "./QualityPilot";
 import type { Engine } from "./Engine";
 
 type Timer = { TIME_ELAPSED_EXT: number; GPU_DISJOINT_EXT: number };
@@ -121,6 +122,6 @@ export class FrameMeter {
       mean = rows.reduce((a, b) => a + b, 0) / rows.length;
     const cpu =
       this.cpu.subarray(0, this.count).reduce((a, b) => a + b, 0) / this.count;
-    this.box.textContent = `RÉGIE · ${this.e.quality}   [F8]\n${(1 / dt).toFixed(1)} i/s · moy ${(1000 / mean).toFixed(1)}\nrAF ${(dt * 1000).toFixed(1)} ms · P95 ${rows[Math.ceil(rows.length * 0.95) - 1].toFixed(1)}\nJS+soumission ${cpu.toFixed(1)} ms · GPU ${this.gpu === null ? "—" : this.gpu.toFixed(1) + " ms"}\n${gl.drawingBufferWidth} × ${gl.drawingBufferHeight} · ${rr.getPixelRatio().toFixed(2)}× CSS\n${rr.info.render.calls} appels · ${rr.info.render.triangles.toLocaleString("fr-FR")} triangles`;
+    this.box.textContent = `RÉGIE · ${this.e.pilot.choice==='AUTO'?'Auto / ':''}${labels[this.e.quality]}   [F8]\n${(1 / dt).toFixed(1)} i/s · moy ${(1000 / mean).toFixed(1)}\nrAF ${(dt * 1000).toFixed(1)} ms · P95 ${rows[Math.ceil(rows.length * 0.95) - 1].toFixed(1)}\nJS+soumission ${cpu.toFixed(1)} ms · GPU ${this.gpu === null ? "—" : this.gpu.toFixed(1) + " ms"}\n${gl.drawingBufferWidth} × ${gl.drawingBufferHeight} · ${rr.getPixelRatio().toFixed(2)}× CSS\n${rr.info.render.calls} appels · ${rr.info.render.triangles.toLocaleString("fr-FR")} triangles`;
   }
 }

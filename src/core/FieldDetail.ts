@@ -59,7 +59,7 @@ const identity=new THREE.Matrix4();
 type MaterialSet = THREE.Material | THREE.Material[];
 interface DetailSlot {
   mesh: THREE.Mesh; hi: THREE.BufferGeometry; lo: THREE.BufferGeometry;
-  center: THREE.Vector3; distance: number;
+  center: THREE.Vector3; radius: number; feature:number; hero?:boolean;
 }
 
 export class FieldDetail {
@@ -105,8 +105,10 @@ export class FieldDetail {
   private slot(mesh: THREE.Mesh): DetailSlot | null {
     const hi = mesh.geometry as THREE.BufferGeometry, lo = fieldIndex.get(hi);
     if (!lo) return null;
-    const sphere = hi.boundingSphere!;
-    return {mesh, hi, lo, center: sphere.center.clone().applyMatrix4(mesh.matrixWorld), distance: hi.userData.bed ? 34+sphere.radius : 35+sphere.radius*1.4};
+    if(!hi.boundingSphere)hi.computeBoundingSphere();const sphere=hi.boundingSphere!;
+    const radius=sphere.radius*mesh.matrixWorld.getMaxScaleOnAxis();
+    return {mesh,hi,lo,center:sphere.center.clone().applyMatrix4(mesh.matrixWorld),radius,
+      feature: hi.userData.bed ? .115 : THREE.MathUtils.clamp(radius*.014,.018,.21)};
   }
 
   plant(group: THREE.Object3D) {
@@ -121,7 +123,16 @@ export class FieldDetail {
     this.setFluid(this.fluid);
   }
 
-  cast(roots: THREE.Object3D[], portrait = false) {
+  previews(){
+    // Only leaf meshes: compileAsync traverses descendants. One representative
+    // of the most frequently shared materials first, in their actual scene.
+    const counts=new Map<THREE.Material,{mesh:THREE.Mesh,n:number}>();
+    for(const {mesh} of this.surfaces){const mat=mesh.material;if(mesh.children.length||Array.isArray(mat))continue;
+      const row=counts.get(mat);if(row)row.n++;else counts.set(mat,{mesh,n:1});}
+    return [...counts.values()].sort((a,b)=>b.n-a.n).slice(0,12).reverse().map(x=>x.mesh);
+  }
+
+  cast(roots: THREE.Object3D[], portrait = false, hero?:THREE.Object3D) {
     this.actorSlots = [];
     this.glass.clear();
     this.portrait = portrait;this.hall.enable(!portrait);
@@ -130,7 +141,7 @@ export class FieldDetail {
       const slot = this.slot(m);
       if (slot) {
         slot.center = root.position; // local racer root is in world coordinates
-        slot.distance = 16;
+        slot.radius=.65;slot.feature=.058;slot.hero=root===hero;
         this.actorSlots.push(slot);
       }
       for (const mat of (Array.isArray(m.material) ? m.material : [m.material])) {
@@ -167,10 +178,19 @@ export class FieldDetail {
     }
   }
 
-  update(camera: THREE.Camera, plan=false) {
-    for (const s of this.staticSlots) s.mesh.geometry =
-      !plan && ((this.fluid && !s.hi.userData.bed) || camera.position.distanceToSquared(s.center) > s.distance ** 2) ? s.lo : s.hi;
-    for (const s of this.actorSlots) s.mesh.geometry = !this.portrait &&
-      (this.fluid || camera.position.distanceToSquared(s.center) > s.distance ** 2) ? s.lo : s.hi;
+  update(camera: THREE.Camera, survey=false) {
+    // Project the smallest distinctive feature (metres) into CSS pixels.
+    // CSS rather than internal pixels prevents a resolution change causing a
+    // second, simultaneous cut. Keep both index streams on the same vertices.
+    const focal=.5*window.innerHeight*camera.projectionMatrix.elements[5];
+    const perspective=!(camera as THREE.OrthographicCamera).isOrthographicCamera;
+    const threshold=survey?.67:this.fluid?1.65:1.0;
+    const choose=(s:DetailSlot,protect=false)=>{
+      const z=perspective?Math.max(.25,camera.position.distanceTo(s.center)-s.radius*.85):1;
+      const px=s.feature*focal/z,gate=threshold*(s.mesh.geometry===s.hi?.84:1.16);
+      s.mesh.geometry=protect||px>=gate?s.hi:s.lo;
+    };
+    if(!this.portrait)for (const s of this.staticSlots)choose(s);
+    for (const s of this.actorSlots)choose(s,this.portrait||!!s.hero);
   }
 }

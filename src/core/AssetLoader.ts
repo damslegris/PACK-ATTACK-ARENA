@@ -57,8 +57,6 @@ export class AssetLoader {
       { key: 'start07_bounce_ramp', file: 'assets/textures/env/start07-bounce-ramp.png', clampV: true },
       { key: 'concrete_track_norm', file: 'assets/textures/env/concrete_track_norm.png', linear: true },
       { key: 'concrete_track_rough', file: 'assets/textures/env/concrete_track_rough.png', linear: true },
-      { key: 'concrete_wall', file: 'assets/textures/env/concrete_wall.png' },
-      { key: 'concrete_wall_norm', file: 'assets/textures/env/concrete_wall_norm.png', linear: true },
       { key: 'window_industrial_glow', file: 'assets/textures/env/window_industrial_glow.png' },
       { key: 'foil_crinkle_norm', file: 'assets/textures/env/foil_crinkle_norm.png', linear: true },
       { key: 'sweeper_zone_decal', file: 'assets/textures/env/sweeper_zone_decal.png' },
@@ -75,12 +73,47 @@ export class AssetLoader {
       onProgress?.(Math.min(100, Math.round((done / totalTasks) * 100)), label);
     };
 
-    const bindDetail = await loadFieldIndices();
+    const indexReady=loadFieldIndices();
+    // 3. Load all 24 Character Skin Textures (glTF UV convention: flipY = false!)
+    const skinJobs: Promise<void>[] = [];
+    for (const f of FACTIONS) {
+      for (let s = 0; s < 4; s++) {
+        const key = `${f.id}_${s}`;
+        skinJobs.push(
+          this.texLoader.loadAsync(`assets/textures/manufacture09/estampe_${key}.webp`).then((tex) => {
+            tex.colorSpace = THREE.SRGBColorSpace;
+            tex.flipY = false;
+            tex.wrapS = THREE.RepeatWrapping;
+            tex.wrapT = THREE.ClampToEdgeWrapping;
+            tex.anisotropy = 8;
+            skinTextures.set(key, tex);
+            tick(`Skin ${key}`);
+          })
+        );
+      }
+    }
+
+
+    // 4. Load Industrial Environment & PBR Maps
+    const allSurfaces=Promise.all([ ...skinJobs, ...
+      envFiles.map(async (ef) => {
+        const tex = await this.texLoader.loadAsync(ef.file);
+        if(ef.key.startsWith('opercule_'))tex.flipY=false;
+        tex.colorSpace = ef.linear ? THREE.NoColorSpace : THREE.SRGBColorSpace;
+        tex.wrapS = THREE.RepeatWrapping;
+        tex.wrapT = ef.clampV ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping;
+        tex.anisotropy = 8;
+        envTextures.set(ef.key, tex);
+        tick(ef.key);
+      })
+    ]);
+
+
     // 1. Load 6 Hero Character GLBs
-    await Promise.all(
+    const allCharacters=Promise.all(
       FACTIONS.map(async (f) => {
         const gltf = await this.gltfLoader.loadAsync(f.modelFile);
-        bindDetail(f.modelFile.split('/').pop()!.replace('.glb',''),gltf);
+        (await indexReady)(f.modelFile.split('/').pop()!.replace('.glb',''),gltf);
         characterTemplates.set(f.id, gltf.scene);
         tick(`Modèle ${f.name}`);
       })
@@ -100,6 +133,7 @@ export class AssetLoader {
       this.gltfLoader.loadAsync('assets/models/baler_pc02.glb').then((g) => (tick('Presses à balles'), g)),
     ]);
 
+    const [bindDetail]=await Promise.all([indexReady,allCharacters,allSurfaces]);
     for (const [name,asset] of [['toolroom_02',toolGltf],['rives',banksGltf],['start08_arch',archGltf],['porteurs',robotsGltf],['cyclone_cy03',cycloneGltf],['baler_pc02',balerGltf],['descent_granulator',granulatorGltf],['descent_receiving_drum',receiverGltf]] as const) bindDetail(name,asset);
 
     for (const acc of ACCESSORIES) {
@@ -117,40 +151,6 @@ export class AssetLoader {
         industrialKit.set(kitName, found);
       }
     }
-
-    // 3. Load all 24 Character Skin Textures (glTF UV convention: flipY = false!)
-    const skinJobs: Promise<void>[] = [];
-    for (const f of FACTIONS) {
-      for (let s = 0; s < 4; s++) {
-        const key = `${f.id}_${s}`;
-        skinJobs.push(
-          this.texLoader.loadAsync(`assets/textures/manufacture09/estampe_${key}.webp`).then((tex) => {
-            tex.colorSpace = THREE.SRGBColorSpace;
-            tex.flipY = false;
-            tex.wrapS = THREE.RepeatWrapping;
-            tex.wrapT = THREE.ClampToEdgeWrapping;
-            tex.anisotropy = 8;
-            skinTextures.set(key, tex);
-            tick(`Skin ${key}`);
-          })
-        );
-      }
-    }
-    await Promise.all(skinJobs);
-
-    // 4. Load Industrial Environment & PBR Maps
-    await Promise.all(
-      envFiles.map(async (ef) => {
-        const tex = await this.texLoader.loadAsync(ef.file);
-        if(ef.key.startsWith('opercule_'))tex.flipY=false;
-        tex.colorSpace = ef.linear ? THREE.NoColorSpace : THREE.SRGBColorSpace;
-        tex.wrapS = THREE.RepeatWrapping;
-        tex.wrapT = ef.clampV ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping;
-        tex.anisotropy = 8;
-        envTextures.set(ef.key, tex);
-        tick(ef.key);
-      })
-    );
 
     return {
       characterTemplates,

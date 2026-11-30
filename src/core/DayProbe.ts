@@ -74,7 +74,7 @@ export function dayProbes(cube: T.Texture, oct: T.Texture) {
 }
 // Convert the tiled x,z planes to the SAME lattice (no decimation). One native
 // trilinear lookup instead of two 2D lookups and manual layer blending.
-export function exposureVolume(atlas: T.Texture) {
+export function exposureVolume(atlas: T.Texture, layers: boolean) {
   const rgba = pixels(atlas),
     nx = 288,
     nz = 240,
@@ -85,7 +85,9 @@ export function exposureVolume(atlas: T.Texture) {
       const src = 4 * ((Math.floor(y / 8) * nz + z) * nx * 8 + (y % 8) * nx);
       bytes.set(rgba.subarray(src, src + 4 * nx), 4 * (y * nz + z) * nx);
     }
-  const volume = new T.Data3DTexture(bytes, nx, nz, ny);
+  const volume = layers
+    ? new T.DataArrayTexture(bytes, nx, nz, ny)
+    : new T.Data3DTexture(bytes, nx, nz, ny);
   volume.format = T.RGBAFormat;
   volume.type = T.UnsignedByteType;
   volume.generateMipmaps = false;

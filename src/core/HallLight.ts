@@ -8,7 +8,8 @@ import { courseFrame } from "../config/courseSpace";
  * B: local accessibility. Sample along the normal, away from the sheet that
  * generated the voxel, and blend to open air outside the baked domain. */
 export class HallLight {
-  private map?: T.Data3DTexture;
+  private map?: T.Data3DTexture | T.DataArrayTexture;
+  private layers = false;
   private probe?: T.Data3DTexture;
   private compact = false;
   private studio = false;
@@ -24,8 +25,9 @@ export class HallLight {
 
   private seen = new WeakSet<T.Material>();
   private local = { value: 1 };
-  setMap(map: T.Texture) {
-    this.map = exposureVolume(map);
+  setMap(map: T.Texture, layers: boolean) {
+    this.layers = layers;
+    this.map = exposureVolume(map, layers);
   }
   enable(enabled: boolean) {
     this.local.value = +enabled;
@@ -78,11 +80,11 @@ export class HallLight {
         hallPoint=(modelMatrix*hp).xyz;`,
         );
       s.fragmentShader =
-        `varying vec3 hallPoint;uniform highp sampler3D hallField;uniform float hallLocal;
+        `varying vec3 hallPoint;uniform highp ${this.layers ? "sampler2DArray" : "sampler3D"} hallField;uniform float hallLocal;
         vec3 hallExposure(vec3 n){vec3 q=(hallPoint+1.70*n-vec3(-54.,-12.,-438.))*.5-.5;
           float edge=clamp(min(min(q.x,287.-q.x),min(q.z,239.-q.z)),0.,1.)*clamp(31.-q.y,0.,1.);
           if(edge<=0.)return vec3(1.);
-          return mix(vec3(1.),texture(hallField,(q.xzy+.5)/vec3(288.,240.,32.)).rgb,edge);}
+          ${this.layers ? `vec2 uv=(q.xz+.5)/vec2(288.,240.);float y=clamp(q.y,0.,31.);vec3 light=mix(texture(hallField,vec3(uv,floor(y))).rgb,texture(hallField,vec3(uv,ceil(y))).rgb,fract(y));` : `vec3 light=texture(hallField,(q.xzy+.5)/vec3(288.,240.,32.)).rgb;`}return mix(vec3(1.),light,edge);}
         vec3 sortingLight(vec3 N){
           vec2 delta=hallPoint.xz-vec2(${f.x.toFixed(6)},${f.z.toFixed(6)});
           vec2 p=mat2(${Math.cos(f.yaw).toFixed(8)},${Math.sin(f.yaw).toFixed(8)},${(-Math.sin(f.yaw)).toFixed(8)},${Math.cos(f.yaw).toFixed(8)})*delta;

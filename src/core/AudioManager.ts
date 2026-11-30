@@ -95,7 +95,7 @@ export class AudioManager {
       if (this.buffers.has(key)) continue;
       try {
         const decoded = await this.ctx.decodeAudioData(ab.slice(0));
-        this.buffers.set(key, decoded);
+        this.buffers.set(key, decoded);this.rawArrayBuffers.delete(key);
       } catch {
         // Ignore decode failure
       }

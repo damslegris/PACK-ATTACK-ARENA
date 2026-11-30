@@ -370,7 +370,7 @@ export class ContactLighting {
   render(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, depthOfField: boolean) {
     const oldAutoReset = renderer.info.autoReset;
     renderer.info.autoReset = false;
-    renderer.info.reset();
+    if(oldAutoReset)renderer.info.reset();
     try {
       renderer.setRenderTarget(this.color);
       renderer.render(scene, camera);

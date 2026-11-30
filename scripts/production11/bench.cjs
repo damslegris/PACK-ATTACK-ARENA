@@ -99,55 +99,63 @@ require("../production07/atelier.cjs")(
       await save("cpu", profile);
       return;
     }
-    if(mode==='grid'){for(const q of ['PERFORMANCE','MEDIUM']){await plate('A',q);await record('A',q)}return;}
+    if (mode === "grid") {
+      for (const q of ["PERFORMANCE", "MEDIUM"]) {
+        await plate("A", q);
+        await record("A", q);
+      }
+      return;
+    }
     const quals =
       mode === "quick" ? ["PERFORMANCE"] : ["PERFORMANCE", "MEDIUM", "HIGH"];
-    for (const k of ["A", "B"])
-      for (const q of quals) {
-        await plate(k, q);
-        await record(k, q);
-      }
-    // Real course marks from a single seed/keyboard run, including all competitors.
-    await run(
-      "m.selectedFactionIdx=m.selectedSkinIdx=m.selectedAccessoryIdx=0;m.startRace(2026);document.getElementById('ui-layer').style.visibility='hidden'",
-    );
-    const book = require("../production05/keyboard.cjs")(p);
-    for (let i = 0; i <= 1115; i++) {
-      const r = await run(
-        "({phase:m.phase,z:r.z,x:r.x,vx:r.vx,t:+m.raceTime.toFixed(3),ground:r.grounded,finished:r.finished,rank:r.liveRank,cp:r.checkpointIndex})",
-      );
-      const k = {
-        72: "C-normal",
-        80: "C-maj",
-        284: "C-tri",
-        855: "C-pente",
-        1115: "D-quai",
-      }[i];
-      if (k) {
-        for (const q of ["C-normal", "C-maj", "C-pente"].includes(k)
-          ? ["PERFORMANCE"]
-          : quals) {
-          await run("e.setQuality(arg)", q);
-          await record(
-            k,
-            q,
-            "reference",
-            !["C-normal", "C-maj", "C-pente"].includes(k),
-          );
+    if (mode !== "garage") {
+      for (const k of ["A", "B"])
+        for (const q of quals) {
+          await plate(k, q);
+          await record(k, q);
         }
+      // Real course marks from a single seed/keyboard run, including all competitors.
+      await run(
+        "m.selectedFactionIdx=m.selectedSkinIdx=m.selectedAccessoryIdx=0;m.startRace(2026);document.getElementById('ui-layer').style.visibility='hidden'",
+      );
+      const book = require("../production05/keyboard.cjs")(p);
+      for (let i = 0; i <= 1115; i++) {
+        const r = await run(
+          "({phase:m.phase,z:r.z,x:r.x,vx:r.vx,t:+m.raceTime.toFixed(3),ground:r.grounded,finished:r.finished,rank:r.liveRank,cp:r.checkpointIndex})",
+        );
+        const k = {
+          72: "C-normal",
+          80: "C-maj",
+          284: "C-tri",
+          855: "C-pente",
+          1115: "D-quai",
+        }[i];
+        if (k) {
+          for (const q of ["C-normal", "C-maj", "C-pente"].includes(k)
+            ? ["PERFORMANCE"]
+            : quals) {
+            await run("e.setQuality(arg)", q);
+            await record(
+              k,
+              q,
+              "reference",
+              !["C-normal", "C-maj", "C-pente"].includes(k),
+            );
+          }
+        }
+        await book.drive(r);
+        await run("for(let j=0;j<6;j++)m.updateFrame(1/60)");
       }
-      await book.drive(r);
-      await run("for(let j=0;j<6;j++)m.updateFrame(1/60)");
     }
     for (const q of quals) {
       await run(
-        "e.setQuality(arg);m.selectedFactionIdx=4;m.selectedSkinIdx=1;m.selectedAccessoryIdx=4;m.enterGarage();m.updateFrame(1/60);document.getElementById('ui-layer').style.visibility='hidden'",
+        "e.setQuality(arg);m.raceTime=0;m.selectedFactionIdx=3;m.selectedSkinIdx=1;m.selectedAccessoryIdx=4;m.enterGarage();m.updateFrame(1/60);document.getElementById('ui-layer').style.visibility='hidden'",
         q,
       );
       await record("E-bocal", q);
     }
     for (let f = 0; f < 6; f++) {
-      if (f === 4) continue;
+      if (f === 3) continue;
       await run(
         "e.setQuality('PERFORMANCE');m.selectedFactionIdx=arg;m.rebuildGarageAvatar();m.garageOrbitYaw=.50;m.updateFrame(1/60)",
         f,
