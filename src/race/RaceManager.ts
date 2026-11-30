@@ -506,7 +506,7 @@ export class RaceManager {
     if(this.nearSignal&&near?.id===this.nearSignal&&!signal&&canMove){const dist=Math.hypot(player.z-near.z,player.x-near.x);if(dist<15)this.audio.toolStroke(near.kind==='press',1-dist/17);}
     this.nearSignal=signal;
     this.audio.updateSpeedWind(canMove ? playerSpd : 0, player.onDownhill);
-    this.ui.updateHUD(this.racers, player, this.raceTime, countdownLabel);
+    this.ui.updateHUD(this.racers, player, this.raceTime, canMove && this.raceTime<.38?'GO !':countdownLabel);
 
     // Transition to Official Results 1.8s after Player finishes (unfinished bots never block ending! Section 22!)
     if (player.finished && this.raceTime - player.finishTime >= 1.75) {
@@ -569,7 +569,7 @@ export class RaceManager {
           this.particles.spawnBurst(ev.x, ev.y + 1.0, ev.z, 0xf4ff00, 16, 8.0);
           if (ev.racerIndex === player.index) {
             this.audio.playSfx('sort_success', 0.78);if(this.phase==='RACING'){this.arcadeCam.ignite(1.18);this.audio.propulsion(true);}
-            if (ev.message) this.ui.showToast(ev.message, ev.subMessage ?? '', false, 3.0);
+            if(this.phase==='RACING')this.ui.confirmSort(this.raceTime);
           }
           break;
         case 'WRONG_SORT':

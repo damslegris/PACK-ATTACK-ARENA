@@ -42,6 +42,8 @@ export class UIManager {
   private hudBoostFills: HTMLElement[] = [];
   private hudRouteEl: HTMLElement | null = null;
   private routeCue = '';
+  private sortTicket:HTMLElement|null=null;
+  private sortUntil=-1;
   private toastExpireAt = 0;
   private hudSpeedEl: HTMLElement | null = null;
   private hudDistanceEl: HTMLElement | null = null;
@@ -59,11 +61,14 @@ export class UIManager {
     this.speedOverlay = speedOverlay;
     this.audio = audio;
     this.engine = engine;
+    const reflect=()=>{document.documentElement.dataset.still=String(document.hidden||this.engine.reducedMotion)};
+    document.addEventListener('visibilitychange',reflect);reflect();
   }
 
   private standingsSignature = '';
 
   private clearRoot() {
+    this.sortTicket=null;this.sortUntil=-1;this.hudCountdownEl=null;
     this.hudToastEl = this.inspectionPanel = null;
     this.standingsSignature = '';
     this.root.innerHTML = '';
@@ -207,6 +212,7 @@ export class UIManager {
 
       <div class="hud-center-stage">
         <div class="countdown-banner hidden" id="hud-countdown">3</div>
+        <div id="hud-sort-ticket" class="sort-ticket hidden" role="status"><b>BON GESTE !</b><span>BOOST GAGNÉ <i>↗</i></span></div>
         <div class="feedback-toast hidden" id="hud-toast">
           <div class="ft-main" id="hud-toast-main"></div>
           <div class="ft-sub" id="hud-toast-sub"></div>
@@ -240,10 +246,15 @@ export class UIManager {
     this.hudPosEl = wrap.querySelector('#hud-pos');
     this.hudStandingsEl = wrap.querySelector('#hud-standings');
     this.hudCountdownEl = wrap.querySelector('#hud-countdown');
-    this.hudToastEl = wrap.querySelector('#hud-toast');
+    this.hudToastEl = wrap.querySelector('#hud-toast');this.sortTicket=wrap.querySelector('#hud-sort-ticket');
     this.hudTriScoreEl = wrap.querySelector('#hud-tri-score');
     this.hudBoostFills = Array.from(wrap.querySelectorAll('.boost-seg-fill'));
     this.hudRouteEl = wrap.querySelector('#hud-route');
+  }
+
+  public confirmSort(time:number){
+    if(!this.sortTicket)return;this.sortUntil=time+1.08;
+    this.hudToastEl?.classList.add('hidden');this.sortTicket.classList.remove('hidden');
   }
 
   public showToast(mainText: string, subText = '', isWarning = false, durationSec = 2.4) {
@@ -288,10 +299,11 @@ export class UIManager {
     this.hudTimerEl?.closest('.hud-root')?.classList.toggle('on-grid', raceTime <= 0);
     if (this.hudDistanceEl) this.hudDistanceEl.style.transform = `scaleX(${Math.max(0,Math.min(1,(START_Z-player.z)/(START_Z-FINISH_Z)))})`;
 
+    if(this.sortTicket && raceTime>=this.sortUntil)this.sortTicket.classList.add('hidden');
     // Countdown banner
     if (this.hudCountdownEl) {
       if (countdownText) {
-        this.hudCountdownEl.textContent = countdownText;
+        this.hudCountdownEl.textContent = countdownText;this.hudCountdownEl.dataset.go=String(countdownText==='GO !');
         this.hudCountdownEl.classList.remove('hidden');
       } else {
         this.hudCountdownEl.classList.add('hidden');
@@ -488,7 +500,7 @@ export class UIManager {
   }
 
   private wireAudioAndQualityControls(container: HTMLElement) {
-    const motion=container.querySelector<HTMLButtonElement>('#opt-motion');motion?.addEventListener('click',()=>{this.engine.reducedMotion=!this.engine.reducedMotion;motion.textContent=this.engine.reducedMotion?'MOUVEMENT RÉDUIT':'DYNAMIQUES';motion.setAttribute('aria-pressed',String(this.engine.reducedMotion));});
+    const motion=container.querySelector<HTMLButtonElement>('#opt-motion');motion?.addEventListener('click',()=>{this.engine.reducedMotion=!this.engine.reducedMotion;document.documentElement.dataset.still=String(document.hidden||this.engine.reducedMotion);motion.textContent=this.engine.reducedMotion?'MOUVEMENT RÉDUIT':'DYNAMIQUES';motion.setAttribute('aria-pressed',String(this.engine.reducedMotion));});
     const mIn = container.querySelector('#opt-master') as HTMLInputElement | null;
     const muIn = container.querySelector('#opt-music') as HTMLInputElement | null;
     const sfIn = container.querySelector('#opt-sfx') as HTMLInputElement | null;

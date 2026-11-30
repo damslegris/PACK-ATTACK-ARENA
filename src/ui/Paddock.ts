@@ -38,6 +38,7 @@ export function homeMarkup(loading: boolean, muted: boolean) {
     </header>
     <section class="race-poster" aria-labelledby="poster-title">
       <div class="poster-ink" aria-hidden="true"></div>
+      <div class="poster-chips" aria-hidden="true">${Array.from({length:11},(_,i)=>`<i style="--x:${(i*37+5)%98}%;--y:${(i*41+11)%96}%;--wait:${-i*1.74}s;--cycle:${8+i%4}s;--rot:${i*63}deg"></i>`).join('')}</div>
       <span class="print-register r-one" aria-hidden="true"></span><span class="print-register r-two" aria-hidden="true"></span>
       <div class="poster-copy">
         <div class="poster-kicker"><b><i class="racing-slashes"></i> ARÈNE 01</b><span></span> TRI OR DIE</div>

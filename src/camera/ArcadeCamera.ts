@@ -99,8 +99,11 @@ export class ArcadeCamera {
     const targetFov=THREE.MathUtils.clamp(THREE.MathUtils.lerp(53.5,51,launch)+Math.max(0,speed-11)*.48+swing*(this.reduced?.12:1),50,76.0);
     this.smoothFov=THREE.MathUtils.damp(this.smoothFov,targetFov,this.recoil>.22?24:boosting?12.2:5.7,dt);
     if(Math.abs(camera.fov-this.smoothFov)>.025){camera.fov=this.smoothFov;camera.updateProjectionMatrix();}
-    const dist=THREE.MathUtils.lerp(4.38,4.05,launch)+sizeExtra+.48*this.descentBlend+expressive*(.53*this.recoil+this.drawbar-.27*this.boostBlend+acceleration*.006);
-    const height=THREE.MathUtils.lerp(1.98,1.78,launch)+this.descentBlend*.94+sizeExtra*.53+pitchOffset*3.4+expressive*(.17*this.recoil-this.landing-.22*this.boostBlend);
+    // Close only the ordinary shoulder. Give the old boom back to a boost,
+    // a landing, a steep grade or the reduced-motion option. Same look-ahead.
+    const intimate=(this.reduced?0:1)*(1-this.boostBlend)*(1-this.descentBlend)*(r.grounded?1:0)*(1-.76*THREE.MathUtils.smoothstep(Math.abs(this.grade),.6,1.9));
+    const dist=-.48*intimate+THREE.MathUtils.lerp(4.38,4.05,launch)+sizeExtra+.48*this.descentBlend+expressive*(.53*this.recoil+this.drawbar-.27*this.boostBlend+acceleration*.006);
+    const height=-.22*intimate+THREE.MathUtils.lerp(1.98,1.78,launch)+this.descentBlend*.94+sizeExtra*.53+pitchOffset*3.4+expressive*(.17*this.recoil-this.landing-.22*this.boostBlend);
     const lookAheadZ=-7.1-this.descentBlend*4.7-this.boostBlend*2.65;
     const reception=r.finished?THREE.MathUtils.smoothstep(raceTime-r.finishTime,0,1.3):0;
     const lookAheadY=1.35+reception*.72+sizeExtra*.32+this.grade*.6-this.descentBlend*.36;
