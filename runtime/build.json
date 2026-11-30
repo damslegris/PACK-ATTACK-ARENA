@@ -1,9 +1,11 @@
 {
   "production": "10",
-  "sourceRevision": "87a6aa5c6c3d28f413029a79f2d77f32fc6c99dc",
-  "sourceDigest": "dabc78b70bcff96226b24bdbb25e1e78181b0a7874ea5c2beac56c4ea992ff5e",
+  "sourceRevision": "0d3fe8bf84cc7429fbeb5a17a956f6bae1ca491f",
+  "sourceDigest": "67715ee618896f4af8d9eafcc1eb8292c008a75f2585bb2a7f3d1a317e862bcb",
   "bundlePath": "runtime/pack-attack.bundle.js",
   "files": {
+    "assets/art/day10/ciel.webp": "5bd87b1d59e4790defe8430872f557df3e2633c93a963db8da7c5a076b3740a6",
+    "assets/art/day10/verriere.png": "13e6c05b1196fb80ee2d477369217368cd092fd99175226824af3abc26518f4f",
     "assets/art/plant/aiguillages-03.webp": "550a627173a141a7cd62d56ebd455c46b9bca98c0844bee8b77ebc636dbb9805",
     "assets/art/plant/cadences-05.webp": "56aaef4886f674027fd84b7bc7747d87dea408d72437768bec61fc8ea0b87f64",
     "assets/art/plant/enamel-atlas.webp": "aea190f791cfec520ac82574d61cce45a854bbaae1ee680e43b47575824e33da",
@@ -206,8 +208,8 @@
     "assets/textures/skins/skin_06_1.png": "52beeae1dad9ba22e693d297026dae0803c031881fd8b963604822d36a038335",
     "assets/textures/skins/skin_06_2.png": "3ad0f751794bbf9bedd65f28bcfb31c90a9db47f8b3a367b416020eed7e2cea5",
     "assets/textures/skins/skin_06_3.png": "eb9121308b52d51e27f9831da52fd82c484372645f30fb860f1221a9529f93ea",
-    "index.html": "dcce92783c983bdefbcf9cd979b11a90f3d0086a66d76d8b88987660f578cf10",
-    "runtime/pack-attack.bundle.js": "241dbbfc12493581cb0e904a92639ee8353ac1470f57033f7724d5984ac621bf",
+    "index.html": "96ffd92a4bd426be44303d9a39de0e3b075c902d765c75ef5292ad52d8dc961f",
+    "runtime/pack-attack.bundle.js": "0b8a7282b7f69f5d621165bf73f7b41dcab279e93281847c82ca51828d011022",
     "styles/main.css": "0ed97598b1956f82ea8931611906f3dfed2cbbb28115325c75096612c70fe5f4",
     "styles/paddock.css": "abcb390489ab882fa2e130687a8b4ceeb588ebbf18298bcb8865034cf68db50c"
   }
