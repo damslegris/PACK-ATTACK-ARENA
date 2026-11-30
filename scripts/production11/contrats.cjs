@@ -54,9 +54,7 @@ require("../production07/atelier.cjs")(
         if (want !== "GO !") assert.equal(r.ink, "rgb(244, 255, 0)");
         centers.push(r);
         if (want === "2" && width === 390)
-          await p
-            .locator("#hud-countdown")
-            .screenshot({ path: path.join(out, "encre-2.png") });
+          await p.screenshot({path:path.join(out,'encre-2.png'),clip:{x:r.box[0],y:r.box[1],width:r.box[2],height:r.box[3]}});
       }
       await cd.detach();
     }

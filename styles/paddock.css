@@ -72,3 +72,6 @@ button{color:inherit;font:inherit}button:focus-visible,input:focus-visible{outli
 .hud-root .countdown-banner::after{content:'';position:absolute;inset:0;z-index:-1;transform:skewX(-5deg);background:linear-gradient(143deg,#102118ed 0 23%,#13241bd9 23% 83%,#101310 83%);border-left:clamp(3px,.72vw,13px) solid var(--emerald);box-shadow:.017em .017em 0 #fff5}
 .hud-root .countdown-banner[data-go=true]::after{background:#05765b}.hud-root .countdown-banner::before{position:absolute;left:10%;top:1%;font-size:clamp(6px,.75vw,12px)}
 .quality-picks{display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.quality-hint{font:11px/1.4 var(--sans);color:#c3cfbe;max-width:48ch;margin:5px 0 12px}.definition select{font:700 12px var(--mono);background:#20352b;color:var(--paper);border:1px solid #6b796c;padding:4px}.definition select:disabled{opacity:.55}.modal-card{max-height:94vh;overflow-y:auto}
+/* Until the saved motion preference has been restored, the loading poster
+   stays still (also in private windows and background tabs). */
+.race-home:has(.boot-status) .poster-chips i{animation-play-state:paused;visibility:hidden}
