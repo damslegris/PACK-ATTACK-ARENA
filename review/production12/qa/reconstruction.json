@@ -1,0 +1,9 @@
+{
+  "checkout": "cf17adfc1b535fb51b60bc4d9040c513635669b5",
+  "source": "7681c9bf051edfc6bf887f7830f7653a8c41c3b6",
+  "sourceDigest": "b99cc7c6bd8e3a81622135c79940b5dfd14a6b06f42f4931d9a2ec9e7e762d44",
+  "bundle": "23285f52862427e6dff16f240dde5f6f7982271e40f574960730c64500011f53",
+  "manifest": "27a23ce4d2e2beec050800d6cf2e3e33126aa9f2aa0d158dfd6cfadcad9a6093",
+  "files": 239,
+  "method": "Git archive du lecteur distant ; recompilation TypeScript/esbuild avec les d\u00e9pendances verrouill\u00e9es, comparaison du manifeste, de l\u2019entr\u00e9e et de chaque fichier sign\u00e9. Pas un rebake Blender."
+}

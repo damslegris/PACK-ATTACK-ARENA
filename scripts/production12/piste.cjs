@@ -59,30 +59,81 @@ require("../production07/atelier.cjs")(
         errors,
       });
     };
-    const last = mode === "route" ? 1094 : 329;
+    const matrix = mode === "matrix";
+    const ref = require("../../review/production10/qa/projection.json"),
+      trace = [],
+      tiers = [];
+    if (matrix)
+      await run(
+        `window.events12=[];const step=m.physics.step.bind(m.physics);m.physics.step=(...a)=>{const events=step(...a);for(const ev of events)if(m.racers[ev.racerIndex].isPlayer)events12.push({...ev,t:+m.raceTime.toFixed(3)});return events;}`,
+      );
+    const last = matrix ? ref.rows.length - 1 : mode === "route" ? 1094 : 329;
     for (let i = 0; i <= last; i++) {
       const r = await run(
         "({phase:m.phase,z:r.z,x:r.x,vx:r.vx,t:+m.raceTime.toFixed(3),ground:r.grounded,finished:r.finished,rank:r.liveRank,cp:r.checkpointIndex})",
       );
-      if (mode === "route") {
-        if (marks.has(i)) await measure(marks.get(i), i);
+      if (matrix) trace.push([r.phase, r.t, +r.z.toFixed(2), r.rank, r.cp]);
+      if (mode === "route" || matrix) {
+        if (marks.has(i)) {
+          await measure(marks.get(i), i);
+          if (matrix) {
+            // Same tick, same chase camera. Refresh only absolute display poses.
+            for (const q of ["PERFORMANCE", "HIGH", "MEDIUM"]) {
+              await run(
+                `e.chooseQuality(arg);w.distantTrim=arg==='PERFORMANCE';e.updateSunTarget(r.x,r.y,r.z);w.update(m.raceTime,0,c.position,r.collectedTokens,r.z,false,m.phase==='COUNTDOWN'?3.4-m.countdownTimer:m.raceTime+3.4);draw()`,
+                q,
+              );
+              if (i === 8)
+                tiers.push(
+                  await run(
+                    `(()=>{const s=e.detail.surfaces;return {q:e.quality,aa:e.aaLabel,gl:e.renderer.getContext().getError(),map:e.sunLight.shadow.mapSize.x,casters:s.filter(v=>v.mesh.castShadow).length,movers:s.filter(v=>v.localCaster&&v.mesh.castShadow).length,protectedStock:s.filter(v=>v.keep&&v.mesh.material===v.hi).length}})()`,
+                  ),
+                );
+              if (q !== "MEDIUM") await photo(q + "-" + marks.get(i));
+            }
+            if (i === 855) {
+              const lens = await run(
+                `(()=>{document.querySelector('#speed-lines-overlay').style.visibility='hidden';draw();return {gain:e.slipstream.strength,aim:e.slipstream.target.toArray(),t:m.raceTime}})()`,
+              );
+              assert(lens.gain > 0.5);
+              for (const name of ["optique", "temoin"]) {
+                if (name === "temoin")
+                  await run("e.slipstream.strength=0;draw()");
+                const frame = await cd.send("Page.captureScreenshot", {
+                  format: "png",
+                });
+                await fs.writeFile(
+                  path.join(out, name + ".png"),
+                  Buffer.from(frame.data, "base64"),
+                );
+              }
+              await run(
+                "e.slipstream.strength=arg;document.querySelector('#speed-lines-overlay').style.visibility=''",
+                lens.gain,
+              );
+              await save("lens", lens);
+            }
+          }
+        }
         if ((i >= 276 && i <= 285) || (i >= 321 && i <= 330)) {
           await run("draw()");
           await photo("m" + i);
           motion.push([i, r.z]);
         }
-      } else if (mode === "definition" && [278,323].includes(i)) {
+      } else if (mode === "definition" && [278, 323].includes(i)) {
         await p.setViewportSize({ width: 1600, height: 925 });
         for (const h of [730, 900, 1080]) {
           await run(
             `e.handleResize();e.renderer.setPixelRatio(arg/925);e.renderer.setSize(1600,925,false);e.contactLighting.resize(e.renderer.domElement.width,e.renderer.domElement.height);c.updateMatrixWorld()`,
             h,
           );
-          await measure((i===278?"tri-":"grille-")+h, i);
+          await measure((i === 278 ? "tri-" : "grille-") + h, i);
         }
-        await p.setViewportSize({width:704,height:396});await run('e.handleResize()');
-      } else if(mode==='isole' && [8,278,323].includes(i)){await measure(marks.get(i),i);}
-      else if (mode === "aa" && i >= 321 && i <= 328) {
+        await p.setViewportSize({ width: 704, height: 396 });
+        await run("e.handleResize()");
+      } else if (mode === "isole" && [8, 278, 323].includes(i)) {
+        await measure(marks.get(i), i);
+      } else if (mode === "aa" && i >= 321 && i <= 328) {
         for (const n of ["edge", "post", "2", "4"]) {
           const aa = await run(`e.contactLighting.setAA(arg,e.renderer)`, n);
           if (i === 321) motion.push(aa);
@@ -94,7 +145,29 @@ require("../production07/atelier.cjs")(
         }
       }
       await book.drive(r);
-      await run("for(let j=0;j<6;j++)m.updateFrame(1/60)");
+      if (matrix && i >= 271 && i <= 294) {
+        for (let j = 0; j < 3; j++) {
+          await run("draw()");
+          await photo("virage-" + ((i - 271) * 3 + j));
+          await run("m.updateFrame(1/60);m.updateFrame(1/60)");
+        }
+      } else await run("for(let j=0;j<6;j++)m.updateFrame(1/60)");
+    }
+    if (matrix) {
+      const events = await run("events12");
+      assert.deepEqual(trace, ref.rows);
+      assert.deepEqual(events, ref.events);
+      assert.deepEqual(book.changes, ref.changes);
+      assert(tiers.every((v) => v.gl === 0 && v.movers > 0));
+      assert(tiers[0].casters < tiers[1].casters);
+      await save("continu", {
+        build: await run("build"),
+        marks: trace.length,
+        events: events.length,
+        inputs: book.changes.length,
+        finish: trace.at(-1),
+        tiers,
+      });
     }
     assert.deepEqual(errors, []);
     await save("lecture", {
