@@ -163,7 +163,7 @@ export const FACTIONS: FactionSpec[] = [
     homeArena: 'XXL RUN',
     colorHex: '#8838FF',
     colorInt: 0x8838ff,
-    modelFile: 'assets/models/manufacture09/corps_06.glb',
+    modelFile: 'assets/models/jour10/corps_06.glb',
     heightMeters: 1.65,
     widthMeters: 1.10,
     accessoryAttachY: 1.64,

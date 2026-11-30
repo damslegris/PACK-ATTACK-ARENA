@@ -132,7 +132,7 @@ export class UIManager {
       <section class="garage-panel garage-roster"><div class="garage-eyebrow">01 &nbsp;/&nbsp; ÉCURIE</div>
         <h2>LES FACTIONS</h2><div class="faction-grid">${FACTIONS.map((f,idx)=>`
           <button class="faction-card ${idx===factionIdx?'active':''}" style="--team:${f.colorHex}" data-fac="${idx}" aria-pressed="${idx===factionIdx}">
-            <img src="${localAsset(`assets/art/roster/${f.id}.webp`)}" width="48" height="52" alt=""><div class="fac-meta"><small>FACTION ${f.id}</small><strong>${f.name}</strong></div></button>`).join('')}
+            <img src="${localAsset(`assets/art/day10/portraits/${f.id}-${skinIdx}.webp`)}" width="48" height="52" alt=""><div class="fac-meta"><small>FACTION ${f.id}</small><strong>${f.name}</strong></div></button>`).join('')}
         </div></section>
       <div class="inspection"><div class="inspect-base">${icon('rotate')} <span>INSPECTION 360°</span></div></div>
       <section class="garage-panel garage-tune">
@@ -387,7 +387,7 @@ export class UIManager {
         <div class="finish-data"><div class="finish-ticket">
           <div class="finish-overline"><i class="racing-slashes"></i> BULLETIN DE COURSE</div>
           <h1 id="finish-title">ARRIVÉE</h1><div class="finish-place"><strong>${player.liveRank}<sup>${player.liveRank===1?'er':'e'}</sup></strong><span>SUR ${racers.length}</span></div>
-          <div class="finish-team"><img src="${localAsset(`assets/art/roster/${f.id}.webp`)}" width="65" height="70" alt=""><div><small>FACTION &nbsp; ${f.id}</small><b>${f.name}</b></div></div>
+          <div class="finish-team"><img src="${localAsset(`assets/art/day10/portraits/${f.id}-${player.skinIndex}.webp`)}" width="65" height="70" alt=""><div><small>FACTION &nbsp; ${f.id}</small><b>${f.name}</b></div></div>
           <dl class="finish-splits"><div><dt>CHRONO OFFICIEL</dt><dd>${formatRaceTime(player.finishTime)}</dd></div>
             <div><dt>SCORE TRI CITEO</dt><dd>${player.triScore} <small>PTS</small></dd></div></dl>
           <p class="finish-tip"><b>CONSIGNE CITEO &nbsp; / &nbsp; ${player.correctSorts} TRIS</b>${f.citeoTip}</p>

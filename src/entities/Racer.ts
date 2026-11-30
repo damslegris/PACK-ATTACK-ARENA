@@ -76,7 +76,7 @@ export function buildCharacterVisual(
           if (faction.slug === 'can') {
             const printedAluminum = src.clone();
             printedAluminum.map = skinTex;
-            printedAluminum.envMapIntensity = 1.24;
+            printedAluminum.envMapIntensity = 1.16;printedAluminum.roughness=.32;
             return printedAluminum;
           } else if (faction.slug === 'xxl') {
             // Flexible metallized snack pouch film with subtle crinkle normal shimmer
@@ -84,14 +84,14 @@ export function buildCharacterVisual(
               name: src.name,
               map: skinTex,
               color: 0xffffff,
-              metalness: 0.23,
-              roughness: 0.34,
+              metalness: 0.17,
+              roughness: 0.39,
               normalMap: foilNorm,
-              normalScale: new THREE.Vector2(0.17, 0.17),
+              normalScale: new THREE.Vector2(0.085, 0.085),
               anisotropy: 0.37,
               anisotropyRotation: Math.PI * 0.5,
-              clearcoat: 0.57,
-              clearcoatRoughness: 0.20,
+              clearcoat: 0.32,
+              clearcoatRoughness: 0.31,
               envMapIntensity: 1.32,
             });
           } else if (faction.slug === 'bottle') {
@@ -120,8 +120,8 @@ export function buildCharacterVisual(
               map: skinTex,
               color: 0xffffff,
               metalness: 0.02,
-              roughness: 0.39,
-              clearcoat: 0.31,
+              roughness: faction.slug==='pump'?.38:.45,
+              clearcoat: 0.25,
               clearcoatRoughness: 0.24,
               envMapIntensity: 1.15,
             });
@@ -133,9 +133,9 @@ export function buildCharacterVisual(
             color: thickRim ? 0xc5ded8 : 0xe1f1ed,
             transparent: true,
             opacity: thickRim ? 0.46 : 0.15,
-            roughness: 0.085,
+            roughness: 0.115,
             clearcoat: 1.0,
-            clearcoatRoughness: 0.055,
+            clearcoatRoughness: 0.10,
             ior: 1.5,
             depthWrite: false,
             envMapIntensity: 1.48,
@@ -171,7 +171,7 @@ export function buildCharacterVisual(
           const std = src.clone();
           std.map=assets.envTextures.get('opercule_'+(skinIndex%4))??null;
           std.metalness = 0.74;
-          std.roughness = 0.33;
+          std.roughness = 0.39;
           std.normalMap = foilNorm;
           std.normalScale = new THREE.Vector2(0.077, 0.077);
           std.envMapIntensity = 1.54;
@@ -196,7 +196,7 @@ export function buildCharacterVisual(
             metalness: 0.28,
             roughness: 0.34,
             normalMap: foilNorm,
-            normalScale: new THREE.Vector2(0.24, 0.24),
+            normalScale: new THREE.Vector2(.085,.085),
             clearcoat: 0.55,
             envMapIntensity: 1.32,
           });

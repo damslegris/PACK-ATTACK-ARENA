@@ -393,7 +393,7 @@ export const PUSHER_BLOCKS: PusherBlockSpec[] = [
   { id: 'pb_s5_2', cargo: 'CARDBOARD', xBase:  6.0, yBase: 7.0, z: -498, width: 1.57, height: 1.55, depth: 1.26, amplitudeX: 4.5, freq: 0.50, phase: 3.6 },
   // Four gauge shoes on the existing inboard inspection plates of the pit.
   // Short strokes leave both the outboard lane and the lower return clear.
-  ...[-698.25,-705.94].flatMap((z,row)=>[-2.25,2.05].map((xBase,col)=>({id:`jauge6_${row}_${col}`,xBase,yBase:10.2+(-689-z)/90+.028,z,width:1.15,height:.73,depth:1.34,amplitudeX:.54,freq:.37,phase:.35+Math.PI*((row+col)%2)}))),
+  ...[-698.25,-705.94].flatMap((z,row)=>[-2.25,2.96].map((xBase,col)=>({id:`jauge6_${row}_${col}`,xBase,yBase:10.2+(-689-z)/90+.028,z,width:col?.99:1.15,height:.73,depth:1.34,amplitudeX:col?.34:.54,freq:.37,phase:.35+Math.PI*((row+col)%2)}))),
   // Co-acting centring slides. At closest approach a 2.55 m throat stays
   // open at the lane datum x=-1.3, irrespective of the factory clock.
   {id:'pb_s6_C',xBase:2.42,yBase:10.55,z:-722,width:2.65,height:.88,depth:1.55,amplitudeX:1.12,freq:.3,phase:1.2},
