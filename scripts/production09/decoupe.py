@@ -12,7 +12,8 @@ table = json.loads(raw[8:offset])
 rows = []
 for f in range(1, 7):
     name = f"corps_0{f}"
-    data = (R / f"assets/models/manufacture09/{name}.glb").read_bytes()
+    depot = "jour10" if f == 6 and "--jour10" in sys.argv[2:] else "manufacture09"
+    data = (R / f"assets/models/{depot}/{name}.glb").read_bytes()
     l = struct.unpack_from("<I", data, 12)[0]
     g = json.loads(data[20 : 20 + l])
     b = data[28 + l :]

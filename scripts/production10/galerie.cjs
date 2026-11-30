@@ -90,6 +90,7 @@ const [root, base, out] = process.argv.slice(2),
       routes[q] = await images.count();
       assert.equal(routes[q], q === "PERFORMANCE" ? 13 : 9);
       for (const im of await images.all()) {
+        await im.scrollIntoViewIfNeeded();
         const f = await im.evaluate(
           (v) => new URL(v.src).pathname.split("/production10/")[1],
         );
@@ -105,6 +106,7 @@ const [root, base, out] = process.argv.slice(2),
     const tiles = p.locator("#press img");
     assert.equal(await tiles.count(), 24);
     for (const im of await tiles.all()) {
+      await im.scrollIntoViewIfNeeded();
       const s = await im.evaluate(async (v) => {
         await v.decode();
         return [v.naturalWidth, v.naturalHeight, v.src];
@@ -185,6 +187,16 @@ const [root, base, out] = process.argv.slice(2),
       }
     }
     await walk("");
+    await p.locator("#films button").first().click();
+    const chapter = p.locator("#chapters button").nth(2);
+    await chapter.click();
+    const at = Number(await chapter.getAttribute("data-time"));
+    await p.waitForFunction(
+      (t) =>
+        Math.abs(document.querySelector("#projector").currentTime - t) < 0.05,
+      at,
+      { polling: 50, timeout: 15000 },
+    );
     await p.selectOption("#group", "Banc de rendu");
     await p.locator("#cut").evaluate((v) => {
       v.value = "45";
@@ -240,6 +252,7 @@ const [root, base, out] = process.argv.slice(2),
       portraits: 24,
       media,
       lab,
+      chapterTime: at,
       mobile: 390,
       verified: [...verified].sort(),
       errors,

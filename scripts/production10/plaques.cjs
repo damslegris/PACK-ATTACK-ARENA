@@ -1,5 +1,5 @@
 // Mounting audit: sample the face of every printed transfer and gate cassette,
-// not just its centre. A two-metre normal sightline detects a brow piercing
+// not just its centre. A 1.6 m normal sightline detects a brow piercing
 // typography; it is NOT a claim that another racer never occludes a sign.
 const assert = require("node:assert/strict");
 const [url, out] = process.argv.slice(2);
@@ -29,7 +29,15 @@ for(const o of skins){const a=o.geometry.attributes,verts=a.position,n=a.normal,
  for(const u of [.12,.31,.51,.73,.89])for(const v of [.21,.50,.79]){pt.copy(orig).addScaledVector(dx,u).addScaledVector(dy,v);pos.copy(pt).addScaledVector(h,1.6);ray.set(pos,h.clone().negate());ray.near=.001;ray.far=1.5995;const x=ray.intersectObjects(visible,false).find(y=>y.object!==o);if(x)hit.push([u,v,x.object.name||x.object.material?.name,+x.distance.toFixed(3)]);checks++;}result.push({z:+s.z.toFixed(2),x:+s.x.toFixed(2),from:middle.toArray(),checks,hit});}}
 return result})()`);
     await save("plaques", { build: await run("build"), rows, errors });
-    assert(rows.length >= 24, rows.length);
+    assert.equal(
+      rows.length,
+      26,
+      "12 transfer signs + both faces of 7 gate cassettes",
+    );
+    assert(
+      rows.every((r) => r.hit.every((h) => 1.6 - h[3] > 0.25)),
+      "A frame penetrates a cassette or its immediate 25 cm reading plane",
+    );
     assert.deepEqual(errors, []);
     console.log(
       rows.length,

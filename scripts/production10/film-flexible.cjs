@@ -13,6 +13,12 @@ require("../production07/atelier.cjs")(
     await run(
       "e.setQuality('MEDIUM');document.getElementById('ui-layer').style.visibility='hidden';m.selectedFactionIdx=5;",
     );
+    // Set one lens from the tallest mounted outfit, then keep that lens for
+    // every azimuth and livery. The first trial cropped the crown at its tip.
+    const fit = await run(
+      `(()=>{let lo=Infinity,hi=-Infinity,rad=0;const v=c.position.clone();for(let i=0;i<4;i++){m.selectedSkinIdx=i;m.selectedAccessoryIdx=[0,4,7,1][i];m.rebuildGarageAvatar();m.garageGroup.updateWorldMatrix(true,true);m.garageGroup.traverseVisible(o=>{if(!o.isMesh)return;const at=o.geometry.attributes.position;for(let j=0;j<at.count;j++){v.fromBufferAttribute(at,j).applyMatrix4(o.matrixWorld);lo=Math.min(lo,v.y);hi=Math.max(hi,v.y);rad=Math.max(rad,Math.hypot(v.x,v.z-6));}})}return {cy:(lo+hi)/2,dist:1.075*Math.hypot(rad,(hi-lo)/2)/Math.sin(20*Math.PI/180),lo,hi,rad}})()`,
+    );
+    let maxNDC = 0;
     const enc = await require("../production06/projection.cjs")(
       p,
       path.join(out, "soufflets.mp4"),
@@ -21,11 +27,19 @@ require("../production07/atelier.cjs")(
     try {
       for (let i = 0; i < 4; i++) {
         await run(
-          "m.selectedSkinIdx=arg;m.selectedAccessoryIdx=[0,4,7,1][arg];m.rebuildGarageAvatar();m.updateFrame(1/60);c.clearViewOffset();c.position.set(.1,1.47,9.22);c.lookAt(0,1.13,6);c.fov=37;c.updateProjectionMatrix()",
-          i,
+          "const [i,b]=arg;m.selectedSkinIdx=i;m.selectedAccessoryIdx=[0,4,7,1][i];m.rebuildGarageAvatar();m.updateFrame(1/60);c.clearViewOffset();c.position.set(.1,b.cy+.21,6+b.dist);c.lookAt(0,b.cy,6);c.fov=40;c.updateProjectionMatrix()",
+          [i, fit],
         );
         for (let j = 0; j < 32; j++) {
-          await run("m.garageGroup.rotation.y=arg;draw()", (j * Math.PI) / 16);
+          const edge = await run(
+            `(()=>{m.garageGroup.rotation.y=arg;draw();let n=0;const v=c.position.clone();m.garageGroup.traverseVisible(o=>{if(!o.isMesh)return;const at=o.geometry.attributes.position;for(let k=0;k<at.count;k++){v.fromBufferAttribute(at,k).applyMatrix4(o.matrixWorld).project(c);n=Math.max(n,Math.abs(v.x),Math.abs(v.y));}});return n})()`,
+            (j * Math.PI) / 16,
+          );
+          assert(
+            edge < 0.965,
+            `mounted silhouette outside print margin: ${edge}`,
+          );
+          maxNDC = Math.max(maxNDC, edge);
           await enc.frame();
           if (j % 8 === 0) await shot(`soufflet-${i}-${j / 8}`);
           n++;
@@ -41,6 +55,8 @@ require("../production07/atelier.cjs")(
     await save("rotation", {
       build: await run("build"),
       pictures: n,
+      fit,
+      maxNDC,
       anglesPerSkin: 32,
       cosmetics: [0, 4, 7, 1],
       errors,

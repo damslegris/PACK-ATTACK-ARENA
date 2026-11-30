@@ -1,0 +1,10 @@
+page.evaluate: TypeError: Cannot read properties of null (reading 'time')
+    at eval (eval at <anonymous> (eval at evaluate (:234:30)), <anonymous>:1:321)
+    at eval (eval at <anonymous> (eval at evaluate (:234:30)), <anonymous>:1:726)
+    at eval (eval at evaluate (:234:30), <anonymous>:7:18)
+    at UtilityScript.evaluate (<anonymous>:236:17)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at run (/home/user/PACK-ATTACK-ARENA/scripts/production07/atelier.cjs:23:9)
+    at state (/home/user/PACK-ATTACK-ARENA/scripts/production10/horloge.cjs:15:7)
+    at /home/user/PACK-ATTACK-ARENA/scripts/production10/horloge.cjs:21:21
+    at async atelier (/home/user/PACK-ATTACK-ARENA/scripts/production07/atelier.cjs:57:5)

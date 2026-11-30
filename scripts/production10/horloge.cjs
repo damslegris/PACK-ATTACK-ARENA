@@ -13,7 +13,7 @@ require("../production07/atelier.cjs")(
     });
     const state = () =>
       run(
-        `(()=>{const lod=slots=>({near:slots.filter(v=>v.mesh.geometry===v.hi).length,field:slots.filter(v=>v.mesh.geometry===v.lo).length}),f=w.root.getObjectByName('Pavillon du tri 0'),shoes=w.animatedPushers.filter(v=>v.spec.id.startsWith('jauge6_')||v.spec.id.startsWith('pb_s6_'));return {phase:m.phase,t:m.raceTime,clock:d.time,axes:w.startAxes.map(v=>[v.name,v.rotation.y]),socle:w.root.getObjectByName('Socle').matrixWorld.toArray(),flag:Array.from(f.geometry.attributes.position.array.slice(-15)),shoes:shoes.map(b=>[b.spec.id,...b.mesh.position.toArray()]),r:[r.x,r.y,r.z],roster:m.racers.length,camera:c.position.toArray(),plant:lod(e.detail.staticSlots),stock:lod(e.detail.actorSlots),lens:[c.fov,e.slipstream.strength]}})()`,
+        `(()=>{const lod=slots=>({near:slots.filter(v=>v.mesh.geometry===v.hi).length,field:slots.filter(v=>v.mesh.geometry===v.lo).length}),f=w.root.getObjectByName('Pavillon du tri 0'),shoes=w.animatedPushers.filter(v=>v.spec.id.startsWith('jauge6_')||v.spec.id.startsWith('pb_s6_'));return {phase:m.phase,t:m.raceTime,clock:d?.time??null,axes:w.startAxes.map(v=>[v.name,v.rotation.y]),socle:w.root.getObjectByName('Socle').matrixWorld.toArray(),flag:Array.from(f.geometry.attributes.position.array.slice(-15)),shoes:shoes.map(b=>[b.spec.id,...b.mesh.position.toArray()]),r:[r.x,r.y,r.z],roster:m.racers.length,camera:c.position.toArray(),plant:lod(e.detail.staticSlots),stock:lod(e.detail.actorSlots),lens:[c.fov,e.slipstream.strength]}})()`,
       );
     await run("m.startRace(2026)");
     await dt(0.22);
@@ -24,6 +24,7 @@ require("../production07/atelier.cjs")(
     const b = await state();
     assert.equal(b.phase, "COUNTDOWN");
     assert.equal(a.t, b.t);
+    assert.equal(a.clock, null);
     assert.equal(a.roster, 12);
     assert.deepEqual(a.r, b.r);
     assert.deepEqual(a.socle, b.socle);
@@ -53,6 +54,7 @@ require("../production07/atelier.cjs")(
     for (const k of ["clock", "axes", "flag", "shoes", "socle", "r"])
       assert.deepEqual(frozen[k], parked[k], k);
     assert.equal(parked.roster, 1);
+    assert.equal(typeof parked.clock, "number");
     assert.equal(parked.shoes.length, 6);
     await press("KeyP");
     await dt(0.32);
