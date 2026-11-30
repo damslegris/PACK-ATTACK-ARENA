@@ -391,7 +391,13 @@ export const PUSHER_BLOCKS: PusherBlockSpec[] = [
   { id: 'pb_s2_2', cargo: 'CARDBOARD', xBase: 1.4, yBase: 0, z: -120, width: 2.45, height: 0.92, depth: 1.5, amplitudeX: 3.9, freq: 0.37, phase: 3.14 },
   { id: 'pb_s5_1', cargo: 'CARDBOARD', xBase: -6.0, yBase: 7.0, z: -464, width: 2.6, height: 1.0, depth: 1.6, amplitudeX: 4.5, freq: 0.50, phase: 0.5 },
   { id: 'pb_s5_2', cargo: 'CARDBOARD', xBase:  6.0, yBase: 7.0, z: -498, width: 1.57, height: 1.55, depth: 1.26, amplitudeX: 4.5, freq: 0.50, phase: 3.6 },
-  { id: 'pb_s6_C', xBase: 0, yBase: 10.55, z: -722, width: 2.65, height: 0.88, depth: 1.55, amplitudeX: 5.1, freq: 0.3, phase: 1.2 },
+  // Four gauge shoes on the existing inboard inspection plates of the pit.
+  // Short strokes leave both the outboard lane and the lower return clear.
+  ...[-698.25,-705.94].flatMap((z,row)=>[-2.25,2.05].map((xBase,col)=>({id:`jauge6_${row}_${col}`,xBase,yBase:10.2+(-689-z)/90+.028,z,width:1.15,height:.73,depth:1.34,amplitudeX:.54,freq:.37,phase:.35+Math.PI*((row+col)%2)}))),
+  // Co-acting centring slides. At closest approach a 2.55 m throat stays
+  // open at the lane datum x=-1.3, irrespective of the factory clock.
+  {id:'pb_s6_C',xBase:2.42,yBase:10.55,z:-722,width:2.65,height:.88,depth:1.55,amplitudeX:1.12,freq:.3,phase:1.2},
+  {id:'pb_s6_G',xBase:-5.02,yBase:10.55,z:-722,width:2.65,height:.88,depth:1.55,amplitudeX:1.12,freq:.3,phase:1.2+Math.PI},
   { id: 'pb_s7_1', cargo: 'CARDBOARD', xBase: -4.8, yBase: 19.86, z: -880, width: 1.8, height: 0.8, depth: 1.25, amplitudeX: 1.4, freq: 0.35, phase: 0.0 },
   { id: 'pb_s7_2', cargo: 'CARDBOARD', xBase: 4.8, yBase: 22.43, z: -898, width: 1.8, height: 0.8, depth: 1.25, amplitudeX: 1.4, freq: 0.35, phase: 3.14 },
   { id: 'pb_s7_3', cargo: 'CARDBOARD', xBase: 0, yBase: 25, z: -922, width: 2.45, height: 0.9, depth: 1.5, amplitudeX: 4.5, freq: 0.35, phase: 1.57 },
@@ -462,25 +468,25 @@ export const SORTING_PORTALS: SortingPortalSpec[] = [
 ];
 
 export const ECO_TOKENS: EcoTokenSpec[] = [
-  { id: 'tok_01', x:  4.2, y: 2.675,  z: -42 },
+  { id: 'tok_01', x: 4.2, y: 2.99,  z: -42 },
   { id: 'tok_02', x: -4.2, y: 0.8,  z: -70 },
   { id: 'tok_03', x:  0.0, y: 2.8,  z: -140 },
-  { id: 'tok_04', x: -7.6, y: 2.9,  z: -172 },
-  { id: 'tok_05', x:  7.6, y: 2.9,  z: -192 },
-  { id: 'tok_06', x:  0.0, y: 2.9,  z: -220 },
+  { id: 'tok_04', x: -6.58, y: 2.9,  z: -172 },
+  { id: 'tok_05', x: -0.62, y: 4.4,  z: -192 },
+  { id: 'tok_06', x: 0.5, y: 4.55,  z: -220 },
   { id: 'tok_07', x: -6.4, y: 5.2,  z: -312 },
   { id: 'tok_08', x:  6.4, y: 5.2,  z: -312 },
-  { id: 'tok_09', x:  0.0, y: 6.5,  z: -364 },
+  { id: 'tok_09', x: 0, y: 7.06,  z: -364 },
   { id: 'tok_10', x: -5.2, y: 7.9,  z: -468 },
   { id: 'tok_11', x:  5.2, y: 7.9,  z: -498 },
   { id: 'tok_12', x:  0.0, y: 7.9,  z: -518 },
-  { id: 'tok_13', x:  9.0, y: 10.6, z: -662 },
-  { id: 'tok_14', x: -9.0, y: 11.6, z: -742 },
-  { id: 'tok_15', x: -7.8, y: 15.2, z: -820 },
-  { id: 'tok_16', x:  7.8, y: 15.2, z: -820 },
+  { id: 'tok_13', x: 3.62, y: 10.8, z: -662 },
+  { id: 'tok_14', x: -3.31, y: 11.64, z: -742 },
+  { id: 'tok_15', x: -5.24, y: 15.48, z: -820 },
+  { id: 'tok_16', x: 5.24, y: 15.48, z: -820 },
   { id: 'tok_17', x:  0.0, y: 27.42, z: -888 },
-  { id: 'tok_18', x: -4.5, y: 24.8, z: -1006 },
-  { id: 'tok_19', x:  4.5, y: 15.5, z: -1058 },
+  { id: 'tok_18', x: -4.5, y: 26.37, z: -1006 },
+  { id: 'tok_19', x: 4.5, y: 16.41, z: -1058 },
   { id: 'tok_20', x:  0.0, y:  3.5, z: -1218 },
 ];
 

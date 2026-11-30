@@ -540,7 +540,11 @@ export function buildJunctions(
     for (const [i, z] of [-780.6, -797.9].entries()) {
       const x = -14.4,
         h = 21.3 + i * 1.85;
-      pier(j, x, z, 10.83, 6.64, 8.39);
+      // Both old coplanar faces were at 10.83: the cream pier flickered
+      // through its iron top. Land ONE shot-blasted bearing table on grout.
+      const crown=10.83,soffit=crown-.43;
+      j.box(x,(soffit+base)/2,z,6.64,soffit-base,8.39,0xb2b4a6,6);
+      j.cast(x,crown-.215,z,6.95,.43,8.71,.084,0x647771,6);
       for (const dx of [-2.75, 2.75]) {
         j.span(
           [x + dx, 10.9, z + 2.47],

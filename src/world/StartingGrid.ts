@@ -193,7 +193,6 @@ export function paintStartingGrid(width: number, nearZ: number, farZ: number): T
   const tick=-6.65;
   for(const k of [-1,1]){const at=k*(width*.5-1.45);
     rect('#ffd536',at-1.13,tick,2.26,.14);
-    ctx.fillStyle='#fff7cf';ctx.font=`italic 900 ${Math.round(.38/(nearZ-farZ)*canvas.height)}px PackDisplay, sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('DÉPART',u(at),v(tick+.46),2.09/width*canvas.width);
   }
   for (let col=0; col<tiles; col++) {
     const d=width/tiles;

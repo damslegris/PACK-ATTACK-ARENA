@@ -46,6 +46,11 @@ export function makeOpticalHeadPainter(emit:ArchitectureMesh,m:IndustrialMateria
     // Machined scan cassette and its optical diffuser remain overhead.
     box(emit,m.structure,[w*.59,.29,1.31],[x,y+clear-.085,z-.62],.09);
     box(emit,lamp,[w*.49,.07,.28],[x,y+clear-.24,z-.31],.025);
+    if(z===-286){for(const s of [-1,1]){
+      // Reflector trough seated in the lip, opal nose visible from approach.
+      box(emit,m.structure,[w*.37,.205,.68],[x+s*w*.227,y+clear-.085,z+.25],.067);
+      box(emit,m.alloy,[w*.352,.12,.59],[x+s*w*.227,y+clear-.191,z+.27],.038);
+      box(emit,lamp,[w*.322,.077,.36],[x+s*w*.227,y+clear-.263,z+.35],.032);}}
     for(const s of [-1,1])box(emit,m.alloy,[.39,.23,2.16],[x+s*w*.40,y+crown+.10,z-.49],.04);
   };
 }

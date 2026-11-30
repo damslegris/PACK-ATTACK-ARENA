@@ -107,9 +107,13 @@ export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials,
       ctx.closePath();
       ctx.fill();
     }
-    ctx.textAlign = 'center';
-    ctx.font = 'italic 900 101px PackDisplay, sans-serif';
-    ctx.fillText(word, 256, 177, 451);
+    // Read at a grazing angle. The outline describes a launch edge;
+    // reverse teeth warn of counterflow, paired tongues indicate a transfer.
+    const poly=(pts:number[][])=>{ctx.beginPath();for(const [i,[u,v]] of pts.entries())i?ctx.lineTo(u,v):ctx.moveTo(u,v);ctx.closePath();ctx.fill();};
+    if(word==='SAUT'){for(const k of [0,1]){const y=183-k*67;poly([[76,y+31],[256,y-44],[436,y+31],[436,y+56],[256,y-15],[76,y+56]]);}}
+    else if(word==='CONTREFLUX'){for(const x of [104,218,332])poly([[x,72],[x+45,114],[x+90,72],[x+90,147],[x+45,192],[x,147]]);}
+    else if(word==='PONT MOBILE'){for(const x of [83,283])poly([[x,204],[x+53,126],[x+16,126],[x+78,64],[x+137,126],[x+103,126],[x+49,204]]);}
+    else for(const y of [84,142,199])poly([[90,y+28],[256,y-21],[422,y+28],[422,y+46],[256,y],[90,y+46]]);
     const map = new THREE.CanvasTexture(canvas);
     map.colorSpace = THREE.SRGBColorSpace;
     const material = new THREE.MeshStandardMaterial({ map, roughness: 0.78 });
