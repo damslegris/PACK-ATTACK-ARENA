@@ -1,4 +1,10 @@
-# PACK ATTACK — Production 08 · Matière et propulsion
+# PACK ATTACK — Production 09 · La Manufacture
+
+**Programme : `33273953` · lecteur et lot d’assets : `7359edc` · bundle : `73bfdd3a88f44968` · 206 fichiers vérifiés.** [Lancer sur Mac](README.md) · [tirages, films et comparaisons](review/production09/README.md) · [réception et réserves](review/production09/validation.md) · [coût](review/production09/cout.md). Livraison sur `arena/8ffc9ed8-pack-attack-arena`, [PR #1](https://github.com/damslegris/PACK-ATTACK-ARENA/pull/1) ouverte, sans fusion. Le tag `production-08-matiere-et-propulsion` préserve `6c980dbb`.
+
+Six corps refabriqués et 24 impressions sur les acteurs jouables ; fiches dans le panneau d’équipement, outillage et finissages de la manufacture, gare au-delà de la ligne, propulsion visuelle et sonore. Pas de changement de règles de course. La séquence au clavier et les six grilles conservent la télémétrie 08. Le lot a été reçu dans un clone GitHub sans npm : [reçu du programme et des assets](review/production09/qa/recu-lecteur.json). Contrôles Chromium/SwiftShader, pas de signature d’un spécialiste humain ni de certification GPU Mac.
+
+## Archive — Production 08 · Matière et propulsion
 
 **Lecteur publié : `4efa968b`, source affichée `d0083996`, bundle `4759d526262051bb`, 168 fichiers vérifiés.** [Jouer sur Mac](README.md) · [salle des tirages](review/production08/README.md) · [réception, réserves et contrôles](review/production08/validation.md). Branche `arena/8ffc9ed8-pack-attack-arena`, [PR #1](https://github.com/damslegris/PACK-ATTACK-ARENA/pull/1) ouverte, sans fusion dans `main`. Retour 07 : `production-07-lignes-jumelles` (`7c6ac195`).
 

@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#132b24" />
+    <title>La Manufacture · PACK ATTACK 09</title>
+    <link rel="stylesheet" href="salle.css" />
+    <script defer src="salle.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#epreuves">Aller aux comparaisons</a>
+    <header>
+      <div class="top">
+        <a class="wordmark" href="../../" aria-label="Jouer à Pack Attack"
+          ><i></i> PACK ATTACK</a
+        ><span class="mono folio">BUREAU D’EXPÉDITION <b>/ 009</b></span>
+        <nav aria-label="Dossier">
+          <a href="#epreuves">Épreuves</a><a href="#cinematheque">Films</a
+          ><a href="#reception">Contrôles</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="cover" aria-labelledby="cover-title">
+        <div class="cover-type">
+          <p class="eyebrow"><b>PA / 09</b> &nbsp; TRI OR DIE</p>
+          <h1 id="cover-title">La manufacture<span>.</span></h1>
+          <p class="lead">
+            Du serti de la canette aux trois quais d’expédition. Les pièces à
+            l’établi, puis les mêmes pièces dans une course à douze.
+          </p>
+          <div class="actions">
+            <a class="button" href="../../">Jouer <span>↗</span></a
+            ><a class="ink-link" href="#epreuves">Comparer 08 et 09 ↓</a>
+          </div>
+        </div>
+        <figure class="hero">
+          <img
+            src="mouvement/ligne-live.jpg"
+            alt="Le pilote franchit le damier ; les trois quais se trouvent au-delà de la ligne."
+          />
+          <figcaption>
+            <span>FIG. 09—12</span><span>LIGNE PHOTO / 1 335 M</span>
+          </figcaption>
+        </figure>
+      </section>
+      <div class="register mono">
+        <span><i></i> LECTEUR 7359EDC</span><span>6 MATRICES</span
+        ><span>24 IMPRESSIONS</span><span>12 PARTANTS</span>
+      </div>
+      <section class="chapter" id="epreuves">
+        <div class="label">01 &nbsp; / &nbsp; CABINET DES TIRAGES</div>
+        <div class="head">
+          <h2>Comparer les épreuves</h2>
+          <p>
+            Les originaux s’ouvrent en pleine taille. À gauche, le témoin 08 ; à
+            droite, le lecteur 09. Aucune image de référence n’est collée dans
+            le rendu.
+          </p>
+        </div>
+        <div class="selectors">
+          <label
+            >Collection<select id="collection">
+              <option value="studio">Emballages</option>
+              <option value="piste">Caméra de course</option>
+              <option value="atelier">Outillage</option>
+            </select></label
+          ><label id="body-label">Emballage<select id="body"></select></label
+          ><label>Tirage<select id="proof"></select></label>
+          <div class="step">
+            <button id="prev" aria-label="Tirage précédent">←</button
+            ><button id="next" aria-label="Tirage suivant">→</button>
+          </div>
+        </div>
+        <div class="pair" id="pair">
+          <figure>
+            <figcaption><b>08</b> TÉMOIN</figcaption>
+            <a id="old-link"><img id="old" alt="Tirage témoin" /></a>
+          </figure>
+          <figure>
+            <figcaption><b>09</b> MANUFACTURE</figcaption>
+            <a id="new-link"><img id="new" alt="Tirage livré" /></a>
+          </figure>
+        </div>
+        <div class="legend">
+          <strong id="count" class="mono"></strong>
+          <p id="desc" aria-live="polite"></p>
+        </div>
+        <noscript
+          >Pour les comparaisons sans JavaScript, ouvrir le
+          <a href="README.md">catalogue Markdown</a>.</noscript
+        >
+      </section>
+      <section class="chapter dark" id="cinematheque">
+        <div class="label">02 &nbsp; / &nbsp; CABINE DE PROJECTION</div>
+        <div class="head">
+          <h2>La preuve en mouvement</h2>
+          <p>
+            Course au clavier, pas d’IA pour le pilote. Les vues comparées
+            gardent le même temps de jeu. Aucun film ne mesure la cadence d’un
+            Mac.
+          </p>
+        </div>
+        <div class="cinema">
+          <div class="screen">
+            <video
+              id="movie"
+              controls
+              playsinline
+              preload="metadata"
+              poster="mouvement/super.jpg"
+              src="cinema/tri.mp4"
+              aria-label="Projection sélectionnée"
+            ></video>
+            <div id="filmnote" class="legend"></div>
+          </div>
+          <div class="program">
+            <span class="mono">PROGRAMME / 05</span>
+            <div id="films"></div>
+            <label class="ear"
+              >BANDE D’ESSAI · BUS WEB AUDIO<audio
+                controls
+                preload="none"
+                src="cinema/timbres.m4a"
+              ></audio></label
+            ><small
+              >Maj, tri, cloche de réception, puis cloche sur muet. Prise
+              séparée, en temps réel.</small
+            >
+          </div>
+        </div>
+      </section>
+      <section class="chapter" id="reglages">
+        <div class="label">03 &nbsp; / &nbsp; ÉTALONNAGE</div>
+        <div class="head">
+          <h2>Lire la matière</h2>
+          <p>
+            Sur le même poste du lot livré : ciel diffus, source rasante, puis
+            éclairage de jeu. En Fluide, la priorité revient à la silhouette,
+            aux panneaux et à la chaussée.
+          </p>
+        </div>
+        <a href="planches/etude-09.jpg"
+          ><img
+            class="wide"
+            loading="lazy"
+            src="planches/etude-09.jpg"
+            alt="Deux postes sous trois éclairages réels"
+        /></a>
+        <div class="small-links">
+          <a href="planches/fermetures.jpg">12 détails de fermeture ↗</a
+          ><a href="planches/emballages.jpg">Les six silhouettes ↗</a
+          ><a href="paddock/1440x900.jpg">Paddock 1440 × 900 ↗</a
+          ><a href="paddock/390x844.jpg">Paddock portrait ↗</a>
+        </div>
+      </section>
+      <section class="chapter records" id="reception">
+        <div class="label">04 &nbsp; / &nbsp; BORDEREAU DE RÉCEPTION</div>
+        <div class="head">
+          <h2>Vérifier, reprendre</h2>
+          <p>
+            Ouvrir le jeu à la racine pour tester soi-même. La régie et les
+            mesures du banc logiciel ne remplacent pas l’essai humain sur le
+            matériel cible.
+          </p>
+        </div>
+        <div class="links">
+          <a href="validation.md"
+            ><b>01</b> Cahier de réception <span>↗</span></a
+          ><a href="cout.md"><b>02</b> Mesures de coût <span>↗</span></a
+          ><a href="qa/recu-lecteur.json"
+            ><b>03</b> Reçu du clone <span>↗</span></a
+          ><a href="../../blender/production09/README.md"
+            ><b>04</b> Maîtres Blender <span>↗</span></a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>PACK ATTACK &nbsp; / &nbsp; PRODUCTION 09</span
+      ><a href="../production08/">Retour au dossier 08</a>
+    </footer>
+  </body>
+</html>

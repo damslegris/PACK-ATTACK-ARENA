@@ -4,11 +4,13 @@
 
 Dans l’arène monumentale en plein air **TRI OR DIE**, **12 emballages iconiques** répartis en **6 factions officielles** s’affrontent à travers chicanes, tapis roulants, plateformes mobiles, usine de tri robotisée CITEO, ascension mécanique et descente écrasante jusqu’à la ligne d’arrivée.
 
-## Édition actuelle — Production 08 · Matière et propulsion
+## Édition actuelle — Production 09 · La Manufacture
+
+Les six emballages ont de nouveaux corps et 24 impressions. Dans le garage, la fiche est au-dessus des réglages, à côté du pilote ; faire tourner l’objet pour voir le dos, la fermeture et la fixation. En piste, traverser l’atelier, passer le dernier tri et viser le portique **ARRIVÉE**. Les trois quais d’expédition sont au-delà du damier : la ligne et les règles n’ont pas été déplacées.
 
 **Jouer** engage un emballage et onze concurrents. Choisissez par exemple **01 / Officiel 330** : en course, comparez l’allure normale, **Maj** et la sortie d’un tri optimal. Observez la pose, le jet à la base, les bords de l’image et le retour du champ, pas seulement le compteur. **Options → Effets de caméra et de vitesse → MOUVEMENT RÉDUIT** atténue la poursuite et supprime l’obturation périphérique. Aucune commande supplémentaire pour courir.
 
-**Options → MODE DEBUG / INSPECTION** : solo sans boost manuel ni palmarès. **G/V** libère la perspective ; **O** cadre le site, **T** commute vers un vrai plan orthographique. **Molette/pavé = zoom**, **J/K = vitesse**. Glisser pour viser ou déplacer le plan, glisser au bouton droit pour orbiter en perspective, Espace/C pour monter/descendre, H pour masquer, P pour figer les machines, R pour reprendre le pilote, Échap pour sortir. **Maj n’a pas de fonction en inspection.** [Dossier de réception 08](review/production08/README.md).
+**Options → MODE DEBUG / INSPECTION** : solo sans boost manuel ni palmarès. **G/V** libère la perspective ; **O** cadre le site, **T** commute vers un vrai plan orthographique. **Molette/pavé = zoom**, **J/K = vitesse**. Glisser pour viser ou déplacer le plan, glisser au bouton droit pour orbiter en perspective, Espace/C pour monter/descendre, H pour masquer, P pour figer les machines, R pour reprendre le pilote, Échap pour sortir. **Maj n’a pas de fonction en inspection.** [Dossier de réception 09](review/production09/README.md).
 
 **Jouer depuis GitHub Desktop (Mac).** Si le dépôt n’est pas encore sur le Mac, utiliser **File → Clone Repository → URL** avec `https://github.com/damslegris/PACK-ATTACK-ARENA.git`. Dans le dépôt cloné, sélectionner `arena/8ffc9ed8-pack-attack-arena` dans **Current Branch**, puis **Fetch origin** et **Pull origin** si proposé. Dans **Repository → Open in Terminal**, depuis le dossier qui contient `index.html` :
 
@@ -18,8 +20,10 @@ python3 scripts/serve.py 8097
 
 Ouvrir **http://127.0.0.1:8097/** dans un navigateur WebGL 2 avec accélération matérielle. Laisser le terminal ouvert ; `Ctrl-C` arrête le serveur. Si ce port est occupé, changer le port dans la commande **et** dans l’adresse. Le bundle est déjà compilé : **ni npm ni Blender ne sont nécessaires pour jouer**. Ne pas double-cliquer sur le `index.html` du dépôt.
 
-**Vérifier ce qui tourne.** En bas à gauche du titre, le jeu doit afficher **`PRODUCTION 08 · d0083996`**. C’est la révision *source du programme exécuté*, pas le dernier commit de documentation. Le terminal doit annoncer la même révision et `bundle 4759d526262051bb`. Une galerie à jour, seule, ne garantit pas que le bon jeu tourne. Après un Pull, arrêter l’ancien serveur (`Ctrl-C`), relancer la commande puis **recharger la page du jeu** (un onglet déjà ouvert continue son ancien programme). Aucun effacement manuel du cache n’est nécessaire avec le serveur corrigé.
+**Vérifier ce qui tourne.** En bas à gauche du titre, le jeu doit afficher **`PRODUCTION 09 · 33273953`**. C’est la révision *source du programme exécuté*, pas le dernier commit de documentation. Le terminal doit annoncer la même révision et `bundle 73bfdd3a88f44968`. Une galerie à jour, seule, ne garantit pas que le bon jeu tourne. Après un Pull, arrêter l’ancien serveur (`Ctrl-C`), relancer la commande puis **recharger la page du jeu** (un onglet déjà ouvert continue son ancien programme). Aucun effacement manuel du cache n’est nécessaire avec le serveur corrigé.
 
+- **[Production 09 : la manufacture, la gare et la course](review/production09/README.md)** · salle locale : **http://127.0.0.1:8097/review/production09/** · [comparaison au tri](review/production09/cinema/tri.mp4) · [nouveaux maîtres Blender](blender/production09/README.md).
+- **Point de retour 08 :** `production-08-matiere-et-propulsion` → `6c980dbb`, jeu et dossier de réception complets.
 - **[Réception 08 : course, propulsion, atelier et régie](review/production08/README.md)** · salle interactive locale : **http://127.0.0.1:8097/review/production08/** · [tri 07/08 en mouvement](review/production08/cinema/tri.mp4) · [film de navigation continue](review/production08/regie/navigation.mp4).
 - **Point de retour 07 :** `production-07-lignes-jumelles` → `7c6ac195`, lecteur et dossier complets.
 - **[Revue 07 : trois paires et God Camera](review/production07/README.md)** · **http://127.0.0.1:8097/review/production07/** · [film de survol](review/production07/camera-dieu.mp4) · [validation et limites](review/production07/validation.md).
@@ -62,11 +66,10 @@ Puis ouvrez `http://127.0.0.1:8097/` dans un navigateur prenant en charge WebGL 
 npm ci
 npm run compile
 
-# Facultatif, dans une copie de fabrication avec bpy/Pillow : tirages actuels 08
-python3 -B blender/production08/tampographie.py
-python3 -B blender/production08/finition.py
-python3 -B blender/production08/emballages.py
-python3 -B blender/production08/equipements.py
+# Facultatif, dans une copie de fabrication avec bpy/Pillow/NumPy : lot 09
+for recette in estampes matrices fixations laminage quai semelle; do
+  python3 -B "blender/production09/$recette.py" || exit 1
+done
 node scripts/build_field_lods.mjs
 npm run compile
 
@@ -79,7 +82,7 @@ python3 scripts/audit_size.py
 
 ---
 
-[Maîtres éditables, versions et consignes de réexport 08](blender/production08/README.md) · [reproduction des essais](scripts/production08/README.md). Les anciens générateurs de personnages restent archivés ; ils ne produisent pas les emballages 08.
+[Maîtres éditables, versions et consignes de réexport 09](blender/production09/README.md) · [reproduction des essais et contre-épreuve de construction](scripts/production09/README.md). Les générateurs des éditions précédentes restent archivés.
 
 ## Les 6 Factions Officielles & Règle d’Or Artistique
 

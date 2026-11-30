@@ -1,0 +1,47 @@
+{
+  "cinema/regime.mp4": {
+    "frames": 13,
+    "fps": 10,
+    "seconds": 1.3,
+    "distinct": 13,
+    "blank": 0,
+    "sha256": "a344d00c217f8947c9ca8d8bb91b895efc59d165af97859c9b39e69f7a4827a0"
+  },
+  "cinema/manuel.mp4": {
+    "frames": 16,
+    "fps": 10,
+    "seconds": 1.6,
+    "distinct": 16,
+    "blank": 0,
+    "sha256": "b6decd62d119043b6495ed5a55c42acedd488aec8544de5fa8d9fbe8fc131ce4"
+  },
+  "cinema/tri.mp4": {
+    "frames": 29,
+    "fps": 10,
+    "seconds": 2.9,
+    "distinct": 29,
+    "blank": 0,
+    "sha256": "0db9234d48d3c03a47d0fb6740beeec59177cc654571bfde50534088003583ab"
+  },
+  "cinema/course.mp4": {
+    "frames": 573,
+    "fps": 5,
+    "seconds": 114.6,
+    "distinct": 573,
+    "blank": 0,
+    "sha256": "03d9788252856583326601973b2907605d6452acca2b0778b3b1be9186e92369"
+  },
+  "cinema/rafale.mp4": {
+    "frames": 16,
+    "fps": 10,
+    "seconds": 1.6,
+    "distinct": 16,
+    "blank": 0,
+    "sha256": "6e500f78ee6eca7a32a329fdba4d89ed00b6512a9a3cf1e5f6bc07b1accdc26a"
+  },
+  "cinema/timbres.m4a": {
+    "seconds": 4.4117913832199545,
+    "samplesAt44100": 194560,
+    "sha256": "e9ca86b899ad497fae4148c63bfe6514a1e6c6f0f52c07353c42e6b54b14603e"
+  }
+}

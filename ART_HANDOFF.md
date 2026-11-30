@@ -1,3 +1,14 @@
+# Production 09 — La Manufacture
+
+**Lecteur :** `7359edc`, source affichée `33273953`. [Jouer](README.md) · [épreuves et films](review/production09/README.md) · [maîtres et recettes](blender/production09/README.md) · [bancs et provenance](scripts/production09/README.md). Reprendre 08 via `production-08-matiere-et-propulsion`, sans écraser son dossier.
+
+- **Pièces et impressions** : intervenir dans `matrices.py`, `outils.py`, `fixations.py` ou les maîtres éditables. `estampes.py` travaille à l’échelle développée avant passage aux UV. Régénérer les index **depuis les GLB correspondants**. Les accessoires se montent au même endroit au paddock et en course ; vérifier la prise réelle et le centrage de la caméra après modification, pas seulement les boîtes englobantes.
+- **Fabrication et lumière** : `PressShop`, `WorkingCells`, `SortingHead`, `Stock` et `Campus` habillent les bâtis à leurs coordonnées de travail. `Fabrication.millFinish` décode la carte RGBA d’atelier. Préserver le dessin de la voie et les silhouettes en Fluide, ne pas ajouter un maillage visuel au solveur.
+- **Gare** : `ArrivalHall` appartient au dernier secteur. La cellule photo est à −1 335 m, les retours chargés sont hors piste. `ack()` est commandé par le véritable événement FINISH. Préserver la fenêtre entre la pancarte ARRIVÉE, le message de tri et l’enseigne EXPÉDITION.
+- **Propulsion** : `SlipstreamLens`, `ArcadeCamera`, `PressureWake`, `RacerEntity`. La déformation de projection et la traîne sont visuelles ; ne pas allonger les impulsions pour imiter le film. Vérifier régime, Maj, tri, retombée et l’option Mouvement réduit au clavier. Le retour de la régie ne doit laisser ni zoom de plan ni sillage sur le titre.
+
+**Repères à conserver pour la prochaine passe.** Les planches 02–04 du [dossier de références](references/README.md) servent à juger la reconnaissance des six silhouettes et la hiérarchie numéro/faction. Pour les ateliers, comparer 05/07 et les vues Seedance aux *photos au volant*, pas seulement aux gros plans ; distinguer un outil lisible d’un détail qui devient du bruit sur le convoyeur. `boost.png` oppose un pilote net à des bords en mouvement : la preuve de jeu est le [passage au tri](review/production09/cinema/tri.mp4). L’identité de 01/06 et la grille de 09 ne sont pas des textures à coller sur les machines.
+
 # Production 08 — Matière et propulsion
 
 **Reprise :** `production-07-lignes-jumelles` (`7c6ac195`). **Source du jeu :** `d0083996`. **Lecteur :** `4efa968b`. [Lancer sur Mac](README.md) · [salle des tirages](review/production08/README.md) · [sources Blender et recettes](blender/production08/README.md). Ne pas revenir à l’arène initiale pour modifier un asset : les volumes et les timings 07 restent la référence physique.
