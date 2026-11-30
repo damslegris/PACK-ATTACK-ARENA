@@ -37,11 +37,11 @@ if __name__ == "__main__":
         rows = [
             [
                 (
-                    f"{v[-2:]} / {i+1:02} {n}",
+                    f"{edition} / {i+1:02} {n}",
                     w / v / (f"{i+1}{suffix}.jpg" if suffix else f"detail-{i+1}.jpg"),
                 )
                 for i, n in enumerate(names)
             ]
-            for v in [a, b]
+            for edition, v in [("08", a), ("09", b)]
         ]
         sheet(d / (key + ".jpg"), rows, 215, 244, co)

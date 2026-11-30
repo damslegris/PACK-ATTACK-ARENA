@@ -36,6 +36,7 @@ for s in production06/traversees production07/paires; do
 done
 python3 -B scripts/production09/metrologie.py "$W/cotesFinal.json"
 python3 -B scripts/production09/contenu.py "$W/contenuFinal.json"
+python3 -B scripts/production09/decoupe.py "$W/silhouettes.json"
 python3 -B scripts/production09/maitres.py "$W/maitresFinal.json"
 python3 -B scripts/production09/pixels.py "$OUT/paddock" "$W/pixelsFinal.json"
 sh scripts/production09/reconstruction.sh "$W/contre-epreuve" # répertoire vide ; bpy/Pillow/NumPy requis

@@ -32,6 +32,8 @@ const { chromium } = require("playwright-core"),
           stopped: m.desk.stopped,
           r: [r.x, r.y, r.z, r.facingYaw],
           eye: e.camera.position.toArray(),
+          lens: (e.surveyPlan ?? e.camera).type,
+          extent: m.desk.extent,
           rank: r.liveRank,
           storage: localStorage.getItem("pack_attack_citeo_records_v1"),
         };
@@ -40,7 +42,9 @@ const { chromium } = require("playwright-core"),
     await p.keyboard.down("KeyZ");
     await wait(() => __PACK_ATTACK__.manager.getPlayerState().z < 4);
     await p.keyboard.up("KeyZ");
-    await p.keyboard.press(["07","08","09"].includes(a.build.production) ? "KeyG" : "KeyV");
+    await p.keyboard.press(
+      ["07", "08", "09"].includes(a.build.production) ? "KeyG" : "KeyV",
+    );
     const parked = await read();
     await p.keyboard.press("KeyP");
     await p.keyboard.down("Space");
@@ -55,14 +59,34 @@ const { chromium } = require("playwright-core"),
     assert.equal(await p.locator(".inspection-desk").isVisible(), false);
     assert.equal((await read()).clock, high.clock);
     let survey;
-    if (["07","08","09"].includes(a.build.production)) {
+    if (["07", "08", "09"].includes(a.build.production)) {
       await p.keyboard.press("KeyT");
       await p.keyboard.press("KeyO");
-      await wait(
-        () =>
-          __PACK_ATTACK__.manager.desk.topDown &&
-          __PACK_ATTACK__.engine.camera.position.y > 300,
-      );
+      await wait(() => {
+        const { manager: m, engine: e, build } = __PACK_ATTACK__;
+        if (!m.desk.topDown) return false;
+        // 07 framed its overview by raising the perspective lens. The 08+
+        // plan is parallel: roof clearance, corner coverage and the actual
+        // bound lens matter; an arbitrary 300 m altitude does not.
+        if (build.production === "07") return e.camera.position.y > 300;
+        const b = m.world.inspectionBounds(),
+          p = e.surveyPlan;
+        if (
+          p !== m.desk.plan ||
+          !p?.isOrthographicCamera ||
+          p.position.y <= b.max.y
+        )
+          return false;
+        p.updateMatrixWorld(true);
+        return [b.min.x, b.max.x].every((x) =>
+          [b.min.y, b.max.y].every((y) =>
+            [b.min.z, b.max.z].every((z) => {
+              const v = e.camera.position.clone().set(x, y, z).project(p);
+              return Math.max(Math.abs(v.x), Math.abs(v.y), Math.abs(v.z)) < 1;
+            }),
+          ),
+        );
+      });
       const vertical = await read();
       await p.keyboard.down("ArrowRight");
       await wait(
