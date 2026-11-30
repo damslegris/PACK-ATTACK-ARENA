@@ -1,3 +1,4 @@
+import {nearestCoursePoint} from '../config/courseSpace';
 import {HallLight} from './HallLight';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { localAsset } from './LocalAssets';
@@ -59,12 +60,12 @@ const identity=new THREE.Matrix4();
 type MaterialSet = THREE.Material | THREE.Material[];
 interface DetailSlot {
   mesh: THREE.Mesh; hi: THREE.BufferGeometry; lo: THREE.BufferGeometry;
-  center: THREE.Vector3; radius: number; feature:number; hero?:boolean;
+  center: THREE.Vector3; radius: number; feature:number; station?:number; reach?:number; actor?:THREE.Object3D; hero?:boolean;
 }
 
 export class FieldDetail {
   readonly hall=new HallLight();
-  private surfaces: Array<{mesh:THREE.Mesh; hi:MaterialSet; lo?:MaterialSet}> = [];
+  private surfaces: Array<{mesh:THREE.Mesh; hi:MaterialSet; lo?:MaterialSet; keep:boolean; cast:boolean; localCaster:boolean}> = [];
   private proxies = new WeakMap<THREE.Material, THREE.Material>();
   private staticSlots: DetailSlot[] = [];
   private actorSlots: DetailSlot[] = [];
@@ -116,9 +117,14 @@ export class FieldDetail {
     group.traverse(m => {
       if (!(m instanceof THREE.Mesh)) return;
       for(const mat of (Array.isArray(m.material)?m.material:[m.material]))this.hall.surface(mat);
-      this.surfaces.push({mesh:m, hi:m.material});
+      const g=m.geometry, working=!!m.userData.working;
+      const materials=Array.isArray(m.material)?m.material:[m.material];
+      const keep=working || !!g.userData.bed || materials.some(v=>v.isMeshStandardMaterial && !!v.emissiveMap);
+      this.surfaces.push({mesh:m,hi:m.material,keep,cast:m.castShadow,localCaster:working});
       const slot = this.slot(m);
-      if (slot) this.staticSlots.push(slot);
+      if(slot){const q=nearestCoursePoint(slot.center.x,slot.center.z);
+        if(keep||Math.abs(q.x)<14+Math.min(slot.radius,15)){slot.station=m.userData.routeZ??q.z;slot.reach=m.userData.routeReach??Math.min(slot.radius,26);}
+        this.staticSlots.push(slot);}
     });
     this.setFluid(this.fluid);
   }
@@ -140,7 +146,7 @@ export class FieldDetail {
       if (!(m instanceof THREE.Mesh)) return;
       const slot = this.slot(m);
       if (slot) {
-        slot.center = root.position; // local racer root is in world coordinates
+        slot.actor=root;slot.center = root.position; // local racer root is in world coordinates
         slot.radius=.65;slot.feature=.058;slot.hero=root===hero;
         this.actorSlots.push(slot);
       }
@@ -173,12 +179,15 @@ export class FieldDetail {
     this.fluid = fluid;
     this.glassQuality();
     for (const s of this.surfaces) {
-      if (fluid && !s.lo) s.lo = Array.isArray(s.hi) ? s.hi.map(this.proxy) : this.proxy(s.hi);
-      s.mesh.material = fluid ? s.lo! : s.hi;
+      // Only live, nearby working volumes feed Fluid's compact PCF. Static
+      // hall shielding remains in the directional field; never freeze a jaw.
+      s.mesh.castShadow=fluid?s.localCaster&&s.cast:s.cast;
+      if (fluid && !s.keep && !s.lo) s.lo = Array.isArray(s.hi) ? s.hi.map(this.proxy) : this.proxy(s.hi);
+      s.mesh.material = fluid && !s.keep ? s.lo! : s.hi;
     }
   }
 
-  update(camera: THREE.Camera, survey=false) {
+  update(camera: THREE.Camera, survey=false,station?:number,speed=0) {
     // Project the smallest distinctive feature (metres) into CSS pixels.
     // CSS rather than internal pixels prevents a resolution change causing a
     // second, simultaneous cut. Keep both index streams on the same vertices.
@@ -188,7 +197,12 @@ export class FieldDetail {
     const choose=(s:DetailSlot,protect=false)=>{
       const z=perspective?Math.max(.25,camera.position.distanceTo(s.center)-s.radius*.85):1;
       const px=s.feature*focal/z,gate=threshold*(s.mesh.geometry===s.hi?.84:1.16);
-      s.mesh.geometry=protect||px>=gate?s.hi:s.lo;
+      // Include the bed's length, and hysteresis in time-to-contact. The
+      // hero and rivals within a few seconds don't dissolve during a boost.
+      const target=s.actor?.userData.raceStation??s.station, ahead=(station??Infinity)-(target??-Infinity);
+      const reach=s.reach??s.radius,window=20+2.45*speed+(s.mesh.geometry===s.hi?7:0);
+      const tactical=!survey&&ahead>=-reach-9&&ahead<=reach+window;
+      s.mesh.geometry=protect||tactical||px>=gate?s.hi:s.lo;
     };
     if(!this.portrait)for (const s of this.staticSlots)choose(s);
     for (const s of this.actorSlots)choose(s,this.portrait||!!s.hero);

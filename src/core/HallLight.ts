@@ -11,13 +11,14 @@ export class HallLight {
   private map?: T.Data3DTexture | T.DataArrayTexture;
   private layers = false;
   private probe?: T.Data3DTexture;
-  private compact = false;
+  private compact = false;private bakedSun={value:0};
   private studio = false;
   private materials = new Set<T.Material>();
   setProbe(tex: T.Data3DTexture) {
     this.probe = tex;
   }
-  quality(compact: boolean) {
+  quality(compact: boolean,localOnly=false) {
+    this.bakedSun.value=+localOnly;
     if (this.compact === compact) return;
     this.compact = compact;
     for (const m of this.materials) m.needsUpdate = true;
@@ -53,7 +54,7 @@ export class HallLight {
       // Inactive uniforms are ignored by WebGLUniforms.seqWithValue.
       s.uniforms.dayBands = { value: this.probe };
       s.uniforms.hallField = { value: this.map };
-      s.uniforms.hallLocal = this.local;
+      s.uniforms.hallLocal = this.local;s.uniforms.bakedSun=this.bakedSun;
       if (this.compact && !this.studio) {
         const env = T.ShaderChunk.envmap_physical_pars_fragment
           .replace(
@@ -84,7 +85,7 @@ export class HallLight {
         hallPoint=(modelMatrix*hp).xyz;`,
         );
       s.fragmentShader =
-        `varying vec3 hallPoint;uniform highp ${this.layers ? "sampler2DArray" : "sampler3D"} hallField;uniform float hallLocal;
+        `varying vec3 hallPoint;uniform highp ${this.layers ? "sampler2DArray" : "sampler3D"} hallField;uniform float hallLocal,bakedSun;
         vec3 hallExposure(vec3 n){vec3 q=(hallPoint+1.70*n-vec3(-54.,-12.,-438.))*.5-.5;
           float edge=clamp(min(min(q.x,287.-q.x),min(q.z,239.-q.z)),0.,1.)*clamp(31.-q.y,0.,1.);
           if(edge<=0.)return vec3(1.);
@@ -107,7 +108,7 @@ export class HallLight {
         float sky=mix(.32,1.,aperture.r), cavity=mix(.77,1.,aperture.b);
         reflectedLight.indirectDiffuse*=mix(vec3(.81,.91,1.),vec3(1.),aperture.r)*sky*cavity;
         reflectedLight.indirectSpecular*=mix(.57,1.,aperture.r)*cavity;
-        ${fluid ? "float sun=mix(.40,1.,aperture.g);reflectedLight.directDiffuse*=sun;reflectedLight.directSpecular*=sun;" : ""}`,
+        float sun=mix(1.,mix(.40,1.,aperture.g),bakedSun);reflectedLight.directDiffuse*=sun;reflectedLight.directSpecular*=sun;`,
         );
     };
     m.needsUpdate = true;

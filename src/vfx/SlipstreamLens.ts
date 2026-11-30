@@ -38,7 +38,10 @@ float engraving(vec2 p,float seed,float freq,float width){
 void main(){
   vec2 p=st-axis;float edge=smoothstep(.194,.504,max(abs(st.x-.5),abs(st.y-.5)*.82));
   float hero=smoothstep(.095,.245,length((st-vec2(.5,.22))*vec2(1.62,1.)));
-  float g=min(1.43,edge*hero*gain);
+  // Track the *projected* direction through a turn. Preserve the full
+  // optical kick at the borders but keep signs, next gate and avatar sharp.
+  float lane=smoothstep(.18,.38,max(abs(p.x),abs(p.y)*.63));
+  float g=min(1.43,edge*hero*lane*gain);
   if(g<.006){gl_FragColor=vec4(texture2D(plate,st).rgb,1.);return;}
   // Inverse radial mapping: the outer projection genuinely expands, even
   // with zero blur radius. Achromatic and identically zero on the sightline.

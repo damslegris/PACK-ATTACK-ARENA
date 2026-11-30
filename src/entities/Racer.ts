@@ -323,7 +323,7 @@ export class RacerEntity {
     const horizSpeed = Math.hypot(s.vx, s.vz);
     const speedNorm = Math.min(1.5, horizSpeed / 12.6);
 
-    coursePoint(this.root.position, s.x, s.y, s.z);
+    this.root.userData.raceStation=s.z;coursePoint(this.root.position, s.x, s.y, s.z);
     const raceYaw = courseYaw(s.z);
     this.root.rotation.y = s.facingYaw + raceYaw;
     const featuredCan = s.isPlayer && s.faction.slug === 'can';

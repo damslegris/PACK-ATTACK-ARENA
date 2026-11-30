@@ -112,7 +112,7 @@ export class RaceManager {
     };
     this.controller.onPauseRequested = () => {
       if (this.phase === 'RACING') {
-        this.phase = 'PAUSED';
+        this.phase = 'PAUSED';this.engine.qualityBoundary();
         this.controller.gameplayActive = false;
         this.ui.showPauseModal();
       } else if (this.phase === 'PAUSED') {
@@ -145,7 +145,7 @@ export class RaceManager {
 
   private readonly flowAim=new THREE.Vector3();
   private clearActiveRacers() {
-    this.engine.slipstream.strength=0;
+    this.world.approachSpeed=this.engine.approachSpeed=0;this.world.distantTrim=false;this.engine.slipstream.strength=0;
     if(this.desk){
       const d=this.desk,r=this.getPlayerState();d.dispose();this.engine.surveyPlan=null;this.engine.restoreSurveyLens();
       this.world.update(d.time,0,this.engine.camera.position,r.collectedTokens,r.z);this.desk=null;
@@ -291,7 +291,7 @@ export class RaceManager {
         slot.z
       );
       this.racers.push(state);
-      this.racerEntities.push(new RacerEntity(this.assets, state, this.engine.scene,()=>this.engine.quality==='PERFORMANCE'));
+      this.racerEntities.push(new RacerEntity(this.assets, state, this.engine.scene,()=>!this.engine.renderer.shadowMap.enabled));
       this.botBrains.push(entry.isPlayer ? null : new BotBrain(slotIdx, tpl.profile, seed));
     }
 
@@ -310,7 +310,7 @@ export class RaceManager {
     this.phase='INSPECTION';this.raceTime=this.accumulator=0;this.countdownTimer=0;
     this.controller.inspection=true;this.controller.gameplayActive=true;
     const r=this.physics.createRacerState(0,true,'INSPECTION',this.selectedFactionIdx,this.selectedSkinIdx,this.selectedAccessoryIdx,0,10.6);
-    this.racers.push(r);this.racerEntities.push(new RacerEntity(this.assets,r,this.engine.scene,()=>this.engine.quality==='PERFORMANCE'));
+    this.racers.push(r);this.racerEntities.push(new RacerEntity(this.assets,r,this.engine.scene,()=>!this.engine.renderer.shadowMap.enabled));
     this.engine.detail.cast([this.racerEntities[0].root]);this.ui.showInspection();
     this.desk=new InspectionDesk(this.engine.camera,this.canvas,attached=>{
       this.controller.clearInput();this.controller.gameplayActive=attached;this.accumulator=0;
@@ -484,6 +484,8 @@ export class RaceManager {
     );
 
     this.engine.updateSunTarget(player.x, player.y, player.z);
+    this.world.approachSpeed=this.engine.approachSpeed=Math.hypot(player.vx,player.vz);
+    this.world.distantTrim=this.engine.quality==='PERFORMANCE'||this.engine.pilot.trim;
     this.world.update(this.raceTime, canMove ? dt : 0, this.engine.camera.position, player.collectedTokens, player.z,false,this.phase==='COUNTDOWN'?3.4-this.countdownTimer:this.raceTime+3.4);
     this.particles.update(dt);
     this.particles.updateBoost(player, this.raceTime, dt);

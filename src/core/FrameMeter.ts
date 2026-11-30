@@ -49,6 +49,6 @@ export class FrameMeter {
   if(interval!==null)this.e.observeFrame(interval,phase,work,this.fresh);
   this.box.hidden=!this.enabled||!!m.desk?.hidden;if(this.box.hidden||now-this.refresh<480)return;this.refresh=now;
   const cb=this.cb.stats(),d=this.draws.stats(),cpu=this.cpu.stats(),hz=(v:number)=> (1000/v).toFixed(1),ms=(v:number)=>v.toFixed(1);
-  this.box.textContent=`RÉGIE · ${p.choice==='AUTO'?'Auto / ':''}${labels[this.e.quality]}   [F8]\nCible ${p.target||'écran'} · rAF ${cb?hz(cb.mean):'—'}/s\nSoumis ${d&&now-this.last<1500?hz(d.mean):'0'}/s · pas de mesure écran\nIntervalle P50 / P95 ${d?ms(d.p50)+' / '+ms(d.p95):'—'} ms\nCPU soum. ${cpu?ms(cpu.mean):'—'} · GPU ${this.gpu===null?'n/d':ms(this.gpu)} ms\n${rr.domElement.width} × ${rr.domElement.height} · ${rr.getPixelRatio().toFixed(2)}× CSS\n${this.calls} appels · ${this.tris.toLocaleString('fr-FR')} triangles\n${p.pending?'→ '+labels[p.pending]+' au prochain arrêt':p.reason}`;
+  this.box.textContent=`RÉGIE · ${p.choice==='AUTO'?'Auto / ':''}${labels[this.e.quality]}   [F8]\nCible ${p.target||'écran'} · rAF ${cb?hz(cb.mean):'—'}/s\nSoumis ${d&&now-this.last<1500?hz(d.mean):'0'}/s · pas de mesure écran\nIntervalle P50 / P95 ${d?ms(d.p50)+' / '+ms(d.p95):'—'} ms\nCPU soum. ${cpu?ms(cpu.mean):'—'} · GPU ${this.gpu===null?'n/d':ms(this.gpu)} ms\n${rr.domElement.width} × ${rr.domElement.height} · ${rr.getPixelRatio().toFixed(2)}× CSS · ${this.e.aaLabel}\n${this.calls} appels · ${this.tris.toLocaleString('fr-FR')} triangles\n${p.pending?'→ '+labels[p.pending]+' au prochain arrêt':p.reason}`;
  }
 }

@@ -41,6 +41,8 @@ export class Engine {
 
   public depthOfFieldEnabled = true;
 
+  private hdr=false;
+  get aaLabel(){return this.hdr?this.contactLighting.aaName:'direct';}
   private readonly contactLighting: ContactLighting;
   private readonly practical = new THREE.PointLight(0xffb35e, 0, 18, 2);
   private readonly locations = [
@@ -85,6 +87,7 @@ export class Engine {
     this.scene.fog = new THREE.FogExp2(0xbbd6dc, 0.0036);
 
     this.camera = new THREE.PerspectiveCamera(55, 16 / 9, 0.25, 2800);
+    this.hdr=this.renderer.extensions.has('EXT_color_buffer_float');
     this.contactLighting = new ContactLighting(this.camera);
 
     // Grounded sky-to-slate fill preserving rich shadow depth in recessed architectural bays
@@ -128,28 +131,24 @@ export class Engine {
 
   public setQuality(preset: QualityPreset) {
     if(this.applied&&preset===this.quality)return;this.applied=true;
-    this.quality = preset;this.detail.hall.quality(preset!=='HIGH');
+    this.quality = preset;this.detail.hall.quality(preset!=='HIGH',preset==='PERFORMANCE');
     this.detail.setFluid(preset==='PERFORMANCE');
-    if (preset === 'HIGH') {
-      this.renderer.shadowMap.enabled = true;
-      this.sunLight.shadow.mapSize.set(2048, 2048);
-    } else if (preset === 'MEDIUM') {
-      this.renderer.shadowMap.enabled = true;
-      this.sunLight.shadow.mapSize.set(1024, 1024);
-    } else {
-      this.renderer.shadowMap.enabled = false;
-    }
+    const shadow=this.sunLight.shadow, range=preset==='PERFORMANCE'?24:31, size=preset==='HIGH'?2048:preset==='MEDIUM'?1536:1024;
+    this.renderer.shadowMap.enabled=true;shadow.mapSize.set(size,size);
+    Object.assign(shadow.camera,{left:-range,right:range,top:range,bottom:-range});shadow.camera.updateProjectionMatrix();
+    if(this.hdr)this.contactLighting.setAA(preset==='HIGH'?'best':'post',this.renderer);
     this.sunLight.shadow.map?.dispose();
     this.sunLight.shadow.map = null;
     this.handleResize();
   }
 
+  public approachSpeed=0;private station=0;
   public updateSunTarget(focusX: number, focusY: number, focusZ: number) {
-    this.contactLighting.setCourseStation(focusZ);
+    this.station=focusZ;this.contactLighting.setCourseStation(focusZ);
     const at=coursePoint(this.sunLight.target.position,focusX,focusY,focusZ-9);
     // Quantise on the light's texel grid, not on a 50 cm course-space grid
     // (that grid rotated at every bend). Preserves smooth camera tracking.
-    const texel=62/this.sunLight.shadow.mapSize.x;
+    const texel=(2*this.sunLight.shadow.camera.right)/this.sunLight.shadow.mapSize.x;
     for(const axis of [this.shadowX,this.shadowY]){const u=at.dot(axis);at.addScaledVector(axis,Math.round(u/texel)*texel-u);}
     this.sunLight.target.updateMatrixWorld();
     const startLight = THREE.MathUtils.smoothstep(focusZ, -44, -13);
@@ -195,7 +194,7 @@ export class Engine {
     const ratio=definition(w,h,window.devicePixelRatio||1,this.quality,auto?this.pilot.scale:this.pilot.manual,auto,this.pilot.emergency);
     this.still='';this.renderer.setPixelRatio(ratio);
     this.renderer.setSize(w, h, false);
-    if (this.quality === 'HIGH') {
+    if (this.hdr) {
       const size = this.renderer.getDrawingBufferSize(this.drawingBuffer);
       this.contactLighting.resize(size.x, size.y);
     }
@@ -215,7 +214,7 @@ export class Engine {
     this.contactLighting.setFocusBand(
       THREE.MathUtils.lerp(65 + 0.65 * pace, 38, gridBlend),
       THREE.MathUtils.lerp(145 + 1.4 * pace, 87, gridBlend),
-      THREE.MathUtils.lerp(1.55, 4.6, gridBlend),
+      THREE.MathUtils.lerp(1.24, 3.35, gridBlend),
     );
   }
 
@@ -223,9 +222,9 @@ export class Engine {
   public render() {this.still='';this.observer?.begin();try{this.submitScene();}finally{this.observer?.end();}}
   private submitScene(){
     if(this.surveyPlan){this.detail.update(this.surveyPlan,true);this.renderer.render(this.scene,this.surveyPlan);return;}
-    this.detail.update(this.camera,this.inspection);
-    if (this.quality === 'HIGH') {
-      this.contactLighting.render(this.renderer, this.scene, this.camera, this.depthOfFieldEnabled);
+    this.detail.update(this.camera,this.inspection,this.station,this.approachSpeed);
+    if (this.hdr) {
+      this.contactLighting.render(this.renderer, this.scene, this.camera, this.quality==='HIGH'&&this.depthOfFieldEnabled&&!this.pilot.trim,this.quality,this.pilot.trim);
     } else {
       this.renderer.render(this.scene, this.camera);
     }

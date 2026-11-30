@@ -202,7 +202,37 @@ const combine = /* glsl */ `
     return mix(sharp, total / weight, defocus);
   }
 
+  uniform int edgeMode;
+  uniform bool simpleOutput;
+  float luminance(vec3 c){return sqrt(max(0.,dot(c,vec3(.2126,.7152,.0722))));}
+  vec3 antialias(vec3 color,float distance){
+    if(edgeMode==2)return color; // coverage already resolved by hardware
+    if(edgeMode==0){
+    // Restrained single-resolve AA. Only mix adjacent samples at depth
+    // discontinuities. Screen printing and signage within a face stay sharp.
+    vec3 edgeSum=vec3(0.);float edgeWeight=0.;
+    for(int i=0;i<4;i++){vec2 off=i==0?vec2(depthPixel.x,0.):i==1?vec2(-depthPixel.x,0.):i==2?vec2(0.,depthPixel.y):vec2(0.,-depthPixel.y);
+      float diff=abs(viewDistance(vUv+off)-distance);if(diff>max(.18,.035*distance)){edgeSum+=texture2D(sceneColor,vUv+off).rgb;edgeWeight+=1.;}}
+    return (color+edgeSum*.095)/(1.+edgeWeight*.095);
+    }
+    // Directional subpixel resolve. In linear HDR, measure contrast in a
+    // perceptual domain. Never average an entire 3x3 or sharpen the image.
+    vec2 d=depthPixel;
+    float a=luminance(texture2D(sceneColor,vUv-d).rgb), b=luminance(texture2D(sceneColor,vUv+vec2(d.x,-d.y)).rgb);
+    float c=luminance(texture2D(sceneColor,vUv+vec2(-d.x,d.y)).rgb), e=luminance(texture2D(sceneColor,vUv+d).rgb);
+    float l=luminance(color),lo=min(l,min(min(a,b),min(c,e))),hi=max(l,max(max(a,b),max(c,e)));
+    if(hi-lo<max(.042,hi*.12))return color;
+    vec2 axis=vec2((c+e)-(a+b),(a+c)-(b+e));
+    vec2 span=clamp(axis/(min(abs(axis.x),abs(axis.y))+max(.032,(a+b+c+e)*.026)),vec2(-3.),vec2(3.))*d;
+    vec3 along=.5*(texture2D(sceneColor,vUv+span*.24).rgb+texture2D(sceneColor,vUv-span*.24).rgb);
+    return mix(color,along,.68);
+  }
   void main() {
+    if(simpleOutput){gl_FragColor=vec4(antialias(texture2D(sceneColor,vUv).rgb,0.),1.);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+      return;
+    }
     vec2 grid = vUv / contactPixel - 0.5;
     vec2 cell = (floor(grid) + 0.5) * contactPixel;
     vec2 fraction = fract(grid);
@@ -236,12 +266,7 @@ const combine = /* glsl */ `
     reflected += texture2D(floorReflection, vUv + vec2(-spread.x, spread.y)) * 0.06;
     }
     vec3 color = colorWithDepthOfField(distance);
-    // Restrained single-resolve AA. Only mix adjacent samples at depth
-    // discontinuities. Screen printing and signage within a face stay sharp.
-    vec3 edgeSum=vec3(0.);float edgeWeight=0.;
-    for(int i=0;i<4;i++){vec2 off=i==0?vec2(depthPixel.x,0.):i==1?vec2(-depthPixel.x,0.):i==2?vec2(0.,depthPixel.y):vec2(0.,-depthPixel.y);
-      float diff=abs(viewDistance(vUv+off)-distance);if(diff>max(.18,.035*distance)){edgeSum+=texture2D(sceneColor,vUv+off).rgb;edgeWeight+=1.;}}
-    color=(color+edgeSum*.095)/(1.+edgeWeight*.095);
+    color=antialias(color,distance);
     color = color * (1.0 - reflected.a * 0.23) + reflected.rgb * 0.51;
     vec3 shaded = color * mix(vec3(0.96,0.97,1.0), vec3(1.0), ao) * ao;
     gl_FragColor = vec4(shaded, 1.0);
@@ -324,10 +349,23 @@ export class ContactLighting {
         contactLight: { value: this.contact.texture }, contactPixel: { value: this.contactPixel },
         floorReflection: { value: this.reflection.texture },
         reflectionPixel: { value: this.reflectionPixel }, reflectDeck:{value:true},
-        nearClip: { value: camera.near }, farClip: { value: camera.far },
+        edgeMode:{value:1},simpleOutput:{value:false},nearClip: { value: camera.near }, farClip: { value: camera.far },
         depthPixel: { value: this.depthPixel }, focusBand: { value: this.blurBand },
       },
     }));
+  }
+
+  private supported:number[]|undefined;
+  aaName='post';
+  setAA(request:'edge'|'post'|'best'|'2'|'4',renderer:THREE.WebGLRenderer){
+    if(!this.supported){const gl=renderer.getContext() as WebGL2RenderingContext;
+      const counts=(fmt:number)=>Array.from(gl.getInternalformatParameter(gl.RENDERBUFFER,fmt,gl.SAMPLES) as Int32Array);
+      const depth=counts(gl.DEPTH_COMPONENT24);this.supported=counts(gl.RGBA16F).filter(n=>depth.includes(n));}
+    const samples=request==='best'?([2,4].find(n=>this.supported!.includes(n))??0):this.supported.includes(Number(request))?Number(request):0;
+    if(this.color.samples!==samples){this.color.dispose();this.color.samples=samples;}
+    this.aaName=samples?'MSAA '+samples+'×':request==='edge'?'bord 11':'post directionnel';
+    (this.output.material as THREE.ShaderMaterial).uniforms.edgeMode.value=samples?2:request==='edge'?0:1;
+    return {requested:request,effective:this.aaName,counts:this.supported.slice()};
   }
 
   setCourseStation(station: number) {
@@ -367,20 +405,22 @@ export class ContactLighting {
     this.contactPixel.set(1 / halfWidth, 1 / halfHeight);
   }
 
-  render(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, depthOfField: boolean) {
+  render(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, depthOfField: boolean,profile="HIGH",trim=false) {
     const oldAutoReset = renderer.info.autoReset;
     renderer.info.autoReset = false;
     if(oldAutoReset)renderer.info.reset();
     try {
       renderer.setRenderTarget(this.color);
       renderer.render(scene, camera);
+      const u=(this.output.material as THREE.ShaderMaterial).uniforms;u.simpleOutput.value=profile==='PERFORMANCE';
+      if(u.simpleOutput.value){renderer.setRenderTarget(null);this.output.render(renderer);return;}
       const p = camera.projectionMatrix.elements;
       this.projectionScale.set(p[0], p[5]);
       (this.ambient.material as THREE.ShaderMaterial).uniforms.startContact.value =
         THREE.MathUtils.smoothstep(this.station, -48, -20);
       renderer.setRenderTarget(this.contact);
       this.ambient.render(renderer);
-      const reflective = this.station > -38 || (this.station < -938 && this.station > -1140);
+      const reflective = profile==='HIGH'&&!trim&&(this.station > -38 || (this.station < -938 && this.station > -1140));
       (this.output.material as THREE.ShaderMaterial).uniforms.reflectDeck.value=reflective;
       if(reflective){renderer.setRenderTarget(this.reflection);
       renderer.getClearColor(this.clearColor);

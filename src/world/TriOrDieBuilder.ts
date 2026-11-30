@@ -25,7 +25,7 @@ import {
   SWEEPERS,
 } from '../config/courseData';
 import { paintRaceSurface } from './RaceSurfacing';
-import { courseFrame, coursePoint, courseYaw } from '../config/courseSpace';
+import { courseFrame, coursePoint, courseYaw, nearestCoursePoint } from '../config/courseSpace';
 import { makeOpticalHeadPainter } from './OpticalGate';
 import { buildFoundryDistrict } from './FoundryDistrict';
 import { buildPass10Works } from './Pass10Works';
@@ -156,7 +156,7 @@ export class TriOrDieWorld {
     }
     return this.campusBounds;
   }
-  private readonly distanceGroups: Array<{ object: THREE.Object3D; center: THREE.Vector3; reach: number }> = [];
+  private readonly distanceGroups: Array<{ object: THREE.Object3D; center: THREE.Vector3; reach: number; station:number; lane:boolean; radius:number }> = [];
 
   private readonly banners:ReturnType<typeof pennants>;
   private readonly startAxes: THREE.Object3D[]=[];
@@ -223,11 +223,16 @@ export class TriOrDieWorld {
     for (const object of this.root.children) {
       const sphere = new THREE.Box3().setFromObject(object).getBoundingSphere(new THREE.Sphere());
       if (!object.name.startsWith('Manufacture 09') && !sphere.isEmpty() && sphere.radius < 125 && !Array.from(this.tokenMeshes.values()).includes(object as THREE.Mesh)) {
-        this.distanceGroups.push({object,center:sphere.center,reach:sphere.radius+(sphere.radius<3?66:sphere.radius<9?108:185)});
+        const coord=nearestCoursePoint(sphere.center.x,sphere.center.z);
+        this.distanceGroups.push({object,center:sphere.center,station:coord.z,lane:Math.abs(coord.x)<16+sphere.radius,radius:sphere.radius,reach:sphere.radius+(sphere.radius<3?66:sphere.radius<9?108:185)});
       }
     }
     this.cullJunctions=buildJunctions(this.root,this.millPaint,assets);
     this.works=installWorks(this.root,this.millPaint,assets,this.stock);
+    // Authored working envelopes, not a material-name or screen-size guess.
+    for(const o of [...this.animatedSweepers.map(v=>v.rotor.parent!), ...this.animatedPushers.map(v=>v.mesh), ...this.animatedPlatforms.map(v=>v.group),...this.animatedRollers.map(v=>v.mesh),...this.animatedRobots.map(v=>v.arm),...this.works.rigs.map(v=>v.root),...this.tokenMeshes.values()]){
+      o.traverse(n=>{if(n instanceof THREE.Mesh){n.userData.working=true;}});
+    }
     this.driveBeds=installDrives(this.root,this.millPaint);
     this.cullDistrict = buildFoundryDistrict(this.root,assets);
     this.cullCampus=buildCampus(this.root,this.millPaint,assets);
@@ -489,7 +494,7 @@ export class TriOrDieWorld {
 
       const engineered=seg.section>=2;
       const bed=engineered?buildLineBed(seg,trackFinish):null;
-      if(bed){registerBedDetail(bed.mesh.geometry,buildLineBed(seg,trackFinish,true).mesh.geometry);this.root.add(bed.mesh);}
+      if(bed){bed.mesh.userData.routeZ=midZ;bed.mesh.userData.routeReach=dz*.5;registerBedDetail(bed.mesh.geometry,buildLineBed(seg,trackFinish,true).mesh.geometry);this.root.add(bed.mesh);}
       const slices = Math.max(1, Math.ceil(slopeLen / 2.8));
       const deckQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(pitchRad, 0, 0));
       const localToWorld = (lx: number, ly: number, lz: number): THREE.Vector3 =>
@@ -964,7 +969,7 @@ export class TriOrDieWorld {
     c.strokeStyle='#31523a';c.lineWidth=5;c.beginPath();c.arc(128,128,102,0,Math.PI*2);c.stroke();
     c.fillStyle='#174b37';c.textAlign='center';c.textBaseline='middle';c.font='italic 900 103px PackDisplay';c.fillText('3R',126,130);
     for(let i=0;i<24;i++){c.save();c.translate(128,128);c.rotate(i*Math.PI/12);c.fillRect(-2,-117,4,8);c.restore();}
-    const coinTex=new THREE.CanvasTexture(stamp);coinTex.colorSpace=THREE.SRGBColorSpace;
+    const coinTex=new THREE.CanvasTexture(stamp);coinTex.colorSpace=THREE.SRGBColorSpace;coinTex.anisotropy=8;
     const tokGeo=new THREE.CylinderGeometry(.45,.45,.12,24).rotateX(Math.PI/2);
     const uv=tokGeo.getAttribute('uv'),n=tokGeo.getAttribute('normal');
     for(let i=0;i<n.count;i++) if(Math.abs(n.getZ(i))<.8)uv.setXY(i,.01,.01);
@@ -998,16 +1003,21 @@ export class TriOrDieWorld {
     }
   }
 
+  // Presentation only. Station advances along the folded track, not world -Z.
+  public distantTrim=false;public approachSpeed=0;
   public update(raceTime: number, dt: number, cameraPos: THREE.Vector3, playerCollectedTokens?: Set<string>, station = cameraPos.z, survey = false, ceremony= raceTime) {
     this.skyDome.position.set(cameraPos.x, survey ? cameraPos.y : cameraPos.y * 0.35, cameraPos.z);
     this.banners(ceremony,cameraPos,survey);
     for(const [i,ring] of this.startAxes.entries())ring.rotation.y=(i?-1:1)*(.29*Math.sin(ceremony*1.54+i*.86)+.11*Math.sin(ceremony*3.08+i*.43));
     this.dispatch.update(raceTime,cameraPos,survey);
-    this.cullDistrict(cameraPos,survey);this.cullCampus(cameraPos,survey);this.cullJunctions(station,cameraPos,survey);
+    this.cullDistrict(cameraPos,survey);this.cullCampus(cameraPos,survey,this.distantTrim);this.cullJunctions(station,cameraPos,survey);
     this.works.update(raceTime,station,survey);
     for(const {tex,k} of this.reversing)tex.offset.y=(drumDrive(k,raceTime).distance/2.8)%1;
     this.driveBeds(raceTime,station,survey);this.drivePlant(raceTime,station,survey);this.driveReturn(raceTime,station,survey);
-    for (const {object,center,reach} of this.distanceGroups) object.visible = survey || cameraPos.distanceToSquared(center) < reach*reach*(object.visible?1.08:.94);
+    for(const {object,center,reach,station:z,lane,radius} of this.distanceGroups){
+      const ahead=station-z,range=reach*(this.distantTrim&&!lane?.72:1);
+      object.visible=survey || (lane&&ahead>=-radius-8&&ahead<radius+28+2.5*this.approachSpeed) || cameraPos.distanceToSquared(center)<range*range*(object.visible?1.08:.94);
+    }
 
     for (const ct of this.conveyorTextures) {
       ct.tex.offset.y = (ct.speed * raceTime) % 1.0;

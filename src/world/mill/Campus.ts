@@ -118,10 +118,10 @@ export function buildCampus(root:T.Group,paint:T.Material,assets:LoadedAssets){
   site('Vallons',210,-220,0,1550,j=>{const n=76,step=23,h=(x:number,z:number)=>{const dx=Math.max(0,Math.abs(x)-385),dz=Math.max(0,Math.abs(z)-360),q=Math.min(1,Math.hypot(dx,dz)/235);return -14+q*(11+4*Math.sin(x*.015+z*.01)+5*Math.cos(z*.012)+3*Math.sin((x-z)*.025));};
     for(let i=0;i<n;i++)for(let k=0;k<n;k++){const x=(i-n/2)*step,z=(k-n/2)*step;if(Math.abs(x)<345&&Math.abs(z)<325)continue;const a=h(x,z),b=h(x+step,z),c=h(x+step,z-step),d=h(x,z-step);j.quad([x,a,z],[x+step,b,z],[x+step,c,z-step],[x,d,z-step],a>15?0x81967e:a>4?0x94a086:0xa4ac92);}
   });
-  return (camera:T.Vector3, survey=false)=>{
+  return (camera:T.Vector3, survey=false,trim=false)=>{
     for(const {m,p,far,low,near} of sites){
       const distance=camera.distanceToSquared(p);
-      const threshold=(near??far)*(m.visible?1.07:.93);m.visible=survey || distance < threshold*threshold;
+      const threshold=(low ? near!*(trim?.72:1) : far*(trim&&!m.userData.horizon?.68:1))*(m.visible?1.07:.93);m.visible=survey || distance < threshold*threshold;
       if(low)low.visible=!m.visible && distance<far*far;
     }
   };
