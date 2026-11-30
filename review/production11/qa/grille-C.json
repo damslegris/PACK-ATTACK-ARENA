@@ -1,0 +1,357 @@
+{
+  "meta": {
+    "build": {
+      "production": "11",
+      "sourceRevision": "00f4754a9cdae8739dbd2d518abf08b4b7c3530b"
+    },
+    "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "timerQuery": true,
+    "dpr": 1,
+    "readyObservedMs": 8044.79999999702,
+    "transfer": 35287216
+  },
+  "browser": "131.0.6778.0",
+  "size": {
+    "width": 704,
+    "height": 396
+  },
+  "rows": [
+    {
+      "k": "A",
+      "q": "PERFORMANCE",
+      "test": "reference",
+      "ms": [
+        1181.6,
+        901.7,
+        790.8,
+        805.1,
+        787.2
+      ],
+      "submit": [
+        30.5,
+        22.7,
+        9.9,
+        12,
+        18.5
+      ],
+      "p50": 805.1,
+      "p95": 1181.6,
+      "p99": 1181.6,
+      "calls": 376,
+      "tris": 342115,
+      "targetPasses": 1,
+      "meshDraws": 376,
+      "largest": [
+        [
+          "Satin structural paint / fluide GGX",
+          28196
+        ],
+        [
+          "Spun zinc / fluide GGX",
+          12456
+        ],
+        [
+          "Bâti et ancrages",
+          11956
+        ],
+        [
+          "Emerald machine enamel / fluide GGX",
+          11484
+        ],
+        [
+          "Safety yellow powder coat / fluide GGX",
+          10748
+        ],
+        [
+          "Directional brushed alloy / fluide GGX",
+          10032
+        ],
+        [
+          "Campus02 • Vallons",
+          9870
+        ],
+        [
+          "Textured charcoal powder coat / fluide GGX",
+          9708
+        ]
+      ],
+      "visibleTextureBytes": 253706261,
+      "residentTextures": 60,
+      "heap": 239000000,
+      "eye": [
+        0.15,
+        3.58,
+        18.65
+      ],
+      "rot": [
+        -0.018651087113934133,
+        0.0030420248531266058,
+        0.0000567472042292984,
+        0.9998214239623074
+      ],
+      "fov": 54,
+      "phase": "COUNTDOWN",
+      "time": 0,
+      "actors": [
+        [
+          -3.99,
+          0,
+          10.6,
+          0,
+          6
+        ],
+        [
+          -2.66,
+          0,
+          10.6,
+          0,
+          7
+        ],
+        [
+          -1.33,
+          0,
+          10.6,
+          0,
+          8
+        ],
+        [
+          0,
+          0,
+          10.6,
+          0,
+          9
+        ],
+        [
+          1.33,
+          0,
+          10.6,
+          0,
+          10
+        ],
+        [
+          2.66,
+          0,
+          10.6,
+          0,
+          11
+        ],
+        [
+          3.99,
+          0,
+          10.6,
+          0,
+          12
+        ],
+        [
+          -5.68,
+          0,
+          6.5,
+          0,
+          1
+        ],
+        [
+          -3.42,
+          0,
+          6.5,
+          0,
+          2
+        ],
+        [
+          -1.14,
+          0,
+          6.5,
+          0,
+          3
+        ],
+        [
+          1.16,
+          0,
+          6.5,
+          0,
+          4
+        ],
+        [
+          3.35,
+          0,
+          6.5,
+          0,
+          5
+        ]
+      ],
+      "buffer": [
+        704,
+        396
+      ],
+      "lens": 0
+    },
+    {
+      "k": "A",
+      "q": "MEDIUM",
+      "test": "reference",
+      "ms": [
+        2077.7,
+        1836.8,
+        1820.6,
+        1944.8,
+        1800.6
+      ],
+      "submit": [
+        11.5,
+        25.6,
+        20.6,
+        15.2,
+        12.2
+      ],
+      "p50": 1836.8,
+      "p95": 2077.7,
+      "p99": 2077.7,
+      "calls": 549,
+      "tris": 1385480,
+      "targetPasses": 2,
+      "meshDraws": 376,
+      "largest": [
+        [
+          "Origine_de_sertissage_1",
+          44796
+        ],
+        [
+          "Origine_de_sertissage",
+          37392
+        ],
+        [
+          "R08_·_06_Graphite_painted_structural_steel",
+          28220
+        ],
+        [
+          "Satin structural paint",
+          28196
+        ],
+        [
+          "Origine_de_sertissage_6",
+          26880
+        ],
+        [
+          "Origine_de_sertissage_9",
+          26784
+        ],
+        [
+          "Origine_de_sertissage_5",
+          26528
+        ],
+        [
+          "Origine_de_sertissage_2",
+          24876
+        ]
+      ],
+      "visibleTextureBytes": 319679335,
+      "residentTextures": 109,
+      "heap": 239000000,
+      "eye": [
+        0.15,
+        3.58,
+        18.65
+      ],
+      "rot": [
+        -0.018651087113934133,
+        0.0030420248531266058,
+        0.0000567472042292984,
+        0.9998214239623074
+      ],
+      "fov": 54,
+      "phase": "COUNTDOWN",
+      "time": 0,
+      "actors": [
+        [
+          -3.99,
+          0,
+          10.6,
+          0,
+          6
+        ],
+        [
+          -2.66,
+          0,
+          10.6,
+          0,
+          7
+        ],
+        [
+          -1.33,
+          0,
+          10.6,
+          0,
+          8
+        ],
+        [
+          0,
+          0,
+          10.6,
+          0,
+          9
+        ],
+        [
+          1.33,
+          0,
+          10.6,
+          0,
+          10
+        ],
+        [
+          2.66,
+          0,
+          10.6,
+          0,
+          11
+        ],
+        [
+          3.99,
+          0,
+          10.6,
+          0,
+          12
+        ],
+        [
+          -5.68,
+          0,
+          6.5,
+          0,
+          1
+        ],
+        [
+          -3.42,
+          0,
+          6.5,
+          0,
+          2
+        ],
+        [
+          -1.14,
+          0,
+          6.5,
+          0,
+          3
+        ],
+        [
+          1.16,
+          0,
+          6.5,
+          0,
+          4
+        ],
+        [
+          3.35,
+          0,
+          6.5,
+          0,
+          5
+        ]
+      ],
+      "buffer": [
+        704,
+        396
+      ],
+      "lens": 0
+    }
+  ],
+  "errors": []
+}
