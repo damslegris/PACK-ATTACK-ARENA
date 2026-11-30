@@ -1,7 +1,7 @@
 {
-  "production": "11",
-  "sourceRevision": "b31b08b53d6840fa4fddb3d1dcae35b754c78542",
-  "sourceDigest": "040991e52fad3973b951ac5b1bf97d0f7d5a0ac463e7195f9595df01a2e493a4",
+  "production": "12",
+  "sourceRevision": "6e4cecdbb087458fe1204eb976bb9a3f81dca6e2",
+  "sourceDigest": "1409c061b7bdb4e7a3a5fc87c8a6220bceeea91cc70a9191508af26f609a6104",
   "bundlePath": "runtime/pack-attack.bundle.js",
   "files": {
     "assets/art/client11/chutes.png": "8b783ac4188ca0b1907e02c4ef8d491d49ccfd2aaa8f223f23524c0dd8318dae",
@@ -239,8 +239,8 @@
     "assets/textures/skins/skin_06_1.png": "52beeae1dad9ba22e693d297026dae0803c031881fd8b963604822d36a038335",
     "assets/textures/skins/skin_06_2.png": "3ad0f751794bbf9bedd65f28bcfb31c90a9db47f8b3a367b416020eed7e2cea5",
     "assets/textures/skins/skin_06_3.png": "eb9121308b52d51e27f9831da52fd82c484372645f30fb860f1221a9529f93ea",
-    "index.html": "4f74c466bcd386a05a56eab07a3133b1d6115ff63026dc684fc8d008200714f4",
-    "runtime/pack-attack.bundle.js": "0079739948ff8840ffd512f5704d4a4b6858b379c0804679ce6886236d0f81c6",
+    "index.html": "df60d4b5799a2265e521d7791d9b3ba3150d57b85f0fada052054282f2cc40a8",
+    "runtime/pack-attack.bundle.js": "66795e7af7c430bec739c1f586fcd19a8ee773d5769bd2a0a0c4b7502079416e",
     "styles/main.css": "b4ee6223080d90b71146e26dacb5f7eec07a1d94a3e5d3566aba7953ace956e5",
     "styles/paddock.css": "a4bfffae5de12b703c958ef18f8c67714559f4b9474904f6089d3500b7078fca"
   }
