@@ -58,43 +58,63 @@ require("../production07/atelier.cjs")(
         ([k, q]) => exposePlate(__PACK_ATTACK__, Chart.coursePoint, k, q),
         [k, q],
       );
-    if (mode === "isolate") {
-      for (const [k, q, tests] of [
-        [
-          "A",
-          "PERFORMANCE",
+    if (mode === "ombres") {
+      // Same moving pose; remove only shadow *casters*, not the beauty mesh
+      // or receiving material. Separate the frozen steelwork of the grid from
+      // the field and the two mobile arm links. Neither ablation is shipped.
+      await plate("A", "MEDIUM");
+      await record("A", "MEDIUM", "reference", false);
+      for (const subset of ["terrasses-portique-socle", "bras-et-peloton"]) {
+        await run(
+          `(()=>{const saved=[],fixed=new Set();w.root.traverse(o=>{if(/^(R08_|TRI_OR_DIE_)/.test(o.name)||o.name==='Socle')o.traverse(k=>fixed.add(k))});const moving=new Set();for(const x of [...m.racerEntities.map(k=>k.root),...w.startAxes])x.traverse(o=>moving.add(o));for(const o of arg==='bras-et-peloton'?moving:fixed){if(o.isMesh&&o.castShadow){saved.push(o);o.castShadow=false;}}if(!saved.length)throw Error('Aucun caster '+arg);window.remettre=()=>saved.forEach(o=>o.castShadow=true)})()`,
+          subset,
+        );
+        try {
+          await record("A", "MEDIUM", subset, false);
+        } finally {
+          await run("remettre()");
+        }
+      }
+      return;
+    }
+    if (mode === "isolate" || mode === "cpu") {
+      if (mode !== "cpu")
+        for (const [k, q, tests] of [
           [
-            "field",
-            "probe",
-            "unlit",
-            "actors",
-            "plant",
-            "transparent",
-            "contact",
-            "repeat",
+            "A",
+            "PERFORMANCE",
+            [
+              "field",
+              "probe",
+              "unlit",
+              "actors",
+              "plant",
+              "transparent",
+              "contact",
+              "repeat",
+            ],
           ],
-        ],
-        ["B", "MEDIUM", ["field", "normal", "frozen-shadow", "no-shadow"]],
-        ["A", "HIGH", ["ambient", "reflection", "single-sample"]],
-        ["D", "PERFORMANCE", ["no-lens", "no-streak", "no-drag", "no-warp"]],
-      ]) {
-        await plate(k, q);
-        await record(k, q);
-        for (const test of tests) {
-          await run(
-            `(()=>{const mats=new Set(),undo=[],change=(o,k,v)=>{const old=o[k];o[k]=v;undo.push(()=>o[k]=old)};e.scene.traverseVisible(o=>{if(o.isMesh)for(const m of [].concat(o.material))mats.add(m)});window.undoAB=()=>{for(const f of undo.reverse())f();for(const m of mats)m.needsUpdate=true};if(arg==='field'||arg==='unlit'||arg==='normal'){for(const m of mats){if(!m.isMeshStandardMaterial)continue;const hook=m.onBeforeCompile,key=m.customProgramCacheKey();change(m,'onBeforeCompile',function(s,r){hook.call(m,s,r);if(arg==='field')s.fragmentShader=s.fragmentShader.replace('vec3 aperture=hallExposure(inverseTransformDirection(normal,viewMatrix));','vec3 aperture=vec3(1.);');if(arg==='unlit')s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>','outgoingLight=diffuseColor.rgb+totalEmissiveRadiance;\\n#include <opaque_fragment>');if(arg==='normal'){s.fragmentShader=s.fragmentShader.replace('normal=normalize(tbn*vec3(slope,sqrt(max(.02,1.-dot(slope,slope)))));','').replace('#include <normal_fragment_maps>','');}});change(m,'customProgramCacheKey',()=>key+'/test/'+arg);m.needsUpdate=true;}}
+          ["B", "MEDIUM", ["field", "normal", "frozen-shadow", "no-shadow"]],
+          ["A", "HIGH", ["ambient", "reflection", "single-sample"]],
+          ["D", "PERFORMANCE", ["no-lens", "no-streak", "no-drag", "no-warp"]],
+        ]) {
+          await plate(k, q);
+          await record(k, q);
+          for (const test of tests) {
+            await run(
+              `(()=>{const mats=new Set(),undo=[],change=(o,k,v)=>{const old=o[k];o[k]=v;undo.push(()=>o[k]=old)};e.scene.traverseVisible(o=>{if(o.isMesh)for(const m of [].concat(o.material))mats.add(m)});window.undoAB=()=>{for(const f of undo.reverse())f();for(const m of mats)m.needsUpdate=true};if(arg==='field'||arg==='unlit'||arg==='normal'){for(const m of mats){if(!m.isMeshStandardMaterial)continue;const hook=m.onBeforeCompile,key=m.customProgramCacheKey();change(m,'onBeforeCompile',function(s,r){hook.call(m,s,r);if(arg==='field')s.fragmentShader=s.fragmentShader.replace('vec3 aperture=hallExposure(inverseTransformDirection(normal,viewMatrix));','vec3 aperture=vec3(1.);');if(arg==='unlit')s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>','outgoingLight=diffuseColor.rgb+totalEmissiveRadiance;\\n#include <opaque_fragment>');if(arg==='normal'){s.fragmentShader=s.fragmentShader.replace('normal=normalize(tbn*vec3(slope,sqrt(max(.02,1.-dot(slope,slope)))));','').replace('#include <normal_fragment_maps>','');}});change(m,'customProgramCacheKey',()=>key+'/test/'+arg);m.needsUpdate=true;}}
  if(arg==='actors')m.racerEntities.forEach(x=>change(x.root,'visible',false));if(arg==='plant')change(w.root,'visible',false);if(arg==='contact')m.racerEntities.forEach(x=>change(x.shadowMesh,'visible',false));if(arg==='transparent')for(const m of mats){if(m.transparent)change(m,'visible',false)}if(arg==='probe')change(e.scene,'environment',null);if(arg==='frozen-shadow')change(e.renderer.shadowMap,'autoUpdate',false);if(arg==='no-shadow')change(e.renderer.shadowMap,'enabled',false);
  const cl=e.contactLighting;if(arg==='ambient')change(cl.ambient,'render',rr=>{const co=e.sunLight.color.clone();rr.getClearColor(co);const a=rr.getClearAlpha();rr.setClearColor(0xffffff,1);rr.clear();rr.setClearColor(co,a)});if(arg==='reflection')change(cl.gloss,'render',()=>{});if(arg==='single-sample'){cl.color.dispose();change(cl.color,'samples',0);undo.push(()=>cl.color.dispose());}
  if(arg==='no-lens')change(e.slipstream,'strength',0);if(['no-streak','no-drag','no-warp'].includes(arg)){const sm=e.slipstream.material;change(sm,'fragmentShader',arg==='no-streak'?sm.fragmentShader.replace('float flash=engraving(ray,0.,73.,.020),hair=engraving(ray,1.73,45.,.011);','float flash=0., hair=0.;'):arg==='no-drag'?sm.fragmentShader.replace('mix(base,sum/mass,clamp(g*1.23,0.,.94))','base'):sm.fragmentShader.replace('axis+p/(1.+g*(.058+.146*r2))','st'));sm.needsUpdate=true;undo.push(()=>sm.needsUpdate=true)};})()`,
-            test,
-          );
-          try {
-            await record(k, q, test);
-          } finally {
-            await run("undoAB()");
+              test,
+            );
+            try {
+              await record(k, q, test);
+            } finally {
+              await run("undoAB()");
+            }
           }
         }
-      }
       // Isolate visual simulation separately from GL. Sample complete physics/AI ticks
       // and environment animation without submitting draws, not real-time FPS.
       await run("m.startRace(2026);for(let i=0;i<210;i++)m.updateFrame(1/60)");

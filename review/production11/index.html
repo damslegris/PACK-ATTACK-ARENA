@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>PACK ATTACK · Cahier de cadence 11</title>
+    <link rel="stylesheet" href="salle.css" />
+    <script defer src="salle.js"></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <a class="brand" href="../../"><i>PA</i> PACK ATTACK<sup>®</sup></a
+        ><span class="separator">/</span> <span>CAHIER DE CADENCE</span>
+      </div>
+      <a class="play" href="../../">Jouer à la 11 ↗</a>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <small>TECHNIQUE &nbsp; / &nbsp; ARÈNE 01</small>
+          <h1>Le coût d’une image<span>.</span></h1>
+          <p>
+            Même grille, même caméra, même course. Comparez la version
+            artistique figée et le lecteur client à définition égale.
+          </p>
+        </div>
+        <aside>
+          <b>11</b><span>PRODUCTION<br />PERFORMANCE</span>
+        </aside>
+      </section>
+      <section aria-labelledby="benchtitle">
+        <div class="line">
+          <h2 id="benchtitle">Banc comparatif</h2>
+          <span>704 × 396 · DPR 1</span>
+        </div>
+        <div
+          id="stations"
+          class="tabs"
+          role="group"
+          aria-label="Poste de mesure"
+        ></div>
+        <div class="toolbar">
+          <h3 id="station-title">Chargement du banc…</h3>
+          <div
+            id="qualities"
+            role="group"
+            aria-label="Qualité des deux lecteurs"
+          ></div>
+        </div>
+        <div class="proof">
+          <figure>
+            <a id="before-link"
+              ><img
+                id="before"
+                alt="Capture du jeu Production 10"
+                width="704"
+                height="396"
+            /></a>
+            <figcaption>
+              <span>TÉMOIN / 10</span><strong id="before-ms"></strong>
+            </figcaption>
+          </figure>
+          <figure>
+            <a id="after-link"
+              ><img
+                id="after"
+                alt="Capture du jeu Production 11"
+                width="704"
+                height="396"
+            /></a>
+            <figcaption>
+              <span>CLIENT / 11</span><strong id="after-ms"></strong>
+            </figcaption>
+          </figure>
+        </div>
+        <div class="result" aria-live="polite">
+          <b id="delta">—</b><span id="note"></span>
+        </div>
+        <details>
+          <summary>Détail du poste et méthode</summary>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Lecteur</th>
+                  <th>P50 ms</th>
+                  <th>P95 ms</th>
+                  <th>P99 ms</th>
+                  <th>Appels</th>
+                  <th>Triangles</th>
+                  <th>Cibles</th>
+                </tr>
+              </thead>
+              <tbody id="stats"></tbody>
+            </table>
+          </div>
+          <p>
+            Chromium / SwiftShader. Cinq images terminées après chauffe ; P95 et
+            P99 sont ici le maximum. Ce test bloquant n’est pas le débit
+            d’affichage du jeu. Les valeurs de cadence sans lecture de pixel
+            sont publiées séparément.
+          </p>
+        </details>
+        <p class="links">
+          <a href="postes.md">23 comparaisons chiffrées ↗</a
+          ><a href="cadence.md">Cadence réelle &amp; chargement ↗</a
+          ><a href="profil.md">Démontage du témoin ↗</a>
+        </p>
+      </section>
+      <section>
+        <div class="line">
+          <h2>Sur le lecteur livré</h2>
+          <span>04 FILMS · SANS SON</span>
+        </div>
+        <div class="films">
+          <article>
+            <video
+              controls
+              preload="none"
+              playsinline
+              poster="images/titre.jpg"
+              src="films/affiche.mp4"
+            ></video>
+            <h3>01 / L’affiche</h3>
+            <p>
+              Capture du compositeur, horloge CSS native. Les chutes de métal
+              sont prélevées dans l’illustration d’origine.
+            </p>
+          </article>
+          <article>
+            <video
+              controls
+              preload="none"
+              playsinline
+              poster="images/depart.jpg"
+              src="films/depart.mp4"
+            ></video>
+            <h3>02 / Trois, deux, un</h3>
+            <p>
+              Encre centrée dans le viewport. Mêmes trois bips et même instant
+              de libération.
+            </p>
+          </article>
+          <article>
+            <video
+              controls
+              preload="none"
+              playsinline
+              poster="images/normal.jpg"
+              src="films/normal.mp4"
+            ></video>
+            <h3>03 / Allure normale</h3>
+            <p>
+              Accélérateur seul, derrière le pilote. Ni tri ni dash dans la
+              prise.
+            </p>
+          </article>
+          <article>
+            <video
+              controls
+              preload="none"
+              playsinline
+              poster="images/tri.jpg"
+              src="films/tri.mp4"
+            ></video>
+            <h3>04 / Sortie du tri</h3>
+            <p>
+              Super Boost gagné sur la trajectoire clavier, avec lecture du
+              ticket et retour du champ.
+            </p>
+          </article>
+        </div>
+        <p class="fine">
+          Les trois plans de piste proviennent du jeu : six pas de 1/60 s par
+          image à 10 i/s de film, pas une capture de fluidité matérielle. La
+          prise de l’affiche, elle, conserve les horodatages réels.
+        </p>
+      </section>
+      <footer>
+        <div>
+          <b>À vérifier sur votre Mac</b>
+          <p>
+            Auto par défaut · F8 affiche la régie. Comparer sans enregistrement
+            d’écran puis avec, en notant le mode, le DPR et la définition
+            interne.
+          </p>
+        </div>
+        <a href="README.md">Lancement &amp; points de reprise →</a>
+      </footer>
+    </main>
+  </body>
+</html>

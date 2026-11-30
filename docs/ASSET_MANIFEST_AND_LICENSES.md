@@ -75,3 +75,7 @@ Every runtime asset shipped in this project is documented as original or permiss
 ## Production 05 · Cadences croisées
 
 `assets/art/plant/cadences-05.webp` is the original **1696 × 624** enamel atlas for the sequencing equipment (16 transfers), drawn by [`blender/production05/plates.py`](../blender/production05/plates.py) using Pillow and the bundled OFL typefaces. The new rigs, transfer trucks, receiving beds and pressed ramp cheeks are authored as local parametric meshes; cartons reuse the folded stock dies, not downloaded proxies. No new external source, runtime service or GLB dependency. Comparison plates and films in `review/production05` are browser captures of the software.
+
+## Production 11 — derived runtime resources
+
+`assets/art/client11/cube.png` and `octa.png` encode the prefiltered daylight of the tagged 10 player; `scripts/production11/sonde.cjs` captures it and `developper.py` writes the tables and diffuse coefficients. `chutes.png` contains three small alpha cut-outs from the existing supplied `assets/art/recyclers-keyart.webp`, sampled by `eclats.py`; no modification or replacement of the supplied artwork. Same provenance and restrictions as their respective source assets. No new external asset/library or runtime network service. Meshes, high-resolution originals and editable masters remain in the repository and in the 10 recovery tag.
