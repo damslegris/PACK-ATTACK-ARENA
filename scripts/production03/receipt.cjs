@@ -174,7 +174,7 @@ const git = (...x) =>
         ),
       );
     }
-    if (["10", "11"].includes(edition)) {
+    if (["10", "11", "12"].includes(edition)) {
       const ks = [...files.keys()];
       assert.equal(
         ks.filter((k) =>
@@ -187,13 +187,13 @@ const git = (...x) =>
       assert(!files.has("assets/models/manufacture09/corps_06.glb"));
     }
     const glbs = [...files.keys()].filter((f) => f.endsWith(".glb"));
-    if (["05", "06", "07", "08", "09", "10", "11"].includes(edition))
+    if (["05", "06", "07", "08", "09", "10", "11", "12"].includes(edition))
       assert(files.has("assets/art/plant/cadences-05.webp"));
     assert.equal(
       glbs.length,
-      ["04", "05", "06", "07", "08", "09", "10", "11"].includes(edition) ? 16 : 17,
+      ["04", "05", "06", "07", "08", "09", "10", "11", "12"].includes(edition) ? 16 : 17,
     );
-    if (["04", "05", "06", "07", "08", "09", "10", "11"].includes(edition)) {
+    if (["04", "05", "06", "07", "08", "09", "10", "11", "12"].includes(edition)) {
       assert(files.has("assets/art/plant/organes-04.webp"));
       assert(!files.has("assets/models/fan_propeller.glb"));
     }
@@ -203,13 +203,13 @@ const git = (...x) =>
       manifest.bundlePath,
       "assets/art/plant/aiguillages-03.webp",
       "assets/models/toolroom_02.glb",
-      ...(["05", "06", "07", "08", "09", "10", "11"].includes(edition)
+      ...(["05", "06", "07", "08", "09", "10", "11", "12"].includes(edition)
         ? ["assets/art/plant/cadences-05.webp"]
         : []),
-      ...(["04", "05", "06", "07", "08", "09", "10", "11"].includes(edition)
+      ...(["04", "05", "06", "07", "08", "09", "10", "11", "12"].includes(edition)
         ? ["assets/art/plant/organes-04.webp"]
         : []),
-      ...(["10", "11"].includes(edition)
+      ...(["10", "11", "12"].includes(edition)
         ? [
             "assets/art/day10/ciel.webp",
             "assets/art/day10/verriere.png",
@@ -253,7 +253,7 @@ const git = (...x) =>
         sha256: s,
       });
     }
-    if(edition==='11') {
+    if(edition==='11'||edition==='12') {
       for(const path of ['assets/art/client11/octa.png','assets/art/client11/cube.png','assets/art/client11/chutes.png'])assert(files.has(path),path);
       for(const path of ['assets/textures/env/concrete_wall.png','assets/textures/env/concrete_wall_norm.png'])assert(!files.has(path),path);
       const u=new URL('assets/models/jour10/porteurs.glb',url);

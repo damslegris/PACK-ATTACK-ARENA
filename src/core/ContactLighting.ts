@@ -204,7 +204,7 @@ const combine = /* glsl */ `
 
   uniform int edgeMode;
   uniform bool simpleOutput;
-  float luminance(vec3 c){return sqrt(max(0.,dot(c,vec3(.2126,.7152,.0722))));}
+  float edgeLuma(vec3 c){return sqrt(max(0.,dot(c,vec3(.2126,.7152,.0722))));}
   vec3 antialias(vec3 color,float distance){
     if(edgeMode==2)return color; // coverage already resolved by hardware
     if(edgeMode==0){
@@ -218,9 +218,9 @@ const combine = /* glsl */ `
     // Directional subpixel resolve. In linear HDR, measure contrast in a
     // perceptual domain. Never average an entire 3x3 or sharpen the image.
     vec2 d=depthPixel;
-    float a=luminance(texture2D(sceneColor,vUv-d).rgb), b=luminance(texture2D(sceneColor,vUv+vec2(d.x,-d.y)).rgb);
-    float c=luminance(texture2D(sceneColor,vUv+vec2(-d.x,d.y)).rgb), e=luminance(texture2D(sceneColor,vUv+d).rgb);
-    float l=luminance(color),lo=min(l,min(min(a,b),min(c,e))),hi=max(l,max(max(a,b),max(c,e)));
+    float a=edgeLuma(texture2D(sceneColor,vUv-d).rgb), b=edgeLuma(texture2D(sceneColor,vUv+vec2(d.x,-d.y)).rgb);
+    float c=edgeLuma(texture2D(sceneColor,vUv+vec2(-d.x,d.y)).rgb), e=edgeLuma(texture2D(sceneColor,vUv+d).rgb);
+    float l=edgeLuma(color),lo=min(l,min(min(a,b),min(c,e))),hi=max(l,max(max(a,b),max(c,e)));
     if(hi-lo<max(.042,hi*.12))return color;
     vec2 axis=vec2((c+e)-(a+b),(a+c)-(b+e));
     vec2 span=clamp(axis/(min(abs(axis.x),abs(axis.y))+max(.032,(a+b+c+e)*.026)),vec2(-3.),vec2(3.))*d;

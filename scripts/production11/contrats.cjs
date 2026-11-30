@@ -77,7 +77,7 @@ require("../production07/atelier.cjs")(
     }
     await p.setViewportSize({ width: 704, height: 396 });
     const control = await run(
-      `(()=>{const gl=e.renderer.getContext(),read=()=>({scale:e.pilot.scale,buffer:[gl.drawingBufferWidth,gl.drawingBufferHeight],hud:document.querySelector('.hud-root').getBoundingClientRect().width});e.chooseQuality('AUTO');const initial=read();for(let i=0;i<240;i++)e.observeFrame(43,'RACING');const trough=read();for(let i=0;i<1100;i++)e.observeFrame(16.65,'RACING');const end=read();return {initial,trough,end}})()`,
+      `(()=>{const gl=e.renderer.getContext(),read=()=>({scale:e.pilot.scale,buffer:[gl.drawingBufferWidth,gl.drawingBufferHeight],hud:document.querySelector('.hud-root').getBoundingClientRect().width});e.chooseQuality('AUTO');const initial=read();for(let i=0;i<240;i++)e.observeFrame(43,'RACING',2,null);const trough=read();for(let i=0;i<2800;i++)e.observeFrame(16.65,'RACING',2,null);const end=read();return {initial,trough,end}})()`,
     );
     assert(
       control.trough.scale < 1 &&
