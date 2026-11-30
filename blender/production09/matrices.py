@@ -18,14 +18,24 @@ def can():
             a=i*tau/n;cx,cy=.002,-.082;dx,dy=cos(a),sin(a);u=cx*dx+cy*dy;edge=-u+sqrt(u*u+.194**2-cx**2-cy**2);q=.064*(1+.24*dy-.06*cos(2*a));rad=q+(edge-q)*t if t>=0 else q*(1+t);row.append((cx+rad*dx,cy+rad*dy,z))
         rings.append(row)
     skin('Flan de déchirement / rainure fermée',rings,[roll,shadow],[0,0,0,0,0,0,1,1,0,0,0]);
-    # Rolled ring & articulated nose, closed thickness under its aperture.
+    # Rolled sheet, not a toroidal button. The finger end is slightly lifted;
+    # the working nose stays down on the score. The rivet clamps a dished land.
     rings=[]
-    for t,z in [(0,.987),(.03,.996),(.13,1.003),(.45,1.009),(.84,1.009),(.97,1.005),(1,.999),(1,.992),(.9,.99),(.28,.984),(0,.987)]:
+    for t,z in [(0,.981),(.018,.987),(.065,.992),(.12,.994),(.21,.991),(.60,.991),(.77,.995),(.89,.997),(.972,.993),(1,.988),(1,.983),(.83,.982),(.28,.977),(0,.981)]:
         row=[]
-        for i in range(64):
-            a=tau*i/64;c,s=cos(a),sin(a);X=.061*c*(1-.21*max(0,-s));Y=.044+.101*s; x=X*(1-t)+t*.037*c;y=Y*(1-t)+t*(.085+.035*s);row.append((x,y,z+.064*y))
+        for i in range(80):
+            a=tau*i/80;c,s=cos(a),sin(a);X=.068*copysign(abs(c)**.83,c)*(1-.21*max(0,-s));Y=.040+.109*s
+            x=X*(1-t)+t*.044*c;y=Y*(1-t)+t*(.087+.040*s)
+            z0=z+.0236*max(0,min(1,(y+.015)/.153))**1.4-.0038*exp(-(x*x+(y+.015)**2)/.00057)
+            row.append((x,y,z0))
         rings.append(row)
-    skin('Languette ajourée : nez, gorge, contre-pli',rings,[al]);o=loft('Rivet sur bossage',[(.979,.019),(.991,.020),(1.001,.022),(1.007,.02),(1.011,.015),(1.013,.001)],[al],36);o.location.y=-.014
+    # Preserve the actual height of the 08 copy (including its tab), to the
+    # micrometre, by setting the lift at the free end, not scaling the body.
+    peak=max(z for row in rings for x,y,z in row);datum=.976
+    rings=[[(x,y,datum+(z-datum)*(1.0199447-datum)/(peak-datum)) for x,y,z in row] for row in rings]
+    skin('Languette sertie : nez plat, bord replié, œil relevé',rings,[al])
+    o=loft('Rivet maté sur plage emboutie',[(.974,.014),(.981,.015),(.99,.015),(.992,.022),(.995,.023),(.998,.019),(1.000,.011),(1.000,.0001)],[roll],48);o.location.y=-.014
+    for k in [-1,1]:wire('Raidisseur de nez',[(k*.044,-.035,.991),(k*.043,-.010,.993),(k*.045,.013,.997)],.0022,roll)
     for a in [-.35,2.7]:wire('Nervure de cuvette',[(.167*cos(a+j*.085),.167*sin(a+j*.085),.979) for j in range(12)],.0032,roll)
 
 def pump():
@@ -50,6 +60,11 @@ def bottle():
     tor('Sangle d’ancrage sous bague',.109,.009,1.314,m)
     for k in [-1,1]:
         bead('Portée du pivot',(k*.109,-.014,1.325),(.027,.025,.022),edge);wire('Anse du bouchon',[(k*.098,0,1.501),(k*.132,0,1.497),(k*.148,-.006,1.471),(k*.152,.003,1.407),(k*.157,.025,1.375),(k*.137,.046,1.361)],.0105,m);wire('Spire / broche latérale',[(k*(.122+.022*j/28),.018+.029*cos(j*tau/20),1.348+.03*sin(j*tau/20)) for j in range(28)],.009,m)
+        # A through pin, an eye around its axle and two shoulders on the
+        # porcelain face make the kinematic chain readable at studio distance.
+        wire('Tourillon sous le levier',[(k*.099,.016,1.348),(k*.148,.016,1.348)],.012,m)
+        wire('Œil fermé du levier',[(k*.147,.016+.025*cos(j*tau/32),1.348+.025*sin(j*tau/32)) for j in range(33)],.007,m)
+        bead('Rosette sur la traverse émaillée',(k*.117,0,1.501),(.017,.019,.020),m,24)
     wire('Levier rabattable', [(-.14,.016,1.36),(-.162,-.048,1.319),(-.141,-.115,1.264),(-.081,-.147,1.223),(0,-.15,1.217),(.082,-.147,1.223),(.141,-.115,1.264),(.162,-.048,1.319),(.14,.016,1.36)],.013,m)
 
 def jar():

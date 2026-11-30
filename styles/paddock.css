@@ -47,3 +47,7 @@ button{color:inherit;font:inherit}button:focus-visible,input:focus-visible{outli
    dossier travels with the equipment drawer at every breakpoint. */
 .inspection{justify-content:flex-end}.dossier-pilote{border-top:3px solid var(--livery);border-bottom:1px solid #45534a;padding:9px 0 12px;margin:0 0 5px;text-align:left}.dossier-pilote>div,.dossier-pilote small{display:flex;align-items:baseline;justify-content:space-between;color:#afbdaf;font:700 9px/1.3 var(--mono);letter-spacing:.09em}.dossier-pilote b{color:var(--livery)}.dossier-pilote h1{margin:5px 0 0;font:italic 900 clamp(18px,1.92vw,34px)/1 var(--display);letter-spacing:-.03em;color:#f1f3e9;overflow-wrap:break-word}.dossier-pilote p{font:500 clamp(10px,.88vw,14px)/1.25 var(--sans);color:#c4cdc3;margin:4px 0 8px}.dossier-pilote small{justify-content:flex-start;letter-spacing:.015em;flex-wrap:wrap}.dossier-pilote strong{color:var(--livery)}.garage-tune>*{flex-shrink:0}
 @media(max-height:720px){.dossier-pilote{padding:5px 0 7px;margin-bottom:0}.dossier-pilote p{margin:2px 0 4px}.garage-tune{gap:4px}.garage-tune .option-chip{padding:5px}.garage-tune .citeo-box{margin:1px 0 0}}
+
+/* The last sort receipt is filed with the pilot card, below the sightline
+   through the photo gate. Do not suppress the earned message or the rank. */
+.hud-root .feedback-toast.at-dispatch { top: auto; bottom: clamp(69px, 13vh, 125px); }

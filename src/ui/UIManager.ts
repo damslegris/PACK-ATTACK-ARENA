@@ -306,6 +306,9 @@ export class UIManager {
       (player.z < -270 && player.z > -407) || (player.z < -947 && player.z > -1050) ||
       (player.z < -1146 && player.z > -1248);
     this.hudToastEl?.classList.toggle('is-route-toast', onTechnicalApproach);
+    // Keep the race enamel and the receiving bays visible with the HUD on.
+    // The final sort still earns its full, readable explanation.
+    this.hudToastEl?.classList.toggle('at-dispatch', player.z <= FINISH_Z + 47);
 
     const gate = SORTING_PORTALS.find(portal => portal.kind === player.faction.optimalPortal &&
       player.z > portal.z + 1.8 && player.z <= portal.z + 58);
