@@ -1,0 +1,31 @@
+{
+  "build": {
+    "production": "09",
+    "sourceRevision": "33273953edc73e0a86256ba2f062690a3a9a57e3"
+  },
+  "marks": [
+    {
+      "id": "MAJ",
+      "sample": 11264,
+      "rms": 0.060943500273640275
+    },
+    {
+      "id": "TRI",
+      "sample": 60416,
+      "rms": 0.11188738017540827
+    },
+    {
+      "id": "RÉCEPTION",
+      "sample": 108544,
+      "rms": 0.017542598959127877
+    },
+    {
+      "id": "MUET",
+      "sample": 157696,
+      "rms": 0
+    }
+  ],
+  "samples": 194560,
+  "rate": 44100,
+  "errors": []
+}

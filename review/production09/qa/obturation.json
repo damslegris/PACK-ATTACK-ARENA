@@ -1,5 +1,5 @@
 {
-  "method": "Mean absolute RGB value /255, JPEG 92. Centre x340:560 y170:330; left x0:120 y170:330; right x776:896 y280:460.",
+  "method": "Mean absolute RGB difference in 8-bit levels (0–255), JPEG 92. Centre x340:560 y170:330; left x0:120 y170:330; right x776:896 y280:460.",
   "gains": {
     "0.55": {
       "centre": 0.0,

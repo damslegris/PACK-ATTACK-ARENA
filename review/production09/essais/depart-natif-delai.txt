@@ -1,0 +1,5 @@
+page.waitForFunction: Timeout 240000ms exceeded.
+    at wait (/home/user/PACK-ATTACK-ARENA/scripts/production08/roue-libre.cjs:23:9)
+    at /home/user/PACK-ATTACK-ARENA/scripts/production08/roue-libre.cjs:59:11 {
+  name: 'TimeoutError'
+}

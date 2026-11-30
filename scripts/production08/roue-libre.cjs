@@ -18,9 +18,14 @@ const [url, out] = process.argv.slice(2);
     p.on("pageerror", (e) => errors.push(e.message));
     p.on("console", (m) => {
       if (m.type() === "error") errors.push(m.text());
+      else if (m.text().startsWith("[rAF]")) console.log(m.text());
     });
+    // Timeout is a harness budget, not game time. Keep the native clock, full
+    // countdown, input, quality and z thresholds identical on a slow CPU.
+    const budget = Number(process.env.PACK_NATIVE_WAIT_MS || 240000);
+    assert(Number.isFinite(budget) && budget > 0);
     const wait = (fn, arg) =>
-      p.waitForFunction(fn, arg, { polling: 175, timeout: 240000 });
+      p.waitForFunction(fn, arg, { polling: 175, timeout: budget });
     await p.goto(url);
     await wait(() => window.__PACK_ATTACK__?.ready);
     await p.locator("#btn-play").click({ force: true });
@@ -39,6 +44,14 @@ const [url, out] = process.argv.slice(2);
           z: r.z,
           dash: r.dashTimer,
         });
+        if (p08frames.length % 25 === 0)
+          console.info(
+            "[rAF]",
+            p08frames.length,
+            m.phase,
+            m.raceTime.toFixed(2),
+            r.z.toFixed(2),
+          );
         if (m.phase === "COUNTDOWN" || m.phase === "RACING")
           requestAnimationFrame(observe);
       });
@@ -56,9 +69,23 @@ const [url, out] = process.argv.slice(2);
     assert.equal(start.phase, "COUNTDOWN");
     assert(!start.auto);
     await p.keyboard.down("ArrowUp");
-    await wait(() => __PACK_ATTACK__.manager.getPlayerState().z < 2);
-    await p.keyboard.press("Shift");
-    await wait(() => __PACK_ATTACK__.manager.getPlayerState().z < -23);
+    try {
+      await wait(() => __PACK_ATTACK__.manager.getPlayerState().z < 2);
+      await p.keyboard.press("Shift");
+      await wait(() => __PACK_ATTACK__.manager.getPlayerState().z < -23);
+    } catch (error) {
+      // Preserve the actual incomplete observation separately, never as a pass.
+      const frames = await p.evaluate(() => p08frames.slice());
+      await fs.writeFile(
+        out + ".partiel",
+        JSON.stringify(
+          { start, frames, errors, budget, message: String(error) },
+          null,
+          2,
+        ) + "\n",
+      );
+      throw error;
+    }
     await p.keyboard.up("ArrowUp");
     const frames = await p.evaluate(() => p08frames.slice());
     const race = frames.filter((f) => f.phase === "RACING"),
@@ -79,6 +106,7 @@ const [url, out] = process.argv.slice(2);
           p50: dt[Math.floor((dt.length - 1) * 0.5)],
           p95: dt[Math.ceil((dt.length - 1) * 0.95)],
           raceIntervals: dt.length,
+          waitBudgetMs: budget,
           errors,
           method:
             "Native rAF intervalles muraux sur un court départ clavier Fluide ; aucune substitution du temps. Non représentatif du GPU Mac.",

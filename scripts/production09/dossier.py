@@ -11,7 +11,9 @@ D = R / "review/production09"
 prior = R / "review/production08"
 a = argparse.ArgumentParser()
 a.add_argument("raw", type=Path)
-a.add_argument("task", choices=["negatifs", "controle", "cinema"])
+a.add_argument(
+    "task", choices=["negatifs", "controle", "extraits", "cinema", "integrale"]
+)
 a.add_argument(
     "--negatifs08", type=Path, help="projection08/cadres from continuous 08 reader"
 )
@@ -207,7 +209,7 @@ if args.task == "negatifs":
     save(
         "qa/obturation.json",
         dict(
-            method="Mean absolute RGB value /255, JPEG 92. Centre x340:560 y170:330; left x0:120 y170:330; right x776:896 y280:460.",
+            method="Mean absolute RGB difference in 8-bit levels (0–255), JPEG 92. Centre x340:560 y170:330; left x0:120 y170:330; right x776:896 y280:460.",
             gains=values,
         ),
     )
@@ -229,6 +231,7 @@ if args.task == "controle":
     qa(W / "contenuFinal.json", "contenu.json")
     qa(W / "contre-epreuve/reconstruction.json", "reconstruction.json")
     qa(W / "pixelsFinal.json", "pixels.json")
+    qa(W / "silhouettes.json", "silhouettes.json")
     for file, name in [
         ("choix/controle", "choix"),
         ("paddock/paddock", "paddock"),
@@ -258,7 +261,7 @@ if args.task == "controle":
         qa(W / "reprises/statuts.tsv", "reprises.tsv")
     put(L / "son/timbres.m4a", "cinema/timbres.m4a")
     put(L / "recu/lancement.jpg", "paddock/roulage.jpg")
-if args.task == "cinema":
+if args.task in ("integrale", "cinema"):
     # 08 and 09: same input, simulation clock and start-to-results trajectory. Lens is allowed to differ.
     q = read(F / "projection.json")
     old = read(prior / "qa/projection.json")
@@ -268,8 +271,12 @@ if args.task == "cinema":
     assert not q["errors"]
     put(F / "course.mp4", "cinema/course.mp4")
     qa(F / "projection.json", "projection.json")
+if args.task in ("extraits", "cinema"):
+    # Exact frame indices. The complete take has its own independent acceptance
+    # and must never be inferred from the existence of these short intervals.
+    old = read(prior / "qa/projection.json")
     assert args.negatifs08 and args.negatifs08.is_dir()
-    for k, (lo, hi) in q["intervals"].items():
+    for k, (lo, hi) in old["intervals"].items():
         frames = [
             pair(
                 [(s / f"{i:04}.jpg") for s in [args.negatifs08, F / "cadres"]],

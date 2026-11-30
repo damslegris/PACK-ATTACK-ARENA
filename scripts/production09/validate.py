@@ -73,7 +73,8 @@ assert len(q("pixels")) == 4 and all(
     a["factionInkFraction"] > 0.07 for a in q("pixels")
 )
 assert len(q("montages")["rows"]) == 42 and all(
-    v["available"] >= 3 and -0.16 < v["contact"] < 0.006 for v in q("montages")["rows"]
+    v["available"] >= 100 and -0.16 < v["contact"] < 0.006
+    for v in q("montages")["rows"]
 )
 assert all(abs(v) > 0.04 for v in q("montages")["flex"]["weights"])
 assert (
@@ -100,6 +101,17 @@ assert len(q("maitres")["opened"]) == 7 and all(
     (R / "blender/production09/masters" / r["master"]).is_file()
     and all((R / p).is_file() for p in r["images"])
     for r in q("maitres")["opened"]
+)
+mask = q("silhouettes")["rows"]
+assert [r["id"] for r in mask] == list(range(1, 7))
+assert all(
+    0 < r["field"] < r["full"]
+    and len(r["views"]) == 5
+    and all(
+        0.98 < v["iou"] <= 1 and v["iou"] == v["common"] / v["union"]
+        for v in r["views"]
+    )
+    for r in mask
 )
 rep = q("reconstruction")
 assert (
