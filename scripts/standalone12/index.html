@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101310">
+  <!-- No network, even if a relative game URL slips past the disk resolver. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' file:; connect-src blob:; img-src blob: data:; font-src blob:; media-src blob:; style-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>PACK ATTACK® — Production 12 · Playtest</title>
+  <style>
+    body { margin:0; background:#101310; color:#f6f6e9; font:16px/1.5 system-ui,sans-serif }
+    #disk { position:fixed; inset:0; z-index:2147483647; display:grid; align-content:center; padding:8vw; background:#101310 }
+    #disk[hidden],#disk button[hidden] { display:none }
+    #disk p { max-width:55ch; margin:8px 0 }
+    #disk strong { color:#e7ff00; letter-spacing:.12em; font-size:.85em }
+    #disk h1 { margin:8px 0; font:italic 900 clamp(24px,4vw,52px)/1.08 system-ui }
+    #disk button { justify-self:start; margin-top:1em; padding:.7em 1.3em; font:bold 1em system-ui; cursor:pointer }
+  </style>
+</head>
+<body>
+  <main id="disk" aria-live="polite"><strong>PACK ATTACK® &nbsp; / &nbsp; PRODUCTION 12</strong>
+    <h1 id="disk-title">Ouverture du playtest</h1><p id="disk-text">Extrayez tout le ZIP avant d’ouvrir ce fichier dans Chrome ou Edge. Si votre navigateur bloque les scripts locaux, utilisez un autre navigateur ou poste autorisé.</p>
+    <button type="button" id="disk-continue" hidden>Continuer le test en rendu lent</button>
+    <noscript>JavaScript n’est pas disponible sur ce poste. Le jeu ne peut pas démarrer.</noscript>
+  </main>
+  <div id="app-frame" inert><canvas id="game-canvas"></canvas><div id="speed-lines-overlay" class="hidden"></div><div id="ui-layer"></div></div>
+  <script>
+/* BENCHMARK */
+/* HOST */
+  </script>
+</body></html>

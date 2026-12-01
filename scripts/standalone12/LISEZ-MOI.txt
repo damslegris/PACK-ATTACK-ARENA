@@ -1,0 +1,37 @@
+PACK ATTACK® — Production 12 | Playtest autonome
+TRI OR DIE · Source du jeu : 7681c9bf
+
+WINDOWS : clic droit sur le ZIP → Extraire tout. Ouvrez le dossier extrait
+et double-cliquez sur index.html (il peut s’appeler « index » dans Explorer).
+MAC : double-cliquez sur le ZIP dans le Finder pour l’extraire, ouvrez le
+dossier obtenu puis double-cliquez sur index.html.
+
+Si nécessaire : clic droit → Ouvrir avec → Chrome ou Edge déjà installé.
+Gardez index.html et le dossier Jeu ensemble. On peut transférer le ZIP
+sur clé USB. N’ouvrez pas le jeu dans le ZIP, une messagerie ou un aperçu.
+Aucun serveur, Internet, terminal, installation ou droit admin nécessaire.
+Chrome/Edge de bureau récents conseillés ; WebGL 2 et décompression gzip
+native du navigateur requis. Si la politique du poste empêche l’ouverture,
+n’enlevez aucune protection : essayez un autre poste autorisé. Le rendu
+logiciel signalé peut être beaucoup trop lent pour jouer.
+
+JOUER : JOUER → choisissez faction, livrée et accessoire → EN PISTE.
+Flèches ou ZQSD/WASD pour conduire, Espace pour sauter, Maj ou E pour
+le dash. Échap : pause. « Commandes » donne les autres touches.
+Vérifiez le badge PRODUCTION 12 · 7681c9bf en bas du titre.
+
+TEST MATÉRIEL : chaque ouverture repart en Auto / 60, bilan local activé.
+Faites deux courses sans fermer l’onglet ni changer la taille de fenêtre :
+la deuxième conserve l’apprentissage de la première. Options permet de
+choisir Fluide, Équilibré, Showcase, la cible 30/60/libre et le bilan.
+F8 (ou Fn + F8) ouvre/ferme les chiffres de cadence ; il n’est pas
+nécessaire de l’afficher pour enregistrer le test.
+
+À L’ARRIVÉE : cliquez sur « ↓ Bilan cadence » AVANT « Rejouer ».
+Le navigateur enregistre PACK-ATTACK-12-course-….json dans Téléchargements
+ou à l’emplacement de votre choix. Renvoyez ce fichier manuellement.
+Aucun envoi automatique, aucun identifiant. « null » = non mesuré.
+La cadence compte les scènes 3D soumises, pas les images de l’écran.
+Pour désactiver : Options → décochez « Bilan local à la prochaine arrivée ».
+Réglages et classement de cette séance s’effacent à la fermeture/recharge ;
+les JSON déjà téléchargés restent sur votre ordinateur.
