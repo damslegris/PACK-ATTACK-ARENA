@@ -13,7 +13,8 @@ jobs:
       matrix:
         os: ${{ fromJSON(contains(github.event.head_commit.message, '[mac-only]') && '["macos-latest"]' || contains(github.event.head_commit.message, '[win-only]') && '["windows-latest"]' || '["windows-latest","macos-latest"]') }}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 18
+    # A software-only Windows VM can spend >15 wall minutes on ~80 sim seconds.
+    timeout-minutes: ${{ matrix.os == 'windows-latest' && 45 || 18 }}
     defaults:
       run:
         shell: bash
@@ -35,7 +36,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/browser-qa" --no-audit --no-fund playwright-core@1.65.1
           python -m pip -q install selenium
       - name: Test the installed desktop browser without graphics/security overrides
-        if: '!contains(github.event.head_commit.message, ''[finder]'')'
+        if: '!contains(github.event.head_commit.message, ''[finder]'') && !contains(github.event.head_commit.message, ''[native-only]'')'
         env:
           PACK_CHANNEL: ${{ runner.os == 'Windows' && 'msedge' || 'chrome' }}
           PACK_HEADED: '1'
@@ -43,7 +44,7 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/browser-qa/node_modules"
           node scripts/standalone12/verify.cjs "$RUNNER_TEMP/Playtest 12/PACK-ATTACK-P12-STANDALONE/index.html" "$RUNNER_TEMP/proof/content" content
       - name: Test the installed secondary browser if permitted
-        if: '!cancelled() && !contains(github.event.head_commit.message, ''[finder]'')'
+        if: '!cancelled() && !contains(github.event.head_commit.message, ''[finder]'') && !contains(github.event.head_commit.message, ''[native-only]'')'
         timeout-minutes: 4
         run: python scripts/standalone12/other_browsers.py "${{ runner.os == 'Windows' && 'Firefox' || 'Safari' }}" "$RUNNER_TEMP/Playtest 12/PACK-ATTACK-P12-STANDALONE/index.html" "$RUNNER_TEMP/proof"
       - name: Race in real time, with all draws
@@ -52,7 +53,7 @@ jobs:
           PACK_CHANNEL: ${{ runner.os == 'Windows' && 'msedge' || 'chrome' }}
           PACK_NATIVE_AUTO: ${{ runner.os == 'macOS' && '1' || '0' }}
           PACK_HEADED: '1'
-        timeout-minutes: 11
+        timeout-minutes: ${{ runner.os == 'Windows' && 40 || 11 }}
         run: |
           export NODE_PATH="$RUNNER_TEMP/browser-qa/node_modules"
           node scripts/standalone12/verify.cjs "$RUNNER_TEMP/Playtest 12/PACK-ATTACK-P12-STANDALONE/index.html" "$RUNNER_TEMP/proof/native" native

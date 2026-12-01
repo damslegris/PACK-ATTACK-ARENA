@@ -429,7 +429,10 @@ async function verify() {
         }),
     );
     if (mode === "native" && process.env.GITHUB_ACTIONS === "true")
-      console.log("::notice title=QA race JSON::" + JSON.stringify(exported));
+      console.log(
+        "::notice title=Native timings::" +
+          JSON.stringify({ total: exported.total, timing: exported.timing }),
+      ); // full JSON is the saved download, not a size-limited CI annotation
     await save("verification.json", {
       ...result,
       localFiles: [...requests].sort(),
