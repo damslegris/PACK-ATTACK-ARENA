@@ -63,6 +63,16 @@ async function verify() {
       );
     const click = (s) => p.locator(s).evaluate((el) => el.click());
     const phase = () => p.evaluate(() => __PACK_ATTACK__.manager.phase);
+    // Old Playwright polls waitForFunction via in-page eval; file player CSP
+    // deliberately forbids that. Poll fixed predicates from the test driver.
+    const wait = async (predicate, timeout, polling = 150) => {
+      const deadline = Date.now() + timeout;
+      do {
+        if (await p.evaluate(predicate)) return;
+        await new Promise((resolve) => setTimeout(resolve, polling));
+      } while (Date.now() < deadline);
+      throw Error("Timed out observing the file player: " + predicate.name);
+    };
     await p.addInitScript(() => {
       // Seed a hostile previous installation, NOT the disk player's RAM store.
       try {
@@ -79,13 +89,13 @@ async function verify() {
     });
     await cdp.send("Debugger.enable");
     await p.goto(url);
-    await p.waitForFunction(
+    await wait(
       () =>
         !document.querySelector("#disk-continue").hidden ||
         document.querySelector("#disk").hidden ||
-        document.querySelector("#disk[role=alert]"),
-      null,
-      { polling: 150, timeout: 150000 },
+        !!document.querySelector("#disk[role=alert]"),
+      150000,
+      150,
     );
     if (mode === "no-gl") {
       const msg = await p.locator("#disk-text").innerText();
@@ -99,12 +109,12 @@ async function verify() {
     }
     const warning = await p.locator("#disk-continue").isVisible();
     if (warning) await p.locator("#disk-continue").click();
-    await p.waitForFunction(
+    await wait(
       () =>
         document.querySelector("#disk").hidden ||
-        document.querySelector("#disk[role=alert]"),
-      null,
-      { polling: 150, timeout: 180000 },
+        !!document.querySelector("#disk[role=alert]"),
+      180000,
+      150,
     );
     assert(
       await p.locator("#disk").isHidden(),
@@ -186,10 +196,10 @@ async function verify() {
           .catch(() => {});
       }, 60000);
       try {
-        await p.waitForFunction(
+        await wait(
           () => __PACK_ATTACK__.manager.phase === "RESULTS",
-          null,
-          { polling: 2000, timeout: 5400000 },
+          5400000,
+          2000,
         );
       } finally {
         clearInterval(progress);
@@ -231,14 +241,26 @@ async function verify() {
       result.fonts = await p.evaluate(() =>
         Array.from(document.fonts, (f) => [f.family, f.status]),
       );
+      // On a first software draw the compositor may hold its pose for longer
+      // than 250 ms. Observe six real CSS boxes; never advance a CSS clock.
       result.titleAnimated = await p
         .locator(".poster-chips i")
-        .first()
-        .evaluate(async (el) => {
-          const before = el.getBoundingClientRect();
-          await new Promise((r) => setTimeout(r, 250));
-          const after = el.getBoundingClientRect();
-          return before.x !== after.x || before.y !== after.y;
+        .evaluateAll(async (chips) => {
+          if (chips.length !== 6) return false;
+          const positions = () =>
+            chips.map((chip) => chip.getBoundingClientRect());
+          const before = positions(),
+            deadline = performance.now() + 8000;
+          do {
+            await new Promise((resolve) => setTimeout(resolve, 250));
+            if (
+              positions().some(
+                (v, i) => Math.hypot(v.x - before[i].x, v.y - before[i].y) > 1,
+              )
+            )
+              return true;
+          } while (performance.now() < deadline);
+          return false;
         });
       assert(result.titleAnimated);
       await click("#btn-options");
@@ -314,21 +336,21 @@ async function verify() {
       console.log("VERIFIED garage", selections.length);
       result.skins = selections.length;
       result.accessoryChoices = new Set(selections.map((v) => v.a)).size;
-      await p.waitForFunction(
+      await wait(
         () => __PACK_ATTACK__.manager.audio.buffers.size === 20,
-        null,
-        { polling: 100, timeout: 20000 },
+        20000,
+        100,
       );
       result.decodedAudio = 20;
       await click("#btn-start-race");
       await p.keyboard.press("F8");
-      await p.waitForFunction(
+      await wait(
         () =>
           /Soumis/.test(
             document.querySelector("#frame-meter")?.textContent || "",
           ),
-        null,
-        { polling: 100, timeout: 30000 },
+        30000,
+        100,
       );
       result.panel = await p.locator("#frame-meter").innerText();
       result.field = await p.evaluate(
