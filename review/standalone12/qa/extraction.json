@@ -1,0 +1,12 @@
+{
+  "browser": "158.0.8127.0",
+  "incomplet": "Extrayez le ZIP en entier dans un dossier normal. Laissez le dossier Jeu à côté de index.html, puis rouvrez index.html.",
+  "sansGzip": "Ce navigateur ne sait pas décompresser les ressources du jeu. Ouvrez index.html dans Chrome ou Edge récent sur un poste autorisé.",
+  "stockageRefuse": {
+    "reads": 0,
+    "ready": true,
+    "choice": "AUTO",
+    "target": 60,
+    "log": true
+  }
+}

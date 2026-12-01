@@ -4,6 +4,16 @@
 
 Dans l’arène monumentale en plein air **TRI OR DIE**, **12 emballages iconiques** répartis en **6 factions officielles** s’affrontent à travers chicanes, tapis roulants, plateformes mobiles, usine de tri robotisée CITEO, ascension mécanique et descente écrasante jusqu’à la ligne d’arrivée.
 
+## Jouer sans installation — Mac et Windows
+
+**[Télécharger le playtest autonome (ZIP, 31,63 Mo)](https://github.com/damslegris/PACK-ATTACK-ARENA/releases/download/production-12-standalone-playtest/PACK-ATTACK-P12-STANDALONE.zip)** · [Release privée](https://github.com/damslegris/PACK-ATTACK-ARENA/releases/tag/production-12-standalone-playtest). Une session GitHub autorisée est nécessaire pour télécharger, pas pour jouer. Choisissez l’asset `PACK-ATTACK-P12-STANDALONE.zip`, **pas** « Source code ».
+
+1. **Windows :** clic droit sur le ZIP → **Extraire tout**. **Mac :** double-cliquez sur le ZIP dans le Finder.
+2. Dans le dossier extrait, double-cliquez sur **`index.html`**. Gardez `Jeu/` à côté. Au besoin, **Ouvrir avec → Chrome ou Edge** déjà installé. Aucun serveur, terminal, paramètre de sécurité à changer ni accès Internet pendant le jeu.
+3. **Jouer → En piste**. Le playtest part en **Auto / 60** à chaque ouverture ; gardez l’onglet ouvert pour une deuxième course avec l’apprentissage de la première. À l’arrivée, cliquez sur **↓ Bilan cadence** avant de rejouer et renvoyez le fichier JSON manuellement. **F8** affiche les mesures sans être nécessaire à l’enregistrement.
+
+Le jeu exécuté est celui de la 12, sans modification des actifs ni des réglages de rendu. Le ZIP inclut une [notice en français](scripts/standalone12/LISEZ-MOI.txt). [Navigateurs testés, empreinte et réserves](review/standalone12/README.md). Les instructions GitHub Desktop ci-dessous concernent seulement la copie de **développement**.
+
 ## Édition actuelle — Production 12 · Visual Clarity & Adaptive Performance
 
 **Une cadence pour lire la piste.** Auto vise 60 soumissions 3D/s et privilégie la définition, les silhouettes et les ombres utiles avant le décor. Il démarre en Équilibré lors d’une première visite et peut atteindre Showcase après une marge mesurée en course ; ce n’est pas une promesse de 60 FPS sur tout appareil. **Options → Rendu 3D / Cadence 3D** : Auto ou profil manuel persistant, 60 / écran libre / 30. **F8** distingue les callbacks du navigateur des soumissions du jeu ; ni l’un ni l’autre ne compte les présentations de la dalle. Le **bilan local**, si activé avant le départ, se télécharge à l’arrivée.
@@ -43,7 +53,7 @@ Ouvrir **http://127.0.0.1:8097/** dans un navigateur WebGL 2 avec accélération
 - [Production 02 approuvée sur Mac : point de reprise](review/production03/checkpoint.md) · [Incident 02 : cache reproduit, captures du jeu lancé et comparaison avec la galerie](review/production02/livraison/README.md)
 - [Archives 02 : avant/après par secteur, détails et film](review/production02/README.md)
 - [Handoff artistique, vérifications et limites](ART_HANDOFF.md)
-- [Historique de la passe 11](docs/ART_PASS_11.md) — `d52ba78` est le témoin, pas la version courante. La livraison actuelle passe par GitHub, sans archive autonome.
+- [Historique de la passe 11](docs/ART_PASS_11.md) — `d52ba78` est le témoin, pas la version courante. Le ZIP autonome actuel est l’asset séparé de la Release Production 12 ci-dessus.
 
 ---
 
@@ -53,7 +63,7 @@ La [passe de finition 04](docs/PRODUCTION_PASS_04.md), la [passe 03](docs/PRODUC
 
 Le projet est **100 % autonome** : tous les modèles 3D `.glb`, textures `.png`, polices SIL OFL `.ttf`, musiques/effets sonores `.mp3` et le moteur compilé `runtime/pack-attack.bundle.js` sont inclus localement sans aucune dépendance réseau externe ni CDN.
 
-### Option A — Lancer immédiatement (aucune installation requise)
+### Option A — Lancer la copie du dépôt (Python déjà installé)
 
 Depuis la racine du dépôt :
 

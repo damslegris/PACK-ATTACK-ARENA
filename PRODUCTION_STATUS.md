@@ -1,3 +1,7 @@
+# Distribution autonome de la Production 12
+
+**[Release privée · Playtest Mac / Windows](https://github.com/damslegris/PACK-ATTACK-ARENA/releases/tag/production-12-standalone-playtest)** — extraire `PACK-ATTACK-P12-STANDALONE.zip` et double-cliquer sur `index.html`. Le moteur et les actifs restent ceux de la production ci-dessous. Auto/60 et bilan matériel local activés à l’ouverture. [Réception de l’archive, essais sur OS de bureau et limites](review/standalone12/README.md).
+
 # Production 12 · Visual Clarity & Adaptive Performance
 
 **`PRODUCTION 12 · 7681c9bf`**, bundle `23285f52862427e6`, 239 fichiers vérifiés. [Lancer le jeu](README.md) · [rapport court](review/production12/README.md) · [sept stations comparables et mouvement](review/production12/index.html) · [comment tester sur Mac](review/production12/mac.md). Le rendu est plafonnable indépendamment des entrées/physique ; les présélections protègent le parcours proche. Dans le test des horloges à 120 callbacks/s, les trois cibles donnent les mêmes douze états et le même temps de jeu. En cas de blocage réel de 120 ms, le plafond historique ne rattrape que 50 ms. **Pas de certification Mac.** Reprises figées : `production-11-performance` et `production-10-showcase`. PR #1, pas de fusion.

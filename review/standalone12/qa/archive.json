@@ -1,0 +1,11 @@
+{
+  "archive": "PACK-ATTACK-P12-STANDALONE.zip",
+  "sha256": "8bb58180c93d318a3605092c0f40ad38690c111df807d33f69e80fd19a829f5f",
+  "compressedBytes": 31631548,
+  "extractedBytes": 42742930,
+  "entries": 7,
+  "assets": 129,
+  "assetBytes": 53018643,
+  "sourceRevision": "7681c9bf051edfc6bf887f7830f7653a8c41c3b6",
+  "bundleSHA256": "23285f52862427e6dff16f240dde5f6f7982271e40f574960730c64500011f53"
+}

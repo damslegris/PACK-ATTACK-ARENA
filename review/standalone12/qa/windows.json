@@ -1,0 +1,78 @@
+{
+  "job": "https://github.com/damslegris/PACK-ATTACK-ARENA/actions/runs/46676105753/job/142744266751",
+  "functional": {
+    "mode": "content",
+    "browser": "158.0.4370.33",
+    "os": "win32",
+    "hw": {
+      "os": "Windows",
+      "browser": "Edge",
+      "browserVersionReported": "158.0.0.0",
+      "gpu": {
+        "model": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) ), SwiftShader driver)",
+        "generic": "WebKit WebGL"
+      },
+      "webgl": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "capabilities": {
+          "MAX_TEXTURE_SIZE": 8192,
+          "MAX_3D_TEXTURE_SIZE": 2048,
+          "MAX_RENDERBUFFER_SIZE": 8192,
+          "MAX_SAMPLES": 4,
+          "MAX_TEXTURE_IMAGE_UNITS": 32,
+          "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+          "EXT_color_buffer_float": true,
+          "EXT_disjoint_timer_query_webgl2": false,
+          "KHR_parallel_shader_compile": false
+        }
+      },
+      "logicalProcessorsReported": 2,
+      "approximateMemoryGiB": 8,
+      "displayCssPx": [
+        800,
+        520
+      ],
+      "viewportCssPx": [
+        800,
+        520
+      ],
+      "devicePixelRatio": 1,
+      "internalRenderPx": [
+        800,
+        520
+      ],
+      "choice": "AUTO",
+      "profile": "PERFORMANCE",
+      "aa": "post directionnel",
+      "target": 60
+    },
+    "finishSec": 77.48333333333022,
+    "sectors": [
+      308,
+      400,
+      450,
+      474,
+      553,
+      743,
+      576,
+      565,
+      685
+    ],
+    "p95": 16.666666666671517,
+    "submissions": 4754,
+    "wallSec": 79.233,
+    "download": "PACK-ATTACK-12-course-2026.json",
+    "replay": true,
+    "assets": 129
+  },
+  "timingIsSynthetic": true,
+  "firstNativeRun": "11 minute CI timeout; no complete native JSON in this job",
+  "secondary": {
+    "browser": "Firefox",
+    "version": "160.0.1",
+    "os": "Windows",
+    "documentOpened": true,
+    "ready": false,
+    "notice": "WebGL 2 est indisponible"
+  }
+}
