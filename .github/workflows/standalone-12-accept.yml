@@ -11,9 +11,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - { os: windows-latest, channel: msedge, secondary: Firefox }
-          - { os: macos-latest, channel: chrome, secondary: Safari }
+        os: ${{ fromJSON(contains(github.event.head_commit.message, '[mac-only]') && '["macos-latest"]' || contains(github.event.head_commit.message, '[win-only]') && '["windows-latest"]' || '["windows-latest","macos-latest"]') }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 18
     defaults:
@@ -33,7 +31,7 @@ jobs:
           python -m pip -q install selenium
       - name: Test the installed desktop browser without graphics/security overrides
         env:
-          PACK_CHANNEL: ${{ matrix.channel }}
+          PACK_CHANNEL: ${{ runner.os == 'Windows' && 'msedge' || 'chrome' }}
           PACK_HEADED: '1'
         run: |
           export NODE_PATH="$RUNNER_TEMP/browser-qa/node_modules"
@@ -41,11 +39,12 @@ jobs:
       - name: Test the installed secondary browser if permitted
         if: '!cancelled()'
         timeout-minutes: 4
-        run: python scripts/standalone12/other_browsers.py '${{ matrix.secondary }}' "$RUNNER_TEMP/Playtest 12/PACK-ATTACK-P12-STANDALONE/index.html" "$RUNNER_TEMP/proof"
-      - name: Race in real time, with all draws (Windows)
-        if: success() && runner.os == 'Windows'
+        run: python scripts/standalone12/other_browsers.py "${{ runner.os == 'Windows' && 'Firefox' || 'Safari' }}" "$RUNNER_TEMP/Playtest 12/PACK-ATTACK-P12-STANDALONE/index.html" "$RUNNER_TEMP/proof"
+      - name: Race in real time, with all draws
+        if: success()
         env:
-          PACK_CHANNEL: msedge
+          PACK_CHANNEL: ${{ runner.os == 'Windows' && 'msedge' || 'chrome' }}
+          PACK_NATIVE_AUTO: ${{ runner.os == 'macOS' && '1' || '0' }}
           PACK_HEADED: '1'
         timeout-minutes: 11
         run: |

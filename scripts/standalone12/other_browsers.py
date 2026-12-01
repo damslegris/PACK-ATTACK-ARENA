@@ -3,6 +3,7 @@ change a security policy. A blocked driver or WebGL denial is NOT a pass."""
 import json
 import platform
 import sys
+import time
 from pathlib import Path
 from selenium import webdriver
 from selenium.webdriver.support.ui import WebDriverWait
@@ -16,6 +17,11 @@ try:
     r['version'] = driver.capabilities.get('browserVersion')
     driver.get(Path(input_file).resolve().as_uri())
     js = driver.execute_script
+    # SafariDriver can return from a file navigation with a blank/error
+    # document. First distinguish this from a game or WebGL boot failure.
+    time.sleep(.5)
+    if not js("return !!document.getElementById('disk')"):
+        WebDriverWait(driver, 8).until(lambda _: js("return !!document.getElementById('disk')"))
     wait = WebDriverWait(driver, 150, poll_frequency=.2)
     wait.until(lambda _: js("return !document.querySelector('#disk-continue').hidden || document.querySelector('#disk').hidden || !!document.querySelector('#disk[role=alert]')"))
     if js("return !document.querySelector('#disk-continue').hidden"):
@@ -33,7 +39,12 @@ try:
 except Exception as exc:
     # No paths, environment or service URLs in the receipt.
     r['errorType']=type(exc).__name__
-    r['message']=str(exc).split('Stacktrace:')[0].splitlines()[0][:350]
+    r['message']=(str(exc).split('Stacktrace:')[0].splitlines() or [''])[0][:350]
+    if driver and not r['ready']:
+        try:
+            r.update(driver.execute_script("return {scheme:location.protocol,packDocument:!!document.getElementById('disk'),pageTitle:document.title.slice(0,100)}"))
+        except Exception:
+            pass
 finally:
     if driver:
         driver.quit()
