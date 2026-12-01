@@ -1,0 +1,61 @@
+name: Production 12 • receive published ZIP on desktop OSes
+on:
+  push:
+    branches: ['arena/8ffc9ed8-pack-attack-arena']
+    paths: ['.github/workflows/standalone-12-accept.yml']
+permissions:
+  contents: read
+jobs:
+  desktop:
+    if: github.event.repository.private && github.repository == 'damslegris/PACK-ATTACK-ARENA'
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, channel: msedge, secondary: Firefox }
+          - { os: macos-latest, channel: chrome, secondary: Safari }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 18
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Receive the published asset outside the checkout
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -B scripts/standalone12/receive.py "$RUNNER_TEMP/Playtest 12"
+      - name: Install QA drivers (not part of the game)
+        run: |
+          npm install --prefix "$RUNNER_TEMP/browser-qa" --no-audit --no-fund playwright-core@1.65.1
+          python -m pip -q install selenium
+      - name: Test the installed desktop browser without graphics/security overrides
+        env:
+          PACK_CHANNEL: ${{ matrix.channel }}
+          PACK_HEADED: '1'
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/browser-qa/node_modules"
+          node scripts/standalone12/verify.cjs "$RUNNER_TEMP/Playtest 12/PACK-ATTACK-P12-STANDALONE/index.html" "$RUNNER_TEMP/proof/content" content
+      - name: Test the installed secondary browser if permitted
+        if: '!cancelled()'
+        timeout-minutes: 4
+        run: python scripts/standalone12/other_browsers.py '${{ matrix.secondary }}' "$RUNNER_TEMP/Playtest 12/PACK-ATTACK-P12-STANDALONE/index.html" "$RUNNER_TEMP/proof"
+      - name: Race in real time, with all draws (Windows)
+        if: success() && runner.os == 'Windows'
+        env:
+          PACK_CHANNEL: msedge
+          PACK_HEADED: '1'
+        timeout-minutes: 11
+        run: |
+          export NODE_PATH="$RUNNER_TEMP/browser-qa/node_modules"
+          node scripts/standalone12/verify.cjs "$RUNNER_TEMP/Playtest 12/PACK-ATTACK-P12-STANDALONE/index.html" "$RUNNER_TEMP/proof/native" native
+      - name: Store local QA exports separately from the player
+        if: '!cancelled()'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bench-${{ matrix.os }}
+          path: ${{ runner.temp }}/proof
+          if-no-files-found: warn
+          retention-days: 14
