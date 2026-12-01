@@ -25,11 +25,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -B scripts/standalone12/receive.py "$RUNNER_TEMP/Playtest 12"
+      - name: Open the extracted file using Safari and Launch Services
+        if: runner.os == 'macOS' && contains(github.event.head_commit.message, '[finder]')
+        timeout-minutes: 3
+        run: swift scripts/standalone12/finder.swift "$RUNNER_TEMP/Playtest 12/PACK-ATTACK-P12-STANDALONE/index.html"
       - name: Install QA drivers (not part of the game)
+        if: '!contains(github.event.head_commit.message, ''[finder]'')'
         run: |
           npm install --prefix "$RUNNER_TEMP/browser-qa" --no-audit --no-fund playwright-core@1.65.1
           python -m pip -q install selenium
       - name: Test the installed desktop browser without graphics/security overrides
+        if: '!contains(github.event.head_commit.message, ''[finder]'')'
         env:
           PACK_CHANNEL: ${{ runner.os == 'Windows' && 'msedge' || 'chrome' }}
           PACK_HEADED: '1'
@@ -37,11 +43,11 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/browser-qa/node_modules"
           node scripts/standalone12/verify.cjs "$RUNNER_TEMP/Playtest 12/PACK-ATTACK-P12-STANDALONE/index.html" "$RUNNER_TEMP/proof/content" content
       - name: Test the installed secondary browser if permitted
-        if: '!cancelled()'
+        if: '!cancelled() && !contains(github.event.head_commit.message, ''[finder]'')'
         timeout-minutes: 4
         run: python scripts/standalone12/other_browsers.py "${{ runner.os == 'Windows' && 'Firefox' || 'Safari' }}" "$RUNNER_TEMP/Playtest 12/PACK-ATTACK-P12-STANDALONE/index.html" "$RUNNER_TEMP/proof"
       - name: Race in real time, with all draws
-        if: success()
+        if: success() && !contains(github.event.head_commit.message, '[finder]')
         env:
           PACK_CHANNEL: ${{ runner.os == 'Windows' && 'msedge' || 'chrome' }}
           PACK_NATIVE_AUTO: ${{ runner.os == 'macOS' && '1' || '0' }}
@@ -51,7 +57,7 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/browser-qa/node_modules"
           node scripts/standalone12/verify.cjs "$RUNNER_TEMP/Playtest 12/PACK-ATTACK-P12-STANDALONE/index.html" "$RUNNER_TEMP/proof/native" native
       - name: Store local QA exports separately from the player
-        if: '!cancelled()'
+        if: '!cancelled() && !contains(github.event.head_commit.message, ''[finder]'')'
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
           name: bench-${{ matrix.os }}
