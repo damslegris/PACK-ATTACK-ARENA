@@ -1,0 +1,44 @@
+[
+  {
+    "id": "sertisseuse_04",
+    "s": 411.4,
+    "y": 6.688275862068965,
+    "volumes": 9,
+    "parts": []
+  },
+  {
+    "id": "D7_sertir",
+    "s": 411.4,
+    "y": 6.688275862068965,
+    "volumes": 9,
+    "parts": []
+  },
+  {
+    "id": "V6_bielle",
+    "s": 156.05,
+    "y": 2,
+    "volumes": 9,
+    "parts": []
+  },
+  {
+    "id": "D7_bielle",
+    "s": 157.85000000000002,
+    "y": 2,
+    "volumes": 9,
+    "parts": []
+  },
+  {
+    "id": "F9_affranchir",
+    "s": 1262,
+    "y": 2.3888888888888884,
+    "volumes": 9,
+    "parts": []
+  },
+  {
+    "id": "D7_affranchir",
+    "s": 1262,
+    "y": 2.3888888888888884,
+    "volumes": 9,
+    "parts": []
+  }
+]

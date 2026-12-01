@@ -1,0 +1,1046 @@
+{
+  "browser": "131.0.6778.0",
+  "method": "Clean local HTTP; no node_modules in the served checkout. Service views have an explicit camera; gameplay pairs and film are separate.",
+  "errors": [],
+  "pose": {
+    "jaws": [
+      {
+        "machine": "rob_s5_1",
+        "samples": 72,
+        "maxMetres": 2.847716647714797e-14
+      },
+      {
+        "machine": "rob_s5_2",
+        "samples": 72,
+        "maxMetres": 2.847716647714797e-14
+      },
+      {
+        "machine": "rob_s5_3",
+        "samples": 72,
+        "maxMetres": 2.847716647714797e-14
+      },
+      {
+        "machine": "rob_s5_4",
+        "samples": 72,
+        "maxMetres": 2.8435583831733384e-14
+      }
+    ],
+    "maxJawError": 2.847716647714797e-14,
+    "maxTransferError": 0,
+    "maxTableError": 0,
+    "maxRotorPhaseError": 0,
+    "moverSamples": 36,
+    "counts": {
+      "transfers": 11,
+      "tables": 2,
+      "sweepers": 10
+    }
+  },
+  "trace": {
+    "seed": 2026,
+    "samples": 827,
+    "method": "10 Hz sightline, racer +0.75 m to actual chase lens. New installed floors, tables, subworks, working cells and campus, including culled meshes. Default orbit. Excludes intentional track obstacles and inherited race gates.",
+    "hits": [],
+    "airborneFloorIntersections": [],
+    "endPhase": "RESULTS"
+  },
+  "inventory": {
+    "currentUniqueGeometryArrayBufferBytes": 99342902,
+    "unique2DTextureSources": 146,
+    "imageRGBA8BytesAtBaseLevel": 242311272,
+    "rendererCounters": {
+      "geometries": 278,
+      "textures": 97
+    },
+    "notes": "Lengths of unique CPU arrays referenced by scene meshes at one pose; approximate base-level RGBA8 for unique 2D image sources currently referenced, excludes mips, targets, cubemaps, unused LODs and driver allocations. NOT measured GPU memory."
+  },
+  "branches": [
+    {
+      "left": true,
+      "method": "from grid on autopilot, normal steer+forward inputs from station -662; never sets position or camera",
+      "min": 8.96,
+      "respawns": 0,
+      "lens": {
+        "x": -6.70667409739189,
+        "y": 8.96,
+        "z": -702.3425602061187,
+        "grounded": true,
+        "time": 44.116666666665445,
+        "rank": 7,
+        "camera": [
+          317.12953050817526,
+          11.441745782483144,
+          -80.70496530751299
+        ]
+      },
+      "path": [
+        [
+          1.95182346011557,
+          9.842242610140234,
+          -662.5259531503774
+        ],
+        [
+          0.3791791623638797,
+          9.86313959762514,
+          -664.0723302242604
+        ],
+        [
+          -0.6440129953467084,
+          9.876980693360547,
+          -665.0965713086806
+        ],
+        [
+          -1.4632830016390734,
+          9.890038321837379,
+          -666.0628358159661
+        ],
+        [
+          -2.0963989862103496,
+          9.905007986240005,
+          -667.1705909817604
+        ],
+        [
+          -2.560489128665182,
+          9.921161540960679,
+          -668.3659540310903
+        ],
+        [
+          -2.8909950657325316,
+          9.937932084895992,
+          -669.6069742823036
+        ],
+        [
+          -3.1229618160799015,
+          9.954978193849254,
+          -670.8683863448448
+        ],
+        [
+          -3.284612725854611,
+          9.972114430207645,
+          -672.1364678353658
+        ],
+        [
+          -3.3968754886965398,
+          9.989244125397002,
+          -673.4040652793782
+        ],
+        [
+          -3.4747103864418536,
+          10.006317492662903,
+          -674.6674944570549
+        ],
+        [
+          -3.5286326215798907,
+          10.023334699877445,
+          -675.926767790931
+        ],
+        [
+          -3.565974477391846,
+          10.040354165974584,
+          -677.1862082821193
+        ],
+        [
+          -3.5918294784097426,
+          10.05737756870929,
+          -678.4459400844875
+        ],
+        [
+          -3.609729567230814,
+          10.074402858652318,
+          -679.7058115402716
+        ],
+        [
+          -3.62212174351618,
+          10.091429053160146,
+          -680.9657499338508
+        ],
+        [
+          -3.6307006363383802,
+          10.108455681202585,
+          -682.2257204089914
+        ],
+        [
+          -3.636639600613716,
+          10.125482517018813,
+          -683.4857062593923
+        ],
+        [
+          -3.6407509858779195,
+          10.142509452409865,
+          -684.74569947833
+        ],
+        [
+          -3.6435971810182872,
+          10.159536435521337,
+          -686.005696228579
+        ],
+        [
+          -3.722680976628281,
+          10.176504314909256,
+          -687.261319303285
+        ],
+        [
+          -3.780266988038716,
+          10.193513285425164,
+          -688.5199831214621
+        ],
+        [
+          -3.96785181658763,
+          10.207064288726034,
+          -689.6357859853432
+        ],
+        [
+          -4.648065980141478,
+          10.217492467216157,
+          -690.5743220494543
+        ],
+        [
+          -5.272214297955573,
+          10.229636248684754,
+          -691.6672623816279
+        ],
+        [
+          -5.729047822069598,
+          10.242673642925169,
+          -692.8406278632652
+        ],
+        [
+          -6.0540831100137815,
+          10.255555555555555,
+          -694.1025234835446
+        ],
+        [
+          -6.282103944608462,
+          9.933503421465351,
+          -695.4914935884109
+        ],
+        [
+          -6.440969033116479,
+          9.624764925231945,
+          -696.9213288196805
+        ],
+        [
+          -6.551285038712969,
+          9.314887746876417,
+          -698.3564375359068
+        ],
+        [
+          -6.627766164025189,
+          9.004461553499043,
+          -699.794088860296
+        ],
+        [
+          -6.680749185784782,
+          8.96,
+          -701.3162955664378
+        ]
+      ]
+    },
+    {
+      "left": false,
+      "method": "from grid on autopilot, normal steer+forward inputs from station -662; never sets position or camera",
+      "min": 10.257606863009537,
+      "respawns": 0,
+      "lens": {
+        "x": 0.8941307758995108,
+        "y": 10.348598496806549,
+        "z": -702.3738647125895,
+        "grounded": true,
+        "time": 43.333333333332156,
+        "rank": 3,
+        "camera": [
+          317.99784809656234,
+          12.777598973737318,
+          -73.17556685285355
+        ]
+      },
+      "path": [
+        [
+          1.9918593080962634,
+          9.842705419685956,
+          -662.5602010567608
+        ],
+        [
+          2.9882370805462273,
+          9.868961813325328,
+          -664.5031741860743
+        ],
+        [
+          3.4046148529961915,
+          9.893210742644944,
+          -666.2975949557259
+        ],
+        [
+          3.1908622077496185,
+          9.91654919254376,
+          -668.0246402482383
+        ],
+        [
+          2.330748460722074,
+          9.944492755566758,
+          -670.0924639119402
+        ],
+        [
+          1.7747501308448812,
+          9.97469044523577,
+          -672.3270929474471
+        ],
+        [
+          1.4317397139976717,
+          10.00561816415722,
+          -674.6157441476344
+        ],
+        [
+          1.2231643017778269,
+          10.036843898009868,
+          -676.9264484527304
+        ],
+        [
+          1.0933450840796208,
+          10.06814120258269,
+          -679.2424489911192
+        ],
+        [
+          1.0085609084574616,
+          10.09946620924318,
+          -681.5604994839954
+        ],
+        [
+          0.9568512256481667,
+          10.130796118267344,
+          -683.8789127517836
+        ],
+        [
+          0.939647090767857,
+          10.158536143376379,
+          -685.931674609852
+        ],
+        [
+          0.740113665028602,
+          10.179593320032751,
+          -687.4899056824237
+        ],
+        [
+          0.5441673838763388,
+          10.19642146578046,
+          -688.7351884677541
+        ],
+        [
+          0.6544649044669982,
+          10.210992607271633,
+          -689.989334654447
+        ],
+        [
+          0.7312463200419799,
+          10.224963759809775,
+          -691.2467383828798
+        ],
+        [
+          0.7829730067256032,
+          10.238949373824612,
+          -692.5054436442151
+        ],
+        [
+          0.8186697899660508,
+          10.255555555555555,
+          -693.7647655088961
+        ],
+        [
+          0.8434230708157199,
+          10.26693773466273,
+          -695.0243961196456
+        ],
+        [
+          0.8605941224035255,
+          10.28093539380786,
+          -696.2841854427074
+        ],
+        [
+          0.8725114201395571,
+          10.294933988457013,
+          -697.5440589611312
+        ],
+        [
+          0.880787747967204,
+          10.308933099718903,
+          -698.8039789747013
+        ],
+        [
+          0.8865401704665011,
+          10.32293251018775,
+          -700.0639259168975
+        ],
+        [
+          0.8905424555058888,
+          10.33693210314154,
+          -701.3238892827387
+        ]
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "01-manipulateur",
+      "t": 27.8,
+      "eye": [
+        231.3375566605806,
+        10.65,
+        -236.4231685365266
+      ],
+      "look": [
+        227.19690008908836,
+        9.28,
+        -228.71489057349834
+      ],
+      "station": -480,
+      "fov": 38
+    },
+    {
+      "id": "02-colis",
+      "t": 58.21,
+      "eye": [
+        450.5090171240068,
+        27.4,
+        -189.83726300997895
+      ],
+      "look": [
+        447.9490171240068,
+        25.46,
+        -193.68726300997898
+      ],
+      "station": -922,
+      "fov": 36
+    },
+    {
+      "id": "03-amortisseur",
+      "t": 27.8,
+      "eye": [
+        3.768190093577109,
+        2.07,
+        -67.909353006695
+      ],
+      "look": [
+        9.165251501443434,
+        0.86,
+        -69.16023331148959
+      ],
+      "station": -72,
+      "fov": 42
+    },
+    {
+      "id": "04-sous-pont",
+      "t": 27.8,
+      "eye": [
+        106.59960922275421,
+        1.23,
+        -257.4002784028144
+      ],
+      "look": [
+        119.44379394315492,
+        1.98,
+        -265.81674552793436
+      ],
+      "station": -338,
+      "fov": 59
+    },
+    {
+      "id": "05-double-lit",
+      "t": 27.8,
+      "eye": [
+        311.3147550339448,
+        13.48,
+        -78.6059560070138
+      ],
+      "look": [
+        323.59784469608445,
+        9.87,
+        -80.4836429755581
+      ],
+      "station": -699,
+      "fov": 55
+    },
+    {
+      "id": "06-quai",
+      "t": 27.8,
+      "eye": [
+        339.0943776717315,
+        5.07,
+        -391.5905530060557
+      ],
+      "look": [
+        333.75317024910896,
+        3.67,
+        -384.90757931511223
+      ],
+      "station": -1215,
+      "fov": 42
+    },
+    {
+      "id": "07-campus",
+      "t": 27.8,
+      "eye": [
+        484,
+        75,
+        -339
+      ],
+      "look": [
+        340,
+        6,
+        -260
+      ],
+      "station": -1010,
+      "fov": 62
+    },
+    {
+      "id": "08-panorama",
+      "t": 27.8,
+      "eye": [
+        446,
+        45,
+        -256
+      ],
+      "look": [
+        372,
+        11,
+        -387
+      ],
+      "station": -1002,
+      "fov": 68
+    },
+    {
+      "id": "09-bac",
+      "t": 28.22,
+      "eye": [
+        229.4991596239348,
+        10.81,
+        -247.0655550097005
+      ],
+      "look": [
+        232.01766878972617,
+        7.55,
+        -245.6060879104828
+      ],
+      "station": -464,
+      "fov": 43
+    }
+  ],
+  "files": [
+    {
+      "path": "index.html",
+      "status": 200,
+      "bodyBytes": 1173
+    },
+    {
+      "path": "assets/art/recyclers-keyart.webp",
+      "status": 200,
+      "bodyBytes": 173244
+    },
+    {
+      "path": "assets/fonts/Kanit-BlackItalic.ttf",
+      "status": 200,
+      "bodyBytes": 185464
+    },
+    {
+      "path": "styles/main.css",
+      "status": 200,
+      "bodyBytes": 17827
+    },
+    {
+      "path": "styles/paddock.css",
+      "status": 200,
+      "bodyBytes": 27126
+    },
+    {
+      "path": "runtime/pack-attack.bundle.js",
+      "status": 200,
+      "bodyBytes": 860374
+    },
+    {
+      "path": "assets/art/roster/01.webp",
+      "status": 200,
+      "bodyBytes": 11944
+    },
+    {
+      "path": "assets/art/roster/02.webp",
+      "status": 200,
+      "bodyBytes": 9210
+    },
+    {
+      "path": "assets/art/roster/03.webp",
+      "status": 200,
+      "bodyBytes": 8790
+    },
+    {
+      "path": "assets/art/roster/04.webp",
+      "status": 200,
+      "bodyBytes": 15330
+    },
+    {
+      "path": "assets/art/roster/05.webp",
+      "status": 200,
+      "bodyBytes": 9782
+    },
+    {
+      "path": "assets/art/roster/06.webp",
+      "status": 200,
+      "bodyBytes": 11852
+    },
+    {
+      "path": "assets/fonts/SpaceMono-Bold.ttf",
+      "status": 200,
+      "bodyBytes": 98232
+    },
+    {
+      "path": "assets/art/plant/field-indices.bin",
+      "status": 200,
+      "bodyBytes": 348108
+    },
+    {
+      "path": "assets/audio/music_menu.mp3",
+      "status": 200,
+      "bodyBytes": 496578
+    },
+    {
+      "path": "assets/audio/impact_glass.mp3",
+      "status": 200,
+      "bodyBytes": 7148
+    },
+    {
+      "path": "assets/audio/music_race.mp3",
+      "status": 200,
+      "bodyBytes": 668777
+    },
+    {
+      "path": "assets/audio/impact_alu.mp3",
+      "status": 200,
+      "bodyBytes": 6730
+    },
+    {
+      "path": "assets/audio/jump.mp3",
+      "status": 200,
+      "bodyBytes": 4640
+    },
+    {
+      "path": "assets/audio/impact_foil_bag.mp3",
+      "status": 200,
+      "bodyBytes": 5894
+    },
+    {
+      "path": "assets/audio/land.mp3",
+      "status": 200,
+      "bodyBytes": 3804
+    },
+    {
+      "path": "assets/audio/dash.mp3",
+      "status": 200,
+      "bodyBytes": 5476
+    },
+    {
+      "path": "assets/audio/boost_pad.mp3",
+      "status": 200,
+      "bodyBytes": 10074
+    },
+    {
+      "path": "assets/audio/impact_plastic.mp3",
+      "status": 200,
+      "bodyBytes": 5058
+    },
+    {
+      "path": "assets/audio/sort_success.mp3",
+      "status": 200,
+      "bodyBytes": 10910
+    },
+    {
+      "path": "assets/audio/sort_wrong.mp3",
+      "status": 200,
+      "bodyBytes": 6730
+    },
+    {
+      "path": "assets/audio/countdown_beep.mp3",
+      "status": 200,
+      "bodyBytes": 5058
+    },
+    {
+      "path": "assets/audio/countdown_go.mp3",
+      "status": 200,
+      "bodyBytes": 11327
+    },
+    {
+      "path": "assets/audio/checkpoint.mp3",
+      "status": 200,
+      "bodyBytes": 7148
+    },
+    {
+      "path": "assets/audio/respawn.mp3",
+      "status": 200,
+      "bodyBytes": 7984
+    },
+    {
+      "path": "assets/audio/finish_fanfare.mp3",
+      "status": 200,
+      "bodyBytes": 26792
+    },
+    {
+      "path": "assets/audio/ui_hover.mp3",
+      "status": 200,
+      "bodyBytes": 2132
+    },
+    {
+      "path": "assets/audio/ui_click.mp3",
+      "status": 200,
+      "bodyBytes": 2550
+    },
+    {
+      "path": "assets/audio/wind_descent.mp3",
+      "status": 200,
+      "bodyBytes": 41003
+    },
+    {
+      "path": "assets/models/char_01_can_hero08.glb",
+      "status": 200,
+      "bodyBytes": 991272
+    },
+    {
+      "path": "assets/models/char_02_pump.glb",
+      "status": 200,
+      "bodyBytes": 75260
+    },
+    {
+      "path": "assets/models/char_03_bottle.glb",
+      "status": 200,
+      "bodyBytes": 64684
+    },
+    {
+      "path": "assets/models/char_04_jar.glb",
+      "status": 200,
+      "bodyBytes": 292432
+    },
+    {
+      "path": "assets/models/char_05_yogurt.glb",
+      "status": 200,
+      "bodyBytes": 110740
+    },
+    {
+      "path": "assets/models/char_06_xxl_bag.glb",
+      "status": 200,
+      "bodyBytes": 82432
+    },
+    {
+      "path": "assets/models/accessories.glb",
+      "status": 200,
+      "bodyBytes": 429764
+    },
+    {
+      "path": "assets/models/toolroom_02.glb",
+      "status": 200,
+      "bodyBytes": 2600988
+    },
+    {
+      "path": "assets/models/fan_propeller.glb",
+      "status": 200,
+      "bodyBytes": 288056
+    },
+    {
+      "path": "assets/models/industrial_kit.glb",
+      "status": 200,
+      "bodyBytes": 808924
+    },
+    {
+      "path": "assets/models/descent_receiving_drum.glb",
+      "status": 200,
+      "bodyBytes": 5030348
+    },
+    {
+      "path": "assets/models/descent_granulator.glb",
+      "status": 200,
+      "bodyBytes": 2362472
+    },
+    {
+      "path": "assets/models/start08_arch.glb",
+      "status": 200,
+      "bodyBytes": 7561508
+    },
+    {
+      "path": "assets/models/start06_banks.glb",
+      "status": 200,
+      "bodyBytes": 7921292
+    },
+    {
+      "path": "assets/models/start08_robots.glb",
+      "status": 200,
+      "bodyBytes": 8220640
+    },
+    {
+      "path": "assets/models/cyclone_cy03.glb",
+      "status": 200,
+      "bodyBytes": 1288356
+    },
+    {
+      "path": "assets/models/baler_pc02.glb",
+      "status": 200,
+      "bodyBytes": 1229344
+    },
+    {
+      "path": "assets/textures/skins/skin_01_hero08.png",
+      "status": 200,
+      "bodyBytes": 29758
+    },
+    {
+      "path": "assets/textures/skins/skin_01_1.png",
+      "status": 200,
+      "bodyBytes": 52946
+    },
+    {
+      "path": "assets/textures/skins/skin_01_2.png",
+      "status": 200,
+      "bodyBytes": 40976
+    },
+    {
+      "path": "assets/textures/skins/skin_01_3.png",
+      "status": 200,
+      "bodyBytes": 56981
+    },
+    {
+      "path": "assets/textures/skins/skin_02_0.png",
+      "status": 200,
+      "bodyBytes": 48438
+    },
+    {
+      "path": "assets/textures/skins/skin_02_1.png",
+      "status": 200,
+      "bodyBytes": 42113
+    },
+    {
+      "path": "assets/textures/skins/skin_02_2.png",
+      "status": 200,
+      "bodyBytes": 79543
+    },
+    {
+      "path": "assets/textures/skins/skin_02_3.png",
+      "status": 200,
+      "bodyBytes": 65204
+    },
+    {
+      "path": "assets/textures/skins/skin_03_0.png",
+      "status": 200,
+      "bodyBytes": 46527
+    },
+    {
+      "path": "assets/textures/skins/skin_03_1.png",
+      "status": 200,
+      "bodyBytes": 65829
+    },
+    {
+      "path": "assets/textures/skins/skin_03_2.png",
+      "status": 200,
+      "bodyBytes": 88249
+    },
+    {
+      "path": "assets/textures/skins/skin_03_3.png",
+      "status": 200,
+      "bodyBytes": 75869
+    },
+    {
+      "path": "assets/textures/skins/skin_04_0.png",
+      "status": 200,
+      "bodyBytes": 42798
+    },
+    {
+      "path": "assets/textures/skins/skin_04_1.png",
+      "status": 200,
+      "bodyBytes": 40777
+    },
+    {
+      "path": "assets/textures/skins/skin_04_2.png",
+      "status": 200,
+      "bodyBytes": 75359
+    },
+    {
+      "path": "assets/textures/skins/skin_04_3.png",
+      "status": 200,
+      "bodyBytes": 64150
+    },
+    {
+      "path": "assets/textures/skins/skin_05_0.png",
+      "status": 200,
+      "bodyBytes": 53651
+    },
+    {
+      "path": "assets/textures/skins/skin_05_1.png",
+      "status": 200,
+      "bodyBytes": 53687
+    },
+    {
+      "path": "assets/textures/skins/skin_05_2.png",
+      "status": 200,
+      "bodyBytes": 51374
+    },
+    {
+      "path": "assets/textures/skins/skin_05_3.png",
+      "status": 200,
+      "bodyBytes": 64381
+    },
+    {
+      "path": "assets/textures/skins/skin_06_0.png",
+      "status": 200,
+      "bodyBytes": 56779
+    },
+    {
+      "path": "assets/textures/skins/skin_06_1.png",
+      "status": 200,
+      "bodyBytes": 93633
+    },
+    {
+      "path": "assets/textures/skins/skin_06_2.png",
+      "status": 200,
+      "bodyBytes": 88186
+    },
+    {
+      "path": "assets/textures/skins/skin_06_3.png",
+      "status": 200,
+      "bodyBytes": 79840
+    },
+    {
+      "path": "assets/textures/env/pass04/precast_color.png",
+      "status": 200,
+      "bodyBytes": 530748
+    },
+    {
+      "path": "assets/textures/env/pass04/precast_normal.png",
+      "status": 200,
+      "bodyBytes": 585908
+    },
+    {
+      "path": "assets/textures/env/pass04/precast_orm.png",
+      "status": 200,
+      "bodyBytes": 615821
+    },
+    {
+      "path": "assets/textures/env/pass04/powder_normal.png",
+      "status": 200,
+      "bodyBytes": 231831
+    },
+    {
+      "path": "assets/textures/env/pass04/powder_color.png",
+      "status": 200,
+      "bodyBytes": 180869
+    },
+    {
+      "path": "assets/textures/env/pass04/powder_orm.png",
+      "status": 200,
+      "bodyBytes": 112464
+    },
+    {
+      "path": "assets/textures/env/pass04/alloy_normal.png",
+      "status": 200,
+      "bodyBytes": 21634
+    },
+    {
+      "path": "assets/textures/env/pass04/alloy_color.png",
+      "status": 200,
+      "bodyBytes": 66186
+    },
+    {
+      "path": "assets/textures/env/pass04/alloy_orm.png",
+      "status": 200,
+      "bodyBytes": 46857
+    },
+    {
+      "path": "assets/textures/env/pass04/rubber_normal.png",
+      "status": 200,
+      "bodyBytes": 248050
+    },
+    {
+      "path": "assets/textures/env/pass04/rubber_orm.png",
+      "status": 200,
+      "bodyBytes": 138591
+    },
+    {
+      "path": "assets/art/plant/mill-transfers.webp",
+      "status": 200,
+      "bodyBytes": 289524
+    },
+    {
+      "path": "assets/art/plant/mill-finish.png",
+      "status": 200,
+      "bodyBytes": 154
+    },
+    {
+      "path": "assets/textures/env/start07-bounce-grid.png",
+      "status": 200,
+      "bodyBytes": 590205
+    },
+    {
+      "path": "assets/textures/env/start07-bounce-ramp.png",
+      "status": 200,
+      "bodyBytes": 570606
+    },
+    {
+      "path": "assets/textures/env/concrete_track_norm.png",
+      "status": 200,
+      "bodyBytes": 231621
+    },
+    {
+      "path": "assets/textures/env/concrete_track_rough.png",
+      "status": 200,
+      "bodyBytes": 5779
+    },
+    {
+      "path": "assets/textures/env/concrete_wall.png",
+      "status": 200,
+      "bodyBytes": 61625
+    },
+    {
+      "path": "assets/textures/env/concrete_wall_norm.png",
+      "status": 200,
+      "bodyBytes": 71511
+    },
+    {
+      "path": "assets/textures/env/window_industrial_glow.png",
+      "status": 200,
+      "bodyBytes": 4446
+    },
+    {
+      "path": "assets/textures/env/sweeper_zone_decal.png",
+      "status": 200,
+      "bodyBytes": 7892
+    },
+    {
+      "path": "assets/textures/env/foil_crinkle_norm.png",
+      "status": 200,
+      "bodyBytes": 117295
+    },
+    {
+      "path": "assets/art/plant/valley-dome.webp",
+      "status": 200,
+      "bodyBytes": 116108
+    },
+    {
+      "path": "assets/art/plant/enamel-atlas.webp",
+      "status": 200,
+      "bodyBytes": 264258
+    },
+    {
+      "path": "assets/textures/env/boost_pad.png",
+      "status": 200,
+      "bodyBytes": 3729
+    },
+    {
+      "path": "assets/textures/env/sign_chevrons.png",
+      "status": 200,
+      "bodyBytes": 4389
+    },
+    {
+      "path": "assets/textures/env/billboard_pack_attack.png",
+      "status": 200,
+      "bodyBytes": 43460
+    },
+    {
+      "path": "assets/fonts/Kanit-Bold.ttf",
+      "status": 200,
+      "bodyBytes": 176136
+    }
+  ],
+  "responseContentLengthSum": 49267526,
+  "bundleSHA256": "0106663781e18fce679185d836400e744ecf60ef4aef0505520256f941894e5b"
+}

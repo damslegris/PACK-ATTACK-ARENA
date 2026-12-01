@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fr">
+  <meta charset="utf-8" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23101010'/%3E%3Cpolygon points='8,10 58,10 50,54 4,54' fill='%23F4FF00'/%3E%3Ctext x='13' y='42' font-family='sans-serif' font-weight='900' font-style='italic' font-size='28' fill='%23101010'%3EPA%3C/text%3E%3C/svg%3E"
+  /><meta name="viewport" content="width=device-width,initial-scale=1" /><title>
+    PACK ATTACK · Banc optique 10</title
+  ><style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #101c18;
+      color: #ebeee2;
+      font: 16px system-ui;
+    }
+    main {
+      max-width: 1200px;
+      margin: auto;
+      padding: 2vw;
+    }
+    h1 {
+      font: italic 900 clamp(24px, 4vw, 58px) / 1 system-ui;
+      margin: 0.4em 0;
+    }
+    small {
+      letter-spacing: 0.17em;
+      color: #b4e4c7;
+    }
+    select,
+    button,
+    a {
+      font: inherit;
+      padding: 0.6em;
+      background: #f4ff00;
+      color: #152018;
+      border: 0;
+    }
+    iframe {
+      width: 100%;
+      aspect-ratio: 16/9;
+      border: 1px solid #476555;
+      margin: 1em 0;
+    }
+    label {
+      display: inline-block;
+      margin: 0.3em;
+    }
+  </style>
+  <main>
+    <small>MANUFACTURE / PHOTOMÉTRIE 010</small>
+    <h1>Banc optique.</h1>
+    <label
+      >Épreuve
+      <select id="plan">
+        <option value="A">A · Grille / douze partants</option>
+        <option value="B">B · Cellule de tri</option>
+        <option value="C">C · Approche normale</option>
+        <option value="D">C · Sortie Super Boost</option>
+      </select></label
+    ><label
+      >Rendu
+      <select id="qual">
+        <option value="PERFORMANCE">Fluide</option>
+        <option value="MEDIUM">Moyen</option>
+        <option value="HIGH">Élevé</option>
+      </select></label
+    ><button id="shoot" disabled>Exposer</button> <a href="../../">Courir</a
+    ><iframe
+      id="player"
+      src="../../?laboratoire=10"
+      title="Vrai lecteur en prise de vue"
+    ></iframe>
+    <p id="result">Chargement du lecteur…</p>
+    <p>
+      Graine 2026. Vues posées, caméra fixe ; la dernière épreuve traverse la
+      porte jaune depuis une position de banc. Ce ne sont pas des mesures de
+      cadence.
+    </p>
+  </main>
+  <script src="poses.js"></script>
+  <script>
+    const f = document.querySelector("iframe");
+    function expose() {
+      const w = f.contentWindow,
+        fn = w.exposePlate;
+      const r = fn(w.__PACK_ATTACK__, w.pointDuBanc, plan.value, qual.value);
+      w.__PACK_ATTACK__.engine.render();
+      result.textContent = `${r.build.production} · ${r.build.sourceRevision.slice(0, 8)} / ${r.quality} / ${r.field} acteurs`;
+    }
+    shoot.onclick = expose;
+    window.addEventListener("message", async (ev) => {
+      if (
+        ev.source !== f.contentWindow ||
+        ev.origin !== location.origin ||
+        ev.data !== "banc-pret"
+      )
+        return;
+      const doc = f.contentDocument,
+        s = doc.createElement("script");
+      s.src = new URL("poses.js", location.href);
+      s.onload = () => {
+        shoot.disabled = false;
+        expose();
+      };
+      doc.head.append(s);
+    });
+  </script>
+</html>

@@ -5,12 +5,14 @@ import os
 import sys
 
 EXCLUDED_DIRS = {
-    "node_modules", ".git", ".cache", "__pycache__", "tmp", ".npm", ".playwright-cli"
+    "node_modules", ".git", ".cache", ".arena", ".venv", ".pytest_cache", "__pycache__", "tmp", "delivery", ".npm", ".playwright-cli"
 }
 
 CATEGORIES = {
     "Character & Prop 3D Models (assets/models)": lambda rel: rel.startswith("assets/models/"),
     "Textures — Skins, Env, UI (assets/textures)": lambda rel: rel.startswith("assets/textures/"),
+    "Art direction & field LODs (assets/art)": lambda rel: rel.startswith("assets/art/"),
+    "Production reviews and test evidence": lambda rel: rel.startswith(("verification/", "review/")),
     "Audio & Music (assets/audio)": lambda rel: rel.startswith("assets/audio/"),
     "Typography & Fonts (assets/fonts)": lambda rel: rel.startswith("assets/fonts/"),
     "Compiled Self-Contained Runtime (runtime + styles + index.html)": lambda rel: rel.startswith("runtime/") or rel.startswith("styles/") or rel == "index.html",

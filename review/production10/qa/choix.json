@@ -1,0 +1,362 @@
+{
+  "build": {
+    "production": "10",
+    "sourceRevision": "71b0f82a06524f058926e645d42b30f498d3b8e9"
+  },
+  "browser": "131.0.6778.0",
+  "rows": [
+    {
+      "id": 0,
+      "skin": 0,
+      "cosmetic": 0,
+      "acc": [],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12,
+      "thrust": {
+        "active": 0.050000000000000044,
+        "tilt": [
+          -1.3056768190118246,
+          0,
+          -0.0046329071118484475,
+          "XYZ"
+        ],
+        "lowest": 0.10775548684733621,
+        "fov": 71.50802514641849
+      }
+    },
+    {
+      "id": 0,
+      "skin": 1,
+      "cosmetic": 1,
+      "acc": [
+        "acc_horns"
+      ],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12
+    },
+    {
+      "id": 0,
+      "skin": 2,
+      "cosmetic": 2,
+      "acc": [
+        "acc_cap"
+      ],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12
+    },
+    {
+      "id": 0,
+      "skin": 3,
+      "cosmetic": 3,
+      "acc": [
+        "acc_headphones"
+      ],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12
+    },
+    {
+      "id": 1,
+      "skin": 0,
+      "cosmetic": 0,
+      "acc": [],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12,
+      "thrust": {
+        "active": 0.050000000000000044,
+        "tilt": [
+          -1.0447767339051077,
+          0,
+          0.00014748748895140754,
+          "XYZ"
+        ],
+        "lowest": 0.1584870855943382,
+        "fov": 71.50805013097214
+      }
+    },
+    {
+      "id": 1,
+      "skin": 1,
+      "cosmetic": 2,
+      "acc": [
+        "acc_cap"
+      ],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12
+    },
+    {
+      "id": 1,
+      "skin": 2,
+      "cosmetic": 3,
+      "acc": [
+        "acc_headphones"
+      ],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12
+    },
+    {
+      "id": 1,
+      "skin": 3,
+      "cosmetic": 4,
+      "acc": [
+        "acc_crown"
+      ],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12
+    },
+    {
+      "id": 2,
+      "skin": 0,
+      "cosmetic": 0,
+      "acc": [],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12,
+      "thrust": {
+        "active": 0.050000000000000044,
+        "tilt": [
+          -1.1289919594330493,
+          0,
+          0.00573045001392939,
+          "XYZ"
+        ],
+        "lowest": 0.09447746738211271,
+        "fov": 71.50805013097617
+      }
+    },
+    {
+      "id": 2,
+      "skin": 1,
+      "cosmetic": 3,
+      "acc": [
+        "acc_headphones"
+      ],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12
+    },
+    {
+      "id": 2,
+      "skin": 2,
+      "cosmetic": 4,
+      "acc": [
+        "acc_crown"
+      ],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12
+    },
+    {
+      "id": 2,
+      "skin": 3,
+      "cosmetic": 5,
+      "acc": [
+        "acc_tophat"
+      ],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12
+    },
+    {
+      "id": 3,
+      "skin": 0,
+      "cosmetic": 0,
+      "acc": [],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12,
+      "thrust": {
+        "active": 0.050000000000000044,
+        "tilt": [
+          -0.8639660391610268,
+          0,
+          0.006302051271561082,
+          "XYZ"
+        ],
+        "lowest": 0.1444127161419474,
+        "fov": 71.50805013097617
+      }
+    },
+    {
+      "id": 3,
+      "skin": 1,
+      "cosmetic": 4,
+      "acc": [
+        "acc_crown"
+      ],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12
+    },
+    {
+      "id": 3,
+      "skin": 2,
+      "cosmetic": 5,
+      "acc": [
+        "acc_tophat"
+      ],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12
+    },
+    {
+      "id": 3,
+      "skin": 3,
+      "cosmetic": 6,
+      "acc": [
+        "acc_ribbon"
+      ],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12
+    },
+    {
+      "id": 4,
+      "skin": 0,
+      "cosmetic": 0,
+      "acc": [],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12,
+      "thrust": {
+        "active": 0.050000000000000044,
+        "tilt": [
+          -1.0726685630537507,
+          0,
+          0.002453248582787926,
+          "XYZ"
+        ],
+        "lowest": 0.21990849082369063,
+        "fov": 71.50805013097617
+      }
+    },
+    {
+      "id": 4,
+      "skin": 1,
+      "cosmetic": 5,
+      "acc": [
+        "acc_tophat"
+      ],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12
+    },
+    {
+      "id": 4,
+      "skin": 2,
+      "cosmetic": 6,
+      "acc": [
+        "acc_ribbon"
+      ],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12
+    },
+    {
+      "id": 4,
+      "skin": 3,
+      "cosmetic": 7,
+      "acc": [
+        "acc_wings"
+      ],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12
+    },
+    {
+      "id": 5,
+      "skin": 0,
+      "cosmetic": 0,
+      "acc": [],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12,
+      "thrust": {
+        "active": 0.050000000000000044,
+        "tilt": [
+          -1.1592659055192738,
+          0,
+          0.00351411960985352,
+          "XYZ"
+        ],
+        "lowest": 0.4083730493358236,
+        "fov": 71.50805013097617
+      }
+    },
+    {
+      "id": 5,
+      "skin": 1,
+      "cosmetic": 6,
+      "acc": [
+        "acc_ribbon"
+      ],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12
+    },
+    {
+      "id": 5,
+      "skin": 2,
+      "cosmetic": 7,
+      "acc": [
+        "acc_wings"
+      ],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12
+    },
+    {
+      "id": 5,
+      "skin": 3,
+      "cosmetic": 1,
+      "acc": [
+        "acc_horns"
+      ],
+      "materials": [
+        "Mat_Body_Wrap / pochoirs de série"
+      ],
+      "field": 12
+    }
+  ],
+  "solo": {
+    "park": [
+      0,
+      0,
+      10.6
+    ],
+    "clock": 0,
+    "gear": 32,
+    "shiftUnbound": true
+  },
+  "errors": []
+}

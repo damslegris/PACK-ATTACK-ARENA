@@ -1,0 +1,111 @@
+{
+  "method": "HIGH, matched gameplay lens and twelve poses. Submitted draws and triangles, not FPS.",
+  "source": [
+    {
+      "production": "02",
+      "sourceRevision": "db413ce143c7cb9be442dd33619b853233f4d268"
+    },
+    {
+      "production": "03",
+      "sourceRevision": "1739a2ea80aad99bcc810507704c4507d9ea58df"
+    }
+  ],
+  "rows": [
+    {
+      "id": "01-02",
+      "station": 29.08,
+      "calls": [
+        494,
+        499
+      ],
+      "triangles": [
+        851860,
+        856422
+      ]
+    },
+    {
+      "id": "02-03",
+      "station": 151.07,
+      "calls": [
+        456,
+        460
+      ],
+      "triangles": [
+        667291,
+        676883
+      ]
+    },
+    {
+      "id": "03-04",
+      "station": 292.25,
+      "calls": [
+        491,
+        487
+      ],
+      "triangles": [
+        594307,
+        605043
+      ]
+    },
+    {
+      "id": "04-05",
+      "station": 427.03,
+      "calls": [
+        376,
+        379
+      ],
+      "triangles": [
+        468459,
+        476795
+      ]
+    },
+    {
+      "id": "05-06",
+      "station": 592.39,
+      "calls": [
+        200,
+        210
+      ],
+      "triangles": [
+        241529,
+        250027
+      ]
+    },
+    {
+      "id": "06-07",
+      "station": 785.13,
+      "calls": [
+        253,
+        263
+      ],
+      "triangles": [
+        323114,
+        336360
+      ]
+    },
+    {
+      "id": "07-08",
+      "station": 954.18,
+      "calls": [
+        296,
+        309
+      ],
+      "triangles": [
+        394883,
+        402879
+      ]
+    },
+    {
+      "id": "08-09",
+      "station": 1146.07,
+      "calls": [
+        320,
+        341
+      ],
+      "triangles": [
+        366942,
+        393642
+      ]
+    }
+  ]
+}

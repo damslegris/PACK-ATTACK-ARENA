@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { DECK_SEGMENTS } from '../config/courseData';
+import { DECK_SEGMENTS, deckCenterAt } from '../config/courseData';
 import { coursePoint, courseYaw } from '../config/courseSpace';
 import { FullScreenQuad } from 'three/examples/jsm/postprocessing/Pass.js';
 
@@ -51,7 +51,7 @@ const search = /* glsl */ `
     const float rotation = 0.29;
     float occlusion = 0.0;
     float separation = mix(0.035, 0.022, startContact);
-    float radius = mix(1.22, 0.92, startContact);
+    float radius = mix(.98, 0.92, startContact);
     vec2 stride = projectionScale * radius / max(-p.z * 2.0, 0.05);
     for (int i = 0; i < 12; i++) {
       float angle = float(i) * 0.52359878 + rotation;
@@ -64,7 +64,7 @@ const search = /* glsl */ `
       float above = max(dot(normal, offset) - separation, 0.0) / max(range, 0.04);
       occlusion += above * (1.0 - smoothstep(0.13, radius, range));
     }
-    float contact = 1.0 - min(0.43, occlusion * mix(0.23, 0.28, startContact));
+    float contact = 1.0 - min(0.43, occlusion * mix(0.28, 0.28, startContact));
     contact = mix(contact, 1.0, smoothstep(65.0, 112.0, -p.z));
     contact = mix(1.0, contact, smoothstep(0.0, 0.028, vUv.y));
     gl_FragColor = vec4(contact, contact, contact, 1.0);
@@ -165,6 +165,7 @@ const combine = /* glsl */ `
   uniform sampler2D contactLight;
   uniform sampler2D floorReflection;
   uniform vec2 reflectionPixel;
+  uniform bool reflectDeck;
   uniform vec2 contactPixel;
   uniform float nearClip;
   uniform float farClip;
@@ -201,7 +202,37 @@ const combine = /* glsl */ `
     return mix(sharp, total / weight, defocus);
   }
 
+  uniform int edgeMode;
+  uniform bool simpleOutput;
+  float edgeLuma(vec3 c){return sqrt(max(0.,dot(c,vec3(.2126,.7152,.0722))));}
+  vec3 antialias(vec3 color,float distance){
+    if(edgeMode==2)return color; // coverage already resolved by hardware
+    if(edgeMode==0){
+    // Restrained single-resolve AA. Only mix adjacent samples at depth
+    // discontinuities. Screen printing and signage within a face stay sharp.
+    vec3 edgeSum=vec3(0.);float edgeWeight=0.;
+    for(int i=0;i<4;i++){vec2 off=i==0?vec2(depthPixel.x,0.):i==1?vec2(-depthPixel.x,0.):i==2?vec2(0.,depthPixel.y):vec2(0.,-depthPixel.y);
+      float diff=abs(viewDistance(vUv+off)-distance);if(diff>max(.18,.035*distance)){edgeSum+=texture2D(sceneColor,vUv+off).rgb;edgeWeight+=1.;}}
+    return (color+edgeSum*.095)/(1.+edgeWeight*.095);
+    }
+    // Directional subpixel resolve. In linear HDR, measure contrast in a
+    // perceptual domain. Never average an entire 3x3 or sharpen the image.
+    vec2 d=depthPixel;
+    float a=edgeLuma(texture2D(sceneColor,vUv-d).rgb), b=edgeLuma(texture2D(sceneColor,vUv+vec2(d.x,-d.y)).rgb);
+    float c=edgeLuma(texture2D(sceneColor,vUv+vec2(-d.x,d.y)).rgb), e=edgeLuma(texture2D(sceneColor,vUv+d).rgb);
+    float l=edgeLuma(color),lo=min(l,min(min(a,b),min(c,e))),hi=max(l,max(max(a,b),max(c,e)));
+    if(hi-lo<max(.042,hi*.12))return color;
+    vec2 axis=vec2((c+e)-(a+b),(a+c)-(b+e));
+    vec2 span=clamp(axis/(min(abs(axis.x),abs(axis.y))+max(.032,(a+b+c+e)*.026)),vec2(-3.),vec2(3.))*d;
+    vec3 along=.5*(texture2D(sceneColor,vUv+span*.24).rgb+texture2D(sceneColor,vUv-span*.24).rgb);
+    return mix(color,along,.68);
+  }
   void main() {
+    if(simpleOutput){gl_FragColor=vec4(antialias(texture2D(sceneColor,vUv).rgb,0.),1.);
+      #include <tonemapping_fragment>
+      #include <colorspace_fragment>
+      return;
+    }
     vec2 grid = vUv / contactPixel - 0.5;
     vec2 cell = (floor(grid) + 0.5) * contactPixel;
     vec2 fraction = fract(grid);
@@ -223,7 +254,8 @@ const combine = /* glsl */ `
     // The seal coat is satin. Broaden the low-resolution reflection lobe
     // instead of exposing isolated ray hits as sharp mirrored markings.
     vec2 spread = reflectionPixel * vec2(2.25, 1.55);
-    vec4 reflected = texture2D(floorReflection, vUv) * 0.28;
+    vec4 reflected = vec4(0.);
+    if(reflectDeck){reflected = texture2D(floorReflection, vUv) * 0.28;
     reflected += texture2D(floorReflection, vUv + vec2(spread.x, 0.0)) * 0.12;
     reflected += texture2D(floorReflection, vUv - vec2(spread.x, 0.0)) * 0.12;
     reflected += texture2D(floorReflection, vUv + vec2(0.0, spread.y)) * 0.12;
@@ -232,7 +264,9 @@ const combine = /* glsl */ `
     reflected += texture2D(floorReflection, vUv - spread) * 0.06;
     reflected += texture2D(floorReflection, vUv + vec2(spread.x, -spread.y)) * 0.06;
     reflected += texture2D(floorReflection, vUv + vec2(-spread.x, spread.y)) * 0.06;
+    }
     vec3 color = colorWithDepthOfField(distance);
+    color=antialias(color,distance);
     color = color * (1.0 - reflected.a * 0.23) + reflected.rgb * 0.51;
     vec3 shaded = color * mix(vec3(0.96,0.97,1.0), vec3(1.0), ao) * ao;
     gl_FragColor = vec4(shaded, 1.0);
@@ -245,7 +279,7 @@ const combine = /* glsl */ `
 export class ContactLighting {
   private readonly color = new THREE.WebGLRenderTarget(1, 1, {
     type: THREE.HalfFloatType,
-    samples: 4,
+    samples: 0,
     depthTexture: new THREE.DepthTexture(1, 1, THREE.UnsignedIntType),
   });
   private readonly contact = new THREE.WebGLRenderTarget(1, 1, {
@@ -277,7 +311,7 @@ export class ContactLighting {
       const grade = (deck.yEnd - deck.yStart) / -size;
       return Array.from({ length: count }, (_, i) => {
         const station = deck.zStart - size * (i + 0.5) / count;
-        const ground = coursePoint(new THREE.Vector3(), deck.xCenter, deck.yStart + grade * (station - deck.zStart), station);
+        const ground = coursePoint(new THREE.Vector3(), deckCenterAt(deck,station), deck.yStart + grade * (station - deck.zStart), station);
         const yaw = courseYaw(station);
         return { station, center: new THREE.Vector4(ground.x, ground.y, ground.z, size * 0.5 / count + 0.16),
           frame: new THREE.Vector4(Math.cos(yaw), Math.sin(yaw), deck.width * 0.5, grade) };
@@ -314,11 +348,24 @@ export class ContactLighting {
         sceneColor: { value: this.color.texture }, sceneDepth: { value: this.color.depthTexture },
         contactLight: { value: this.contact.texture }, contactPixel: { value: this.contactPixel },
         floorReflection: { value: this.reflection.texture },
-        reflectionPixel: { value: this.reflectionPixel },
-        nearClip: { value: camera.near }, farClip: { value: camera.far },
+        reflectionPixel: { value: this.reflectionPixel }, reflectDeck:{value:true},
+        edgeMode:{value:1},simpleOutput:{value:false},nearClip: { value: camera.near }, farClip: { value: camera.far },
         depthPixel: { value: this.depthPixel }, focusBand: { value: this.blurBand },
       },
     }));
+  }
+
+  private supported:number[]|undefined;
+  aaName='post';
+  setAA(request:'edge'|'post'|'best'|'2'|'4',renderer:THREE.WebGLRenderer){
+    if(!this.supported){const gl=renderer.getContext() as WebGL2RenderingContext;
+      const counts=(fmt:number)=>Array.from(gl.getInternalformatParameter(gl.RENDERBUFFER,fmt,gl.SAMPLES) as Int32Array);
+      const depth=counts(gl.DEPTH_COMPONENT24);this.supported=counts(gl.RGBA16F).filter(n=>depth.includes(n));}
+    const samples=request==='best'?([2,4].find(n=>this.supported!.includes(n))??0):this.supported.includes(Number(request))?Number(request):0;
+    if(this.color.samples!==samples){this.color.dispose();this.color.samples=samples;}
+    this.aaName=samples?'MSAA '+samples+'×':request==='edge'?'bord 11':'post directionnel';
+    (this.output.material as THREE.ShaderMaterial).uniforms.edgeMode.value=samples?2:request==='edge'?0:1;
+    return {requested:request,effective:this.aaName,counts:this.supported.slice()};
   }
 
   setCourseStation(station: number) {
@@ -337,6 +384,11 @@ export class ContactLighting {
     });
   }
 
+  setClip(near:number,far:number){
+    const u=(this.output.material as THREE.ShaderMaterial).uniforms;
+    u.nearClip.value=near;u.farClip.value=far;
+  }
+
   setFocusBand(near: number, far: number, radiusAt1080p: number) {
     this.focusBand.set(near, far, radiusAt1080p);
   }
@@ -353,26 +405,30 @@ export class ContactLighting {
     this.contactPixel.set(1 / halfWidth, 1 / halfHeight);
   }
 
-  render(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, depthOfField: boolean) {
+  render(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera, depthOfField: boolean,profile="HIGH",trim=false) {
     const oldAutoReset = renderer.info.autoReset;
     renderer.info.autoReset = false;
-    renderer.info.reset();
+    if(oldAutoReset)renderer.info.reset();
     try {
       renderer.setRenderTarget(this.color);
       renderer.render(scene, camera);
+      const u=(this.output.material as THREE.ShaderMaterial).uniforms;u.simpleOutput.value=profile==='PERFORMANCE';
+      if(u.simpleOutput.value){renderer.setRenderTarget(null);this.output.render(renderer);return;}
       const p = camera.projectionMatrix.elements;
       this.projectionScale.set(p[0], p[5]);
       (this.ambient.material as THREE.ShaderMaterial).uniforms.startContact.value =
         THREE.MathUtils.smoothstep(this.station, -48, -20);
       renderer.setRenderTarget(this.contact);
       this.ambient.render(renderer);
-      renderer.setRenderTarget(this.reflection);
+      const reflective = profile==='HIGH'&&!trim&&(this.station > -38 || (this.station < -938 && this.station > -1140));
+      (this.output.material as THREE.ShaderMaterial).uniforms.reflectDeck.value=reflective;
+      if(reflective){renderer.setRenderTarget(this.reflection);
       renderer.getClearColor(this.clearColor);
       const alpha = renderer.getClearAlpha();
       renderer.setClearColor(0, 0);
       renderer.clear();
       renderer.setClearColor(this.clearColor, alpha);
-      if (this.station > -38 || (this.station < -938 && this.station > -1140)) {
+
         const autoClear = renderer.autoClear;
         renderer.autoClear = false;
         try {

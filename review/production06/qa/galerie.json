@@ -1,0 +1,44 @@
+{
+  "checkout": "b9843d0e15835ad63063cea6ed16023ff36f29d4",
+  "browser": "131.0.6778.0",
+  "sites": 8,
+  "plates": 24,
+  "matched": 41,
+  "keyboard": true,
+  "directLink": 17,
+  "chapters": 7,
+  "linksChecked": 8,
+  "portraitWidth": 390,
+  "media": [
+    {
+      "file": "passages.mp4",
+      "range": "bytes 0-255/10610527",
+      "codec": "probably",
+      "seek": 12.2,
+      "playback": {
+        "time": 12.299026,
+        "duration": 24.1,
+        "size": [
+          880,
+          508
+        ]
+      }
+    },
+    {
+      "file": "inspection.mp4",
+      "range": "bytes 0-255/2747150",
+      "codec": "probably",
+      "seek": 7.2,
+      "playback": {
+        "time": 7.298159,
+        "duration": 9.6,
+        "size": [
+          880,
+          508
+        ]
+      }
+    }
+  ],
+  "rangeOutside": 416,
+  "errors": []
+}

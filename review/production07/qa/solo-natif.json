@@ -1,0 +1,175 @@
+{
+  "a": {
+    "build": {
+      "production": "07",
+      "sourceRevision": "d924d034a15b149ce3fa661b793a14ecbb9893ca"
+    },
+    "phase": "INSPECTION",
+    "roster": 1,
+    "free": false,
+    "clock": 0,
+    "stopped": false,
+    "r": [
+      0,
+      0,
+      10.6,
+      0
+    ],
+    "eye": [
+      0,
+      2.4045,
+      15.780000000000001
+    ],
+    "rank": 0,
+    "storage": null
+  },
+  "parked": {
+    "build": {
+      "production": "07",
+      "sourceRevision": "d924d034a15b149ce3fa661b793a14ecbb9893ca"
+    },
+    "phase": "INSPECTION",
+    "roster": 1,
+    "free": true,
+    "clock": 0.7166666666666672,
+    "stopped": false,
+    "r": [
+      0,
+      0,
+      2.8862499999999787,
+      0
+    ],
+    "eye": [
+      0,
+      1.860026231603906,
+      7.409805292197729
+    ],
+    "rank": 0,
+    "storage": null
+  },
+  "high": {
+    "build": {
+      "production": "07",
+      "sourceRevision": "d924d034a15b149ce3fa661b793a14ecbb9893ca"
+    },
+    "phase": "INSPECTION",
+    "roster": 1,
+    "free": true,
+    "clock": 0.7166666666666672,
+    "stopped": true,
+    "r": [
+      0,
+      0,
+      2.8862499999999787,
+      0
+    ],
+    "eye": [
+      0,
+      5.060026231603906,
+      7.409805292197729
+    ],
+    "rank": 0,
+    "storage": null
+  },
+  "resumed": {
+    "build": {
+      "production": "07",
+      "sourceRevision": "d924d034a15b149ce3fa661b793a14ecbb9893ca"
+    },
+    "phase": "INSPECTION",
+    "roster": 1,
+    "free": false,
+    "clock": 0.7166666666666672,
+    "stopped": true,
+    "r": [
+      0,
+      31.849473684210533,
+      -965.3,
+      0
+    ],
+    "eye": [
+      451.09830863858843,
+      34.35547368421053,
+      -231.57726300997885
+    ],
+    "rank": 0,
+    "storage": null
+  },
+  "survey": {
+    "vertical": {
+      "build": {
+        "production": "07",
+        "sourceRevision": "d924d034a15b149ce3fa661b793a14ecbb9893ca"
+      },
+      "phase": "INSPECTION",
+      "roster": 1,
+      "free": true,
+      "clock": 0.7166666666666672,
+      "stopped": true,
+      "r": [
+        0,
+        0,
+        2.8862499999999787,
+        0
+      ],
+      "eye": [
+        211.79363633219702,
+        709.4956622904069,
+        -273.33964879516543
+      ],
+      "rank": 0,
+      "storage": null
+    },
+    "pan": {
+      "build": {
+        "production": "07",
+        "sourceRevision": "d924d034a15b149ce3fa661b793a14ecbb9893ca"
+      },
+      "phase": "INSPECTION",
+      "roster": 1,
+      "free": true,
+      "clock": 0.7166666666666672,
+      "stopped": true,
+      "r": [
+        0,
+        0,
+        2.8862499999999787,
+        0
+      ],
+      "eye": [
+        214.993636332197,
+        709.4956622904069,
+        -273.33964879516543
+      ],
+      "rank": 0,
+      "storage": null
+    },
+    "dock": {
+      "build": {
+        "production": "07",
+        "sourceRevision": "d924d034a15b149ce3fa661b793a14ecbb9893ca"
+      },
+      "phase": "INSPECTION",
+      "roster": 1,
+      "free": true,
+      "clock": 0.7166666666666672,
+      "stopped": true,
+      "r": [
+        0,
+        0,
+        2.8862499999999787,
+        0
+      ],
+      "eye": [
+        389.0309360752022,
+        709.4956622904069,
+        -389.3802608723364
+      ],
+      "rank": 0,
+      "storage": null
+    }
+  },
+  "errors": [],
+  "browser": "131.0.6778.0",
+  "method": "Native browser timing; commands from menu, no patch to requestAnimationFrame or game."
+}

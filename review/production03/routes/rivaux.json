@@ -1,0 +1,142 @@
+{
+  "build": {
+    "production": "03",
+    "sourceRevision": "1739a2ea80aad99bcc810507704c4507d9ea58df"
+  },
+  "method": "Straight from the grid, same player chase camera. Opposite supported lines, visible-frustum check and six clear rays across the rival shell. Other seeds may produce other traffic.",
+  "quality": "PERFORMANCE",
+  "views": [
+    {
+      "score": 14.568779441367013,
+      "clearRays": 6,
+      "seed": 2029,
+      "site": "palonnier",
+      "frame": 3528,
+      "time": 55.4166666666648,
+      "player": {
+        "callsign": "PLAYER_01",
+        "deck": "s7_crown_lip",
+        "x": -0.30290934696004335,
+        "y": 24.558100100195503,
+        "z": -879.6422816570442,
+        "rank": 3
+      },
+      "rival": {
+        "callsign": "ULTRA_SACHET",
+        "deck": "s7_stairs_left",
+        "x": -5.605300853290716,
+        "y": 20.593526264314423,
+        "z": -885.154683850201,
+        "rank": 2
+      },
+      "eye": [
+        450.79488979453174,
+        26.57857415091866,
+        -144.88291115364788
+      ],
+      "ndc": [
+        -0.4606176311834063,
+        -0.6243680007724292,
+        0.959373130623587
+      ],
+      "distance": 13.950538136111316,
+      "testedMeshes": 398,
+      "file": "palonnier-rival.jpg"
+    },
+    {
+      "score": 11.954430441103002,
+      "clearRays": 6,
+      "seed": 2032,
+      "site": "ciseaux",
+      "frame": 4412,
+      "time": 70.1499999999973,
+      "player": {
+        "callsign": "PLAYER_01",
+        "deck": "s9_mail_release",
+        "x": 4.208430665316923,
+        "y": -0.33907835621156984,
+        "z": -1173.7228673362306,
+        "rank": 2
+      },
+      "rival": {
+        "callsign": "ZERO_CARTON",
+        "deck": "s9_dispatch_out",
+        "x": 1.700326395702502,
+        "y": 2,
+        "z": -1178.5246928477286,
+        "rank": 1
+      },
+      "eye": [
+        380.95974127449864,
+        1.6681084210215797,
+        -397.0278787626397
+      ],
+      "ndc": [
+        -0.23873196261317278,
+        0.32145724681620647,
+        0.9555608046229696
+      ],
+      "distance": 11.63486197228598,
+      "testedMeshes": 431,
+      "file": "ciseaux-rival.jpg"
+    }
+  ],
+  "attempts": [
+    {
+      "site": "palonnier",
+      "seed": 2026,
+      "found": false
+    },
+    {
+      "site": "palonnier",
+      "seed": 2027,
+      "found": false
+    },
+    {
+      "site": "palonnier",
+      "seed": 2028,
+      "found": false
+    },
+    {
+      "site": "palonnier",
+      "seed": 2029,
+      "found": true
+    },
+    {
+      "site": "ciseaux",
+      "seed": 2026,
+      "found": false
+    },
+    {
+      "site": "ciseaux",
+      "seed": 2027,
+      "found": false
+    },
+    {
+      "site": "ciseaux",
+      "seed": 2028,
+      "found": false
+    },
+    {
+      "site": "ciseaux",
+      "seed": 2029,
+      "found": false
+    },
+    {
+      "site": "ciseaux",
+      "seed": 2030,
+      "found": false
+    },
+    {
+      "site": "ciseaux",
+      "seed": 2031,
+      "found": true
+    },
+    {
+      "site": "ciseaux",
+      "seed": 2032,
+      "found": true
+    }
+  ],
+  "errors": []
+}

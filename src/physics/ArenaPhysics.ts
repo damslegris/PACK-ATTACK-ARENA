@@ -1,8 +1,10 @@
+import { nearbyWorks, crossRoll, workPose, readBodies, inWorkFrame, drumDrive, type BodyReader } from '../config/shiftWorks';
+import { sorterPose, readTool } from '../config/sorterCycle';
 import { FACTIONS, FactionSpec } from '../config/brand';
 import {
   BOOST_PADS,
   CHECKPOINTS,
-  DECK_SEGMENTS,
+  DECK_SEGMENTS, deckCenterAt,
   ECO_TOKENS,
   FANS,
   FINISH_Z,
@@ -49,6 +51,7 @@ export interface PhysicsEvent {
   message?: string;
   subMessage?: string;
   pointsDelta?: number;
+  machine?: string;
 }
 
 export interface RacerPhysicsState {
@@ -125,6 +128,7 @@ export function getPusherPose(pb: typeof PUSHER_BLOCKS[number], raceTime: number
 }
 
 export function getRobotArmClawWorld(rob: typeof ROBOT_ARMS[number], raceTime: number) {
+  if(rob.cycle)return sorterPose(rob,raceTime);
   const phaseVal = raceTime * rob.freq * Math.PI * 2 + rob.phase;
   const yaw = rob.facingYaw + Math.sin(phaseVal) * rob.sweepAmpYaw;
   const dip = 0.5 + 0.5 * Math.sin(phaseVal * 2.0); // Dips down at extremes/center
@@ -138,6 +142,17 @@ export function getRobotArmClawWorld(rob: typeof ROBOT_ARMS[number], raceTime: n
   return { yaw, dip, clawX, clawY, clawZ, dirX, dirZ };
 }
 
+// Keep insertion order: the visible overlay wins a coplanar tie exactly as
+// in DECK_SEGMENTS. Both broad phases include the larger 26 cm snap pad.
+const deckBins = new Map<number,(typeof DECK_SEGMENTS)>(), noBeds:typeof DECK_SEGMENTS=[];
+for (const d of DECK_SEGMENTS) for(let i=Math.floor((d.zEnd-.26)/12);i<=Math.floor((d.zStart+.26)/12);i++){
+  let bin=deckBins.get(i);if(!bin)deckBins.set(i,bin=[]);bin.push(d);
+}
+const referenceBeds = new Map<number, typeof DECK_SEGMENTS>();
+for (const seg of DECK_SEGMENTS) for(let i=Math.floor((seg.zEnd-12)/12);i<=Math.floor((seg.zStart+12)/12);i++){
+  const bed=referenceBeds.get(i);if(bed)bed.push(seg);else referenceBeds.set(i,[seg]);
+}
+const localBeds=(z:number)=>deckBins.get(Math.floor(z/12))??noBeds;
 export function sampleDeckHeightAt(x: number, z: number, raceTime: number, maxY = Infinity): {
   found: boolean;
   y: number;
@@ -158,19 +173,18 @@ export function sampleDeckHeightAt(x: number, z: number, raceTime: number, maxY 
   let slopeDyDz = 0;
   const rPad = 0.26;
 
-  for (let i = 0; i < DECK_SEGMENTS.length; i++) {
-    const seg = DECK_SEGMENTS[i];
+  for (const seg of localBeds(z)) {
     if (z <= seg.zStart + rPad && z >= seg.zEnd - rPad) {
       const halfW = seg.width * 0.5 + rPad;
-      if (Math.abs(x - seg.xCenter) <= halfW) {
+      if (Math.abs(x - deckCenterAt(seg,z)) <= halfW) {
         const spanZ = seg.zStart - seg.zEnd;
         const t = spanZ > 0.001 ? Math.min(1, Math.max(0, (seg.zStart - z) / spanZ)) : 0;
         const y = seg.yStart + t * (seg.yEnd - seg.yStart);
         if (y >= bestY && y <= maxY) {
           bestY = y;
           found = true;
-          convVx = seg.conveyorVelX ?? 0;
-          convVz = seg.conveyorVelZ ?? 0;
+          convVx = seg.crossDrive ? crossRoll(seg.crossDrive,raceTime).speed : seg.conveyorVelX ?? 0;
+          convVz = seg.driveKey ? drumDrive(seg.driveKey,raceTime).speed : seg.conveyorVelZ ?? 0;
           platVx = 0;
           platVy = 0;
           isDownhill = !!seg.isDownhill;
@@ -282,6 +296,21 @@ export class ArenaPhysics {
     return this.events;
   }
 
+  /** Single driver, no ranker, draft, finish board or competitors. Same body
+   * integration as a race. When the line is stopped both substeps sample one
+   * pose, with zero material/actuator velocity; the racer clock still ticks. */
+  public stepInspection(r: RacerPhysicsState, input: RacerInput, time: number, dt: number, stopped: boolean) {
+    this.events.length = 0;
+    const sub = dt / PHYSICS_CONFIG.substeps;
+    const drive = input.dashPressed ? {...input, dashPressed:false} : input;
+    for (let i=0;i<PHYSICS_CONFIG.substeps;i++) {
+      this.stepSingleRacer(r,drive,stopped ? time : time-dt+(i+1)*sub,sub,i===0,true,stopped);
+    }
+    r.bestProgressZ = Math.min(r.bestProgressZ,r.z);
+    r.progressMetric = r.checkpointIndex * 2000 + (18-r.z);
+    return this.events;
+  }
+
   private updateDraft(racers: RacerPhysicsState[], dt: number) {
     for (const racer of racers) {
       let wake = 0;
@@ -304,7 +333,8 @@ export class ArenaPhysics {
     raceTime: number,
     dt: number,
     firstSubstep: boolean,
-    canMove: boolean
+    canMove: boolean,
+    stopped = false
   ) {
     r.dashCooldownTimer = Math.max(0, r.dashCooldownTimer - dt);
     r.hitStunTimer = Math.max(0, r.hitStunTimer - dt);
@@ -313,6 +343,7 @@ export class ArenaPhysics {
     r.bumpCooldown = Math.max(0, r.bumpCooldown - dt);
     r.impactWobble = Math.max(0, r.impactWobble - dt * r.faction.animStyle.wobbleDecay);
     r.squash += (0 - r.squash) * Math.min(1, dt * 12.0);
+    if(Math.abs(r.squash)<.0035)r.squash=0;
 
     // Passive trickle boost recharge (0.14 seg/sec)
     if (canMove && !r.finished) {
@@ -460,7 +491,7 @@ export class ArenaPhysics {
     // Fan Wind Zones
     for (let fi = 0; fi < FANS.length; fi++) {
       const fan = FANS[fi];
-      if (fan.windRange > 0) {
+      if (!stopped && fan.windRange > 0) {
         const dz = Math.abs(r.z - fan.z);
         const dx = Math.abs(r.x - fan.x);
         if (dz < 3.6 && dx < fan.windRange && Math.abs(r.y - fan.yBase) < 4.5) {
@@ -473,8 +504,8 @@ export class ArenaPhysics {
     // Integrate candidate position + conveyor / moving platform transport
     const prevGrounded = r.grounded;
     const preSurf = sampleDeckHeightAt(r.x, r.z, raceTime, r.y + 0.42);
-    const transVx = prevGrounded && preSurf.found ? preSurf.convVx + preSurf.platVx : 0;
-    const transVz = prevGrounded && preSurf.found ? preSurf.convVz : 0;
+    const transVx = !stopped && prevGrounded && preSurf.found ? preSurf.convVx + preSurf.platVx : 0;
+    const transVz = !stopped && prevGrounded && preSurf.found ? preSurf.convVz : 0;
 
     const stationScale = courseStationScale(r.x, r.z);
     const preY = r.y;
@@ -502,7 +533,7 @@ export class ArenaPhysics {
           this.events.push({ racerIndex: r.index, kind: 'LAND', x: r.x, y: surf.y, z: r.z });
         }
         r.y = surf.y;
-        r.vy = Math.max(0, surf.platVy);
+        r.vy = stopped ? 0 : Math.max(0, surf.platVy);
         r.grounded = true;
         r.onDownhill = surf.isDownhill;
       } else if (r.y > surf.y + snapAllowance) {
@@ -520,10 +551,11 @@ export class ArenaPhysics {
     // Resolve Static & Dynamic Obstacles
     this.resolveStaticBarriers(r);
     if (r.respawnInvulnTimer <= 0) {
-      this.resolveSweepers(r, raceTime);
-      this.resolvePushers(r, raceTime);
+      this.resolveSweepers(r, raceTime, stopped);
+      this.resolvePushers(r, raceTime, stopped);
       this.resolveRollers(r);
-      this.resolveRobotArms(r, raceTime);
+      this.resolveRobotArms(r, raceTime, stopped);
+      this.resolveShiftWorks(r, raceTime, stopped);
     }
 
     // Triggers: Boost Pads, Eco Tokens, CITEO Sorting Portals, Checkpoints, Respawn, Finish
@@ -532,15 +564,27 @@ export class ArenaPhysics {
 
   private resolveDeckRailings(r: RacerPhysicsState) {
     const rad = PHYSICS_CONFIG.colliderRadius;
-    for (let i = 0; i < DECK_SEGMENTS.length; i++) {
-      const seg = DECK_SEGMENTS[i];
+    for (const seg of localBeds(r.z)) {
       if (r.z <= seg.zStart + 0.2 && r.z >= seg.zEnd - 0.2) {
         const spanZ = seg.zStart - seg.zEnd;
         const t = spanZ > 0.001 ? Math.min(1, Math.max(0, (seg.zStart - r.z) / spanZ)) : 0;
         const segY = seg.yStart + t * (seg.yEnd - seg.yStart);
+        if(seg.cheekFoot){
+          // A side impact may drive the capsule into the raised wedge BELOW
+          // its top. Slide along its actual closed cheek instead of selecting
+          // no floor with maxY. Approaches above the lip still land normally.
+          const foot=seg.cheekFoot[0]+(seg.cheekFoot[1]-seg.cheekFoot[0])*t;
+          const centre=deckCenterAt(seg,r.z),dx=r.x-centre,hw=seg.width/2;
+          if(r.y<segY-(r.grounded?.40:.058)&&r.y+PHYSICS_CONFIG.colliderHeight>foot&&
+             Math.abs(dx)<hw+rad&&Math.abs(dx)>hw-1.02){
+            const side=Math.sign(dx);r.x=centre+side*(hw+rad+.005);
+            if(r.vx*side<0)r.vx*=-.13;
+          }
+        }
         if (r.y >= segY - 0.5 && r.y <= segY + 2.2) {
-          const leftLim = seg.xCenter - seg.width * 0.5 + rad;
-          const rightLim = seg.xCenter + seg.width * 0.5 - rad;
+          const center = deckCenterAt(seg,r.z);
+          const leftLim = center - seg.width * 0.5 + rad;
+          const rightLim = center + seg.width * 0.5 - rad;
           if (seg.hasLeftRail && r.x < leftLim && r.x > leftLim - 1.5) {
             r.x = leftLim;
             if (r.vx < 0) r.vx = -r.vx * 0.35;
@@ -602,7 +646,7 @@ export class ArenaPhysics {
     }
   }
 
-  private applyObstacleKnockback(r: RacerPhysicsState, impX: number, impZ: number, liftY = 3.6) {
+  private applyObstacleKnockback(r: RacerPhysicsState, impX: number, impZ: number, liftY = 3.6, machine?:string) {
     // The collider still separates on contact. Give every racer time to steer
     // out before a persistent rotor overlap can launch it again.
     if (r.obstacleRecoveryTimer > 0) return;
@@ -614,10 +658,10 @@ export class ArenaPhysics {
     r.obstacleRecoveryTimer = PHYSICS_CONFIG.hitStunDuration + 0.24;
     r.impactWobble = 1.0;
     r.squash = 0.28;
-    this.events.push({ racerIndex: r.index, kind: 'OBSTACLE_HIT', x: r.x, y: r.y, z: r.z });
+    this.events.push({ racerIndex: r.index, kind: 'OBSTACLE_HIT', machine, x: r.x, y: r.y, z: r.z });
   }
 
-  private resolveSweepers(r: RacerPhysicsState, raceTime: number) {
+  private resolveSweepers(r: RacerPhysicsState, raceTime: number, stopped: boolean) {
     const rad = PHYSICS_CONFIG.colliderRadius;
     for (let i = 0; i < SWEEPERS.length; i++) {
       const sw = SWEEPERS[i];
@@ -662,15 +706,15 @@ export class ArenaPhysics {
           const tangSign = Math.sign(sw.angularVel);
           const tangX = az * tangSign;
           const tangZ = -ax * tangSign;
-          const tangSpeed = Math.min(13.5, Math.abs(sw.angularVel) * proj * 1.35 + 5.5);
-          this.applyObstacleKnockback(r, tangX * tangSpeed + nx * 4.5, tangZ * tangSpeed + nz * 4.5, 3.8);
+          const tangSpeed = stopped ? 0 : Math.min(13.5, Math.abs(sw.angularVel) * proj * 1.35 + 5.5);
+          this.applyObstacleKnockback(r, tangX * tangSpeed + nx * 4.5, tangZ * tangSpeed + nz * 4.5, 3.8, sw.id);
           break;
         }
       }
     }
   }
 
-  private resolvePushers(r: RacerPhysicsState, raceTime: number) {
+  private resolvePushers(r: RacerPhysicsState, raceTime: number, stopped: boolean) {
     const rad = PHYSICS_CONFIG.colliderRadius;
     for (let i = 0; i < PUSHER_BLOCKS.length; i++) {
       const pb = PUSHER_BLOCKS[i];
@@ -690,7 +734,7 @@ export class ArenaPhysics {
         const nz = dist > 1e-4 ? dz / dist : 0;
         r.x = cx + nx * (rad + 0.05);
         r.z = cz + nz * (rad + 0.05);
-        this.applyObstacleKnockback(r, nx * 8.5 + pose.vx * 0.85, nz * 6.5, 2.8);
+        this.applyObstacleKnockback(r, nx * 8.5 + (stopped ? 0 : pose.vx * 0.85), nz * 6.5, 2.8, pb.id);
       }
     }
   }
@@ -711,29 +755,34 @@ export class ArenaPhysics {
           r.vy = Math.max(r.vy, 5.2);
         } else {
           r.z = rol.z + Math.max(0.4, dz / Math.max(0.01, dist)) * (minSep + 0.08);
-          this.applyObstacleKnockback(r, r.vx * 0.5, 7.5, 3.2);
+          this.applyObstacleKnockback(r, r.vx * 0.5, 7.5, 3.2, rol.id);
         }
       }
     }
   }
 
-  private resolveRobotArms(r: RacerPhysicsState, raceTime: number) {
+  private resolveRobotArms(r: RacerPhysicsState, raceTime: number, stopped: boolean) {
     const rad = PHYSICS_CONFIG.colliderRadius;
     for (let i = 0; i < ROBOT_ARMS.length; i++) {
       const rob = ROBOT_ARMS[i];
       if (rob.decorativeOnly) continue;
-      if (Math.abs(r.z - rob.zBase) > rob.reachRadius + 2.0) continue;
+      if (Math.abs(r.z - rob.zBase) > rob.reachRadius + 3.0) continue;
 
       // Pedestal collision
       const bdx = r.x - rob.xBase;
       const bdz = r.z - rob.zBase;
       const bDist = Math.hypot(bdx, bdz);
-      if (bDist < 1.05 + rad && r.y < rob.yBase + 2.5 && bDist > 1e-4) {
+      if (bDist < 1.05 + rad && r.y < rob.yBase + (rob.cycle?5.4:2.5) && bDist > 1e-4) {
         r.x = rob.xBase + (bdx / bDist) * (1.05 + rad);
         r.z = rob.zBase + (bdz / bDist) * (1.05 + rad);
       }
 
       // Articulated sweeping claw collision
+      if(rob.cycle){
+        const q=sorterPose(rob,raceTime);
+        readTool(rob,q,r.x,r.y,r.z,PHYSICS_CONFIG.colliderHeight,this.touchTool(r,rob.id,stopped?0:q.vx,stopped?0:q.vz,rob.cycle==='rake'?4.6:3.4));
+        continue;
+      }
       const claw = getRobotArmClawWorld(rob, raceTime);
       if (r.y + PHYSICS_CONFIG.colliderHeight < claw.clawY - 0.55 || r.y > claw.clawY + 0.85) continue;
       const cdx = r.x - claw.clawX;
@@ -749,6 +798,31 @@ export class ArenaPhysics {
     }
   }
 
+  // Closest point on an occupied section of the machine. A caught platen
+  // expels towards the nearest lip; it cannot pin a capsule for its dwell.
+  // Preserve forward momentum and give steering back after the normal 220 ms.
+  private touchTool(r:RacerPhysicsState,id:string,vx:number,vz:number,lift:number,local?:ReturnType<typeof inWorkFrame>):BodyReader {
+    const rad=PHYSICS_CONFIG.colliderRadius;
+    return (cx,cz,_bottom,_top,w,d)=>{
+      const dx=(local?.x??r.x)-cx,dz=(local?.z??r.z)-cz,ex=dx-Math.max(-w,Math.min(w,dx)),ez=dz-Math.max(-d,Math.min(d,dz));
+      const sep=Math.hypot(ex,ez);if(sep>=rad)return;
+      let nx=0,nz=0,depth=rad-sep;
+      if(sep>.0001){nx=ex/sep;nz=ez/sep;}
+      else if(w-Math.abs(dx)<d-Math.abs(dz)){nx=Math.sign(dx)||Math.sign(vx)||1;depth+=w-Math.abs(dx);}
+      else{nz=Math.sign(dz)||-1;depth+=d-Math.abs(dz);}
+      if(local){local.x+=nx*(depth+.012);local.z+=nz*(depth+.012);const c=Math.cos(local.turn),s=Math.sin(local.turn);r.x+=(c*nx-s*nz)*(depth+.012);r.z+=(s*nx+c*nz)*(depth+.012)/local.scale;}
+      else{r.x+=nx*(depth+.012);r.z+=nz*(depth+.012);}
+      if(r.obstacleRecoveryTimer>0)return;
+      r.dashTimer=0;
+      this.applyObstacleKnockback(r,Math.max(-14,Math.min(14,vx*.94+nx*6.2)),Math.min(3.7,r.vz*.42+vz*.56+nz*4.9),lift,id);
+    };
+  }
+
+  private resolveShiftWorks(r:RacerPhysicsState,t:number,stopped:boolean){
+    for(const m of nearbyWorks(r.z)){if(Math.abs(m.z-r.z)>m.d+.96||r.y+1.2<m.y-.05||r.y>m.y+7.5)continue;
+      const q=workPose(m,t);readBodies(m,q,r.y,PHYSICS_CONFIG.colliderHeight,this.touchTool(r,m.id,stopped?0:q.vx,0,m.kind==='hammer'?5.65:m.kind==='press'?2.35:3.55,inWorkFrame(m,r.x,r.z)));}
+  }
+
   private checkTriggers(r: RacerPhysicsState, raceTime: number) {
     // 1. Boost Pads
     for (let i = 0; i < BOOST_PADS.length; i++) {
@@ -756,7 +830,7 @@ export class ArenaPhysics {
       if (
         Math.abs(r.x - bp.x) <= bp.width * 0.5 + 0.35 &&
         Math.abs(r.z - bp.z) <= bp.length * 0.5 + 0.35 &&
-        Math.abs(r.y - bp.y) <= 1.5
+        (bp.contactOnly ? r.grounded && Math.abs(r.y-bp.y)<=.42 : Math.abs(r.y - bp.y) <= 1.5)
       ) {
         if (r.boostTimer < PHYSICS_CONFIG.padBoostDuration * 0.65) {
           const targetSpd = r.onDownhill ? PHYSICS_CONFIG.downhillMaxBoostSpeed : PHYSICS_CONFIG.padBoostSpeed;
@@ -929,8 +1003,7 @@ export class ArenaPhysics {
 
   private estimateReferenceFloorY(z: number): number {
     let minY = 9999;
-    for (let i = 0; i < DECK_SEGMENTS.length; i++) {
-      const seg = DECK_SEGMENTS[i];
+    for (const seg of referenceBeds.get(Math.floor(z/12))??noBeds) {
       if (z <= seg.zStart + 12 && z >= seg.zEnd - 12) {
         const y = Math.min(seg.yStart, seg.yEnd);
         if (y < minY) minY = y;

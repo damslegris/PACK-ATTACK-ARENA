@@ -1,0 +1,92 @@
+[
+  {
+    "image": "A-HIGH-reference.jpg",
+    "meanAbsoluteRGB": 3.586,
+    "rmsRGB": 9.517,
+    "p95AbsRGB": 15.0
+  },
+  {
+    "image": "A-MEDIUM-reference.jpg",
+    "meanAbsoluteRGB": 1.343,
+    "rmsRGB": 3.937,
+    "p95AbsRGB": 4.0
+  },
+  {
+    "image": "A-PERFORMANCE-reference.jpg",
+    "meanAbsoluteRGB": 6.955,
+    "rmsRGB": 20.146,
+    "p95AbsRGB": 35.0
+  },
+  {
+    "image": "B-HIGH-reference.jpg",
+    "meanAbsoluteRGB": 4.043,
+    "rmsRGB": 9.827,
+    "p95AbsRGB": 16.0
+  },
+  {
+    "image": "B-MEDIUM-reference.jpg",
+    "meanAbsoluteRGB": 1.388,
+    "rmsRGB": 3.24,
+    "p95AbsRGB": 4.0
+  },
+  {
+    "image": "B-PERFORMANCE-reference.jpg",
+    "meanAbsoluteRGB": 1.195,
+    "rmsRGB": 1.929,
+    "p95AbsRGB": 4.0
+  },
+  {
+    "image": "C-tri-HIGH-reference.jpg",
+    "meanAbsoluteRGB": 2.844,
+    "rmsRGB": 7.584,
+    "p95AbsRGB": 11.0
+  },
+  {
+    "image": "C-tri-MEDIUM-reference.jpg",
+    "meanAbsoluteRGB": 1.22,
+    "rmsRGB": 1.774,
+    "p95AbsRGB": 4.0
+  },
+  {
+    "image": "C-tri-PERFORMANCE-reference.jpg",
+    "meanAbsoluteRGB": 1.222,
+    "rmsRGB": 1.804,
+    "p95AbsRGB": 3.0
+  },
+  {
+    "image": "D-quai-HIGH-reference.jpg",
+    "meanAbsoluteRGB": 3.128,
+    "rmsRGB": 8.946,
+    "p95AbsRGB": 13.0
+  },
+  {
+    "image": "D-quai-MEDIUM-reference.jpg",
+    "meanAbsoluteRGB": 1.192,
+    "rmsRGB": 4.123,
+    "p95AbsRGB": 4.0
+  },
+  {
+    "image": "D-quai-PERFORMANCE-reference.jpg",
+    "meanAbsoluteRGB": 1.179,
+    "rmsRGB": 4.031,
+    "p95AbsRGB": 3.0
+  },
+  {
+    "image": "E-bocal-HIGH-reference.jpg",
+    "meanAbsoluteRGB": 1.001,
+    "rmsRGB": 4.232,
+    "p95AbsRGB": 5.0
+  },
+  {
+    "image": "E-bocal-MEDIUM-reference.jpg",
+    "meanAbsoluteRGB": 0.632,
+    "rmsRGB": 3.066,
+    "p95AbsRGB": 3.0
+  },
+  {
+    "image": "E-bocal-PERFORMANCE-reference.jpg",
+    "meanAbsoluteRGB": 0.277,
+    "rmsRGB": 0.775,
+    "p95AbsRGB": 2.0
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "cleanGitHub": "894ce43190e4973eb8c8982649c94107ee2c8f59",
+  "source": "3a473da9434a08985b5e89843bd9237472171e5f",
+  "localAndRebuiltBundle": "80578d8aba165519287a1035b619145fe99a865d7bd57774f20fc64801005b9b",
+  "independentRebuild": "80578d8aba165519287a1035b619145fe99a865d7bd57774f20fc64801005b9b",
+  "identicalManifests": true,
+  "identicalRaceOutputExcludingExtraObservation": true,
+  "raceRowsCompared": 9,
+  "observations": 1584,
+  "enamel": "56aaef4886f674027fd84b7bc7747d87dea408d72437768bec61fc8ea0b87f64",
+  "reproducedEnamel": "56aaef4886f674027fd84b7bc7747d87dea408d72437768bec61fc8ea0b87f64",
+  "node": "v22.22.3",
+  "sourceDigest": "edc0025c8b8f3f9764513da0027c1156e23b8ea27bb8436469574a2f2f802b86",
+  "identicalInventoryFiles": 133,
+  "manifest": "d59085647e5527650222545d715b1166750ebd27ad019cf4d544f84bd260216b",
+  "baselineSource": "4743b677c1de4227100661172562cbdfdaa55b37"
+}

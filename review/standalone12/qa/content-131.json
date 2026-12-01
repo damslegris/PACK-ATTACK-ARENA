@@ -1,0 +1,69 @@
+{
+  "mode": "content",
+  "browser": "131.0.6778.0",
+  "platform": "linux",
+  "softwareWarning": true,
+  "defaults": {
+    "choice": "AUTO",
+    "profile": "MEDIUM",
+    "target": 60,
+    "scale": 1,
+    "log": true,
+    "revision": "7681c9bf051edfc6bf887f7830f7653a8c41c3b6"
+  },
+  "executed": "23285f52862427e6dff16f240dde5f6f7982271e40f574960730c64500011f53",
+  "offline": true,
+  "assets": 129,
+  "assetBytes": 53018643,
+  "glbs": 16,
+  "fonts": [
+    [
+      "PackDisplay",
+      "loaded"
+    ],
+    [
+      "PackBold",
+      "loaded"
+    ],
+    [
+      "PackMono",
+      "loaded"
+    ]
+  ],
+  "titleAnimated": true,
+  "profiles": [
+    "HIGH",
+    "MEDIUM",
+    "PERFORMANCE",
+    "AUTO"
+  ],
+  "debugGodCamera": true,
+  "skins": 24,
+  "accessoryChoices": 8,
+  "decodedAudio": 20,
+  "panel": "RÉGIE · Auto / Équilibré   [F8]\nCible 60 · rAF 0.4/s\nSoumis 0.2/s · pas de mesure écran\nIntervalle P50 / P95 4099.8 / 4099.8 ms\nCPU soum. 2045.6 · GPU n/d ms\n800 × 520 · 1.00× CSS · post directionnel\n541 appels · 1 383 315 triangles\nDécor lointain allégé en premier",
+  "field": 12,
+  "raceClock": "controlled functional receipt, scene contents suppressed during fast-forward",
+  "download": "PACK-ATTACK-12-course-2026.json",
+  "finishSec": 77.48333333333022,
+  "sectors": [
+    308,
+    400,
+    450,
+    474,
+    553,
+    743,
+    576,
+    565,
+    685
+  ],
+  "replay": true,
+  "localFiles": [
+    "Jeu/matieres.js",
+    "Jeu/pack-attack.bundle.js",
+    "index.html"
+  ],
+  "networkRequests": 0,
+  "errors": [],
+  "failures": []
+}

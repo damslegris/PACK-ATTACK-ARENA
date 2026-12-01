@@ -1,0 +1,64 @@
+.survey {
+  display: grid;
+  grid-template-columns: minmax(220px, 1fr) minmax(0, 2fr);
+  gap: 24px;
+  align-items: center;
+  border-top: 2px solid #173a30;
+  padding: 28px 0;
+}
+.survey video {
+  width: 100%;
+  background: #14271e;
+}
+.contact-sheet {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 30px;
+}
+.contact-sheet a {
+  display: block;
+  border: 1px solid #a8b4a9;
+  background: #fcfbf4;
+  text-decoration: none;
+}
+.contact-sheet img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.contact-sheet b {
+  display: block;
+  padding: 9px 12px;
+  font:
+    12px Mono,
+    monospace;
+}
+.station nav button {
+  flex: 1;
+}
+.optics #photo {
+  object-fit: contain;
+}
+.films p {
+  max-width: 65ch;
+}
+.films > div > a {
+  font-size: 13px;
+}
+@media (max-width: 760px) {
+  .survey {
+    grid-template-columns: 1fr;
+  }
+  .contact-sheet {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 420px) {
+  .contact-sheet {
+    grid-template-columns: 1fr;
+  }
+  .survey {
+    gap: 12px;
+  }
+}

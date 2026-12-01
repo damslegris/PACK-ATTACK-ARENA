@@ -1,0 +1,246 @@
+{
+  "build": {
+    "production": "08",
+    "sourceRevision": "d0083996c21bdb5955a3a54ee684136b3d8570a5"
+  },
+  "browser": "131.0.6778.0",
+  "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "rows": [
+    {
+      "where": "MAJ",
+      "r": {
+        "phase": "RACING",
+        "z": -44.379605239918675,
+        "x": 3.2210117727665257,
+        "vx": 0,
+        "t": 4.3,
+        "ground": true,
+        "finished": false,
+        "b": 0,
+        "d": 0.10000000000000003
+      },
+      "fluid": {
+        "quality": "PERFORMANCE",
+        "calls": 274,
+        "triangles": 251794,
+        "textures": 27,
+        "geometries": 258,
+        "programs": 23,
+        "heap": 188000000,
+        "actors": {
+          "high": 0,
+          "field": 90
+        },
+        "plant": {
+          "high": 2,
+          "field": 314
+        },
+        "buffer": [
+          754,
+          424
+        ],
+        "ms": [
+          2061.6,
+          1935.3,
+          2047.3
+        ],
+        "fov": 66.36652726977526,
+        "eye": [
+          3.269780815242784,
+          3.9534835045927053,
+          -38.60560240761088
+        ]
+      }
+    },
+    {
+      "where": "régime",
+      "r": {
+        "phase": "RACING",
+        "z": -55.87698926234147,
+        "x": 2.0867845006190002,
+        "vx": -8.909545442950497,
+        "t": 5,
+        "ground": true,
+        "finished": false,
+        "b": 0,
+        "d": 0
+      },
+      "fluid": {
+        "quality": "PERFORMANCE",
+        "calls": 263,
+        "triangles": 247553,
+        "textures": 27,
+        "geometries": 267,
+        "programs": 23,
+        "heap": 188000000,
+        "actors": {
+          "high": 0,
+          "field": 90
+        },
+        "plant": {
+          "high": 2,
+          "field": 314
+        },
+        "buffer": [
+          754,
+          424
+        ],
+        "ms": [
+          3234.2,
+          3205,
+          2441.4
+        ],
+        "fov": 55.770056702761224,
+        "eye": [
+          2.8453075585178462,
+          2.1026073991060374,
+          -50.692693300171534
+        ]
+      }
+    },
+    {
+      "where": "tri optimal",
+      "r": {
+        "phase": "RACING",
+        "z": -290.06341368873973,
+        "x": -5.266297999650942,
+        "vx": 5.8,
+        "t": 24.8,
+        "ground": true,
+        "finished": false,
+        "b": 0.975000000000001,
+        "d": 0
+      },
+      "fluid": {
+        "quality": "PERFORMANCE",
+        "calls": 450,
+        "triangles": 436304,
+        "textures": 53,
+        "geometries": 584,
+        "programs": 33,
+        "heap": 188000000,
+        "actors": {
+          "high": 0,
+          "field": 90
+        },
+        "plant": {
+          "high": 8,
+          "field": 308
+        },
+        "buffer": [
+          754,
+          424
+        ],
+        "ms": [
+          2347.1,
+          2023.7,
+          2044.1
+        ],
+        "fov": 69.39848005365413,
+        "eye": [
+          59.72744514477978,
+          5.864964733474739,
+          -263.5565026461186
+        ]
+      },
+      "withoutShutter": {
+        "quality": "PERFORMANCE",
+        "calls": 449,
+        "triangles": 436303,
+        "textures": 53,
+        "geometries": 584,
+        "programs": 33,
+        "heap": 188000000,
+        "actors": {
+          "high": 0,
+          "field": 90
+        },
+        "plant": {
+          "high": 8,
+          "field": 308
+        },
+        "buffer": [
+          754,
+          424
+        ],
+        "ms": [
+          3427.5,
+          2448.1,
+          2392.5
+        ],
+        "fov": 69.39848005365413,
+        "eye": [
+          59.72744514477978,
+          5.864964733474739,
+          -263.5565026461186
+        ]
+      },
+      "medium": {
+        "quality": "MEDIUM",
+        "calls": 650,
+        "triangles": 834181,
+        "textures": 80,
+        "geometries": 619,
+        "programs": 51,
+        "heap": 188000000,
+        "actors": {
+          "high": 28,
+          "field": 62
+        },
+        "plant": {
+          "high": 11,
+          "field": 305
+        },
+        "buffer": [
+          896,
+          504
+        ],
+        "ms": [
+          11283.3,
+          11155.6,
+          11398.4
+        ],
+        "fov": 69.39848005365413,
+        "eye": [
+          59.72744514477978,
+          5.864964733474739,
+          -263.5565026461186
+        ]
+      },
+      "high": {
+        "quality": "HIGH",
+        "calls": 652,
+        "triangles": 834183,
+        "textures": 84,
+        "geometries": 619,
+        "programs": 88,
+        "heap": 188000000,
+        "actors": {
+          "high": 28,
+          "field": 62
+        },
+        "plant": {
+          "high": 11,
+          "field": 305
+        },
+        "buffer": [
+          896,
+          504
+        ],
+        "ms": [
+          22971.4,
+          22054.2,
+          21393.5
+        ],
+        "fov": 69.39848005365413,
+        "eye": [
+          59.72744514477978,
+          5.864964733474739,
+          -263.5565026461186
+        ]
+      }
+    }
+  ],
+  "errors": [],
+  "method": "Actual matched keyboard race, one warm draw + three sync draws with readPixels. Sum of all render submissions. JS heap is Chromium coarse estimate, not VRAM."
+}

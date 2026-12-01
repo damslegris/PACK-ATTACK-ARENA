@@ -1,0 +1,71 @@
+{
+  "build": {
+    "production": "12",
+    "sourceRevision": "d8d564cc6aa26e41899ec87dbb2eeca247612265"
+  },
+  "requests": [
+    {
+      "requested": "edge",
+      "effective": "bord 11",
+      "counts": [
+        4
+      ]
+    },
+    {
+      "requested": "post",
+      "effective": "post directionnel",
+      "counts": [
+        4
+      ]
+    },
+    {
+      "requested": "2",
+      "effective": "post directionnel",
+      "counts": [
+        4
+      ]
+    },
+    {
+      "requested": "4",
+      "effective": "MSAA 4×",
+      "counts": [
+        4
+      ]
+    }
+  ],
+  "blockedMs": {
+    "aa-edge": [
+      7083.60000000149,
+      6473.39999999851,
+      5332.60000000149
+    ],
+    "aa-post": [
+      5247.70000000298,
+      6173.5,
+      6213.89999999851
+    ],
+    "aa-4": [
+      8215.29999999702,
+      8156.5,
+      7992.20000000298
+    ]
+  },
+  "screenCrop": [
+    168,
+    130,
+    368,
+    236
+  ],
+  "frames": 8,
+  "codeValuesOf255": {
+    "edge": {
+      "meanAbsLumaVs4": 4.84,
+      "meanAbsDeltaOfResidual": 7.46
+    },
+    "post": {
+      "meanAbsLumaVs4": 4.77,
+      "meanAbsDeltaOfResidual": 7.35
+    }
+  },
+  "limits": "Deux JPEG différents, trajectoire de caméra identique. Écart de luminance et de ses variations devant le témoin 4× : pas une mesure indépendante du mouvement, du scintillement perçu ou du temps de présentation."
+}

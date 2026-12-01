@@ -1,0 +1,71 @@
+{
+  "build": {
+    "production": "05",
+    "sourceRevision": "3a473da9434a08985b5e89843bd9237472171e5f"
+  },
+  "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "browser": "131.0.6778.0",
+  "method": "Sequential readers, identical chase pose, one warm draw then three synchronous render + pixel readbacks. These are not display FPS.",
+  "samples": [
+    {
+      "ref": 13,
+      "preset": "PERFORMANCE",
+      "buffer": [
+        743,
+        430
+      ],
+      "calls": 246,
+      "triangles": 264984,
+      "ms": [
+        556.6,
+        444.8,
+        455.2
+      ]
+    },
+    {
+      "ref": 18,
+      "preset": "PERFORMANCE",
+      "buffer": [
+        743,
+        430
+      ],
+      "calls": 198,
+      "triangles": 225834,
+      "ms": [
+        487.8,
+        451.9,
+        442
+      ]
+    },
+    {
+      "ref": 19,
+      "preset": "PERFORMANCE",
+      "buffer": [
+        743,
+        430
+      ],
+      "calls": 273,
+      "triangles": 246762,
+      "ms": [
+        471.2,
+        463.5,
+        453.6
+      ]
+    },
+    {
+      "ref": 17,
+      "preset": "HIGH",
+      "buffer": [
+        1920,
+        1080
+      ],
+      "calls": 491,
+      "triangles": 554002,
+      "ms": [
+        11444.6,
+        11609.3,
+        11253
+      ]
+    }
+  ]
+}

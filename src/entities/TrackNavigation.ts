@@ -1,10 +1,13 @@
+import { WORKS, workPose, readBodies, inWorkFrame, crossRoll, drumDrive, type BodyReader } from '../config/shiftWorks';
+import { sorterPose, readTool } from '../config/sorterCycle';
 import {
-  BOOST_PADS, CHECKPOINTS, DECK_SEGMENTS, FINISH_Z, MOVING_PLATFORMS, PUSHER_BLOCKS,
+  BOOST_PADS, CHECKPOINTS, DECK_SEGMENTS, deckCenterAt, FINISH_Z, MOVING_PLATFORMS, PUSHER_BLOCKS,
   ROBOT_ARMS, ROLLERS, SORTING_PORTALS, STATIC_BARRIERS, SWEEPERS,
 } from '../config/courseData';
 import { courseStationScale } from '../config/courseSpace';
 import { PHYSICS_CONFIG as rules } from '../config/physicsConfig';
 import { getMovingPlatformPose, getPusherPose, getRobotArmClawWorld } from '../physics/ArenaPhysics';
+import { readJunction } from './JunctionReading';
 import type { RacerPhysicsState } from '../physics/ArenaPhysics';
 
 type Deck = typeof DECK_SEGMENTS[number];
@@ -58,16 +61,19 @@ function indexed<T>(objects: readonly T[], span: (item: T) => [number, number]) 
       bin.push(item);
     }
   }
-  return (z: number) => bins.get(Math.floor(z / 8)) ?? [];
+  const none:StationObject<T>[]=[];
+  return Object.assign((z: number) => bins.get(Math.floor(z / 8)) ?? none, { bins });
 }
 
 const deckAt = indexed(DECK_SEGMENTS, s => [s.zStart + 0.18, s.zEnd - 0.18]);
+const cheekAt=indexed(DECK_SEGMENTS.filter(d=>d.cheekFoot),d=>[d.zStart,d.zEnd]);
 const platformAt = indexed(MOVING_PLATFORMS, p => [p.zStart + 0.18, p.zEnd - 0.18]);
 const barrierAt = indexed(STATIC_BARRIERS, b => [b.z + b.depth / 2 + 0.9, b.z - b.depth / 2 - 0.9]);
 const pusherAt = indexed(PUSHER_BLOCKS, b => [b.z + b.depth / 2 + 1.0, b.z - b.depth / 2 - 1.0]);
 const sweeperAt = indexed(SWEEPERS, s => [s.z + s.armRadius + 0.9, s.z - s.armRadius - 0.9]);
 const rollerAt = indexed(ROLLERS, r => [r.z + r.radius + 0.8, r.z - r.radius - 0.8]);
-const robotAt = indexed(ROBOT_ARMS.filter(a => !a.decorativeOnly), a => [a.zBase + a.reachRadius + 1.3, a.zBase - a.reachRadius - 1.3]);
+const robotAt = indexed(ROBOT_ARMS.filter(a => !a.decorativeOnly), a => [a.zBase + a.reachRadius + 3.1, a.zBase - a.reachRadius - 3.1]);
+const worksAt=indexed(WORKS,m=>[m.z+m.d+.98,m.z-m.d-.98]);
 const boostAt = indexed(BOOST_PADS, b => [b.z + b.length / 2, b.z - b.length / 2]);
 const gateAt = indexed(SORTING_PORTALS, p => [p.z + 4, p.z - 4]);
 
@@ -78,7 +84,7 @@ function deckGround(deck: Deck, z: number): Ground {
   const t = clamp((deck.zStart - z) / (deck.zStart - deck.zEnd), 0, 1);
   return {
     y: deck.yStart + (deck.yEnd - deck.yStart) * t,
-    left: deck.xCenter - deck.width / 2, right: deck.xCenter + deck.width / 2,
+    left: deckCenterAt(deck,z) - deck.width / 2, right: deckCenterAt(deck,z) + deck.width / 2,
     conveyorX: deck.conveyorVelX ?? 0, conveyorZ: deck.conveyorVelZ ?? 0,
     downhill: !!deck.isDownhill, moving: false,
   };
@@ -92,21 +98,20 @@ function bridgeGround(bridge: Platform, time: number): Ground {
   };
 }
 
+// A beam revisits the same 1/4-station repeatedly. Cache its geometry, NOT
+// the ETA/pose: a reversing lane may have changed direction for a later node.
+const strips=new Map<number,Array<{d:Deck;g:Ground}>>();
+function strip(z:number){let found=strips.get(z);if(found)return found;if(strips.size>=256)strips.clear();found=[];
+  for(const e of deckAt(z))if(inSpan(z,e))found.push({d:e.source,g:deckGround(e.source,z)});strips.set(z,found);return found;}
+function timed(d:Deck,g:Ground,time:number){return d.crossDrive?{...g,conveyorX:crossRoll(d.crossDrive,time).speed}:d.driveKey?{...g,conveyorZ:drumDrive(d.driveKey,time).speed}:g;}
 function surfaces(z: number, time: number): Ground[] {
-  const result: Ground[] = [];
-  for (const entry of deckAt(z)) if (inSpan(z, entry)) result.push(deckGround(entry.source, z));
+  const result=strip(z).map(({d,g})=>timed(d,g,time));
   for (const entry of platformAt(z)) if (inSpan(z, entry)) result.push(bridgeGround(entry.source, time));
   return result;
 }
-
 function floorAt(x: number, z: number, time: number, ceiling: number): Ground | undefined {
   let floor: Ground | undefined;
-  for (const entry of deckAt(z)) {
-    const d = entry.source;
-    if (!inSpan(z, entry) || Math.abs(x - d.xCenter) > d.width / 2 - 0.04) continue;
-    const ground = deckGround(d, z);
-    if (ground.y <= ceiling && (!floor || ground.y >= floor.y)) floor = ground;
-  }
+  for(const {d,g} of strip(z))if(x>=g.left+.04&&x<=g.right-.04&&g.y<=ceiling&&(!floor||g.y>=floor.y))floor=timed(d,g,time);
   for (const entry of platformAt(z)) {
     if (!inSpan(z, entry)) continue;
     const bridge = bridgeGround(entry.source, time);
@@ -118,8 +123,14 @@ function floorAt(x: number, z: number, time: number, ceiling: number): Ground | 
 
 // Values below 1.2 are jumpable once their prediction fits a jump arc. A hard
 // hazard is treated as blocked for planning, but never changes actual physics.
+const occupiedBays=new Set<number>([...cheekAt.bins.keys(),...barrierAt.bins.keys(),...pusherAt.bins.keys(),...rollerAt.bins.keys(),...worksAt.bins.keys(),...robotAt.bins.keys(),...sweeperAt.bins.keys()]);
 function obstacleHeight(x: number, y: number, z: number, time: number): number {
+  if(!occupiedBays.has(Math.floor(z/8)))return 0;
   let height = 0;
+  for(const e of cheekAt(z))if(inSpan(z,e)){
+    const d=e.source,u=clamp((d.zStart-z)/(d.zStart-d.zEnd),0,1),top=d.yStart+(d.yEnd-d.yStart)*u;
+    if(y<top-.058&&Math.abs(Math.abs(x-deckCenterAt(d,z))-d.width*.5)<.53)height=Math.max(height,top-y);
+  }
   for (const entry of barrierAt(z)) {
     const b = entry.source;
     if (inSpan(z, entry) && Math.abs(x - b.x) < b.width / 2 + 0.63 && y + 1.2 >= b.yBase) {
@@ -138,10 +149,14 @@ function obstacleHeight(x: number, y: number, z: number, time: number): number {
       height = Math.max(height, r.yCenter + r.radius - y);
     }
   }
+  const occupied:BodyReader=(cx,cz,b,t,w,d)=>{if(Math.hypot(Math.max(0,Math.abs(x-cx)-w),Math.max(0,Math.abs(z-cz)-d))<.59)height=Math.max(height,t-y);};
+  for(const e of worksAt(z))if(inSpan(z,e)&&y+rules.colliderHeight>e.source.y){const m=e.source,local=inWorkFrame(m,x,z);
+    readBodies(m,workPose(m,time),y,rules.colliderHeight,(cx,cz,_b,t,w,d)=>{if(Math.hypot(Math.max(0,Math.abs(local.x-cx)-w),Math.max(0,Math.abs(local.z-cz)-d))<.59)height=Math.max(height,t-y);});}
   for (const entry of robotAt(z)) {
     const a = entry.source;
-    if (!inSpan(z, entry) || Math.abs(a.xBase - x) > a.reachRadius + 1.6) continue;
+    if (!inSpan(z, entry) || Math.abs(a.xBase - x) > a.reachRadius + 3.1) continue;
     if (Math.hypot(a.xBase - x, a.zBase - z) < 1.76 && y < a.yBase + 2.5) return 4;
+    if(a.cycle){readTool(a,sorterPose(a,time),x,y,z,rules.colliderHeight,occupied);continue;}
     const c = getRobotArmClawWorld(a, time);
     if (y + 1.2 >= c.clawY - 0.55 && Math.hypot(c.clawX - x, c.clawZ - z) < 1.42) {
       height = Math.max(height, c.clawY + 0.85 - y);
@@ -267,6 +282,8 @@ function edge(from: Node, x: number, z: number, baseSpeed: number, jump: boolean
       const jumpY = from.y + jumpHeight(t);
       if (hazard > 0.15 && floorY + hazard > jumpY - 0.13) return null;
       if (i < points && floor && floor.y > jumpY + 0.23) return null;
+      // A runner can fit BELOW a raised load when a jumper cannot.
+      if ((worksAt(pz).length || robotAt(pz).length) && obstacleHeight(px,jumpY,pz,pt)>.08) return null;
     } else {
       // A temporary sweep is a delay/line risk. A body-sized hard blocker
       // needs a different route instead of repeatedly pushing through it.
@@ -370,6 +387,8 @@ export function recoveryLine(racer: RacerPhysicsState, time: number, bias: numbe
 
 export function planRaceLine(racer: RacerPhysicsState, opponents: readonly RacerPhysicsState[], time: number,
   style: RaceLineStyle): RaceLine {
+  strips.clear();
+  const junction=readJunction(racer,opponents,style.risk,style.laneBias,style.recovery??0,time);
   const baseSpeed = rules.runSpeed;
   const floor = floorAt(racer.x, racer.z, time, racer.y + 0.68);
   const start: Node = {
@@ -391,7 +410,12 @@ export function planRaceLine(racer: RacerPhysicsState, opponents: readonly Racer
         const eta = node.time + advance * STEP / baseSpeed;
         for (const x of laneOptions(z, eta, node.x)) {
           const next = edge(node, x, z, baseSpeed, jump, racer, opponents, style);
-          if (next) retain(bins[layer + advance], next);
+          if (next) {
+            // Potential difference, not a waypoint command. This can never
+            // add an edge through a hazard, a void or an unreachable floor.
+            if(junction && node.z>junction.split-.8)next.cost+=.27*(Math.abs(x-junction.x)-Math.abs(node.x-junction.x));
+            retain(bins[layer + advance], next);
+          }
         }
       }
     }
@@ -442,9 +466,31 @@ export function shouldHop(racer: RacerPhysicsState, time: number, targetX: numbe
     const z = racer.z - speed * seconds;
     const x = lerp(racer.x, targetX, seconds * 1.2);
     const floor = floorAt(x, z, time + seconds, racer.y + 1.1);
-    if (!floor) continue;
+    if (!floor) {
+      // A real gap, not an invitation to leap out of the plant. Confirm a
+      // reachable receiving bed while the last metre of the lip is under us.
+      if(seconds===.18&&racer.vz< -7){const landZ=racer.z-speed*.56,land=floorAt(x,landZ,time+.56,racer.y+1.10);
+        if(land&&land.y>=racer.y-1.8&&x>land.left+.48&&x<land.right-.48)return true;}
+      continue;
+    }
     const h = obstacleHeight(x, floor.y, z, time + seconds);
     if (h > 0.12 && h < 1.33) return true;
   }
   return false;
+}
+
+// A beam can request a jump early on the powered uphill approach. Airborne
+// cartons lose the belt's transport: use actual take-off speed and height,
+// not ground speed + conveyor, to see whether the receiving nose is in reach.
+const lips=[['s7_crown_lip','s7_crown_catch'],['s5_table_appel','s5_table_recue'],
+  ['s9_belt_pointe','s9_belt_reception']].map(pair=>pair.map(id=>DECK_SEGMENTS.find(d=>d.id===id)!));
+export function readLaunch(r:RacerPhysicsState){
+  for(const [lip,catcher] of lips){const toLip=r.z-lip.zEnd;
+    if(toLip<-.18 || toLip>6.8 || Math.abs(r.x-deckCenterAt(lip,r.z))>lip.width/2-.16 ||
+      Math.abs(r.y-deckGround(lip,r.z).y)>.24)continue;
+    const up=rules.jumpVelocity/rules.gravityUp,top=r.y+rules.jumpVelocity*up*.5;
+    const flight=up+Math.sqrt(2*Math.max(0,top-catcher.yStart)/rules.gravityDown);
+    const inReach=(r.z-catcher.zStart+.18)*courseStationScale(r.x,r.z)<Math.max(7,-r.vz)*(flight-.024);
+    return {hold:!inReach&&toLip>1.2,commit:toLip<1.7&&inReach};
+  }
 }

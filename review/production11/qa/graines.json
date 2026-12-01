@@ -1,0 +1,142 @@
+{
+  "rawSHA256": "e33d35bb8884e7ab049721edac3f4d9c406e8d10baf6c777ad31c8d8d2bf5666",
+  "comparedTo": "../../production10/qa/course.jsonl",
+  "runs": [
+    {
+      "seed": 2026,
+      "finishes": 12,
+      "uniqueRanks": 12,
+      "events": {
+        "JUMP": 295,
+        "LAND": 316,
+        "DASH": 470,
+        "RACER_BUMP": 48,
+        "OBSTACLE_HIT": 59,
+        "TOKEN": 45,
+        "BOOST_PAD": 94,
+        "CHECKPOINT": 84,
+        "OPTIMAL_SORT": 20,
+        "WRONG_SORT": 5,
+        "OPTIQUE_SORT": 9,
+        "FINISH": 12
+      },
+      "lastFinishSeconds": 87.43
+    },
+    {
+      "seed": 2027,
+      "finishes": 12,
+      "uniqueRanks": 12,
+      "events": {
+        "JUMP": 286,
+        "LAND": 303,
+        "DASH": 479,
+        "RACER_BUMP": 27,
+        "OBSTACLE_HIT": 48,
+        "TOKEN": 56,
+        "BOOST_PAD": 93,
+        "CHECKPOINT": 84,
+        "OPTIMAL_SORT": 16,
+        "WRONG_SORT": 7,
+        "OPTIQUE_SORT": 10,
+        "RESPAWN": 1,
+        "FINISH": 12
+      },
+      "lastFinishSeconds": 84.13
+    },
+    {
+      "seed": 2028,
+      "finishes": 12,
+      "uniqueRanks": 12,
+      "events": {
+        "JUMP": 300,
+        "LAND": 318,
+        "DASH": 493,
+        "RACER_BUMP": 38,
+        "OBSTACLE_HIT": 56,
+        "TOKEN": 58,
+        "BOOST_PAD": 89,
+        "CHECKPOINT": 84,
+        "OPTIMAL_SORT": 17,
+        "WRONG_SORT": 5,
+        "OPTIQUE_SORT": 10,
+        "FINISH": 12
+      },
+      "lastFinishSeconds": 83.71
+    },
+    {
+      "seed": 2029,
+      "finishes": 12,
+      "uniqueRanks": 12,
+      "events": {
+        "JUMP": 304,
+        "LAND": 321,
+        "DASH": 488,
+        "OBSTACLE_HIT": 34,
+        "RACER_BUMP": 61,
+        "TOKEN": 50,
+        "BOOST_PAD": 102,
+        "CHECKPOINT": 84,
+        "WRONG_SORT": 4,
+        "OPTIMAL_SORT": 20,
+        "OPTIQUE_SORT": 10,
+        "RESPAWN": 1,
+        "FINISH": 12
+      },
+      "lastFinishSeconds": 84.05
+    },
+    {
+      "seed": 2030,
+      "finishes": 12,
+      "uniqueRanks": 12,
+      "events": {
+        "JUMP": 297,
+        "LAND": 316,
+        "DASH": 479,
+        "RACER_BUMP": 50,
+        "OBSTACLE_HIT": 46,
+        "TOKEN": 56,
+        "BOOST_PAD": 95,
+        "CHECKPOINT": 84,
+        "OPTIMAL_SORT": 17,
+        "WRONG_SORT": 5,
+        "OPTIQUE_SORT": 12,
+        "RESPAWN": 1,
+        "FINISH": 12
+      },
+      "lastFinishSeconds": 91.03
+    },
+    {
+      "seed": 2031,
+      "finishes": 12,
+      "uniqueRanks": 12,
+      "events": {
+        "JUMP": 316,
+        "LAND": 340,
+        "DASH": 470,
+        "RACER_BUMP": 35,
+        "OBSTACLE_HIT": 58,
+        "TOKEN": 41,
+        "BOOST_PAD": 102,
+        "RESPAWN": 1,
+        "CHECKPOINT": 84,
+        "OPTIMAL_SORT": 18,
+        "WRONG_SORT": 5,
+        "OPTIQUE_SORT": 12,
+        "FINISH": 12
+      },
+      "lastFinishSeconds": 88.75
+    }
+  ],
+  "initialStatus": {
+    "affiche": "0",
+    "jeu": "0",
+    "films": "0",
+    "contrats": "1",
+    "navigation": "0",
+    "equipement": "0",
+    "panne": "0",
+    "pilote": "0",
+    "graines": "0"
+  },
+  "contractReceipt": "reprise-contrats"
+}

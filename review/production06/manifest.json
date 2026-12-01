@@ -1,0 +1,82 @@
+[
+  {
+    "id": 12,
+    "name": "La chicane de compression",
+    "hud": "02 · 00:53,8",
+    "anchor": "Frein à gauche, portique COMPRESSION à 67 m, première poutre de presse.",
+    "span": "45–74 m",
+    "change": "Après la butée gauche, l’estampe mord le milieu à 56,8 m. À 73,65 m le sabot de droite remplace le frein fixe : couper tôt vers le pad gauche, passer sous la presse ouverte, ou sauter le sabot bas.",
+    "tools": ["V6_estampe", "V6_chasse"],
+    "note": "La presse ne ferme pas les deux épaules. La relance de l’apex reste jouable."
+  },
+  {
+    "id": 13,
+    "name": "La poche de la presse droite",
+    "hud": "02 · 01:29,3",
+    "anchor": "Lisse droite, rotor à gauche (84 m), pied de PRESSE 02 à droite (96 m).",
+    "span": "84–120 m",
+    "change": "La presse décharge une balle cerclée sur un chariot à 93,8 m. Le doigt intérieur à 104,6 m et la butée de fin de course à 106,8 m imposent ensuite une rentrée ou un saut avant les deux transferts existants.",
+    "tools": ["V6_balle", "V6_doigt", "b_s2_2"],
+    "note": "La droite n’est pas une impasse : viser le passage intérieur de la butée ou sauter. La lisse seule ne pilote plus la course."
+  },
+  {
+    "id": 14,
+    "name": "Le seuil des convoyeurs",
+    "hud": "02 · 01:43,0",
+    "anchor": "Montée vers 03 CONVOYEURS à 151 m, alvéole de presse sur la droite.",
+    "span": "138–162 m",
+    "change": "Un lot bas indexé sort à droite (138,35 m) ; le journal suspendu balaie la gauche au sommet (152,9 m). La première esquive prépare l’entrée sur le ruban central ou l’un des deux trains de rouleaux.",
+    "tools": ["V6_lot", "V6_bielle"],
+    "note": "Le carton peut se sauter. Le balancier change à la fois de hauteur et de rive ; il n’attend pas l’arrivée du pilote."
+  },
+  {
+    "id": 15,
+    "name": "Le magasin des cartons à gauche",
+    "hud": "03 · 02:29,8",
+    "anchor": "Courbe ALLOTIR, carton transversal existant, choix BAC JAUNE / RÉEMPLOI à 286 m.",
+    "span": "262–286 m",
+    "change": "Le grand transbordeur d’origine reste à 262,4 m. Un second magasin, exclusivement côté gauche à 273,25 m, envoie un carton fermé de 85 cm sur sa palette. Il a son propre moteur, une entrée dans la lisse et sa propre cadence.",
+    "tools": ["C3_allotir", "V6_boites"],
+    "note": "Sauter le carton ou l’attaquer par sa pointe permet encore de viser le bac jaune. La moitié droite ne reçoit pas cette nouvelle charge."
+  },
+  {
+    "id": 16,
+    "name": "Le calibre à passage libre",
+    "hud": "03 · 02:55,7",
+    "anchor": "Marquage PONT MOBILE à 294,5 m, portique des passerelles et CALIBRER à droite.",
+    "span": "296–316 m",
+    "change": "À 306,8 m un calibre gauche descend deux touches graduées reliées par une traverse. Le vide entre elles est réellement franchissable ; les chaussures transmettent un choc si l’on sort de l’axe. Feu de préavis distinct de la presse droite à 315,8 m.",
+    "tools": ["V6_calibre", "G4_pied"],
+    "note": "Le calibre fait son tour en 4,17 s, la presse droite en 3,36 s. Traverse, jeu latéral et deux touches ont des volumes distincts."
+  },
+  {
+    "id": 17,
+    "name": "Trois voies, un pad libre",
+    "hud": "04 · 03:34,9",
+    "anchor": "Grille gauche après la cloche, pad au centre à 364 m, SERTIR et DÉCHARGEMENT en aval.",
+    "span": "354–379 m",
+    "change": "1. À gauche, une navette porte du stock à 369,4 m : serrer la rive intérieure ou sauter. 2. Le verrou existant quitte x=+1,22 / 362,6 m sur le pont : il remonte désormais dans le tapis droit à x=+5,87 / 366,8 m. Son boîtier, sa plaque et son contact se déplacent ensemble.",
+    "tools": ["V6_navette", "G4_verrou", "bp_s4_risk"],
+    "note": "Le pad central (x=0 / 364 m) n’a pas bougé. On gagne du temps au centre en réussissant les ponts, pas en traversant une pièce invisible."
+  },
+  {
+    "id": 18,
+    "name": "La montée au tambour",
+    "hud": "07 · 04:38,6",
+    "anchor": "Pied de la rampe, silo droit, PLONGÉE à 960 m ; le pad de crête est au-delà du bombement.",
+    "span": "904–975 m",
+    "change": "Le cran de la chaîne haute prépare le choix au palier. Un vérin entre par la gauche à 936,1 m, le peson traverse la droite à 947,3 m. Le pad à 958 m reste libre ; une languette droite à 971,3 m dessine l’entrée des deux banques de descente.",
+    "tools": ["V6_cran", "V6_cremaillere", "V6_peson", "V6_amorce"],
+    "note": "On peut franchir tout l’ensemble gaz ouverts. L’amorce ne demande plus de sauter au centre en direction de la coupure de 983 m."
+  },
+  {
+    "id": 19,
+    "name": "L’aiguillage de la poste",
+    "hud": "08 · 04:57,7",
+    "anchor": "Sous EXPÉDITION / SÉPARATION DES VOIES à 1 143 m, vue vers RACCOURCI.",
+    "span": "1 139–1 188 m",
+    "change": "En haut, un ruban diagonal de 2,84 m accélère la coupe gauche ; un contrepoids passe sur l’autre moitié à 1 152,35 m. En bas, la dépileuse entre davantage dans le courrier à 1 155,7 m. Les deux lignes rejoignent le sprint, via leurs propres relances.",
+    "tools": ["s8_belt_aiguillage", "V6_aiguilleur", "F8_depiler"],
+    "note": "Choisir l’étage avant 1 118 m. À la sortie basse, tenir sa courroie droite jusqu’au raccord à 1 181 m : couper trop tôt peut faire tomber sous le quai."
+  }
+]

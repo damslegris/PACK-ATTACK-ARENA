@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Pack Attack — Carnet des raccords</title>
+    <link rel="stylesheet" href="visite.css" />
+    <script src="visite.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div>
+        <strong>PACK ATTACK<sup>®</sup></strong
+        ><span>RÉGIE DES LIGNES / 03</span>
+      </div>
+      <a href="../../">Ouvrir le jeu ↗</a>
+    </header>
+    <main>
+      <section class="lead">
+        <div>
+          <p class="k">TRI OR DIE &nbsp; / &nbsp; CAHIER DE VISITE N°03</p>
+          <h1>Jonctions<br />en course.</h1>
+          <p>
+            Huit seuils d’usine, une chaîne suspendue et un quai qui croise sa
+            propre alimentation. Ce carnet montre le lecteur publié, pas des
+            caméras de présentation.
+          </p>
+          <a class="link" href="#trajectoires">Voir les trajectoires ↓</a>
+        </div>
+        <figure>
+          <video
+            controls
+            preload="metadata"
+            playsinline
+            poster="routes/palonnier-bis-873.jpg"
+            src="course-integrale.mp4"
+          ></video>
+          <figcaption>
+            01 / GRILLE → RÉSULTATS
+            <span>1 min 25,6 s · Fluide · sans son</span>
+          </figcaption>
+          <div class="chapters" aria-label="Repères du film">
+            <a href="course-integrale.mp4#t=43.6">0:44 · M6</a>
+            <a href="course-integrale.mp4#t=54.9">0:55 · E7</a>
+            <a href="course-integrale.mp4#t=68">1:08 · Q9</a>
+            <a href="course-integrale.mp4" download>Télécharger · 35,2 Mio</a>
+          </div>
+        </figure>
+      </section>
+      <section id="raccords">
+        <p class="k">DOSSIER 01 &nbsp; / &nbsp; ARCHITECTURE COMPARÉE</p>
+        <h2>Depuis le même œil.</h2>
+        <p>
+          Choisir un seuil. Le curseur sépare la Production 02 à gauche et la 03
+          à droite : même station, mêmes coureurs, même caméra et même focale.
+          La course libre ne suit pas nécessairement cette ligne.
+        </p>
+        <nav id="seuils" aria-label="Choisir un raccord"></nav>
+        <div class="plate">
+          <img
+            id="old"
+            src="before/05-06.jpg"
+            alt="Témoin 02, sortie du tri"
+          /><img
+            id="now"
+            src="after/05-06.jpg"
+            alt="Production 03, sortie du tri"
+          /><i aria-hidden="true"></i><span class="tag l">02 / TÉMOIN</span
+          ><span class="tag r">03 / LIVRAISON</span>
+        </div>
+        <label class="slider"
+          >02
+          <input
+            id="cut"
+            type="range"
+            min="0"
+            max="100"
+            value="50"
+            aria-label="Séparation avant et après"
+          />
+          03</label
+        >
+        <div aria-live="polite">
+          <h3 id="name"></h3>
+          <p id="caption"></p>
+        </div>
+        <small
+          ><a id="fullOld" href="before/05-06.jpg">Témoin plein cadre</a>
+          &nbsp;·&nbsp;
+          <a id="fullNew" href="after/05-06.jpg">Livraison plein cadre</a>
+          &nbsp;·&nbsp; Trois instants par seuil :
+          <a href="before/traversee.jpg">02</a> /
+          <a href="after/traversee.jpg">03</a></small
+        >
+      </section>
+      <section id="trajectoires">
+        <p class="k">DOSSIER 02 &nbsp; / &nbsp; LIGNES CONCURRENTES</p>
+        <h2>Une voie n’existe que si on la prend.</h2>
+        <p>
+          Sur six grilles, 66 concurrents IA par appareil, hors pilote d’essai.
+          Chaque compte exige un contact avec le bon lit, puis le retour sur une
+          sortie commune. Les profils ci-dessous ne sont pas des instructions
+          données aux bots.
+        </p>
+        <img
+          class="drawing"
+          src="profils.svg"
+          alt="Coupes du lit bas, de la chaîne centrale et plan du croisement des quais"
+        />
+        <div id="routes"></div>
+      </section>
+      <footer>
+        <p class="k">DOSSIER 03 &nbsp; / &nbsp; RÉCEPTION</p>
+        <h2>Vérifier le lecteur.</h2>
+        <p>
+          Depuis le dépôt, lancer <code>python3 scripts/serve.py 8097</code>. Au
+          titre : <b>PRODUCTION 03 · 1739a2ea</b>. La réception 02 sur Mac est
+          le témoin, pas une mesure de performance de la 03.
+        </p>
+        <p>
+          <a href="README.md">Rapport et limites</a> ·
+          <a href="qa/trafic.json">Comptages</a> ·
+          <a href="qa/recu.json">Reçu Git / HTTP / V8</a> ·
+          <a href="course-integrale.mp4">Film MP4</a>
+        </p>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,44 @@
+name: Production 12 • private standalone release
+on:
+  push:
+    branches: ['arena/8ffc9ed8-pack-attack-arena']
+    paths: ['.github/workflows/standalone-12.yml']
+permissions: {}
+jobs:
+  publish:
+    if: github.event.repository.private && github.repository == 'damslegris/PACK-ATTACK-ARENA'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      TAG: production-12-standalone-playtest
+      FILE: PACK-ATTACK-P12-STANDALONE.zip
+      EXPECTED: 8bb58180c93d318a3605092c0f40ad38690c111df807d33f69e80fd19a829f5f
+      DIST_COMMIT: b80eedfe30a9ba941379ad933d4230989b749664
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: ${{ env.DIST_COMMIT }}
+          persist-credentials: false
+      - name: Rebuild the pinned disk player
+        run: |
+          set -eu
+          # Hosted Linux includes CPython 3.11. Use its deterministic gzip header.
+          py=$(find "$RUNNER_TOOL_CACHE/Python" -path '*/3.11.*/x64/bin/python3.11' | sort -V | tail -1)
+          "$py" -B scripts/standalone12/pack.py "$RUNNER_TEMP/packed"
+          cd "$RUNNER_TEMP/packed"; echo "$EXPECTED  $FILE" | sha256sum -c -
+      - name: Attach to the private release, verify the download, then publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -eu
+          test "$(gh repo view --json isPrivate --jq .isPrivate)" = true
+          test "$(gh release view "$TAG" --json targetCommitish --jq .targetCommitish)" = "$DIST_COMMIT"
+          if ! gh release view "$TAG" --json assets --jq '.assets[].name' | grep -Fxq "$FILE"; then
+            gh release upload "$TAG" "$RUNNER_TEMP/packed/$FILE"
+          fi
+          mkdir "$RUNNER_TEMP/received"
+          gh release download "$TAG" -p "$FILE" -D "$RUNNER_TEMP/received"
+          cd "$RUNNER_TEMP/received"; echo "$EXPECTED  $FILE" | sha256sum -c -; unzip -tq "$FILE"
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false

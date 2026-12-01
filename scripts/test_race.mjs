@@ -5,9 +5,15 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { build } from 'esbuild';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
+const cellAudit=process.env.PACK_THROATS==='1';
 const test = `
+${cellAudit?"import { Throats } from './scripts/production05/throats';":''}
 import assert from 'node:assert/strict';
 import { ArenaPhysics, getPusherPose, sampleDeckHeightAt } from './src/physics/ArenaPhysics';
+import { testScissor } from './scripts/production03/overlap';
+import { RaceWatch } from './scripts/production05/raceWatch';
+import { FieldBook } from './scripts/production04/fieldBook';
+import { Traffic } from './scripts/production03/traffic';
 import { BotBrain } from './src/entities/BotAI';
 import { BOT_TEMPLATES, FACTIONS } from './src/config/brand';
 import { PHYSICS_CONFIG } from './src/config/physicsConfig';
@@ -15,6 +21,8 @@ import { CHECKPOINTS, DECK_SEGMENTS, FINISH_Z, MOVING_PLATFORMS, PUSHER_BLOCKS, 
 import { courseFrame, courseStationScale } from './src/config/courseSpace';
 
 const dt = PHYSICS_CONFIG.fixedDt;
+const verifiedLines=new Map();
+console.log(JSON.stringify({scissor:testScissor()}));
 const raceLimit = 200;
 for (let playerFaction = 0; playerFaction < FACTIONS.length; playerFaction++) {
   const seed = 2026 + playerFaction;
@@ -40,20 +48,31 @@ for (let playerFaction = 0; playerFaction < FACTIONS.length; playerFaction++) {
     ));
   }
 
+  ${cellAudit?'const throats=new Throats();':''}
+  const watch=new RaceWatch(),book=new FieldBook(),traffic=new Traffic(), profiles=brains.map(b=>b.profile);
   const events = {};
+  const lowerReturn=new Set();
   for (let tick = 1; tick <= raceLimit / dt && racers.some(racer => !racer.finished); tick++) {
     const time = tick * dt;
+    for(const r of racers)if(r.grounded&&r.z < -699.8&&r.z > -705&&Math.abs(r.x+6.8)<1.7&&r.y<9.35)lowerReturn.add(r.index);
     const inputs = racers.map((racer, i) => brains[i].computeInput(racer, racers, time, dt, physics));
-    for (const event of physics.step(racers, inputs, time, dt, true)) {
+    const contacts=physics.step(racers, inputs, time, dt, true);
+    book.sample(racers,profiles,time,contacts);watch.sample(racers,time,contacts);${cellAudit?'throats.sample(racers,time,contacts);':''}
+    traffic.sample(racers,profiles,time,contacts);
+    for (const event of contacts) {
       events[event.kind] = (events[event.kind] ?? 0) + 1;
     }
   }
 
+  for(const row of traffic.rows){const first=row.gates[0][0];if(!first || row.gates.some(b=>b.length!==1))continue;
+    if(first==='s7_crown_lip'&&(!row.jump||!row.land||row.gates[1][0]!=='s7_crown_catch'))continue;
+    if(first==='s8_mail_in'&&(row.gates[1][0]!=='s8_mail_cross'||row.gates[2][0]!=='s9_mail_out'))continue;
+    const profiles=verifiedLines.get(first)??new Set();profiles.add(row.profile);verifiedLines.set(first,profiles);}
   const ranks = racers.filter(racer => racer.finished).map(racer => racer.finalRank);
   const uniqueRanks = new Set(ranks).size;
   const botTimes = racers.filter(racer => !racer.isPlayer && racer.finished).map(racer => racer.finishTime).sort((a, b) => a - b);
   console.log(JSON.stringify({
-    seed, playerFaction: playerFaction + 1, finishes: ranks.length, uniqueRanks,
+    seed, ${cellAudit?'throats:throats.rows,':''} watch:{passes:watch.passes,bands:watch.bands,checkpoints:watch.checkpoints,resets:watch.resets,supports:watch.supports}, drive:{tables:book.tables,impacts:book.impacts,resets:book.resets,passages:book.passages,jumps:book.jumps,launches:book.launches,finishers:book.finishers}, passages:traffic.rows, simultaneous:traffic.overlaps, playerFaction: playerFaction + 1, lowerReturnUsers:lowerReturn.size, finishes: ranks.length, uniqueRanks,
     botMedianSeconds: Number(botTimes[5].toFixed(2)),
     firstBotSeconds: Number(botTimes[0].toFixed(2)),
     lastFinishSeconds: Number(Math.max(...racers.map(racer => racer.finishTime)).toFixed(2)),
@@ -63,8 +82,10 @@ for (let playerFaction = 0; playerFaction < FACTIONS.length; playerFaction++) {
     ({ callsign, x, y, z, checkpointIndex }));
   assert.equal(ranks.length, 12, \`Seed \${seed} has unfinished competitors: \${JSON.stringify(unfinished)}\`);
   assert.equal(uniqueRanks, 12, \`Seed \${seed} has duplicate ranks\`);
+  for(const sequence of watch.checkpoints)assert.deepEqual(sequence,[1,2,3,4,5,6,7]);
   assert.equal(events.CHECKPOINT, 84, \`Seed \${seed} has skipped checkpoints\`);
 }
+for(const lane of ['s6_return_drum','s6_transfer_pit','s7_crown_lip','s7_stairs_left','s8_mail_in','s8_runoff'])assert((verifiedLines.get(lane)?.size??0)>=2,'Need actual returns by different profiles: '+lane);
 const neutral = { moveX: 0, moveZ: 0, jumpPressed: false, dashPressed: false, cameraYaw: 0 };
 const physics = new ArenaPhysics();
 // Cover the original gate outcomes at every station, on both human and AI states.
@@ -120,6 +141,34 @@ for (const isPlayer of [true, false]) {
   assert(trailing.draftStrength > 0 && leader.draftStrength === 0);
   assert(trailing.vz < leader.vz);
 }
+
+// Real inputs at the takeoff lip of each protected express connection. This
+// tests physical landing, not just the existence of named deck records.
+const crossings=[];
+for(const [name,z,far,end] of [
+  ['CV3 / première coupure',-184.8,-190,-208],['CV3 / retour',-222.8,-228,-245],
+  ['PR4 / navette',-319.8,-324.3,-337.5],['PR4 / vérin',-336.1,-340.7,-351],
+  ['PR4 / sortie vérin',-349.8,-354,-372],['PR4 / galerie',-373.8,-379,-400],
+  ['EL7 / palier',-815.8,-821,-839],['CH8 / vol',-1006.8,-1012,-1044],
+  ['Q9 / express',-1186.8,-1192.2,-1210],['Q9 / retour',-1242.5,-1248,-1263],
+]){
+  const r=physics.createRacerState(0,true,'ESSAI',0,0,0,0,z),start=3.4;
+  r.y=sampleDeckHeightAt(0,z,start).y;r.grounded=true;r.vz=-PHYSICS_CONFIG.runSpeed;
+  r.checkpointIndex=CHECKPOINTS.findLast(cp=>cp.zTrigger>=z).index;
+  let jumped=false,landed=false;
+  for(let tick=0;tick<106&&r.z>end;tick++){
+    const ev=physics.step([r],[{...neutral,moveZ:-1,jumpPressed:tick===0}],start+(tick+1)*dt,dt,true);
+    jumped ||= ev.some(e=>e.kind==='JUMP');if(r.z<=far&&ev.some(e=>e.kind==='LAND')){landed=true;break;}
+    assert(!ev.some(e=>e.kind==='RESPAWN'));
+  }
+  assert(jumped&&landed,'Express landing failed: '+name+' at '+r.z);crossings.push({name,landingZ:+r.z.toFixed(2)});
+}
+const returns=[];for(const x of [-6.8,1.4]){
+  const r=physics.createRacerState(0,true,'REPRISE',0,0,0,x,-690),entry=r.z;r.y=sampleDeckHeightAt(x,entry,0).y;r.grounded=true;r.vz=-PHYSICS_CONFIG.runSpeed;r.checkpointIndex=4;
+  let min=Infinity,n=0;while(r.z>-715&&n++<200){const ev=physics.step([r],[{...neutral,moveZ:-1}],n*dt,dt,true);min=Math.min(min,r.y);assert(!ev.some(e=>e.kind==='RESPAWN'));}
+  assert(r.z<=-715&&r.grounded);if(x<0)assert(min<9.01);else assert(min>10.19);returns.push({x,minHeight:+min.toFixed(3),seconds:+(n*dt).toFixed(2)});
+}
+console.log(JSON.stringify({expressLandings:crossings,compactorBranches:returns}));
 
 const yellowGate = SORTING_PORTALS.find(portal => portal.kind === 'BAC_JAUNE');
 assert(yellowGate);

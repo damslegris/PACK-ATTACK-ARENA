@@ -1,0 +1,20 @@
+{
+  "method": "Même navigateur, même instant de tri, aucune simulation entre les photos. Écart absolu RGB / 255 de valeur maximale, JPEG qualité 92. Centre [340:560,170:330], bord gauche [0:120,170:330], bord droit [776:896,280:460].",
+  "gains": {
+    "0.55": {
+      "centre": 0.0,
+      "flancG": 6.073246955871582,
+      "flancD": 0.953132688999176
+    },
+    "1.15": {
+      "centre": 0.0,
+      "flancG": 18.2490291595459,
+      "flancD": 3.256558418273926
+    },
+    "1.45": {
+      "centre": 0.0,
+      "flancG": 22.77617835998535,
+      "flancD": 4.748178958892822
+    }
+  }
+}

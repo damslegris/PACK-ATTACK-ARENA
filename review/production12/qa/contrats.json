@@ -1,0 +1,181 @@
+{
+  "status": {
+    "contrats": "0",
+    "horloges": "0",
+    "equipement": "0",
+    "navigation": "0",
+    "masquage": "0",
+    "affiche": "0",
+    "panne": "0",
+    "pilote": "0"
+  },
+  "build": {
+    "production": "12",
+    "sourceRevision": "7681c9bf051edfc6bf887f7830f7653a8c41c3b6"
+  },
+  "hudCenters": 16,
+  "maxErrorCssPx": 0.0,
+  "clock": {
+    "sounds": [
+      [
+        "countdown_beep",
+        2.9833333333333347
+      ],
+      [
+        "countdown_beep",
+        1.9833333333333383
+      ],
+      [
+        "countdown_beep",
+        0.9833333333333417
+      ],
+      [
+        "countdown_go",
+        -0.01666666666665968
+      ]
+    ],
+    "changes": [
+      {
+        "i": 0,
+        "text": "",
+        "phase": "COUNTDOWN",
+        "t": 0
+      },
+      {
+        "i": 24,
+        "text": "3",
+        "phase": "COUNTDOWN",
+        "t": 0
+      },
+      {
+        "i": 84,
+        "text": "2",
+        "phase": "COUNTDOWN",
+        "t": 0
+      },
+      {
+        "i": 144,
+        "text": "1",
+        "phase": "COUNTDOWN",
+        "t": 0
+      },
+      {
+        "i": 204,
+        "text": "GO !",
+        "phase": "RACING",
+        "t": 0.016666666666666666
+      },
+      {
+        "i": 226,
+        "text": "",
+        "phase": "RACING",
+        "t": 0.3833333333333333
+      }
+    ]
+  },
+  "qualityRouteIdentical": {
+    "ticks": 1520,
+    "choices": [
+      "PERFORMANCE",
+      "MEDIUM",
+      "HIGH",
+      "AUTO"
+    ],
+    "rivals": 11
+  },
+  "adaptation": {
+    "initial": {
+      "scale": 1,
+      "buffer": [
+        1728,
+        1117
+      ],
+      "hud": 1728
+    },
+    "trough": {
+      "scale": 0.55,
+      "buffer": [
+        950,
+        614
+      ],
+      "hud": 1728
+    },
+    "end": {
+      "scale": 1,
+      "buffer": [
+        1728,
+        1117
+      ],
+      "hud": 1728
+    }
+  },
+  "lod": {
+    "a": {
+      "hero": 4,
+      "high": 64,
+      "low": 0
+    },
+    "b": {
+      "hero": 4,
+      "high": 64,
+      "low": 0
+    },
+    "spread": {
+      "hero": 4,
+      "high": 28,
+      "low": 36
+    },
+    "studio": {
+      "hero": 0,
+      "high": 4,
+      "low": 0
+    },
+    "hysteresis": [
+      true,
+      true,
+      true,
+      true,
+      false,
+      false,
+      false,
+      false,
+      true
+    ]
+  },
+  "skinsChecked": 24,
+  "soloCamera": {
+    "frames": 113,
+    "errors": []
+  },
+  "bootAndHidden": {
+    "build": {
+      "production": "12",
+      "sourceRevision": "7681c9bf051edfc6bf887f7830f7653a8c41c3b6"
+    },
+    "allowed": [
+      true,
+      true,
+      true
+    ],
+    "bootPoster": [
+      "hidden",
+      "paused"
+    ],
+    "sector": 10.6,
+    "crew": 1,
+    "brains": 0,
+    "hidden": true,
+    "meterHidden": true
+  },
+  "noWebGL": {
+    "notice": "JEU INDISPONIBLE · Activez l’accélération graphique dans votre navigateur, vérifiez WebGL 2 et rechargez. Lancez le jeu via le serveur local, pas depuis le fichier HTML.",
+    "disabled": true,
+    "webgl2": false,
+    "ready": false
+  },
+  "poster": {
+    "frames": 81,
+    "span": 8.340752840042114,
+    "reducedMotionAndPersistence": true
+  }
+}

@@ -1,0 +1,717 @@
+{
+  "build": {
+    "production": "09",
+    "sourceRevision": "33273953edc73e0a86256ba2f062690a3a9a57e3"
+  },
+  "rows": [
+    {
+      "f": 1,
+      "trim": "acc_horns",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.07208,
+      "probePitch": 0.004505,
+      "contact": -0.01234804038417503,
+      "touching": 248,
+      "mount": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "f": 1,
+      "trim": "acc_cap",
+      "ground": 0,
+      "available": 797,
+      "radius": 0.07208,
+      "probePitch": 0.004505,
+      "contact": -0.01234804110066201,
+      "touching": 254,
+      "mount": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "f": 1,
+      "trim": "acc_headphones",
+      "ground": 0,
+      "available": 797,
+      "radius": 0.07208,
+      "probePitch": 0.004505,
+      "contact": -0.012348040562623286,
+      "touching": 248,
+      "mount": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "f": 1,
+      "trim": "acc_crown",
+      "ground": 0,
+      "available": 797,
+      "radius": 0.07208,
+      "probePitch": 0.004505,
+      "contact": -0.01234804110066201,
+      "touching": 254,
+      "mount": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "f": 1,
+      "trim": "acc_tophat",
+      "ground": 0,
+      "available": 797,
+      "radius": 0.07208,
+      "probePitch": 0.004505,
+      "contact": -0.01234804110066201,
+      "touching": 254,
+      "mount": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "f": 1,
+      "trim": "acc_ribbon",
+      "ground": 0,
+      "available": 797,
+      "radius": 0.07208,
+      "probePitch": 0.004505,
+      "contact": -0.01234804110066201,
+      "touching": 254,
+      "mount": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "f": 1,
+      "trim": "acc_wings",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.07208,
+      "probePitch": 0.004505,
+      "contact": -0.030065230137450105,
+      "touching": 250,
+      "mount": [
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "f": 2,
+      "trim": "acc_horns",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.09328,
+      "probePitch": 0.00583,
+      "contact": -0.02435085238917578,
+      "touching": 556,
+      "mount": [
+        0,
+        1.17,
+        0
+      ]
+    },
+    {
+      "f": 2,
+      "trim": "acc_cap",
+      "ground": 0,
+      "available": 797,
+      "radius": 0.09328,
+      "probePitch": 0.00583,
+      "contact": -0.024350853169610165,
+      "touching": 576,
+      "mount": [
+        0,
+        1.17,
+        0
+      ]
+    },
+    {
+      "f": 2,
+      "trim": "acc_headphones",
+      "ground": 0,
+      "available": 797,
+      "radius": 0.09328,
+      "probePitch": 0.00583,
+      "contact": -0.024350852834927883,
+      "touching": 556,
+      "mount": [
+        0,
+        1.17,
+        0
+      ]
+    },
+    {
+      "f": 2,
+      "trim": "acc_crown",
+      "ground": 0,
+      "available": 797,
+      "radius": 0.09328,
+      "probePitch": 0.00583,
+      "contact": -0.024350853169610165,
+      "touching": 576,
+      "mount": [
+        0,
+        1.17,
+        0
+      ]
+    },
+    {
+      "f": 2,
+      "trim": "acc_tophat",
+      "ground": 0,
+      "available": 797,
+      "radius": 0.09328,
+      "probePitch": 0.00583,
+      "contact": -0.024350853169610165,
+      "touching": 796,
+      "mount": [
+        0,
+        1.17,
+        0
+      ]
+    },
+    {
+      "f": 2,
+      "trim": "acc_ribbon",
+      "ground": 0,
+      "available": 797,
+      "radius": 0.09328,
+      "probePitch": 0.00583,
+      "contact": -0.024350853169610165,
+      "touching": 576,
+      "mount": [
+        0,
+        1.17,
+        0
+      ]
+    },
+    {
+      "f": 2,
+      "trim": "acc_wings",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.09328,
+      "probePitch": 0.00583,
+      "contact": -0.07147387207898759,
+      "touching": 556,
+      "mount": [
+        0,
+        1.17,
+        0
+      ]
+    },
+    {
+      "f": 3,
+      "trim": "acc_horns",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.07419999999999999,
+      "probePitch": 0.004637499999999999,
+      "contact": -0.014394948321884371,
+      "touching": 554,
+      "mount": [
+        0,
+        1.549,
+        0
+      ]
+    },
+    {
+      "f": 3,
+      "trim": "acc_cap",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.07419999999999999,
+      "probePitch": 0.004637499999999999,
+      "contact": -0.0143949476135099,
+      "touching": 566,
+      "mount": [
+        0,
+        1.549,
+        0
+      ]
+    },
+    {
+      "f": 3,
+      "trim": "acc_headphones",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.07419999999999999,
+      "probePitch": 0.004637499999999999,
+      "contact": -0.014394947104230171,
+      "touching": 554,
+      "mount": [
+        0,
+        1.549,
+        0
+      ]
+    },
+    {
+      "f": 3,
+      "trim": "acc_crown",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.07419999999999999,
+      "probePitch": 0.004637499999999999,
+      "contact": -0.0143949476135099,
+      "touching": 566,
+      "mount": [
+        0,
+        1.549,
+        0
+      ]
+    },
+    {
+      "f": 3,
+      "trim": "acc_tophat",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.07419999999999999,
+      "probePitch": 0.004637499999999999,
+      "contact": -0.0143949476135099,
+      "touching": 796,
+      "mount": [
+        0,
+        1.549,
+        0
+      ]
+    },
+    {
+      "f": 3,
+      "trim": "acc_ribbon",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.07419999999999999,
+      "probePitch": 0.004637499999999999,
+      "contact": -0.0143949476135099,
+      "touching": 566,
+      "mount": [
+        0,
+        1.549,
+        0
+      ]
+    },
+    {
+      "f": 3,
+      "trim": "acc_wings",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.07419999999999999,
+      "probePitch": 0.004637499999999999,
+      "contact": -0.05959652320023823,
+      "touching": 554,
+      "mount": [
+        0,
+        1.549,
+        0
+      ]
+    },
+    {
+      "f": 4,
+      "trim": "acc_horns",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.11342,
+      "probePitch": 0.00708875,
+      "contact": -0.012841013288598324,
+      "touching": 526,
+      "mount": [
+        0,
+        1.197,
+        0
+      ]
+    },
+    {
+      "f": 4,
+      "trim": "acc_cap",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.11342,
+      "probePitch": 0.00708875,
+      "contact": -0.012841012205797364,
+      "touching": 514,
+      "mount": [
+        0,
+        1.197,
+        0
+      ]
+    },
+    {
+      "f": 4,
+      "trim": "acc_headphones",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.11342,
+      "probePitch": 0.00708875,
+      "contact": -0.012841011427326743,
+      "touching": 526,
+      "mount": [
+        0,
+        1.197,
+        0
+      ]
+    },
+    {
+      "f": 4,
+      "trim": "acc_crown",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.11342,
+      "probePitch": 0.00708875,
+      "contact": -0.012841012205797364,
+      "touching": 514,
+      "mount": [
+        0,
+        1.197,
+        0
+      ]
+    },
+    {
+      "f": 4,
+      "trim": "acc_tophat",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.11342,
+      "probePitch": 0.00708875,
+      "contact": -0.012841012205797364,
+      "touching": 514,
+      "mount": [
+        0,
+        1.197,
+        0
+      ]
+    },
+    {
+      "f": 4,
+      "trim": "acc_ribbon",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.11342,
+      "probePitch": 0.00708875,
+      "contact": -0.012841012205797364,
+      "touching": 514,
+      "mount": [
+        0,
+        1.197,
+        0
+      ]
+    },
+    {
+      "f": 4,
+      "trim": "acc_wings",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.11342,
+      "probePitch": 0.00708875,
+      "contact": -0.08133155908865164,
+      "touching": 526,
+      "mount": [
+        0,
+        1.197,
+        0
+      ]
+    },
+    {
+      "f": 5,
+      "trim": "acc_horns",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.10812,
+      "probePitch": 0.0067575,
+      "contact": -0.009519139841302926,
+      "touching": 507,
+      "mount": [
+        0,
+        0.618,
+        0
+      ]
+    },
+    {
+      "f": 5,
+      "trim": "acc_cap",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.10812,
+      "probePitch": 0.0067575,
+      "contact": -0.009519139090409579,
+      "touching": 492,
+      "mount": [
+        0,
+        0.618,
+        0
+      ]
+    },
+    {
+      "f": 5,
+      "trim": "acc_headphones",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.10812,
+      "probePitch": 0.0067575,
+      "contact": -0.009519138434996854,
+      "touching": 507,
+      "mount": [
+        0,
+        0.618,
+        0
+      ]
+    },
+    {
+      "f": 5,
+      "trim": "acc_crown",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.10812,
+      "probePitch": 0.0067575,
+      "contact": -0.009519139090409579,
+      "touching": 492,
+      "mount": [
+        0,
+        0.618,
+        0
+      ]
+    },
+    {
+      "f": 5,
+      "trim": "acc_tophat",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.10812,
+      "probePitch": 0.0067575,
+      "contact": -0.009519139090409579,
+      "touching": 492,
+      "mount": [
+        0,
+        0.618,
+        0
+      ]
+    },
+    {
+      "f": 5,
+      "trim": "acc_ribbon",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.10812,
+      "probePitch": 0.0067575,
+      "contact": -0.009519139090409579,
+      "touching": 492,
+      "mount": [
+        0,
+        0.618,
+        0
+      ]
+    },
+    {
+      "f": 5,
+      "trim": "acc_wings",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.10812,
+      "probePitch": 0.0067575,
+      "contact": -0.07614607822866559,
+      "touching": 507,
+      "mount": [
+        0,
+        0.618,
+        0
+      ]
+    },
+    {
+      "f": 6,
+      "trim": "acc_horns",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.11024,
+      "probePitch": 0.00689,
+      "contact": -0.020472574485820738,
+      "touching": 108,
+      "mount": [
+        0,
+        1.64,
+        0
+      ]
+    },
+    {
+      "f": 6,
+      "trim": "acc_cap",
+      "ground": 0,
+      "available": 797,
+      "radius": 0.11024,
+      "probePitch": 0.00689,
+      "contact": -0.020472573433378605,
+      "touching": 112,
+      "mount": [
+        0,
+        1.64,
+        0
+      ]
+    },
+    {
+      "f": 6,
+      "trim": "acc_headphones",
+      "ground": 0,
+      "available": 797,
+      "radius": 0.11024,
+      "probePitch": 0.00689,
+      "contact": -0.020472572676734302,
+      "touching": 108,
+      "mount": [
+        0,
+        1.64,
+        0
+      ]
+    },
+    {
+      "f": 6,
+      "trim": "acc_crown",
+      "ground": 0,
+      "available": 797,
+      "radius": 0.11024,
+      "probePitch": 0.00689,
+      "contact": -0.020472573433378605,
+      "touching": 112,
+      "mount": [
+        0,
+        1.64,
+        0
+      ]
+    },
+    {
+      "f": 6,
+      "trim": "acc_tophat",
+      "ground": 0,
+      "available": 797,
+      "radius": 0.11024,
+      "probePitch": 0.00689,
+      "contact": -0.020472573433378605,
+      "touching": 112,
+      "mount": [
+        0,
+        1.64,
+        0
+      ]
+    },
+    {
+      "f": 6,
+      "trim": "acc_ribbon",
+      "ground": 0,
+      "available": 797,
+      "radius": 0.11024,
+      "probePitch": 0.00689,
+      "contact": -0.020472573433378605,
+      "touching": 112,
+      "mount": [
+        0,
+        1.64,
+        0
+      ]
+    },
+    {
+      "f": 6,
+      "trim": "acc_wings",
+      "ground": 0,
+      "available": 796,
+      "radius": 0.11024,
+      "probePitch": 0.00689,
+      "contact": -0.08762920001937524,
+      "touching": 108,
+      "mount": [
+        0,
+        1.64,
+        0
+      ]
+    }
+  ],
+  "flex": {
+    "weights": [
+      0.4272431423926924,
+      0.4272431423926924,
+      0.4272431423926924
+    ],
+    "timer": 0.10000000000000003
+  },
+  "parked": {
+    "time": 0,
+    "loads": [
+      [
+        -14.7,
+        6.12,
+        -5.6
+      ],
+      [
+        -14.7,
+        6.12,
+        -25.380000000000003
+      ],
+      [
+        -14.7,
+        6.12,
+        -45.160000000000004
+      ],
+      [
+        14.7,
+        6.12,
+        -13.05
+      ],
+      [
+        14.7,
+        6.12,
+        -32.83
+      ],
+      [
+        14.7,
+        6.12,
+        -52.61000000000001
+      ]
+    ]
+  },
+  "live": {
+    "time": 0.39999999999999997,
+    "loads": [
+      [
+        -14.7,
+        6.12,
+        -6.672
+      ],
+      [
+        -14.7,
+        6.12,
+        -26.451999999999998
+      ],
+      [
+        -14.7,
+        6.12,
+        -46.232000000000006
+      ],
+      [
+        14.7,
+        6.12,
+        -14.122
+      ],
+      [
+        14.7,
+        6.12,
+        -33.902
+      ],
+      [
+        14.7,
+        6.12,
+        -53.68200000000001
+      ]
+    ]
+  },
+  "errors": []
+}

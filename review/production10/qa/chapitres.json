@@ -1,0 +1,38 @@
+[
+  {
+    "title": "Les bras de départ",
+    "tick": 0,
+    "at": 0.0,
+    "z": 10.6
+  },
+  {
+    "title": "Les lecteurs de tri",
+    "tick": 268,
+    "at": 26.8,
+    "z": -272.05
+  },
+  {
+    "title": "Les deux rangées M6",
+    "tick": 564,
+    "at": 56.4,
+    "z": -687.59
+  },
+  {
+    "title": "Le lit de centrage",
+    "tick": 579,
+    "at": 57.8,
+    "z": -710.41
+  },
+  {
+    "title": "La crête",
+    "tick": 773,
+    "at": 77.2,
+    "z": -944.56
+  },
+  {
+    "title": "Le timbre d’arrivée",
+    "tick": 1106,
+    "at": 110.6,
+    "z": -1319.7
+  }
+]

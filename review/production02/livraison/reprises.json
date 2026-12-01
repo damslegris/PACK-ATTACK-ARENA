@@ -1,0 +1,46 @@
+[
+  {
+    "name": "07-elevator",
+    "imageSHA256": "d7c92fe314752bbcdc48ccb9ea357667139291b6fabc51d11ff4554c5ee55e31",
+    "referenceSHA256": "1e631d8301f15f6b443a788700ab2cc352ed11328c323f699de35241056d394f",
+    "playfieldSSIM": 0.999988,
+    "fullMeanAbsRGB": 0.0008,
+    "vsBefore": {
+      "playfieldSSIM": 0.607404,
+      "fullMeanAbsRGB": 27.7381
+    }
+  },
+  {
+    "name": "08-cascade",
+    "imageSHA256": "7743d4343fb121e0e6552af05c2cc9d95e8c30a906bdfb0a2eb4eb32a27c6dec",
+    "referenceSHA256": "c71aa9bd0656b1e02769beb2a4c0b62a0c4e14934c47cd200c9ebcd52777cebb",
+    "playfieldSSIM": 0.99919,
+    "fullMeanAbsRGB": 0.0624,
+    "vsBefore": {
+      "playfieldSSIM": 0.586594,
+      "fullMeanAbsRGB": 41.839
+    }
+  },
+  {
+    "name": "09-quay",
+    "imageSHA256": "64bc4701ae218e7f614710b225e9d854b1749b43918ed7cd125698d37ffa14e0",
+    "referenceSHA256": "8052f22bed957494c1073bbd7c387ad0b1940e68034cd4256510c2282a2a8339",
+    "playfieldSSIM": 0.998298,
+    "fullMeanAbsRGB": 0.1286,
+    "vsBefore": {
+      "playfieldSSIM": 0.521019,
+      "fullMeanAbsRGB": 32.547
+    }
+  },
+  {
+    "name": "09-arrival",
+    "imageSHA256": "bb98aca39705f88822fbbecb484afa99a51e68d099e3292213dadd9ed76934e4",
+    "referenceSHA256": "7b5c847bd1829f16a29a87825301fead7f42c291e9a108bcee3cd5e4cb0ad70f",
+    "playfieldSSIM": 0.996997,
+    "fullMeanAbsRGB": 0.1326,
+    "vsBefore": {
+      "playfieldSSIM": 0.596738,
+      "fullMeanAbsRGB": 33.0913
+    }
+  }
+]

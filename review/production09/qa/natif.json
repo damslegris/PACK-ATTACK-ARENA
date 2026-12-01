@@ -1,0 +1,189 @@
+{
+  "a": {
+    "build": {
+      "production": "09",
+      "sourceRevision": "33273953edc73e0a86256ba2f062690a3a9a57e3"
+    },
+    "phase": "INSPECTION",
+    "roster": 1,
+    "free": false,
+    "clock": 0,
+    "stopped": false,
+    "r": [
+      0,
+      0,
+      10.6,
+      0
+    ],
+    "eye": [
+      0,
+      2.3980999564443413,
+      15.781041515421988
+    ],
+    "lens": "PerspectiveCamera",
+    "extent": 40,
+    "rank": 0,
+    "storage": null
+  },
+  "parked": {
+    "build": {
+      "production": "09",
+      "sourceRevision": "33273953edc73e0a86256ba2f062690a3a9a57e3"
+    },
+    "phase": "INSPECTION",
+    "roster": 1,
+    "free": true,
+    "clock": 0.6333333333333336,
+    "stopped": false,
+    "r": [
+      0,
+      0,
+      3.9362499999999785,
+      0
+    ],
+    "eye": [
+      0,
+      1.7806609548058874,
+      8.717426098507325
+    ],
+    "lens": "PerspectiveCamera",
+    "extent": 40,
+    "rank": 0,
+    "storage": null
+  },
+  "high": {
+    "build": {
+      "production": "09",
+      "sourceRevision": "33273953edc73e0a86256ba2f062690a3a9a57e3"
+    },
+    "phase": "INSPECTION",
+    "roster": 1,
+    "free": true,
+    "clock": 0.6333333333333336,
+    "stopped": true,
+    "r": [
+      0,
+      0,
+      3.9362499999999785,
+      0
+    ],
+    "eye": [
+      0,
+      4.980660954805888,
+      8.717426098507325
+    ],
+    "lens": "PerspectiveCamera",
+    "extent": 40,
+    "rank": 0,
+    "storage": null
+  },
+  "resumed": {
+    "build": {
+      "production": "09",
+      "sourceRevision": "33273953edc73e0a86256ba2f062690a3a9a57e3"
+    },
+    "phase": "INSPECTION",
+    "roster": 1,
+    "free": false,
+    "clock": 0.6333333333333336,
+    "stopped": true,
+    "r": [
+      0,
+      31.849473684210533,
+      -965.3,
+      0
+    ],
+    "eye": [
+      451.09830863858843,
+      34.28051959837262,
+      -231.74282413747775
+    ],
+    "lens": "OrthographicCamera",
+    "extent": 682.2136413975576,
+    "rank": 0,
+    "storage": null
+  },
+  "survey": {
+    "vertical": {
+      "build": {
+        "production": "09",
+        "sourceRevision": "33273953edc73e0a86256ba2f062690a3a9a57e3"
+      },
+      "phase": "INSPECTION",
+      "roster": 1,
+      "free": true,
+      "clock": 0.6333333333333336,
+      "stopped": true,
+      "r": [
+        0,
+        0,
+        3.9362499999999785,
+        0
+      ],
+      "eye": [
+        211.79363633219702,
+        166.37000274658203,
+        -273.33964879516554
+      ],
+      "lens": "OrthographicCamera",
+      "extent": 682.2136413975576,
+      "rank": 0,
+      "storage": null
+    },
+    "pan": {
+      "build": {
+        "production": "09",
+        "sourceRevision": "33273953edc73e0a86256ba2f062690a3a9a57e3"
+      },
+      "phase": "INSPECTION",
+      "roster": 1,
+      "free": true,
+      "clock": 0.6333333333333336,
+      "stopped": true,
+      "r": [
+        0,
+        0,
+        3.9362499999999785,
+        0
+      ],
+      "eye": [
+        242.10211437402023,
+        166.37000274658203,
+        -273.33964879516554
+      ],
+      "lens": "OrthographicCamera",
+      "extent": 682.2136413975576,
+      "rank": 0,
+      "storage": null
+    },
+    "dock": {
+      "build": {
+        "production": "09",
+        "sourceRevision": "33273953edc73e0a86256ba2f062690a3a9a57e3"
+      },
+      "phase": "INSPECTION",
+      "roster": 1,
+      "free": true,
+      "clock": 0.6333333333333336,
+      "stopped": true,
+      "r": [
+        0,
+        0,
+        3.9362499999999785,
+        0
+      ],
+      "eye": [
+        389.0309360752022,
+        166.37000274658203,
+        -389.3802608723364
+      ],
+      "lens": "OrthographicCamera",
+      "extent": 682.2136413975576,
+      "rank": 0,
+      "storage": null
+    }
+  },
+  "errors": [],
+  "browser": "131.0.6778.0",
+  "method": "Native browser timing; commands from menu, no patch to requestAnimationFrame or game."
+}

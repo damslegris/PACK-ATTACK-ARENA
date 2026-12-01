@@ -1,0 +1,54 @@
+[
+  {
+    "id": 20,
+    "file": "20.png",
+    "name": "La sertisseuse du quai",
+    "hud": 399,
+    "sector": 4,
+    "span": "411,4 m",
+    "machines": ["sertisseuse_04", "D7_sertir"],
+    "anchor": "Depuis la gauche du caillebotis. La plaque SERTIR précède le portique vert 04 DÉCHARGEMENT ; le pad se trouve au-delà, côté gauche du centre.",
+    "change": "L’outil d’origine passe de x −2 à −6,50 m. Son jumeau travaille à +6,50 m. Le centre reste libre même au point bas ; les deux plateaux ne ferment pas ensemble.",
+    "note": "Poste commun avec 22, pas deux paires superposées. Le regard et la phase de chaque prise restent propres à sa référence.",
+    "film": "presses"
+  },
+  {
+    "id": 21,
+    "file": "21.png",
+    "name": "Deux bielles à la trémie",
+    "hud": 141,
+    "sector": 2,
+    "span": "156,05 / 157,85 m",
+    "machines": ["V6_bielle", "D7_bielle"],
+    "anchor": "En montant depuis le secteur 02 vers l’inscription 03 CONVOYEURS. Ne pas confondre le volant suspendu avec les rouleaux fixes des voies en aval.",
+    "change": "Le balancier gauche reste l’original ; son massif est recalé de 3,15 m en aval et de 0,40 m vers l’extérieur pour dégager la semelle du portique. Le volant droit, à 1,80 m en aval, bat sur une phase différente.",
+    "note": "Même masse géométrique, suspentes et bras de 3,74 m. La touche peut faire perdre sa ligne ; le passage médian ne demande ni saut ni attente.",
+    "film": "impacteurs"
+  },
+  {
+    "id": 22,
+    "file": "22.png",
+    "name": "Le quai vu de l’amont",
+    "hud": 394,
+    "sector": 4,
+    "span": "411,4 m",
+    "machines": ["sertisseuse_04", "D7_sertir"],
+    "anchor": "Même portique 04 que sur 20, cinq mètres plus tôt, avec la charge de transfert au premier plan. Le cartouche SERTIR et le pad en aval confirment le lieu.",
+    "change": "Ce recul permet de lire les deux bâtis en porte-à-faux et leurs semelles séparées. Les tiges à gauche et à droite entrent dans le plateau qu’elles commandent.",
+    "note": "Une seule correction physique pour les vues 20 et 22 ; ici, la caméra est plus centrale et le carton est dans la phase de la prise 22.",
+    "film": "presses"
+  },
+  {
+    "id": 23,
+    "file": "23.png",
+    "name": "Le choix du dernier tri",
+    "hud": 1250,
+    "sector": 9,
+    "span": "1 262 m",
+    "machines": ["F9_affranchir", "D7_affranchir"],
+    "anchor": "Rampe après le raccourci. L’enseigne SPRINT FINAL coupe le haut du cadre ; ce sont les deux portes de faction BAC JAUNE et RÉEMPLOI, à 1 282 m, qu’il faut pouvoir choisir.",
+    "change": "Deux presses à x ±6,85 m sur le même lit incliné, entre l’enseigne de secteur et les portes. Le milieu relie les deux ouvertures sans collision ni interaction obligatoire.",
+    "note": "20 m entre l’axe des matrices et le tri. L’accès aux deux ailes, aux pads et à la pointe centrale reste celui de la 06.",
+    "film": "presses"
+  }
+]

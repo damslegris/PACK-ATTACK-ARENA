@@ -1,0 +1,178 @@
+{
+  "job": "https://github.com/damslegris/PACK-ATTACK-ARENA/actions/runs/46676611236/job/142746113211",
+  "protocol": {
+    "native": "native rAF, real published renderer, automated driver",
+    "content": "functional fast-forward with controlled clock; not hardware timing"
+  },
+  "runs": [
+    {
+      "mode": "native",
+      "browser": "158.0.8127.37",
+      "os": "darwin",
+      "hw": {
+        "os": "macOS",
+        "browser": "Chrome/Chromium",
+        "browserVersionReported": "158.0.0.0",
+        "gpu": {
+          "model": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+          "generic": "WebKit WebGL"
+        },
+        "webgl": {
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "capabilities": {
+            "MAX_TEXTURE_SIZE": 16384,
+            "MAX_3D_TEXTURE_SIZE": 2048,
+            "MAX_RENDERBUFFER_SIZE": 16384,
+            "MAX_SAMPLES": 4,
+            "MAX_TEXTURE_IMAGE_UNITS": 16,
+            "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 16,
+            "EXT_color_buffer_float": true,
+            "EXT_disjoint_timer_query_webgl2": true,
+            "KHR_parallel_shader_compile": true
+          }
+        },
+        "logicalProcessorsReported": 5,
+        "approximateMemoryGiB": 16,
+        "displayCssPx": [
+          960,
+          540
+        ],
+        "viewportCssPx": [
+          960,
+          540
+        ],
+        "devicePixelRatio": 1,
+        "internalRenderPx": [
+          960,
+          540
+        ],
+        "choice": "AUTO",
+        "profile": "MEDIUM",
+        "aa": "post directionnel",
+        "target": 60
+      },
+      "finishSec": 78.44166666666351,
+      "sectors": [
+        298,
+        393,
+        448,
+        464,
+        507,
+        808,
+        590,
+        589,
+        629
+      ],
+      "p95": 18,
+      "submissions": 4726,
+      "wallSec": 81.716,
+      "download": "PACK-ATTACK-12-course-2026.json",
+      "replay": true
+    },
+    {
+      "mode": "content",
+      "browser": "158.0.8127.37",
+      "os": "darwin",
+      "hw": {
+        "os": "macOS",
+        "browser": "Chrome/Chromium",
+        "browserVersionReported": "158.0.0.0",
+        "gpu": {
+          "model": "ANGLE (Apple, ANGLE Metal Renderer: Apple Paravirtual device, Unspecified Version)",
+          "generic": "WebKit WebGL"
+        },
+        "webgl": {
+          "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+          "capabilities": {
+            "MAX_TEXTURE_SIZE": 16384,
+            "MAX_3D_TEXTURE_SIZE": 2048,
+            "MAX_RENDERBUFFER_SIZE": 16384,
+            "MAX_SAMPLES": 4,
+            "MAX_TEXTURE_IMAGE_UNITS": 16,
+            "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 16,
+            "EXT_color_buffer_float": true,
+            "EXT_disjoint_timer_query_webgl2": true,
+            "KHR_parallel_shader_compile": true
+          }
+        },
+        "logicalProcessorsReported": 5,
+        "approximateMemoryGiB": 16,
+        "displayCssPx": [
+          800,
+          520
+        ],
+        "viewportCssPx": [
+          800,
+          520
+        ],
+        "devicePixelRatio": 1,
+        "internalRenderPx": [
+          800,
+          520
+        ],
+        "choice": "AUTO",
+        "profile": "MEDIUM",
+        "aa": "post directionnel",
+        "target": 60
+      },
+      "finishSec": 77.48333333333022,
+      "sectors": [
+        308,
+        400,
+        450,
+        474,
+        553,
+        743,
+        576,
+        565,
+        685
+      ],
+      "p95": 16.666666666671517,
+      "submissions": 4754,
+      "wallSec": 79.233,
+      "download": "PACK-ATTACK-12-course-2026.json",
+      "replay": true,
+      "assets": 129
+    }
+  ],
+  "nativeTotal": {
+    "callbacks": {
+      "n": 4730,
+      "mean": 17.28,
+      "p50": 17,
+      "p95": 18,
+      "p99": 32.5,
+      "max": 366.8
+    },
+    "submissions": 4726,
+    "intervalMs": {
+      "n": 4725,
+      "mean": 17.29,
+      "p50": 17,
+      "p95": 18,
+      "p99": 32.5,
+      "max": 366.8
+    },
+    "cpuSubmitMs": {
+      "n": 4726,
+      "mean": 3.42,
+      "p50": 3,
+      "p95": 6,
+      "p99": 10.5,
+      "max": 358.9
+    },
+    "gpuMs": {
+      "n": 107,
+      "mean": 5.28,
+      "p50": 5,
+      "p95": 13,
+      "p99": 19.5,
+      "max": 20.57
+    },
+    "over50": 20,
+    "over1_5Budget": 66,
+    "visibleWallSec": 81.716,
+    "over50msBoundSec": 1.525,
+    "submissionsPerSecond": 57.834
+  }
+}

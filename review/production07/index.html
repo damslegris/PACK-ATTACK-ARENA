@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Atelier 07 · Lignes jumelles — PACK ATTACK</title>
+    <link rel="stylesheet" href="../production06/regie.css" />
+    <link rel="stylesheet" href="atelier.css" />
+  </head>
+  <body>
+    <main>
+      <header class="mast">
+        <a href="../../">PACK ATTACK<span>®</span></a
+        ><b>RÉCEPTION PISTE &nbsp;/&nbsp; FICHE 07</b>
+      </header>
+      <section class="intro">
+        <div>
+          <p class="kicker">TRI OR DIE &nbsp;/&nbsp; ATELIER DES MÉTHODES</p>
+          <h1>Lignes jumelles.</h1>
+          <p>
+            Quatre vues du playtest, trois postes de travail. Comparer depuis la
+            piste, puis prendre de la hauteur.
+          </p>
+        </div>
+        <a class="launch" href="../../">OUVRIR LE JEU ↗</a>
+      </section>
+      <section class="station" aria-label="Comparateur Mac, témoin et candidat">
+        <nav id="stations" aria-label="Prises numérotées"></nav>
+        <div class="ticket">
+          <div class="copy">
+            <p class="kicker" id="co"></p>
+            <h2 id="title">Feuille de pose</h2>
+            <p id="anchor"></p>
+            <hr />
+            <p id="change"></p>
+            <p class="note" id="note"></p>
+            <button class="project" id="cut" hidden>
+              Voir ce passage en course ↓
+            </button>
+          </div>
+          <div class="optics">
+            <div class="toolbar">
+              <strong id="lens">CAMÉRA / PILOTE</strong>
+              <div>
+                <button data-mode="reperes">Mac</button
+                ><button data-mode="avant">06 · Avant</button
+                ><button data-mode="apres" aria-pressed="true">
+                  07 · Après
+                </button>
+              </div>
+            </div>
+            <a id="full"
+              ><img id="photo" width="1120" height="700" alt="Tirage du jeu"
+            /></a>
+            <div class="caption">
+              <span id="caption"></span
+              ><a id="src" target="_blank" rel="noopener">Pleine taille ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="films" aria-label="Preuves de conduite">
+        <div>
+          <p class="kicker">BANC 01 &nbsp;/&nbsp; VOLANT</p>
+          <h2>Impacteurs</h2>
+          <p>
+            Prise 21 : passage en course, puis touche du balancier gauche et
+            reprise de la conduite en solo.
+          </p>
+          <video
+            id="impacteurs"
+            controls
+            playsinline
+            preload="metadata"
+            src="impacteurs.mp4"
+            poster="apres/21.jpg"
+            aria-label="Passage des deux balanciers"
+          ></video
+          ><a href="impacteurs.mp4">Ouvrir le film ↗</a> ·
+          <button id="strike">Voir le contact en solo</button>
+        </div>
+        <div>
+          <p class="kicker">BANC 02 &nbsp;/&nbsp; VOLANT</p>
+          <h2>Presses</h2>
+          <p>
+            Déchargement, puis dernier tri. Deux extraits du même tour de
+            championnat au clavier.
+          </p>
+          <video
+            id="presses"
+            controls
+            playsinline
+            preload="metadata"
+            src="presses.mp4"
+            poster="apres/22.jpg"
+            aria-label="Passages des quatre presses"
+          ></video
+          ><a href="presses.mp4">Ouvrir le film ↗</a>
+        </div>
+      </section>
+      <section class="survey">
+        <div>
+          <p class="kicker">BANC 03 &nbsp;/&nbsp; INSPECTION</p>
+          <h2>Le campus, sans rails.</h2>
+          <p>
+            Le même monde que dans la course. <b>G</b> détache le regard ;
+            <b>T</b> le met à la verticale ; <b>O</b> cadre toutes les
+            installations. Le pilote reste garé.
+          </p>
+          <p>
+            <a href="commandes.md">Lire les commandes</a> ·
+            <a href="camera-dieu.mp4">Ouvrir le survol ↗</a>
+          </p>
+          <details>
+            <summary>Plans du film</summary>
+            <ol id="chapters"></ol>
+          </details>
+        </div>
+        <video
+          id="dieu"
+          controls
+          playsinline
+          preload="metadata"
+          src="camera-dieu.mp4"
+          poster="camera/campus-aerien.jpg"
+          aria-label="God Camera, du site entier au détail mécanique"
+        ></video>
+      </section>
+      <div class="contact-sheet" aria-label="Tirages haute définition">
+        <a href="camera/campus-aerien.jpg"
+          ><img
+            src="camera/campus-aerien.jpg"
+            alt="Perspective aérienne complète"
+          /><b>01 / Perspective générale</b></a
+        ><a href="camera/campus-vertical.jpg"
+          ><img
+            src="camera/campus-vertical.jpg"
+            alt="Vue du dessus de tout le campus 3D"
+          /><b>02 / Nadir complet</b></a
+        ><a href="camera/quai-eleve.jpg"
+          ><img
+            src="camera/quai-eleve.jpg"
+            alt="Quai vu depuis sa rive droite en hauteur"
+          /><b>03 / Plongée sur le quai</b></a
+        ><a href="camera/presse-detail.jpg"
+          ><img
+            src="camera/presse-detail.jpg"
+            alt="Tête et tiges de la presse gauche"
+          /><b>04 / Outillage en gros plan</b></a
+        ><a href="camera/sous-structure.jpg"
+          ><img
+            src="camera/sous-structure.jpg"
+            alt="Plancher et infrastructure vus par en dessous"
+          /><b>05 / Sous le tablier</b></a
+        ><a href="camera/pupitre.jpg"
+          ><img
+            src="camera/pupitre.jpg"
+            alt="Console de vol en déplacement de précision"
+          /><b>06 / Vol de précision</b></a
+        >
+      </div>
+      <footer>
+        <b>PRODUCTION 07 · d924d034</b
+        ><span
+          ><a href="README.md">Réception</a> ·
+          <a href="validation.md">Résultats et limites</a> ·
+          <a href="manifest.json">Implantations</a> ·
+          <a href="../production06/">Archive 06</a></span
+        >
+      </footer>
+    </main>
+    <script type="module" src="atelier.js"></script>
+  </body>
+</html>

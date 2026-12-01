@@ -1,0 +1,40 @@
+{
+  "browser": "131.0.6778.0",
+  "rows": [
+    {
+      "visit": "cold",
+      "readyMs": 8199,
+      "httpStatuses": {
+        "200": 114
+      },
+      "build": {
+        "production": "10",
+        "sourceRevision": "71b0f82a06524f058926e645d42b30f498d3b8e9"
+      },
+      "resources": 113,
+      "encoded": 53596018,
+      "transferred": 53629918,
+      "decoded": 53596018,
+      "cacheHits": 0,
+      "review": 0
+    },
+    {
+      "visit": "reload",
+      "readyMs": 8794,
+      "httpStatuses": {
+        "200": 114
+      },
+      "build": {
+        "production": "10",
+        "sourceRevision": "71b0f82a06524f058926e645d42b30f498d3b8e9"
+      },
+      "resources": 113,
+      "encoded": 53596018,
+      "transferred": 53629918,
+      "decoded": 53596018,
+      "cacheHits": 0,
+      "review": 0
+    }
+  ],
+  "errors": []
+}

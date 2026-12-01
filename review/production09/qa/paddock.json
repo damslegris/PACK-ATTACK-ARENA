@@ -1,0 +1,473 @@
+{
+  "build": {
+    "production": "09",
+    "sourceRevision": "33273953edc73e0a86256ba2f062690a3a9a57e3"
+  },
+  "rows": [
+    {
+      "w": 1440,
+      "h": 900,
+      "f": 0,
+      "s": 0,
+      "a": 0,
+      "identity": "FICHE TECHNIQUEF—01 THE RECYCLERSCanette Aluminium 330 mLLIVRÉE / Officiel 330",
+      "inside": true,
+      "immediate": "garage-eyebrow",
+      "b": [
+        1077,
+        155,
+        305,
+        109
+      ],
+      "g": [
+        1060,
+        137,
+        340,
+        613
+      ],
+      "hero": [
+        617.3305623891202,
+        821.9219921743402,
+        233.28056072576692,
+        671.9215207413765
+      ],
+      "overflow": 0
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "f": 2,
+      "s": 1,
+      "a": 1,
+      "identity": "FICHE TECHNIQUEF—03 THE COMEBACKSBouteille Verre ConsignéeLIVRÉE / Rayures Émeraude",
+      "inside": true,
+      "immediate": "garage-eyebrow",
+      "b": [
+        1077,
+        157,
+        305,
+        109
+      ],
+      "g": [
+        1060,
+        138,
+        340,
+        610
+      ],
+      "hero": [
+        633.5482760363512,
+        806.6406053763582,
+        105.0228700480173,
+        717.3608993002144
+      ],
+      "overflow": 0
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "f": 4,
+      "s": 3,
+      "a": 3,
+      "identity": "FICHE TECHNIQUEF—05 THE NAKED PACKSPot Individuel Sans SuremballageLIVRÉE / Split Carbone",
+      "inside": true,
+      "immediate": "garage-eyebrow",
+      "b": [
+        1077,
+        163,
+        305,
+        109
+      ],
+      "g": [
+        1060,
+        145,
+        340,
+        597
+      ],
+      "hero": [
+        543.2816572774651,
+        915.1034213067971,
+        160.5676306843499,
+        631.0662991831001
+      ],
+      "overflow": 0
+    },
+    {
+      "w": 1440,
+      "h": 900,
+      "f": 5,
+      "s": 3,
+      "a": 7,
+      "identity": "FICHE TECHNIQUEF—06 THE BIG ONESSachet Souple Grand Format XXLLIVRÉE / Split Titan",
+      "inside": true,
+      "immediate": "garage-eyebrow",
+      "b": [
+        1077,
+        163,
+        305,
+        109
+      ],
+      "g": [
+        1060,
+        145,
+        340,
+        597
+      ],
+      "hero": [
+        547.8396840990307,
+        858.9956512689738,
+        144.22707449743388,
+        724.939907330621
+      ],
+      "overflow": 0
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "f": 0,
+      "s": 0,
+      "a": 0,
+      "identity": "FICHE TECHNIQUEF—01 THE RECYCLERSCanette Aluminium 330 mLLIVRÉE / Officiel 330",
+      "inside": true,
+      "immediate": "garage-eyebrow",
+      "b": [
+        958,
+        121,
+        271,
+        89
+      ],
+      "g": [
+        942,
+        105,
+        302,
+        500
+      ],
+      "hero": [
+        549.3238073194145,
+        731.1509186462854,
+        186.72438839497892,
+        538.1230120994486
+      ],
+      "overflow": 0
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "f": 2,
+      "s": 1,
+      "a": 1,
+      "identity": "FICHE TECHNIQUEF—03 THE COMEBACKSBouteille Verre ConsignéeLIVRÉE / Rayures Émeraude",
+      "inside": true,
+      "immediate": "garage-eyebrow",
+      "b": [
+        958,
+        123,
+        271,
+        89
+      ],
+      "g": [
+        942,
+        107,
+        302,
+        496
+      ],
+      "hero": [
+        566.9531619736283,
+        713.203471313022,
+        83.77872546389432,
+        573.9179130583994
+      ],
+      "overflow": 0
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "f": 4,
+      "s": 3,
+      "a": 3,
+      "identity": "FICHE TECHNIQUEF—05 THE NAKED PACKSPot Individuel Sans SuremballageLIVRÉE / Split Carbone",
+      "inside": true,
+      "immediate": "garage-eyebrow",
+      "b": [
+        958,
+        128,
+        271,
+        89
+      ],
+      "g": [
+        942,
+        112,
+        302,
+        486
+      ],
+      "hero": [
+        488.53204411913146,
+        815.3948677764373,
+        128.4533707746848,
+        506.38933899369954
+      ],
+      "overflow": 0
+    },
+    {
+      "w": 1280,
+      "h": 720,
+      "f": 5,
+      "s": 3,
+      "a": 7,
+      "identity": "FICHE TECHNIQUEF—06 THE BIG ONESSachet Souple Grand Format XXLLIVRÉE / Split Titan",
+      "inside": true,
+      "immediate": "garage-eyebrow",
+      "b": [
+        958,
+        128,
+        271,
+        89
+      ],
+      "g": [
+        942,
+        112,
+        302,
+        486
+      ],
+      "hero": [
+        494.85458060837925,
+        761.2891860306015,
+        115.14933235793119,
+        584.4647920004486
+      ],
+      "overflow": 0
+    },
+    {
+      "w": 1000,
+      "h": 600,
+      "f": 0,
+      "s": 0,
+      "a": 0,
+      "identity": "FICHE TECHNIQUEF—01 THE RECYCLERSCanette Aluminium 330 mLLIVRÉE / Officiel 330",
+      "inside": true,
+      "immediate": "garage-eyebrow",
+      "b": [
+        749,
+        68,
+        211,
+        82
+      ],
+      "g": [
+        736,
+        54,
+        236,
+        493
+      ],
+      "hero": [
+        425.44281906020416,
+        575.9968168622838,
+        155.7201289079576,
+        448.56285925049406
+      ],
+      "overflow": 0
+    },
+    {
+      "w": 1000,
+      "h": 600,
+      "f": 2,
+      "s": 1,
+      "a": 1,
+      "identity": "FICHE TECHNIQUEF—03 THE COMEBACKSBouteille Verre ConsignéeLIVRÉE / Rayures Émeraude",
+      "inside": true,
+      "immediate": "garage-eyebrow",
+      "b": [
+        749,
+        68,
+        211,
+        82
+      ],
+      "g": [
+        736,
+        54,
+        236,
+        493
+      ],
+      "hero": [
+        442.93719797687834,
+        557.1405792254425,
+        69.63419421798578,
+        477.9223790307759
+      ],
+      "overflow": 0
+    },
+    {
+      "w": 1000,
+      "h": 600,
+      "f": 4,
+      "s": 3,
+      "a": 3,
+      "identity": "FICHE TECHNIQUEF—05 THE NAKED PACKSPot Individuel Sans SuremballageLIVRÉE / Split Carbone",
+      "inside": true,
+      "immediate": "garage-eyebrow",
+      "b": [
+        749,
+        68,
+        211,
+        82
+      ],
+      "g": [
+        736,
+        54,
+        236,
+        493
+      ],
+      "hero": [
+        374.79240259377127,
+        644.8424826684488,
+        107.0439411861653,
+        423.1225018177993
+      ],
+      "overflow": 0
+    },
+    {
+      "w": 1000,
+      "h": 600,
+      "f": 5,
+      "s": 3,
+      "a": 7,
+      "identity": "FICHE TECHNIQUEF—06 THE BIG ONESSachet Souple Grand Format XXLLIVRÉE / Split Titan",
+      "inside": true,
+      "immediate": "garage-eyebrow",
+      "b": [
+        749,
+        68,
+        211,
+        82
+      ],
+      "g": [
+        736,
+        54,
+        236,
+        493
+      ],
+      "hero": [
+        388.44144801111776,
+        597.2815741234007,
+        95.7736703374135,
+        490.98686397524955
+      ],
+      "overflow": 0
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "f": 0,
+      "s": 0,
+      "a": 0,
+      "identity": "FICHE TECHNIQUEF—01 THE RECYCLERSCanette Aluminium 330 mLLIVRÉE / Officiel 330",
+      "inside": true,
+      "immediate": "garage-eyebrow",
+      "b": [
+        169,
+        414,
+        200,
+        96
+      ],
+      "g": [
+        160,
+        404,
+        218,
+        384
+      ],
+      "hero": [
+        145.37894009171754,
+        244.87005689000668,
+        127.82318651521891,
+        320.5988577225665
+      ],
+      "overflow": 0
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "f": 2,
+      "s": 1,
+      "a": 1,
+      "identity": "FICHE TECHNIQUEF—03 THE COMEBACKSBouteille Verre ConsignéeLIVRÉE / Rayures Émeraude",
+      "inside": true,
+      "immediate": "garage-eyebrow",
+      "b": [
+        169,
+        414,
+        200,
+        96
+      ],
+      "g": [
+        160,
+        404,
+        218,
+        384
+      ],
+      "hero": [
+        156.87956872139793,
+        233.03122094830013,
+        73.55360602160951,
+        340.2955459871214
+      ],
+      "overflow": 0
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "f": 4,
+      "s": 3,
+      "a": 3,
+      "identity": "FICHE TECHNIQUEF—05 THE NAKED PACKSPot Individuel Sans SuremballageLIVRÉE / Split Carbone",
+      "inside": true,
+      "immediate": "garage-eyebrow",
+      "b": [
+        169,
+        414,
+        200,
+        96
+      ],
+      "g": [
+        160,
+        404,
+        218,
+        384
+      ],
+      "hero": [
+        112.14801961996451,
+        288.4819352042181,
+        97.99283221100853,
+        303.62740918618937
+      ],
+      "overflow": 0
+    },
+    {
+      "w": 390,
+      "h": 844,
+      "f": 5,
+      "s": 3,
+      "a": 7,
+      "identity": "FICHE TECHNIQUEF—06 THE BIG ONESSachet Souple Grand Format XXLLIVRÉE / Split Titan",
+      "inside": true,
+      "immediate": "garage-eyebrow",
+      "b": [
+        169,
+        414,
+        200,
+        96
+      ],
+      "g": [
+        160,
+        404,
+        218,
+        384
+      ],
+      "hero": [
+        132.31197191097857,
+        257.8334384344415,
+        96.27030294173323,
+        348.5305381648191
+      ],
+      "overflow": 0
+    }
+  ],
+  "errors": []
+}

@@ -1,3 +1,9 @@
+import { batchRigidLinks } from '../core/FieldDetail';
+import {watershed,pennants} from './mill/Watershed';
+import {installArrival} from './mill/ArrivalHall';
+import { sortingHead } from './mill/SortingHead';
+import { blower,installWorks } from './mill/WorkingCells';
+import { WORKS,drumDrive,type DriveKey } from '../config/shiftWorks';
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
@@ -5,7 +11,7 @@ import { FACTIONS, PALETTE } from '../config/brand';
 import {
   BOOST_PADS,
   CHECKPOINTS,
-  DECK_SEGMENTS,
+  DECK_SEGMENTS, deckCenterAt,
   ECO_TOKENS,
   FANS,
   FINISH_Z,
@@ -18,10 +24,12 @@ import {
   STATIC_BARRIERS,
   SWEEPERS,
 } from '../config/courseData';
-import { DeckFinish, paintRaceSurface } from './RaceSurfacing';
-import { courseFrame, coursePoint, courseYaw } from '../config/courseSpace';
+import { paintRaceSurface } from './RaceSurfacing';
+import { courseFrame, coursePoint, courseYaw, nearestCoursePoint } from '../config/courseSpace';
+import { makeOpticalHeadPainter } from './OpticalGate';
+import { buildFoundryDistrict } from './FoundryDistrict';
 import { buildPass10Works } from './Pass10Works';
-import { buildRaceGate, paintStartingGrid, paintStartRamp } from './StartingGrid';
+import { paintStartingGrid, paintStartRamp } from './StartingGrid';
 import { LoadedAssets } from '../core/AssetLoader';
 import { getMovingPlatformPose, getPusherPose, sampleDeckHeightAt } from '../physics/ArenaPhysics';
 
@@ -30,6 +38,16 @@ import {
   buildMechanicalAscent,
 } from './ProcessingArchitecture';
 
+import { buildJunctions } from './mill/JunctionWorks';
+import { Jig, C, part, millFinish, railing } from './mill/Fabrication';
+import { registerBedDetail } from '../core/FieldDetail';
+import { buildCampus } from './mill/Campus';
+import { landscape } from './mill/Estate';
+import { installDrives } from './mill/DriveChains';
+import { installSubworks } from './mill/Subworks';
+import { installLine } from './mill/ProductionLine';
+import { buildLineBed, beltStock } from './mill/LineBeds';
+import { stockroom, Stockroom } from './mill/Stock';
 import { assembleRobotArm } from './RobotArmRig';
 import { buildSortingWorks } from './SortingWorks';
 import { buildDescentWorks } from './DescentWorks';
@@ -118,8 +136,34 @@ export class TriOrDieWorld {
   public readonly root = new THREE.Group();
   public readonly skyDome: THREE.Mesh;
 
-  private readonly startSkyBlend = { value: 1 };
+  private readonly cullJunctions:ReturnType<typeof buildJunctions>;
+  private readonly works: ReturnType<typeof installWorks>;
+  private reversing:{tex:THREE.Texture;k:DriveKey}[]=[];
+  private readonly driveBeds:ReturnType<typeof installDrives>;
+  private readonly driveReturn: ReturnType<typeof installSubworks>;
+  private readonly drivePlant: ReturnType<typeof installLine>;
+  private readonly cullCampus: ReturnType<typeof buildCampus>;
+  private readonly cullDistrict: ReturnType<typeof buildFoundryDistrict>;
+  private campusBounds?: THREE.Box3;
+  // Lazily survey the installed world, including ordinarily culled branches.
+  // The valley and horizon ground are scenery, not the extents of the factory.
+  inspectionBounds() {
+    if (!this.campusBounds) {
+      this.root.updateWorldMatrix(true,true);
+      const bounds = new THREE.Box3();
+      for (const o of this.root.children) if (!o.userData.horizon) bounds.expandByObject(o);
+      this.campusBounds = bounds;
+    }
+    return this.campusBounds;
+  }
+  private readonly distanceGroups: Array<{ object: THREE.Object3D; center: THREE.Vector3; reach: number; station:number; lane:boolean; radius:number }> = [];
 
+  private readonly banners:ReturnType<typeof pennants>;
+  private readonly startAxes: THREE.Object3D[]=[];
+  private readonly dispatch:ReturnType<typeof installArrival>;
+  public signalDispatch(time:number){this.dispatch.ack(time);}
+  private readonly millPaint: THREE.MeshStandardMaterial;
+  private readonly stock: Stockroom;
   private animatedSweepers: AnimatedSweeper[] = [];
   private animatedPushers: AnimatedPusher[] = [];
   private animatedPlatforms: AnimatedMovingPlatform[] = [];
@@ -150,22 +194,48 @@ export class TriOrDieWorld {
   constructor(assets: LoadedAssets, scene: THREE.Scene) {
     scene.add(this.root);
     this.initSharedMaterials(assets);
+    this.millPaint=millFinish(assets);this.stock=stockroom(this.millPaint);
 
     this.skyDome = this.buildSkyDome(assets);
     scene.add(this.skyDome);
 
-    this.buildIndustrialBasinAndGround(assets);
+    this.buildIndustrialBasinAndGround();watershed(this.root,this.millPaint);this.banners=pennants(this.root,this.millPaint);
     this.buildDecksAndGuardrails(assets);
     this.buildStartingGridComplex(assets);
     this.buildSortingFactoryComplex(assets);
-    this.buildFinishStadiumComplex(assets);
+    this.dispatch=installArrival(this.root,this.millPaint,assets.envTextures.get('signal-quai')!,this.stock);
     this.buildStaticBarriers(assets);
     this.buildDynamicMachinery(assets);
     this.buildBoostPadsAndTokens(assets);
     this.buildCheckpointBanners();
-    buildPass10Works(this.addProcessingMesh, this.processingMaterials);
+    buildPass10Works(this.addProcessingMesh, this.processingMaterials, (x,y,z)=>{
+      const unit=assets.baler.clone(true);unit.position.set(x,y,z);
+      unit.traverse(node=>{if(node instanceof THREE.Mesh)node.castShadow=node.receiveShadow=true;});
+      this.addCourseObject(unit);
+    });
 
+    this.driveReturn=installSubworks(this.root,this.millPaint,this.stock);
+    this.drivePlant=installLine(this.root,assets,this.millPaint,this.stock);
     this.flushStaticBatches();
+    // Near-field steelwork, roller details and heavy assemblies need not be
+    // submitted from three folds away. The district retains its long skyline.
+    this.root.updateMatrixWorld(true);
+    for (const object of this.root.children) {
+      const sphere = new THREE.Box3().setFromObject(object).getBoundingSphere(new THREE.Sphere());
+      if (!object.name.startsWith('Manufacture 09') && !sphere.isEmpty() && sphere.radius < 125 && !Array.from(this.tokenMeshes.values()).includes(object as THREE.Mesh)) {
+        const coord=nearestCoursePoint(sphere.center.x,sphere.center.z);
+        this.distanceGroups.push({object,center:sphere.center,station:coord.z,lane:Math.abs(coord.x)<16+sphere.radius,radius:sphere.radius,reach:sphere.radius+(sphere.radius<3?66:sphere.radius<9?108:185)});
+      }
+    }
+    this.cullJunctions=buildJunctions(this.root,this.millPaint,assets);
+    this.works=installWorks(this.root,this.millPaint,assets,this.stock);
+    // Authored working envelopes, not a material-name or screen-size guess.
+    for(const o of [...this.animatedSweepers.map(v=>v.rotor.parent!), ...this.animatedPushers.map(v=>v.mesh), ...this.animatedPlatforms.map(v=>v.group),...this.animatedRollers.map(v=>v.mesh),...this.animatedRobots.map(v=>v.arm),...this.works.rigs.map(v=>v.root),...this.tokenMeshes.values()]){
+      o.traverse(n=>{if(n instanceof THREE.Mesh){n.userData.working=true;}});
+    }
+    this.driveBeds=installDrives(this.root,this.millPaint);
+    this.cullDistrict = buildFoundryDistrict(this.root,assets);
+    this.cullCampus=buildCampus(this.root,this.millPaint,assets);
   }
 
   private warpGeometry(geometry: THREE.BufferGeometry) {
@@ -313,7 +383,7 @@ export class TriOrDieWorld {
         const merged = mergeGeometries(bucket.geos, false);
         for (const g of bucket.geos) g.dispose();
         const mesh = new THREE.Mesh(merged, mat);
-        mesh.castShadow = bucket.castShadow;
+        mesh.matrixAutoUpdate=false;mesh.castShadow = bucket.castShadow;
         mesh.receiveShadow = true;
         this.root.add(mesh);
       }
@@ -333,86 +403,58 @@ export class TriOrDieWorld {
       depthWrite: false,
       toneMapped: false,
     });
-    mat.onBeforeCompile = (shader) => {
-      shader.uniforms.startBlend = this.startSkyBlend;
-      shader.uniforms.startHorizon = { value: new THREE.Color(0xa0d9ff) };
-      shader.uniforms.startZenith = { value: new THREE.Color(0x168adb) };
-      shader.fragmentShader = shader.fragmentShader
-        .replace('#include <map_pars_fragment>', `#include <map_pars_fragment>
-          uniform float startBlend;
-          uniform vec3 startHorizon;
-          uniform vec3 startZenith;`)
-        .replace('#include <map_fragment>', `#include <map_fragment>
-          float altitude = smoothstep(0.445, 0.615, vMapUv.y);
-          vec3 blueSky = mix(startHorizon, startZenith, altitude);
-          diffuseColor.rgb = mix(diffuseColor.rgb, blueSky, startBlend);`);
-    };
     const dome = new THREE.Mesh(geo, mat);
-    dome.renderOrder = -10;
+    // Last opaque: opaque decks write depth first. Neither the dome nor the
+    // ground behind them needs shading through the entire foreground.
+    dome.renderOrder = 102;
     return dome;
   }
 
-  private buildIndustrialBasinAndGround(assets: LoadedAssets) {
-    const outerGeo = new THREE.PlaneGeometry(2800, 2800);
+  private buildIndustrialBasinAndGround() {
+    const outerGeo = new THREE.PlaneGeometry(3100, 3100);
     outerGeo.rotateX(-Math.PI * 0.5);
     const outerMat = new THREE.MeshStandardMaterial({
-      color: 0x5c6975,
+      color: 0x899b7f,
       roughness: 0.90,
       metalness: 0.04,
     });
     const outerGround = new THREE.Mesh(outerGeo, outerMat);
-    outerGround.position.set(0, -10.65, -680);
+    outerGround.position.set(160, -12.50, -210);
+    outerGround.renderOrder=100;outerGround.userData.horizon = true;
     this.root.add(outerGround);
 
-    const yardAlb = this.cloneTiledTexture(assets.envTextures.get('concrete_wall')!, 31, 108, false);
-    const yardNrm = this.cloneTiledTexture(assets.envTextures.get('concrete_wall_norm')!, 31, 108, true);
-    const yardMat = new THREE.MeshStandardMaterial({
-      map: yardAlb,
-      normalMap: yardNrm,
-      normalScale: new THREE.Vector2(0.45, 0.45),
-      color: 0x737e86,
-      roughness: 0.94,
-      metalness: 0.08,
-    });
-    const yardGeo = new THREE.PlaneGeometry(1400, 1100);
-    yardGeo.rotateX(-Math.PI * 0.5);
-    const yard = new THREE.Mesh(yardGeo, yardMat);
-    yard.position.set(160, -10.5, -210);
-    yard.receiveShadow = true;
-    this.root.add(yard);
+    landscape(this.root,this.millPaint);
   }
 
   private buildDecksAndGuardrails(assets: LoadedAssets) {
-    const surfaces = { concrete: paintRaceSurface('concrete'), industrial: paintRaceSurface('industrial'), descent: paintRaceSurface('descent') };
+    const trackFinish=millFinish(assets,true);
+    const concrete=paintRaceSurface('concrete');
     const texTrackNorm = assets.envTextures.get('concrete_track_norm')!;
     const texTrackRough = assets.envTextures.get('concrete_track_rough')!;
     const start = DECK_SEGMENTS[0];
     const texStart = paintStartingGrid(start.width, start.zStart, start.zEnd);
-    const texFinish = assets.envTextures.get('finish_checkered')!;
-    const texConvFwd = assets.envTextures.get('conveyor_belt')!;
-    const texConvRev = assets.envTextures.get('conveyor_reverse')!;
-    const texConvNorm = assets.envTextures.get('conveyor_belt_norm')!;
+    const tread=beltStock();
 
     const deckMatCache = new Map<string, THREE.MeshStandardMaterial>();
-    const getTrackMat = (slopeLen: number, finish: DeckFinish): THREE.MeshStandardMaterial => {
-      const repY = Math.max(1, Math.round(slopeLen / (finish === 'descent' ? 25 : 17)));
-      const key = `${repY}_${finish}`;
+    const getTrackMat = (slopeLen: number): THREE.MeshStandardMaterial => {
+      const repY = Math.max(1, Math.round(slopeLen / 17));
+      const key = `${repY}_concrete`;
       let mat = deckMatCache.get(key);
       if (!mat) {
-        const alb = this.cloneTiledTexture(surfaces[finish].map, 1, repY);
+        const alb = this.cloneTiledTexture(concrete.map, 1, repY);
         const nrm = this.cloneTiledTexture(texTrackNorm, 1, repY, true);
-        const rgh = this.cloneTiledTexture(surfaces[finish].roughnessMap, 1, repY, true);
+        const rgh = this.cloneTiledTexture(concrete.roughnessMap, 1, repY, true);
         mat = new THREE.MeshPhysicalMaterial({
           map: alb,
           normalMap: nrm,
           normalScale: new THREE.Vector2(0.28, 0.28),
           roughnessMap: rgh,
-          roughness: finish === 'descent' ? 0.92 : 1.0,
-          clearcoat: finish === 'descent' ? 0.24 : 0.11,
+          roughness: 1.0,
+          clearcoat: .11,
           clearcoatRoughness: 0.34,
           metalness: 0.04,
           color: 0xffffff,
-          envMapIntensity: finish === 'descent' ? 0.9 : 0.67,
+          envMapIntensity: .67,
         });
         deckMatCache.set(key, mat);
       }
@@ -424,12 +466,12 @@ export class TriOrDieWorld {
     const matStartDeck = new THREE.MeshPhysicalMaterial({
       map: texStart,
       normalMap: startNorm,
-      normalScale: new THREE.Vector2(0.26, 0.26),
+      normalScale: new THREE.Vector2(.10,.10),
       roughnessMap: startRough,
-      roughness: 0.87,
-      metalness: 0.035,
-      clearcoat: 0.15,
-      clearcoatRoughness: 0.43,
+      roughness: 0.92,
+      metalness: 0.09,
+      clearcoat: 0.16,
+      clearcoatRoughness: 0.37,
       envMapIntensity: 0.77,
       lightMap: assets.envTextures.get('start07_bounce_grid'),
       lightMapIntensity: 2.4,
@@ -439,31 +481,8 @@ export class TriOrDieWorld {
     matStartRamp.map = paintStartRamp();
     matStartRamp.lightMap = assets.envTextures.get('start07_bounce_ramp') ?? null;
 
-    const sharedConvFwd = this.cloneTiledTexture(texConvFwd, 1, 6, false);
-    const sharedConvFwdNorm = this.cloneTiledTexture(texConvNorm, 1, 6, true);
-    const sharedConvRev = this.cloneTiledTexture(texConvRev, 1, 6, false);
-    const sharedConvRevNorm = this.cloneTiledTexture(texConvNorm, 1, 6, true);
-    this.conveyorTextures.push(
-      { tex: sharedConvFwd, speed: -1.35 },
-      { tex: sharedConvFwdNorm, speed: -1.35 },
-      { tex: sharedConvRev, speed: 1.15 },
-      { tex: sharedConvRevNorm, speed: 1.15 }
-    );
-
-    const matConvFwd = new THREE.MeshStandardMaterial({
-      map: sharedConvFwd,
-      normalMap: sharedConvFwdNorm,
-      normalScale: new THREE.Vector2(0.85, 0.85),
-      roughness: 0.64,
-      metalness: 0.12,
-    });
-    const matConvRev = new THREE.MeshStandardMaterial({
-      map: sharedConvRev,
-      normalMap: sharedConvRevNorm,
-      normalScale: new THREE.Vector2(0.85, 0.85),
-      roughness: 0.64,
-      metalness: 0.12,
-    });
+    const treadCache=new Map<string,THREE.MeshStandardMaterial>();
+    const movingTread=(length:number,vz:number,k?:DriveKey)=>{const pitch=2.8,key=`${length.toFixed(2)}:${vz}:${k??0}`;let m=treadCache.get(key);if(!m){const map=this.cloneTiledTexture(tread,1,length/pitch);if(k)this.reversing.push({tex:map,k});else this.conveyorTextures.push({tex:map,speed:vz/pitch});m=new THREE.MeshStandardMaterial({map,roughness:.70,metalness:.08});treadCache.set(key,m);}return m;};
 
     for (const seg of DECK_SEGMENTS) {
       const dz = seg.zStart - seg.zEnd;
@@ -473,148 +492,92 @@ export class TriOrDieWorld {
       const midZ = (seg.zStart + seg.zEnd) * 0.5;
       const midY = (seg.yStart + seg.yEnd) * 0.5;
 
-      let topMat: THREE.MeshStandardMaterial;
-      if (seg.surface === 'start_grid') {
-        topMat = matStartDeck;
-      } else if (seg.surface === 'start_ramp') {
-        topMat = matStartRamp;
-      } else if (seg.surface === 'finish') {
-        const ft = this.cloneTiledTexture(texFinish, Math.max(1, Math.round(seg.width / 6)), Math.max(1, Math.round(slopeLen / 6)));
-        topMat = new THREE.MeshStandardMaterial({
-          map: ft,
-          normalMap: startNorm,
-          normalScale: new THREE.Vector2(0.35, 0.35),
-          roughness: 0.52,
-          metalness: 0.12,
-        });
-      } else if (seg.surface === 'conveyor_fwd') {
-        topMat = matConvFwd;
-      } else if (seg.surface === 'conveyor_rev') {
-        topMat = matConvRev;
-      } else if (seg.surface === 'downhill') {
-        topMat = getTrackMat(slopeLen, 'descent');
-      } else {
-        topMat = getTrackMat(slopeLen, seg.section === 5 || seg.section === 6 ? 'industrial' : 'concrete');
-      }
-
-      const isOverlayBelt = seg.id.includes('_belt_') || seg.id.includes('_esc');
-      const isConveyorBridge = (seg.surface === 'conveyor_fwd' || seg.surface === 'conveyor_rev') && !isOverlayBelt && seg.width <= 10;
-      const slabThickness = isOverlayBelt ? 0.16 : 0.92;
-
-      // 1-draw-call top running surface plane + batched structural slab body!
-      const slices = Math.max(1, Math.ceil(slopeLen / 3));
-      const top = new THREE.PlaneGeometry(seg.width, slopeLen + 0.08, 1, slices);
-      top.rotateX(-Math.PI * 0.5 + pitchRad);
-      top.translate(seg.xCenter, midY, midZ);
-      this.warpGeometry(top);
-      const topPlane = new THREE.Mesh(top, topMat);
-      topPlane.name = seg.id;
-      topPlane.receiveShadow = true;
-      this.root.add(topPlane);
-
-      const sideMat = isConveyorBridge ? this.matBrushedAlu : this.matConcreteWarm;
-      const slabCenterY = midY - Math.cos(pitchRad) * (slabThickness * 0.5 + 0.005);
-      const slabCenterZ = midZ - Math.sin(pitchRad) * (slabThickness * 0.5 + 0.005);
-      this.pushStaticGeo(
-        new THREE.BoxGeometry(seg.width, slabThickness, slopeLen + 0.06, 1, 1, slices),
-        sideMat,
-        seg.xCenter,
-        slabCenterY,
-        slabCenterZ,
-        pitchRad,
-        0,
-        0,
-        1,
-        1,
-        1,
-        !isOverlayBelt
-      );
-
+      const engineered=seg.section>=2;
+      const bed=engineered?buildLineBed(seg,trackFinish):null;
+      if(bed){bed.mesh.userData.routeZ=midZ;bed.mesh.userData.routeReach=dz*.5;registerBedDetail(bed.mesh.geometry,buildLineBed(seg,trackFinish,true).mesh.geometry);this.root.add(bed.mesh);}
+      const slices = Math.max(1, Math.ceil(slopeLen / 2.8));
       const deckQuat = new THREE.Quaternion().setFromEuler(new THREE.Euler(pitchRad, 0, 0));
       const localToWorld = (lx: number, ly: number, lz: number): THREE.Vector3 =>
         new THREE.Vector3(lx, ly, lz).applyQuaternion(deckQuat).add(new THREE.Vector3(seg.xCenter, midY, midZ));
-
-      if (!isOverlayBelt) {
-        for (const sx of [-1, 1]) {
-          const wp = localToWorld(sx * (seg.width * 0.5 + 0.04), -0.18, 0);
-          this.pushStaticGeo(new THREE.BoxGeometry(0.18, 0.26, slopeLen, 1, 1, slices), this.matDarkSteel, wp.x, wp.y, wp.z, pitchRad);
+      if(!bed||bed.driven){
+        let mat:THREE.MeshStandardMaterial;
+        if(seg.surface==='start_grid')mat=matStartDeck;
+        else if(seg.surface==='start_ramp')mat=matStartRamp;
+        else mat=bed?movingTread(slopeLen,seg.conveyorVelZ??0,seg.driveKey):getTrackMat(slopeLen);
+        const top=new THREE.PlaneGeometry(seg.width-(bed?.driven ? .29 : 0),slopeLen+(bed?0:.08),1,slices);
+        top.rotateX(-Math.PI/2+pitchRad);top.translate(seg.xCenter,midY,midZ);
+        if(seg.xEnd!==undefined){const p=top.getAttribute('position');for(let i=0;i<p.count;i++)p.setX(i,p.getX(i)+deckCenterAt(seg,p.getZ(i))-seg.xCenter);}
+        this.warpGeometry(top);
+        const m=new THREE.Mesh(top,mat);m.name=seg.id;m.receiveShadow=true;this.root.add(m);
+      }
+      if(seg.surface==='finish'){
+        const f=new Jig(),w=seg.width,rows=4,cols=32,p=w/cols;
+        for(let row=0;row<rows;row++)for(let k=0;k<cols;k++){
+          const x=(k-cols/2)*p,z=FINISH_Z+p*(2-row),y=seg.yStart+.037;
+          f.quad([x,y,z],[x+p,y,z],[x+p,y,z-p],[x,y,z-p],(k+row)%2?C.ink:C.white);
         }
-
-        const gp = localToWorld(0, -slabThickness - 0.46, 0);
-        this.pushStaticGeo(
-          new THREE.BoxGeometry(seg.width * 0.80, 0.95, slopeLen, 1, 1, slices),
-          seg.isDownhill ? this.matEmeraldSteel : this.matDarkSteel,
-          gp.x,
-          gp.y,
-          gp.z,
-          pitchRad
-        );
-
-        const pierSpacing = 24;
-        const nPiers = Math.max(1, Math.floor(slopeLen / pierSpacing));
-        for (let p = 0; p < nPiers; p++) {
-          const frac = (p + 0.5) / nPiers;
-          const pz = seg.zStart - frac * dz;
-          const py = seg.yStart + frac * dy - 1.55;
-          const pierH = py - (-10.5);
-          if (pierH > 1.2) {
-            if (seg.width > 14) {
-              for (const sx of [-seg.width * 0.34, seg.width * 0.34]) {
-                this.pushStaticGeo(
-                  new THREE.BoxGeometry(2.3, pierH, 2.3),
-                  this.matConcreteWarm,
-                  seg.xCenter + sx,
-                  -10.5 + pierH * 0.5,
-                  pz
-                );
-              }
-              this.pushStaticGeo(
-                new THREE.BoxGeometry(seg.width * 0.82, 1.15, 2.6),
-                this.matDarkSteel,
-                seg.xCenter,
-                py - 0.35,
-                pz
-              );
-            } else {
-              this.pushStaticGeo(
-                new THREE.BoxGeometry(2.1, pierH, 2.1),
-                this.matConcreteWarm,
-                seg.xCenter,
-                -10.5 + pierH * 0.5,
-                pz
-              );
-            }
-          }
+        for(const side of [-1,1])f.box(0,seg.yStart+.025,FINISH_Z+side*(2*p+.14),w,.027,.20,C.gold);
+        this.root.add(f.finish(this.millPaint,'Ligne de chronométrage',true));
+      }
+      if(!bed){this.pushStaticGeo(new THREE.BoxGeometry(seg.width,.92,slopeLen+.06,1,1,slices),this.matConcreteWarm,seg.xCenter,midY-.466*Math.cos(pitchRad),midZ-.466*Math.sin(pitchRad),pitchRad);}
+      const overlay=seg.id.includes('_belt_');
+      const overReturn=seg.id==='s3_short_span'||seg.id==='s3_short_return';
+      if(overReturn){ // Suspended from the side cassette frames; no central
+        // concrete pier through the running or camera envelope of the trough.
+        const bracket=new Jig();for(let z=seg.zStart-2.2;z>seg.zEnd;z-=6.7){
+          const y=seg.yStart+dy*(seg.zStart-z)/dz;
+          for(const hand of [-1,1]){
+            bracket.span([hand*3.55,.88,z],[hand*2.1,y-.49,z],.22,.34,C.jade);
+            bracket.span([hand*3.55,.56,z-.56],[hand*2.11,y-.49,z],.16,.19,C.zinc);
+          }bracket.span([-2.29,y-.54,z],[2.29,y-.54,z],.21,.35,C.iron);
+        }this.root.add(bracket.finish(this.millPaint,'Consoles de la recette',true));}
+      if(!overReturn&&!overlay&&seg.section!==4&&!seg.id.includes('_dispatch_')&&!seg.id.includes('_crown_')){
+        const count=Math.max(1,Math.round(slopeLen/16));
+        for(let i=0;i<count;i++){
+          const t=(i+.5)/count,y=THREE.MathUtils.lerp(seg.yStart,seg.yEnd,t)-1.48,z=THREE.MathUtils.lerp(seg.zStart,seg.zEnd,t);
+          const sides=seg.width>12?[-.33,.33]:[0];
+          for(const k of sides){const x=deckCenterAt(seg,z)+k*seg.width,h=y+10.45;
+            this.pushStaticGeo(new THREE.BoxGeometry(1.34,h,1.76),this.matConcreteWarm,x,y-h/2,z);
+            this.pushStaticGeo(new THREE.BoxGeometry(2.0,.49,2.17),this.matEmeraldSteel,x,y-.16,z);}
+          this.pushStaticGeo(new THREE.BoxGeometry(seg.width*.94,.50,1.22),this.matDarkSteel,deckCenterAt(seg,z),y+.25,z);
         }
       }
-
-      if (isConveyorBridge) {
-        const rollerMat = this.processingMaterials.alloy;
-        for (let distance = -slopeLen * 0.5 + 0.34; distance < slopeLen * 0.5 - 0.25; distance += 0.7) {
-          const pos = localToWorld(0, -0.098, distance);
-          const roller = new THREE.CylinderGeometry(0.137, 0.137, seg.width - 0.31, 8).rotateZ(Math.PI * 0.5);
-          this.pushStaticGeo(roller, rollerMat, pos.x, pos.y, pos.z, pitchRad, 0, 0, 1, 1, 1, false);
-        }
-        const upEnd = localToWorld(0, -0.34, slopeLen * 0.5 - 0.12);
-        const dnEnd = localToWorld(0, -0.34, -slopeLen * 0.5 + 0.12);
-        this.spawnKitBatched(assets, 'Kit_Conveyor_End', upEnd.x, upEnd.y, upEnd.z, 0, [seg.width, 1.0, 1.0], pitchRad);
-        this.spawnKitBatched(assets, 'Kit_Conveyor_End', dnEnd.x, dnEnd.y, dnEnd.z, Math.PI, [seg.width, 1.0, 1.0], -pitchRad);
-      } else if (seg.conveyorVelX) {
-        for (let x = -seg.width * 0.5 + 0.42; x < seg.width * 0.5 - 0.3; x += 0.63) {
-          const pos = localToWorld(x, -0.10, 0);
-          const roller = new THREE.CylinderGeometry(0.117, 0.117, slopeLen - 0.32, 8, slices)
-            .rotateX(Math.PI * 0.5);
-          this.pushStaticGeo(roller, this.processingMaterials.alloy, pos.x, pos.y, pos.z, pitchRad, 0, 0, 1, 1, 1, false);
-        }
+      if(seg.conveyorVelZ && !seg.id.includes('_crown_') && !seg.id.includes('_mail_') && !seg.id.includes('short')&&!overlay){
+        const sign=seg.xCenter<0?-1:1,block=part(assets.toolroom,'Motor_M7');
+        block.position.copy(localToWorld(sign*(seg.width*.5+.36),-.48,slopeLen*.5-1.35));block.rotation.y=sign>0?Math.PI:0;this.addCourseObject(block);
       }
 
       if (seg.surface === 'start_grid' || seg.surface === 'start_ramp') continue;
 
+      if(seg.xEnd!==undefined){
+        if(!seg.hasLeftRail&&!seg.hasRightRail)continue;
+        // The guard follows the skew bed, not the upstream x coordinate.
+        const j=new Jig();for(const side of [-1,1]){
+          if(side<0?!seg.hasLeftRail:!seg.hasRightRail)continue;
+          const p=(x:number,y:number,z:number):[number,number,number]=>[x+side*(seg.width*.5-.16),y,z];
+          const inlet=WORKS.find(m=>m.kind==='feed'&&m.bed===seg.id&&m.side===side);
+          const at=(z:number)=>p(deckCenterAt(seg,z),seg.yStart+dy*(seg.zStart-z)/dz,z);
+          if(inlet){const a=inlet.z+inlet.d/2+.35,b=inlet.z-inlet.d/2-.35;railing(j,at(seg.zStart),at(a));railing(j,at(b),at(seg.zEnd));
+            const p0=at(a),p1=at(b);p0[1]+=Math.max(inlet.h+.26,1.17);p1[1]+=Math.max(inlet.h+.26,1.17);j.span(p0,p1,.15,.13,C.gold);}
+          else railing(j,at(seg.zStart),at(seg.zEnd));
+        }this.root.add(j.finish(this.millPaint,'Lisses biaisées • '+seg.id,true));continue;
+      }
       // Batched Tubular Yellow Safety Guardrails + Dark-Steel Footplates
       for (const side of [-1, 1]) {
         if ((side < 0 && !seg.hasLeftRail) || (side > 0 && !seg.hasRightRail)) continue;
         const rx = side * (seg.width * 0.5 - 0.16);
 
+        // The shoes pass through two low bearing pockets, not through a rail.
+        // A continuous high hoop still marks the same lateral track limit.
+        const ports=WORKS.filter(m=>m.z<=seg.zStart&&m.z>=seg.zEnd&&Math.abs(m.y-midY)<4&&m.side===side&&
+          (m.kind==='ram'||m.kind==='feed'&&Math.abs(seg.xCenter+rx-m.x)<m.travel+m.w/2+.14)).sort((a,b)=>b.z-a.z);
+        if(ports.length){const rail=new Jig(),x=seg.xCenter+rx,at=(z:number,h=0):[number,number,number]=>[x,seg.yStart+dy*(seg.zStart-z)/dz+h,z];
+          let from=seg.zStart;
+          for(const port of ports){const a=Math.min(from,port.z+port.d*.5+.41),b=Math.max(seg.zEnd,port.z-port.d*.5-.41);
+            if(from>a)railing(rail,at(from),at(a));from=b;
+            const hoop=Math.max(1.17,port.h+.23);rail.span(at(a,hoop),at(b,hoop),.14,.12,C.gold);for(const z of [a,b])rail.span(at(z,.035),at(z,hoop),.13,.14,C.gold);}
+          if(from>seg.zEnd)railing(rail,at(from),at(seg.zEnd));
+          this.root.add(rail.finish(this.millPaint,'Passages de tiges • '+seg.id,true));continue;}
         const pTop = localToWorld(rx, 1.10, 0);
         const topG = new THREE.CylinderGeometry(0.072, 0.072, slopeLen, 8, slices);
         topG.rotateX(Math.PI * 0.5);
@@ -683,6 +646,8 @@ export class TriOrDieWorld {
     const arch = assets.startingGrid.arch.clone(true);
     arch.position.z = START_ARCH_Z;
     const robots = assets.startingGrid.robots.clone(true);
+    batchRigidLinks(robots);
+    for (const name of ['GMobile','DMobile']){const joint=robots.getObjectByName(name);if(joint)this.startAxes.push(joint);}
     for (const assembly of [banks, arch, robots]) {
       assembly.traverse((object) => {
         if (object instanceof THREE.Mesh) {
@@ -732,15 +697,8 @@ export class TriOrDieWorld {
   private buildSortingFactoryComplex(assets: LoadedAssets) {
     buildSortingWorks(this.addProcessingMesh, this.processingMaterials);
 
-    // CITEO Sorting Portals (batched frames + clean 1-call sign plates!)
+    const fitOpticalHead=makeOpticalHeadPainter(this.addProcessingMesh,this.processingMaterials);
     for (const sp of SORTING_PORTALS) {
-      const texKey =
-        sp.kind === 'BAC_JAUNE'
-          ? 'portal_bac_jaune'
-          : sp.kind === 'REEMPLOI'
-          ? 'portal_reemploi'
-          : 'portal_optique';
-      const signTex = assets.envTextures.get(texKey)!;
       const frameColor =
         sp.kind === 'BAC_JAUNE' ? 0xf4ff00 : sp.kind === 'REEMPLOI' ? 0x00b878 : 0x1070ff;
 
@@ -771,49 +729,12 @@ export class TriOrDieWorld {
         emissiveIntensity: 0.14,
       });
 
-      for (const sx of [-1, 1]) {
-        this.pushStaticGeo(
-          new RoundedBoxGeometry(0.72, sp.height + 1.85, 1.05, 2, 0.10),
-          frameMat,
-          sp.x + sx * (sp.width * 0.5),
-          sp.yBase + (sp.height + 1.85) * 0.5,
-          sp.z
-        );
-        this.pushStaticGeo(
-          new RoundedBoxGeometry(1.02, 0.48, 1.28, 2, 0.08),
-          this.matDarkSteel,
-          sp.x + sx * (sp.width * 0.5),
-          sp.yBase + 0.24,
-          sp.z
-        );
-      }
-
-      this.pushStaticGeo(
-        new RoundedBoxGeometry(sp.width + 0.85, 2.55, 1.12, 2, 0.12),
-        frameMat,
-        sp.x,
-        sp.yBase + sp.height + 1.12,
-        sp.z
-      );
-
-      const signMat = new THREE.MeshStandardMaterial({
-        map: signTex,
-        roughness: 0.24,
-        emissiveMap: signTex,
-        emissive: new THREE.Color(0xffffff),
-        emissiveIntensity: 0.26,
-      });
-      for (const szDir of [1, -1]) {
-        const plate = new THREE.Mesh(new THREE.PlaneGeometry(sp.width + 0.4, 2.25), signMat);
-        plate.position.set(sp.x, sp.yBase + sp.height + 1.12, sp.z + szDir * 0.58);
-        if (szDir < 0) plate.rotation.y = Math.PI;
-        this.addCourseObject(plate);
-      }
+      fitOpticalHead(sp,frameMat);
 
       const fieldMat = new THREE.MeshBasicMaterial({
         color: frameColor,
         transparent: true,
-        opacity: 0.10,
+        opacity: 0.055,
         side: THREE.DoubleSide,
         depthWrite: false,
       });
@@ -846,123 +767,26 @@ export class TriOrDieWorld {
     buildDescentWorks(this.addProcessingMesh, this.processingMaterials, assets.descentReceiver, assets.descentGranulator, this.root);
   }
 
-  private buildFinishStadiumComplex(assets: LoadedAssets) {
-    const finishDeck = DECK_SEGMENTS[DECK_SEGMENTS.length - 1];
-    const finArch = buildRaceGate('ARRIVÉE', finishDeck.width * 0.5);
-    finArch.position.set(0, 4.0, FINISH_Z);
-    this.addCourseObject(finArch);
-
-    const texBillboard = assets.envTextures.get('billboard_pack_attack')!;
-    const matBillboard = new THREE.MeshStandardMaterial({
-      map: texBillboard,
-      roughness: 0.28,
-      emissiveMap: texBillboard,
-      emissive: new THREE.Color(0xffffff),
-      emissiveIntensity: 0.20,
-    });
-
-    for (const sx of [-1, 1]) {
-      this.pushStaticGeo(new RoundedBoxGeometry(10.5, 16.5, 42.0, 2, 0.24), this.matDarkSteel, sx * 18.8, -2.0, FINISH_Z - 4);
-      this.pushStaticGeo(new RoundedBoxGeometry(9.6, 12.5, 34.0, 2, 0.24), this.matConcrete, sx * 19.6, 12.4, FINISH_Z - 4);
-      this.pushStaticGeo(
-        new THREE.PlaneGeometry(26.0, 3.0),
-        this.matWindowGlow,
-        sx * 14.75,
-        12.2,
-        FINISH_Z - 4,
-        0,
-        sx < 0 ? Math.PI * 0.5 : -Math.PI * 0.5,
-        0,
-        1,
-        1,
-        1,
-        false,
-        9,
-        true
-      );
-      this.pushStaticGeo(new RoundedBoxGeometry(12.2, 1.1, 35.5, 2, 0.14), this.matEmeraldSteel, sx * 18.2, 19.1, FINISH_Z - 4);
-      this.pushStaticGeo(new RoundedBoxGeometry(12.6, 0.55, 36.0, 2, 0.08), this.matYellowSteel, sx * 18.2, 19.9, FINISH_Z - 4);
-
-      const board = new THREE.Mesh(new THREE.PlaneGeometry(14.0, 3.5), matBillboard);
-      board.position.set(sx * 13.5, 8.2, FINISH_Z - 4);
-      board.rotation.y = sx < 0 ? Math.PI * 0.5 : -Math.PI * 0.5;
-      this.addCourseObject(board);
-
-      this.spawnKitBatched(assets, 'Kit_Floodlight_Mast', sx * 13.4, 4.0, FINISH_Z + 14, sx < 0 ? -0.45 : 0.45, 1.22);
-      this.spawnKitBatched(assets, 'Kit_Floodlight_Mast', sx * 13.4, 4.0, FINISH_Z - 22, sx < 0 ? -0.45 : 0.45, 1.22);
-      // Positioned cleanly upstream of the billboard so PACK ATTACK reads 100% unobstructed!
-      this.spawnKitBatched(assets, 'Kit_Speaker_Mast', sx * 12.6, 4.0, FINISH_Z + 11.5, sx < 0 ? 1.2 : -1.2, 1.02);
-      this.spawnKitBatched(assets, 'Kit_Crate_Yellow', sx * 12.8, 4.0, FINISH_Z - 14, sx * 0.2, 1.05);
-      this.spawnKitBatched(assets, 'Kit_Crate_Emerald', sx * 12.6, 4.0, FINISH_Z - 17, -sx * 0.15, 1.0);
-    }
-
-    // Monumental CITEO Championship Pavilion & Curved Viaduct Backdrop behind Finish Line (Z = -1398)!
-    this.pushStaticGeo(new RoundedBoxGeometry(28.0, 26.0, 14.0, 2, 0.26), this.matDarkSteel, 0, 6.0, FINISH_Z - 76);
-    this.pushStaticGeo(new THREE.PlaneGeometry(22.0, 3.8), this.matWindowGlow, 0, 13.5, FINISH_Z - 68.9, 0, 0, 0, 1, 1, 1, false, 9, true);
-    this.pushStaticGeo(new RoundedBoxGeometry(29.0, 1.4, 15.0, 2, 0.14), this.matEmeraldSteel, 0, 19.5, FINISH_Z - 76);
-    for (const sx of [-1, 1]) {
-      this.pushStaticGeo(new THREE.CylinderGeometry(5.0, 5.2, 36.0, 24), this.matConcreteWarm, sx * 21.0, 8.0, FINISH_Z - 72);
-      this.pushStaticGeo(new THREE.CylinderGeometry(5.3, 5.3, 1.8, 24), this.matYellowSteel, sx * 21.0, 26.2, FINISH_Z - 72);
-    }
-  }
-
   private buildStaticBarriers(assets: LoadedAssets) {
-    const texHazard = assets.envTextures.get('hazard_stripes')!;
-    const texSign = assets.envTextures.get('sign_chevrons')!;
-    const matHazard = new THREE.MeshStandardMaterial({ map: texHazard, roughness: 0.36, metalness: 0.18 });
-    const matEmerald = new THREE.MeshStandardMaterial({ map: texSign, roughness: 0.32, metalness: 0.22 });
-
     for (const b of STATIC_BARRIERS) {
-      const yaw = b.rotY ?? 0;
-      const centerY = b.yBase + b.height * 0.5;
-      const frame = b.style === 'emerald' ? this.matEmeraldSteel : this.matDarkSteel;
-      const rubber = this.processingMaterials.rubber;
-      const bevel = Math.min(0.14, Math.min(b.width, b.height, b.depth) * 0.14);
-      this.pushStaticGeo(new RoundedBoxGeometry(b.width, b.height, b.depth - 0.05, 2, bevel),
-        frame, b.x, centerY, b.z, 0, yaw);
-
-      if (b.style !== 'divider') {
-        const face = b.style === 'emerald' ? matEmerald : matHazard;
-        const border = Math.min(0.27, b.height * 0.15);
-        for (const side of [-1, 1]) {
-          const depth = side * (b.depth * 0.5 - 0.009);
-          this.pushStaticGeo(new THREE.PlaneGeometry(b.width - border * 2.9, b.height - border * 1.88),
-            face, b.x + Math.sin(yaw) * depth, centerY, b.z + Math.cos(yaw) * depth,
-            0, yaw + (side < 0 ? Math.PI : 0), 0, 1, 1, 1, false, 4, true);
-        }
-        for (const side of [-1, 1]) {
-          const offset = side * (b.width / 2 - border * 0.46);
-          this.pushStaticGeo(new RoundedBoxGeometry(border * 0.95, b.height * 0.91, b.depth, 2, 0.06),
-            rubber, b.x + Math.cos(yaw) * offset, centerY, b.z - Math.sin(yaw) * offset, 0, yaw);
-        }
+      if(b.style==='divider') {
+        // Folded-steel splitter: sloping base and replaceable wear rail,
+        // contained in the existing box envelope.
+        const j=new Jig(),h=b.height,w=b.width,d=b.depth;
+        j.web([[-w*.49,.02],[w*.49,.02],[w*.49,h*.18],[w*.34,h*.67],[w*.31,h*.94],[-w*.31,h*.94],[-w*.34,h*.67],[-w*.49,h*.18]],0,d-.025,C.iron,.015);
+        j.box(0,h*.96,0,w*.64,h*.08,d-.039,C.gold);j.box(0,h*.39,d*.5,w*.68,h*.48,.03,C.cream);
+        const m=j.finish(this.millPaint,'Séparateur • '+b.id);m.position.set(b.x,b.yBase,b.z);this.addCourseObject(m);
+        continue;
       }
-
-      if (b.style !== 'divider') {
-        this.pushStaticGeo(
-          new RoundedBoxGeometry(b.width + 0.24, 0.20, b.depth + 0.24, 2, 0.05),
-          this.matDarkSteel,
-          b.x,
-          b.yBase + 0.10,
-          b.z,
-          0,
-          b.rotY ?? 0,
-          0,
-          1,
-          1,
-          1,
-          false
-        );
-      }
+      const check=b.id.startsWith('b_s3_'),deflect=b.id.startsWith('b_s8_');
+      const shoe=part(assets.toolroom,check?'Stop_CV':deflect?'Deflector_D8':'Buffer_H2');shoe.name='Butée • '+b.id;
+      shoe.scale.set(b.width/3,b.height/(check ? .82 : 1.5),b.depth/(check ? .79 : 1.41));shoe.position.set(b.x,b.yBase,b.z);shoe.rotation.y=b.rotY??0;this.addCourseObject(shoe);
     }
   }
 
   private buildDynamicMachinery(assets: LoadedAssets) {
-    const texHazard = assets.envTextures.get('hazard_stripes')!;
-    const texSign = assets.envTextures.get('sign_chevrons')!;
     const texSweepDecal = assets.envTextures.get('sweeper_zone_decal')!;
 
-    const matPusher = new THREE.MeshStandardMaterial({ map: texHazard, color: 0xecd77e, roughness: 0.52, metalness: 0.07 });
-    const matPlatSide = new THREE.MeshStandardMaterial({ map: texSign, roughness: 0.34 });
     const matSweepDecal = new THREE.MeshBasicMaterial({
       map: texSweepDecal,
       transparent: true,
@@ -973,18 +797,12 @@ export class TriOrDieWorld {
     });
 
     for (const sw of SWEEPERS) {
-      const clone = assets.sweeperTemplate.clone(true);
-      clone.traverse((c) => {
-        if ((c as THREE.Mesh).isMesh) {
-          c.castShadow = true;
-          c.receiveShadow = true;
-        }
-      });
-      clone.position.set(sw.x, sw.yBase, sw.z);
-      if (sw.scale) clone.scale.setScalar(sw.scale);
-      this.addCourseObject(clone);
-      const rotor = clone.getObjectByName('Pivot_Rotor') ?? clone;
-      this.animatedSweepers.push({ spec: sw, rotor });
+      const scale=sw.scale??1,clone=new THREE.Group();clone.name='Répartiteur • '+sw.id;
+      const foot=part(assets.toolroom,'Bearing_DR');foot.scale.setScalar(scale);clone.add(foot);
+      const rotor=new THREE.Group();rotor.position.y=.78*scale;clone.add(rotor);
+      const boss=part(assets.toolroom,'Rotor_DR');boss.scale.setScalar(scale);rotor.add(boss);
+      for(let k=0;k<4;k++){const blade=part(assets.toolroom,'Wing_DR');blade.rotation.y=k*Math.PI/2;blade.scale.set(sw.armRadius/3,scale,scale);rotor.add(blade);}
+      clone.position.set(sw.x,sw.yBase,sw.z);this.addCourseObject(clone);this.animatedSweepers.push({spec:sw,rotor});
 
       const diam = sw.armRadius * 2.08;
       const decalGeo = new THREE.PlaneGeometry(diam, diam);
@@ -994,40 +812,12 @@ export class TriOrDieWorld {
       this.addCourseObject(decal);
     }
 
-    const kraft = new THREE.MeshStandardMaterial({ color: 0xa46e38, roughness: 0.93 });
-    const kraftSide = new THREE.MeshStandardMaterial({ color: 0xbd8a55, roughness: 0.9 });
-    const tapeMat = new THREE.MeshStandardMaterial({ color: 0xe7c78c, roughness: 0.75 });
-    const paperLabel = new THREE.MeshStandardMaterial({ color: 0xf1ebd9, roughness: 0.88 });
-    for (const pb of PUSHER_BLOCKS) {
-      const mesh = new THREE.Group();
-      const housing = pb.cargo
-        ? new THREE.Mesh(new THREE.BoxGeometry(pb.width, pb.height, pb.depth),
-          [kraft, kraft, kraftSide, kraft, kraftSide, kraftSide])
-        : new THREE.Mesh(new RoundedBoxGeometry(pb.width, pb.height, pb.depth, 2, 0.12), this.matDarkSteel);
-      housing.castShadow = true;
-      housing.receiveShadow = true;
-      mesh.add(housing);
-
-      if (pb.cargo) {
-        const tape = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.012, pb.depth + 0.014), tapeMat);
-        tape.position.y = pb.height * 0.5;
-        mesh.add(tape);
-        for (const side of [-1, 1]) {
-          const tapeEnd = new THREE.Mesh(new THREE.BoxGeometry(0.22, pb.height * 0.29, 0.012), tapeMat);
-          tapeEnd.position.set(0, pb.height * 0.355, side * pb.depth * 0.5);
-          const label = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.23, 0.014), paperLabel);
-          label.position.set(0.48, 0.11, side * pb.depth * 0.5);
-          mesh.add(tapeEnd, label);
-        }
-      } else {
-        const fascia = new THREE.Mesh(new RoundedBoxGeometry(pb.width - 0.19, pb.height * 0.58, 0.09, 2, 0.035), matPusher);
-        fascia.position.set(0, 0.03, pb.depth * 0.5 - 0.025);
-        fascia.receiveShadow = true;
-        mesh.add(fascia);
-        const rubberLip = new THREE.Mesh(new THREE.BoxGeometry(pb.width - 0.21, 0.085, 0.035), this.matBrushedAlu);
-        rubberLip.position.set(0, pb.height * 0.41, pb.depth * 0.5 + 0.005);
-        rubberLip.receiveShadow = true;
-        mesh.add(rubberLip);
+    for (const [index,pb] of PUSHER_BLOCKS.entries()) {
+      const mesh=new THREE.Group();mesh.name=(pb.cargo?'Transfert colis • ':'Navette du compacteur • ')+pb.id;
+      if(pb.cargo)mesh.add(this.stock(index,pb.width,pb.height,pb.depth));
+      else {
+        const shoe=part(assets.toolroom,'Buffer_H2');shoe.position.y=-pb.height/2;shoe.scale.set(pb.width/3,pb.height/1.5,pb.depth/1.41);mesh.add(shoe);
+        for(const side of [-1,1])this.pushStaticGeo(new THREE.BoxGeometry(pb.amplitudeX*2+pb.width,.035,.095),this.matBrushedAlu,pb.xBase,pb.yBase+.018,pb.z+side*.48);
       }
       mesh.position.set(pb.xBase, pb.yBase + pb.height * 0.5, pb.z);
       this.addCourseObject(mesh);
@@ -1058,30 +848,31 @@ export class TriOrDieWorld {
     for (const mp of MOVING_PLATFORMS) {
       const grp = new THREE.Group();
       const dz = mp.zStart - mp.zEnd;
-      const slab = new THREE.Mesh(
-        new RoundedBoxGeometry(mp.width, 0.76, dz, 2, 0.08),
-        [matPlatSide, matPlatSide, this.matYellowSteel, this.matDarkSteel, matPlatSide, matPlatSide]
-      );
-      slab.position.y = -0.38;
-      slab.castShadow = true;
-      slab.receiveShadow = true;
-      grp.add(slab);
-
-      const underFrame = new THREE.Mesh(new THREE.BoxGeometry(mp.width * 0.82, 0.45, dz * 0.88), this.matDarkSteel);
-      underFrame.position.y = -0.92;
-      grp.add(underFrame);
+      const socket=new Jig(),mid=(mp.zStart+mp.zEnd)*.5,by=mp.yBase;
+      for(const k of [-1,1]){const x=mp.xBase+k*mp.width*.37;socket.box(x,(by-3.15-10.61)/2,mid,.68,by-3.15+10.61,.92,C.iron);socket.box(x,by-3.04,mid,1.18,.28,1.38,C.jade);
+        if(mp.moveAxis==='y')socket.rod([x,by-3,mid],[x,by-1.48,mid],.322,C.leaf,.322,20);
+        else socket.span([x-mp.amplitude,by-2.18,mid],[x+mp.amplitude,by-2.18,mid],.32,.35,C.zinc,1);}
+      this.root.add(socket.finish(this.millPaint,'Berceau du levage • '+mp.id,true));
+      const j=new Jig(),half=mp.width/2,rows=Math.ceil(dz/1.18);
+      for(let n=0;n<rows;n++){const z=-dz/2+(n+.5)*dz/rows;
+        j.box(0,-.13,z,mp.width-.18,.25,dz/rows-.045,n%3===0?C.cream:C.zinc,1);
+        for(const s of [-1,1]){j.box(s*(half-.22),.002,z,.18,.015,dz/rows*.64,C.gold);j.rod([s*(half-.54),-.02,z],[s*(half-.54),.012,z],.064,C.iron,.064,6);}}
+      for(const s of [-1,1]){j.box(s*(half-.12),-.47,0,.23,.93,dz,C.blue);j.box(s*(half-.10),-.15,0,.25,.19,dz,C.gold);}
+      for(const offset of [-.38,0,.38])j.box(0,-.75,dz*offset,mp.width-.1,.37,.49,C.ink);
+      for(const x of [-half*.74,half*.74])j.rod([x,-2.14,0],[x,-.79,0],.23,C.zinc,.23,16,1);
+      grp.name='Table mobile • '+mp.id;grp.add(j.finish(this.millPaint,'Plateau assemblé'));
 
       grp.position.set(mp.xBase, mp.yBase, (mp.zStart + mp.zEnd) * 0.5);
       this.addCourseObject(grp);
       this.animatedPlatforms.push({ spec: mp, group: grp });
     }
 
-    const rollerTex = this.cloneTiledTexture(texHazard, 4, 1);
-    const rMat = new THREE.MeshStandardMaterial({ map: rollerTex, roughness: 0.28, metalness: 0.30 });
     for (const rol of ROLLERS) {
-      const cylGeo = new THREE.CylinderGeometry(rol.radius, rol.radius, rol.width, 28);
-      cylGeo.rotateZ(Math.PI * 0.5);
-      const mesh = new THREE.Mesh(cylGeo, rMat);
+      const j=new Jig(),w=rol.width,r=rol.radius;
+      j.rod([-w/2,0,0],[w/2,0,0],r*.81,C.zinc,r*.81,28,1);
+      for(let k=0;k<7;k++){const x=-w/2+w*k/7;j.rod([x+.028,0,0],[x+w/7-.028,0,0],r,k%3===1?C.gold:C.tyre,r,28,k%3===1?0:2);}
+      for(let k=0;k<4;k++){const a=k*Math.PI/2;j.span([-w*.48,r*.99*Math.cos(a),r*.99*Math.sin(a)],[w*.48,r*.99*Math.cos(a),r*.99*Math.sin(a)],.05,.055,C.cream);}
+      const mesh=j.finish(this.millPaint,'Tambour de renvoi • '+rol.id);
       mesh.position.set(rol.x, rol.yCenter, rol.z);
       mesh.castShadow = true;
       mesh.receiveShadow = true;
@@ -1099,16 +890,17 @@ export class TriOrDieWorld {
       }
     }
 
+    const enamel=new THREE.MeshStandardMaterial({map:assets.envTextures.get('work_enamels'),roughness:.51,metalness:.15});
     for (const rob of ROBOT_ARMS) {
       if (rob.id === 'rob_start_L' || rob.id === 'rob_start_R') continue;
-      const rig = assembleRobotArm(assets.robotArmTemplate, rob);
+      const rig = rob.cycle?sortingHead(assets.toolroom,rob,this.stock,this.millPaint,enamel):assembleRobotArm(assets.toolroom,rob,this.stock,rob.id.endsWith('_1')||rob.id.endsWith('_3'));
       this.addCourseObject(rig.arm);
       this.animatedRobots.push(rig);
     }
 
     for (const fan of FANS) {
       const isDescentTurbine = fan.z < -970 && fan.z > -1140 && fan.windRange === 0;
-      const clone = isDescentTurbine ? buildExtractionTurbine() : assets.fanTemplate.clone(true);
+      const clone = isDescentTurbine ? buildExtractionTurbine() : blower(fan,this.millPaint,enamel);
       clone.traverse((c) => {
         if ((c as THREE.Mesh).isMesh) {
           c.castShadow = true;
@@ -1119,8 +911,10 @@ export class TriOrDieWorld {
       clone.position.set(x, fan.yBase, fan.z);
       clone.rotation.y = fan.rotY;
       this.addCourseObject(clone);
-      const rotor = clone.getObjectByName('Pivot_Rotor') ?? clone;
-      this.animatedFans.push({ spec: fan, rotor });
+      const rotor = clone.getObjectByName('Pivot_Rotor');
+      if(rotor){this.animatedFans.push({spec:fan,rotor});
+        const bed=new Jig(),base=-10.63-fan.yBase;bed.box(0,base*.5,-.38,4.41,-base,2.76,0x738381);bed.box(0,-.21,-.38,4.65,.42,2.98,C.iron);clone.add(bed.finish(this.millPaint,'Massif du ventilateur'));}
+
     }
   }
 
@@ -1128,10 +922,10 @@ export class TriOrDieWorld {
     const boostTex = assets.envTextures.get('boost_pad')!;
     const padMat = new THREE.MeshStandardMaterial({
       map: boostTex,
-      roughness: 0.22,
+      roughness: 0.49, metalness:.10,
       emissiveMap: boostTex,
       emissive: new THREE.Color(0xffffff),
-      emissiveIntensity: 0.44,
+      emissiveIntensity: 0.26,
     });
 
     for (const bp of BOOST_PADS) {
@@ -1167,20 +961,27 @@ export class TriOrDieWorld {
       );
     }
 
-    const tokGeo = new THREE.OctahedronGeometry(0.52, 0);
-    const tokMat = new THREE.MeshStandardMaterial({
-      color: PALETTE.electricYellowInt,
-      emissive: new THREE.Color(0x88ff00),
-      emissiveIntensity: 0.55,
-      roughness: 0.16,
-      metalness: 0.45,
-    });
+    // Minted three-R deposit tokens: a metal rim and two legible faces, all
+    // in one indexed primitive. Sidewall uses a reserved swatch on the map.
+    const stamp=document.createElement('canvas');stamp.width=stamp.height=256;
+    const c=stamp.getContext('2d')!;c.fillStyle='#e5a420';c.fillRect(0,0,256,256);
+    c.fillStyle='#f5ce43';c.beginPath();c.arc(128,128,124,0,Math.PI*2);c.fill();
+    c.strokeStyle='#31523a';c.lineWidth=5;c.beginPath();c.arc(128,128,102,0,Math.PI*2);c.stroke();
+    c.fillStyle='#174b37';c.textAlign='center';c.textBaseline='middle';c.font='italic 900 103px PackDisplay';c.fillText('3R',126,130);
+    for(let i=0;i<24;i++){c.save();c.translate(128,128);c.rotate(i*Math.PI/12);c.fillRect(-2,-117,4,8);c.restore();}
+    const coinTex=new THREE.CanvasTexture(stamp);coinTex.colorSpace=THREE.SRGBColorSpace;coinTex.anisotropy=8;
+    const tokGeo=new THREE.CylinderGeometry(.45,.45,.12,24).rotateX(Math.PI/2);
+    const uv=tokGeo.getAttribute('uv'),n=tokGeo.getAttribute('normal');
+    for(let i=0;i<n.count;i++) if(Math.abs(n.getZ(i))<.8)uv.setXY(i,.01,.01);
+    const tokMat=new THREE.MeshStandardMaterial({map:coinTex,roughness:.29,metalness:.45,
+      emissiveMap:coinTex,emissive:0xffffff,emissiveIntensity:.19});
 
     for (const tok of ECO_TOKENS) {
       const m = new THREE.Mesh(tokGeo, tokMat);
       m.position.set(tok.x, tok.y, tok.z);
       m.castShadow = true;
       this.addCourseObject(m);
+      m.userData.startY=tok.y; m.userData.heading=courseYaw(tok.z);
       this.tokenMeshes.set(tok.id, m);
     }
   }
@@ -1202,12 +1003,24 @@ export class TriOrDieWorld {
     }
   }
 
-  public update(raceTime: number, dt: number, cameraPos: THREE.Vector3, playerCollectedTokens?: Set<string>, station = cameraPos.z) {
-    this.skyDome.position.set(cameraPos.x, cameraPos.y * 0.35, cameraPos.z);
-    this.startSkyBlend.value = THREE.MathUtils.smoothstep(station, -68, -36);
+  // Presentation only. Station advances along the folded track, not world -Z.
+  public distantTrim=false;public approachSpeed=0;
+  public update(raceTime: number, dt: number, cameraPos: THREE.Vector3, playerCollectedTokens?: Set<string>, station = cameraPos.z, survey = false, ceremony= raceTime) {
+    this.skyDome.position.set(cameraPos.x, survey ? cameraPos.y : cameraPos.y * 0.35, cameraPos.z);
+    this.banners(ceremony,cameraPos,survey);
+    for(const [i,ring] of this.startAxes.entries())ring.rotation.y=(i?-1:1)*(.29*Math.sin(ceremony*1.54+i*.86)+.11*Math.sin(ceremony*3.08+i*.43));
+    this.dispatch.update(raceTime,cameraPos,survey);
+    this.cullDistrict(cameraPos,survey);this.cullCampus(cameraPos,survey,this.distantTrim);this.cullJunctions(station,cameraPos,survey);
+    this.works.update(raceTime,station,survey);
+    for(const {tex,k} of this.reversing)tex.offset.y=(drumDrive(k,raceTime).distance/2.8)%1;
+    this.driveBeds(raceTime,station,survey);this.drivePlant(raceTime,station,survey);this.driveReturn(raceTime,station,survey);
+    for(const {object,center,reach,station:z,lane,radius} of this.distanceGroups){
+      const ahead=station-z,range=reach*(this.distantTrim&&!lane?.72:1);
+      object.visible=survey || (lane&&ahead>=-radius-8&&ahead<radius+28+2.5*this.approachSpeed) || cameraPos.distanceToSquared(center)<range*range*(object.visible?1.08:.94);
+    }
 
     for (const ct of this.conveyorTextures) {
-      ct.tex.offset.y = (ct.tex.offset.y + ct.speed * dt) % 1.0;
+      ct.tex.offset.y = (ct.speed * raceTime) % 1.0;
     }
 
     for (const sw of this.animatedSweepers) {
@@ -1240,8 +1053,8 @@ export class TriOrDieWorld {
       const collected = playerCollectedTokens ? playerCollectedTokens.has(id) : false;
       mesh.visible = !collected;
       if (!collected) {
-        mesh.rotation.y = raceTime * 2.8;
-        mesh.position.y += Math.sin(raceTime * 4.5 + mesh.position.z) * 0.0025;
+        mesh.rotation.y = mesh.userData.heading + raceTime * 1.85;
+        mesh.position.y = mesh.userData.startY + Math.sin(raceTime * 3.6 + mesh.position.z) * .075;
       }
     }
   }

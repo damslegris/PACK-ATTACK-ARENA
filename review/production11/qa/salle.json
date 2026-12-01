@@ -1,0 +1,161 @@
+{
+  "checkout": "4ba3c3faa3ab2f7ecce76bee94a4d3d0f8657bf4",
+  "browser": "131.0.6778.0",
+  "pairs": [
+    [
+      "A",
+      "HIGH"
+    ],
+    [
+      "A",
+      "MEDIUM"
+    ],
+    [
+      "A",
+      "PERFORMANCE"
+    ],
+    [
+      "B",
+      "HIGH"
+    ],
+    [
+      "B",
+      "MEDIUM"
+    ],
+    [
+      "B",
+      "PERFORMANCE"
+    ],
+    [
+      "C-tri",
+      "HIGH"
+    ],
+    [
+      "C-tri",
+      "MEDIUM"
+    ],
+    [
+      "C-tri",
+      "PERFORMANCE"
+    ],
+    [
+      "D-quai",
+      "HIGH"
+    ],
+    [
+      "D-quai",
+      "MEDIUM"
+    ],
+    [
+      "D-quai",
+      "PERFORMANCE"
+    ],
+    [
+      "E-bocal",
+      "HIGH"
+    ],
+    [
+      "E-bocal",
+      "MEDIUM"
+    ],
+    [
+      "E-bocal",
+      "PERFORMANCE"
+    ]
+  ],
+  "media": [
+    {
+      "file": "films/affiche.mp4",
+      "size": [
+        1088,
+        612
+      ],
+      "time": 1,
+      "duration": 8.85,
+      "range": 206,
+      "invalid": 416
+    },
+    {
+      "file": "films/depart.mp4",
+      "size": [
+        640,
+        360
+      ],
+      "time": 1,
+      "duration": 3.3,
+      "range": 206,
+      "invalid": 416
+    },
+    {
+      "file": "films/normal.mp4",
+      "size": [
+        640,
+        360
+      ],
+      "time": 1,
+      "duration": 3,
+      "range": 206,
+      "invalid": 416
+    },
+    {
+      "file": "films/tri.mp4",
+      "size": [
+        640,
+        360
+      ],
+      "time": 1,
+      "duration": 2.3,
+      "range": 206,
+      "invalid": 416
+    }
+  ],
+  "verified": [
+    "images/10/A-HIGH-reference.jpg",
+    "images/11/A-HIGH-reference.jpg",
+    "images/10/A-MEDIUM-reference.jpg",
+    "images/11/A-MEDIUM-reference.jpg",
+    "images/10/A-PERFORMANCE-reference.jpg",
+    "images/11/A-PERFORMANCE-reference.jpg",
+    "images/10/B-HIGH-reference.jpg",
+    "images/11/B-HIGH-reference.jpg",
+    "images/10/B-MEDIUM-reference.jpg",
+    "images/11/B-MEDIUM-reference.jpg",
+    "images/10/B-PERFORMANCE-reference.jpg",
+    "images/11/B-PERFORMANCE-reference.jpg",
+    "images/10/C-tri-HIGH-reference.jpg",
+    "images/11/C-tri-HIGH-reference.jpg",
+    "images/10/C-tri-MEDIUM-reference.jpg",
+    "images/11/C-tri-MEDIUM-reference.jpg",
+    "images/10/C-tri-PERFORMANCE-reference.jpg",
+    "images/11/C-tri-PERFORMANCE-reference.jpg",
+    "images/10/D-quai-HIGH-reference.jpg",
+    "images/11/D-quai-HIGH-reference.jpg",
+    "images/10/D-quai-MEDIUM-reference.jpg",
+    "images/11/D-quai-MEDIUM-reference.jpg",
+    "images/10/D-quai-PERFORMANCE-reference.jpg",
+    "images/11/D-quai-PERFORMANCE-reference.jpg",
+    "images/10/E-bocal-HIGH-reference.jpg",
+    "images/11/E-bocal-HIGH-reference.jpg",
+    "images/10/E-bocal-MEDIUM-reference.jpg",
+    "images/11/E-bocal-MEDIUM-reference.jpg",
+    "images/10/E-bocal-PERFORMANCE-reference.jpg",
+    "images/11/E-bocal-PERFORMANCE-reference.jpg",
+    "films/affiche.mp4",
+    "images/titre.jpg",
+    "films/depart.mp4",
+    "images/depart.jpg",
+    "films/normal.mp4",
+    "images/normal.jpg",
+    "films/tri.mp4",
+    "images/tri.jpg",
+    "index.html",
+    "salle.js",
+    "salle.css",
+    "qa/paires.json",
+    "cadence.md",
+    "postes.md",
+    "README.md",
+    "validation.md"
+  ],
+  "errors": []
+}

@@ -1,0 +1,55 @@
+{
+  "cinema/regime.mp4": {
+    "frames": 13,
+    "fps": 10,
+    "seconds": 1.3,
+    "distinct": 13,
+    "blank": 0,
+    "sha256": "52d169c8632686f4c705ec6025ffb0dd14bc5de9ab35d950c6539ccbb0067367"
+  },
+  "cinema/manuel.mp4": {
+    "frames": 16,
+    "fps": 10,
+    "seconds": 1.6,
+    "distinct": 16,
+    "blank": 0,
+    "sha256": "715de7a6e13f52deecc029161ae51193f319507500d063d403769aec59d96e0c"
+  },
+  "cinema/tri.mp4": {
+    "frames": 29,
+    "fps": 10,
+    "seconds": 2.9,
+    "distinct": 29,
+    "blank": 0,
+    "sha256": "07f67ec3dfbffce6c57a75d7f82c6c1d60a795e45040339bb185bc51d3191018"
+  },
+  "cinema/tournette.mp4": {
+    "frames": 192,
+    "fps": 10,
+    "seconds": 19.2,
+    "distinct": 192,
+    "blank": 0,
+    "sha256": "e69fb72bc06f85b9e5799b87ef404e6620752824afbd7441a766cc1a36992576"
+  },
+  "regie/navigation.mp4": {
+    "frames": 113,
+    "fps": 10,
+    "seconds": 11.3,
+    "distinct": 113,
+    "blank": 0,
+    "sha256": "69a79053e21c6daf16332dc444efc12b026b9e72c18f1bba78286abeeaad0f23"
+  },
+  "cinema/course.mp4": {
+    "frames": 573,
+    "fps": 5,
+    "seconds": 114.6,
+    "distinct": 572,
+    "blank": 0,
+    "sha256": "1c9304831379023f8412e5c384ea2f4805d4aa92aad70bb660ff50a3e16ec477"
+  },
+  "cinema/timbres.m4a": {
+    "seconds": 5.201269841269841,
+    "sha256": "deed2b842d136af02ab62b670bace8877de17c19051d0bf73028d47c5ea54f6b",
+    "samplesAt44100": 229376
+  }
+}

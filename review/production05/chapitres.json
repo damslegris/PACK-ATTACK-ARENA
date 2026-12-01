@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Convoyeurs",
+    "station": 162,
+    "at": 17.2
+  },
+  {
+    "title": "Galeries",
+    "station": 296,
+    "at": 27.7
+  },
+  {
+    "title": "Trois portiques",
+    "station": 551,
+    "at": 45.8
+  },
+  {
+    "title": "Presses",
+    "station": 604,
+    "at": 48.5
+  },
+  {
+    "title": "Balanciers",
+    "station": 748,
+    "at": 59.2
+  },
+  {
+    "title": "Quai",
+    "station": 1105,
+    "at": 81.5
+  },
+  {
+    "title": "Dernier départ",
+    "station": 1287,
+    "at": 93.2
+  }
+]

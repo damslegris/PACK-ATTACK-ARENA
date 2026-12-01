@@ -1,0 +1,45 @@
+{
+  "build": {
+    "production": "12",
+    "sourceRevision": "7681c9bf051edfc6bf887f7830f7653a8c41c3b6"
+  },
+  "marks": 1145,
+  "events": 147,
+  "inputs": 498,
+  "finish": [
+    "RESULTS",
+    109.85,
+    -1348.02,
+    12,
+    7
+  ],
+  "tiers": [
+    {
+      "q": "PERFORMANCE",
+      "aa": "post directionnel",
+      "gl": 0,
+      "map": 1024,
+      "casters": 452,
+      "movers": 452,
+      "protectedStock": 599
+    },
+    {
+      "q": "HIGH",
+      "aa": "MSAA 4×",
+      "gl": 0,
+      "map": 2048,
+      "casters": 1261,
+      "movers": 452,
+      "protectedStock": 599
+    },
+    {
+      "q": "MEDIUM",
+      "aa": "post directionnel",
+      "gl": 0,
+      "map": 1536,
+      "casters": 1261,
+      "movers": 452,
+      "protectedStock": 599
+    }
+  ]
+}

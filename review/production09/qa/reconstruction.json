@@ -1,0 +1,48 @@
+{
+  "source": "33273953edc73e0a86256ba2f062690a3a9a57e3",
+  "inventory": 206,
+  "different": [
+    "assets/art/plant/field-indices.bin",
+    "assets/models/manufacture09/corps_03.glb",
+    "assets/models/manufacture09/equipements.glb"
+  ],
+  "sameBundle": true,
+  "geometry": [
+    {
+      "file": "assets/models/manufacture09/corps_01.glb",
+      "equalMaterialBindsAndOrientedCorners": true,
+      "byteEqual": true
+    },
+    {
+      "file": "assets/models/manufacture09/corps_02.glb",
+      "equalMaterialBindsAndOrientedCorners": true,
+      "byteEqual": true
+    },
+    {
+      "file": "assets/models/manufacture09/corps_03.glb",
+      "equalMaterialBindsAndOrientedCorners": true,
+      "byteEqual": false
+    },
+    {
+      "file": "assets/models/manufacture09/corps_04.glb",
+      "equalMaterialBindsAndOrientedCorners": true,
+      "byteEqual": true
+    },
+    {
+      "file": "assets/models/manufacture09/corps_05.glb",
+      "equalMaterialBindsAndOrientedCorners": true,
+      "byteEqual": true
+    },
+    {
+      "file": "assets/models/manufacture09/corps_06.glb",
+      "equalMaterialBindsAndOrientedCorners": true,
+      "byteEqual": true
+    },
+    {
+      "file": "assets/models/manufacture09/equipements.glb",
+      "equalMaterialBindsAndOrientedCorners": true,
+      "byteEqual": false
+    }
+  ],
+  "signedInputsExact": true
+}

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <title>Régie piste 06 — PACK ATTACK</title>
+    <link rel="stylesheet" href="regie.css" />
+  </head>
+  <body>
+    <main>
+      <header class="mast">
+        <a href="../../">PACK ATTACK<span>®</span></a
+        ><b>ATELIER PARCOURS &nbsp;/&nbsp; RÉGIE 06</b>
+      </header>
+      <section class="intro">
+        <div>
+          <p class="kicker">TRI OR DIE &nbsp; / &nbsp; PASSE DE CONDUITE</p>
+          <h1>Les huit passages.</h1>
+          <p>
+            Huit arrêts du playtest Mac. Une même caméra pour comparer le jeu
+            avant et après intervention.
+          </p>
+        </div>
+        <a class="launch" href="../../">OUVRIR LE JEU ↗</a>
+      </section>
+      <section class="station" aria-label="Comparateur de prises">
+        <nav id="stations" aria-label="Image de playtest"></nav>
+        <div class="ticket">
+          <div class="copy">
+            <span class="kicker" id="co"></span>
+            <h2 id="title">Vérification de la prise…</h2>
+            <p id="anchor"></p>
+            <hr />
+            <p id="change"></p>
+            <p class="note" id="note"></p>
+            <button class="project" id="cut" hidden>
+              Voir ce passage en course ↓
+            </button>
+          </div>
+          <div class="optics">
+            <div class="toolbar">
+              <strong id="lens">CAMÉRA / PILOTE</strong>
+              <div>
+                <button data-mode="references">Mac</button
+                ><button data-mode="avant">05 · Avant</button
+                ><button data-mode="apres" aria-pressed="true">
+                  06 · Après
+                </button>
+              </div>
+            </div>
+            <a id="full"
+              ><img
+                id="photo"
+                width="1120"
+                height="648"
+                alt="Prise de la piste"
+            /></a>
+            <div class="caption">
+              <span id="caption"></span
+              ><a id="src" target="_blank" rel="noopener">Pleine taille ↗</a>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="films">
+        <div>
+          <p class="kicker">BANDE DE CONTRÔLE &nbsp;/&nbsp; 01</p>
+          <h2>Huit prises en course</h2>
+          <p>
+            Extraits d’un seul départ à douze. Touches du navigateur, sans
+            remplacement du joueur par l’IA.
+          </p>
+          <video
+            id="course"
+            aria-label="Huit extraits de conduite"
+            controls
+            preload="metadata"
+            playsinline
+            src="passages.mp4"
+            poster="au-volant.jpg"
+          ></video>
+          <p><a href="passages.mp4">Ouvrir le film</a> · 24,1 s · sans son</p>
+        </div>
+        <div>
+          <p class="kicker">BANDE DE CONTRÔLE &nbsp;/&nbsp; 02</p>
+          <h2>À la régie</h2>
+          <p>
+            Conduite solo, vol sans collision, arrêt de l’atelier, vue nue,
+            retour au pilote et changement de secteur.
+          </p>
+          <video
+            id="solo"
+            aria-label="Démonstration de la régie"
+            controls
+            preload="metadata"
+            playsinline
+            src="inspection.mp4"
+            poster="regie.jpg"
+          ></video>
+          <p>
+            <a href="inspection.mp4">Ouvrir la démonstration</a> · 9,6 s · sans
+            son
+          </p>
+          <details>
+            <summary>Les sept gestes</summary>
+            <ol id="chapters"></ol>
+          </details>
+        </div>
+      </section>
+      <footer>
+        <b>PRODUCTION 06 · 0e4b053d</b
+        ><span
+          ><a href="README.md">Feuille de réception</a> ·
+          <a href="conduite.md">Bilan de piste</a> ·
+          <a href="commandes.md">Commandes</a> ·
+          <a href="performances.md">Performances</a></span
+        >
+      </footer>
+    </main>
+    <script type="module" src="regie.js"></script>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "old": {
+    "production": "09",
+    "sourceRevision": "33273953edc73e0a86256ba2f062690a3a9a57e3"
+  },
+  "new": {
+    "production": "10",
+    "sourceRevision": "71b0f82a06524f058926e645d42b30f498d3b8e9"
+  },
+  "shutter": 10,
+  "marks": [
+    {
+      "file": "depart",
+      "ticks": [
+        4,
+        36
+      ],
+      "frames": 33,
+      "maxStationDifference": 0.0
+    },
+    {
+      "file": "normal",
+      "ticks": [
+        66,
+        74
+      ],
+      "frames": 9,
+      "maxStationDifference": 0.0
+    },
+    {
+      "file": "propulsion",
+      "ticks": [
+        75,
+        88
+      ],
+      "frames": 14,
+      "maxStationDifference": 0.0
+    },
+    {
+      "file": "tri",
+      "ticks": [
+        273,
+        295
+      ],
+      "frames": 23,
+      "maxStationDifference": 0.0
+    }
+  ]
+}

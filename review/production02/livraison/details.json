@@ -1,0 +1,79 @@
+[
+  {
+    "name": "01-manipulateur",
+    "imageSHA256": "900ff781483065b34f9a50a0aa1ec5c953dabcb069c59c39f5c392d85ff83bc9",
+    "referenceSHA256": "900ff781483065b34f9a50a0aa1ec5c953dabcb069c59c39f5c392d85ff83bc9",
+    "playfieldSSIM": 1,
+    "fullMeanAbsRGB": 0
+  },
+  {
+    "name": "02-colis",
+    "imageSHA256": "8d2a0d9f81374082dec4758549e9c23a3de98c585e4d2bb0367e1cf0474ee2b9",
+    "referenceSHA256": "8d2a0d9f81374082dec4758549e9c23a3de98c585e4d2bb0367e1cf0474ee2b9",
+    "playfieldSSIM": 1,
+    "fullMeanAbsRGB": 0
+  },
+  {
+    "name": "03-amortisseur",
+    "imageSHA256": "69835110baabfb4e6725a6e8ee92ade62220b03400d627146aeb4b59783f0b62",
+    "referenceSHA256": "69835110baabfb4e6725a6e8ee92ade62220b03400d627146aeb4b59783f0b62",
+    "playfieldSSIM": 1,
+    "fullMeanAbsRGB": 0
+  },
+  {
+    "name": "04-sous-pont",
+    "imageSHA256": "6de13262d251521a66011990f7f1b8f04919cea03b5b9c21c728fa363fa7caca",
+    "referenceSHA256": "6de13262d251521a66011990f7f1b8f04919cea03b5b9c21c728fa363fa7caca",
+    "playfieldSSIM": 1,
+    "fullMeanAbsRGB": 0
+  },
+  {
+    "name": "05-double-lit",
+    "imageSHA256": "53014250edadc17075782684023f3e40f645d70f14616fb6fe7d3cb7b85a758e",
+    "referenceSHA256": "87761b424b7b85e665af138b3f8151c65e6229f18d18174cab4629e81c2b4630",
+    "playfieldSSIM": 0.999935,
+    "fullMeanAbsRGB": 0.0009
+  },
+  {
+    "name": "06-quai",
+    "imageSHA256": "fc616e529629a7060cfd1e3dd09ff1de8b34b26f6e4fa9d245190f69ea1f3b85",
+    "referenceSHA256": "fc616e529629a7060cfd1e3dd09ff1de8b34b26f6e4fa9d245190f69ea1f3b85",
+    "playfieldSSIM": 1,
+    "fullMeanAbsRGB": 0
+  },
+  {
+    "name": "07-campus",
+    "imageSHA256": "8b8884532cefbcbadda7d59ce8de334ee11042d7354573ff9d7210a268984106",
+    "referenceSHA256": "8b8884532cefbcbadda7d59ce8de334ee11042d7354573ff9d7210a268984106",
+    "playfieldSSIM": 1,
+    "fullMeanAbsRGB": 0
+  },
+  {
+    "name": "08-panorama",
+    "imageSHA256": "2ba1b25f7700ac4d2063d3734d5d55e6a36c709d23c7510936ee79808fe398b6",
+    "referenceSHA256": "2ba1b25f7700ac4d2063d3734d5d55e6a36c709d23c7510936ee79808fe398b6",
+    "playfieldSSIM": 1,
+    "fullMeanAbsRGB": 0
+  },
+  {
+    "name": "09-bac",
+    "imageSHA256": "b87285374da690bf70a97a6b09b28aa78301e937de27ff303a26752a508fb105",
+    "referenceSHA256": "b87285374da690bf70a97a6b09b28aa78301e937de27ff303a26752a508fb105",
+    "playfieldSSIM": 1,
+    "fullMeanAbsRGB": 0
+  },
+  {
+    "name": "10-reprise-en-course",
+    "imageSHA256": "fe84ed1742d432e150e6d0d160d82ae7b8f318838c24ed8c8936ca30418b047c",
+    "referenceSHA256": "ad1942bc70fd2720fcbd714332f455de3138359953a08af10993ed58ea2345ff",
+    "playfieldSSIM": 0.987597,
+    "fullMeanAbsRGB": 0.7349
+  },
+  {
+    "name": "11-principal-en-course",
+    "imageSHA256": "a3425187a420a9cc40b1db0a21dcf65e5d480fed65832e30383867cfac5c752e",
+    "referenceSHA256": "a3425187a420a9cc40b1db0a21dcf65e5d480fed65832e30383867cfac5c752e",
+    "playfieldSSIM": 1,
+    "fullMeanAbsRGB": 0
+  }
+]

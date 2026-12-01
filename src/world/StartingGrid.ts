@@ -185,11 +185,19 @@ export function paintStartingGrid(width: number, nearZ: number, farZ: number): T
     ctx.shadowBlur = 0;
   }
 
-  const tiles = 32;
+  // Ref 09 is a rear forming datum, not the timing gantry. All 12 toes
+  // stay in their original boxes. The 07 strip nicked the rear box line
+  // (10.60+.85=11.45). Use square checks BEHIND every bracket, like 09.
+  const tiles=38, check=width/tiles, rear=Math.max(...START_SLOTS.map(s=>s.z))+.85+.24;
+  rect('#d9ddd2',-width/2,rear-.06,width,.045);
+  const tick=-6.65;
+  for(const k of [-1,1]){const at=k*(width*.5-1.45);
+    rect('#ffd536',at-1.13,tick,2.26,.14);
+  }
   for (let col=0; col<tiles; col++) {
     const d=width/tiles;
     for (let row=0; row<2; row++) {
-      rect((col+row)%2 === 0 ? '#eeede7' : '#313b45', (col-tiles/2)*d, 11.28+row*.32, d, .32);
+      rect((col+row)%2 === 0 ? '#eeede7' : '#313b45', (col-tiles/2)*d, rear+row*check, d, check);
     }
   }
   for (const z of [3.55, .18, -3.78, -7.8]) {

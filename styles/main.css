@@ -806,3 +806,5 @@ html, body {
   justify-content: flex-end;
   margin-top: 8px;
 }
+/* Optional measurement instrument, outside the rebuilt HUD. */
+#frame-meter:not([hidden]){display:block;position:fixed;z-index:9999;right:12px;bottom:82px;pointer-events:none;white-space:pre;padding:8px 12px;background:#101813ed;color:#f4f3e6;border-left:3px solid #f4ff00;font:11px/1.48 PackMono,monospace;font-variant-numeric:tabular-nums}

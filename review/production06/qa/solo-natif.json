@@ -1,0 +1,97 @@
+{
+  "a": {
+    "build": {
+      "production": "06",
+      "sourceRevision": "0e4b053d276520b4ab2570495962a7a971076ee5"
+    },
+    "phase": "INSPECTION",
+    "roster": 1,
+    "free": false,
+    "clock": 0,
+    "stopped": false,
+    "r": [
+      0,
+      0,
+      10.6
+    ],
+    "eye": [
+      0,
+      2.4045,
+      15.780000000000001
+    ],
+    "rank": 0,
+    "storage": null
+  },
+  "parked": {
+    "build": {
+      "production": "06",
+      "sourceRevision": "0e4b053d276520b4ab2570495962a7a971076ee5"
+    },
+    "phase": "INSPECTION",
+    "roster": 1,
+    "free": true,
+    "clock": 0.6666666666666671,
+    "stopped": false,
+    "r": [
+      0,
+      0,
+      3.5162499999999786
+    ],
+    "eye": [
+      0,
+      1.8600605575860836,
+      8.040630438189798
+    ],
+    "rank": 0,
+    "storage": null
+  },
+  "high": {
+    "build": {
+      "production": "06",
+      "sourceRevision": "0e4b053d276520b4ab2570495962a7a971076ee5"
+    },
+    "phase": "INSPECTION",
+    "roster": 1,
+    "free": true,
+    "clock": 0.7166666666666672,
+    "stopped": true,
+    "r": [
+      0,
+      0,
+      3.5162499999999786
+    ],
+    "eye": [
+      0,
+      5.127660557586053,
+      8.040630438189798
+    ],
+    "rank": 0,
+    "storage": null
+  },
+  "resumed": {
+    "build": {
+      "production": "06",
+      "sourceRevision": "0e4b053d276520b4ab2570495962a7a971076ee5"
+    },
+    "phase": "INSPECTION",
+    "roster": 1,
+    "free": false,
+    "clock": 0.7166666666666672,
+    "stopped": true,
+    "r": [
+      0,
+      31.849473684210533,
+      -965.3
+    ],
+    "eye": [
+      451.09830863858843,
+      34.35547368421053,
+      -231.57726300997885
+    ],
+    "rank": 0,
+    "storage": null
+  },
+  "errors": [],
+  "browser": "131.0.6778.0",
+  "method": "Native browser timing; commands from menu, no patch to requestAnimationFrame or game."
+}

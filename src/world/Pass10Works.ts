@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { DECK_SEGMENTS, MOVING_PLATFORMS, PUSHER_BLOCKS, SORTING_PORTALS } from '../config/courseData';
+import { DECK_SEGMENTS, deckCenterAt, MOVING_PLATFORMS, PUSHER_BLOCKS, SORTING_PORTALS } from '../config/courseData';
 import type { IndustrialMaterials } from './IndustrialMaterials';
 import { box, member, round } from './ProcessingArchitecture';
 import type { ArchitectureMesh } from './ProcessingArchitecture';
@@ -14,7 +14,7 @@ const SIDES = [-1, 1] as const;
  * world. Walls and columns stay outside the running envelope; only apparatus
  * already modelled by the race physics enters it at racer height.
  */
-export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials) {
+export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials, placeBaler: (x:number,y:number,z:number)=>void) {
   const carbon = new THREE.MeshStandardMaterial({ color: 0x122220, roughness: 0.82 });
   const rubber = m.rubber;
   const lamps = new THREE.MeshStandardMaterial({
@@ -30,9 +30,10 @@ export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials)
     if (!spans.length) return;
     let left = Infinity, right = -Infinity, low = Infinity, high = -Infinity;
     for (const s of spans) {
-      left = Math.min(left, s.xCenter - s.width * 0.5);
-      right = Math.max(right, s.xCenter + s.width * 0.5);
+
       for (const station of [z - depth, z + depth]) {
+        left = Math.min(left, deckCenterAt(s,station) - s.width*.5);
+        right = Math.max(right, deckCenterAt(s,station) + s.width*.5);
         const t = THREE.MathUtils.clamp((s.zStart - station) / (s.zStart - s.zEnd), 0, 1);
         const y = THREE.MathUtils.lerp(s.yStart, s.yEnd, t);
         low = Math.min(low, y);
@@ -61,10 +62,10 @@ export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials)
     ctx.closePath();
     ctx.fill();
     ctx.fillStyle = '#101c18';
-    ctx.font = 'italic 900 90px Arial, sans-serif';
+    ctx.font = 'italic 900 96px PackDisplay, sans-serif';
     ctx.fillText(number, 29, 125, 112);
     ctx.fillStyle = '#f1f7ed';
-    ctx.font = 'italic 900 55px Arial, sans-serif';
+    ctx.font = 'italic 900 58px PackDisplay, sans-serif';
     ctx.fillText(name, 208, 90, 527);
     ctx.fillStyle = '#f4ff00';
     ctx.font = 'bold 28px monospace';
@@ -85,7 +86,7 @@ export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials)
   }
 
   function jumpMark(x: number, z: number, word: string, width: number) {
-    const floor = DECK_SEGMENTS.find(d => d.zStart >= z && d.zEnd <= z && Math.abs(x - d.xCenter) <= d.width * 0.5);
+    const floor = DECK_SEGMENTS.find(d => d.zStart >= z && d.zEnd <= z && Math.abs(x - deckCenterAt(d,z)) <= d.width * 0.5);
     if (!floor) return;
     const length = floor.zStart - floor.zEnd;
     const grade = (floor.yEnd - floor.yStart) / length;
@@ -106,9 +107,13 @@ export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials)
       ctx.closePath();
       ctx.fill();
     }
-    ctx.textAlign = 'center';
-    ctx.font = 'italic 900 101px Arial, sans-serif';
-    ctx.fillText(word, 256, 177, 451);
+    // Read at a grazing angle. The outline describes a launch edge;
+    // reverse teeth warn of counterflow, paired tongues indicate a transfer.
+    const poly=(pts:number[][])=>{ctx.beginPath();for(const [i,[u,v]] of pts.entries())i?ctx.lineTo(u,v):ctx.moveTo(u,v);ctx.closePath();ctx.fill();};
+    if(word==='SAUT'){for(const k of [0,1]){const y=183-k*67;poly([[76,y+31],[256,y-44],[436,y+31],[436,y+56],[256,y-15],[76,y+56]]);}}
+    else if(word==='CONTREFLUX'){for(const x of [104,218,332])poly([[x,72],[x+45,114],[x+90,72],[x+90,147],[x+45,192],[x,147]]);}
+    else if(word==='PONT MOBILE'){for(const x of [83,283])poly([[x,204],[x+53,126],[x+16,126],[x+78,64],[x+137,126],[x+103,126],[x+49,204]]);}
+    else for(const y of [84,142,199])poly([[90,y+28],[256,y-21],[422,y+28],[422,y+46],[256,y],[90,y+46]]);
     const map = new THREE.CanvasTexture(canvas);
     map.colorSpace = THREE.SRGBColorSpace;
     const material = new THREE.MeshStandardMaterial({ map, roughness: 0.78 });
@@ -153,20 +158,8 @@ export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials)
     if (!e) return;
     const x = (mirror < 0 ? e.left : e.right) + mirror * 2.55;
     const y = e.low - 0.2;
-    box(emit, m.concrete, [4.1, 1.40, 8.1], [x, y + 0.22, z], 0.10);
-    box(emit, m.enamel, [3.92, 4.15, 6.3], [x, y + 3.0, z], 0.19);
-    box(emit, m.structure, [4.16, 0.74, 6.65], [x, y + 4.85, z], 0.09);
-    box(emit, m.safety, [4.22, 0.22, 6.70], [x, y + 5.16, z], 0.04);
-    box(emit, carbon, [2.74, 1.92, 0.29], [x, y + 2.68, z + 3.18], 0.12);
-    box(emit, m.alloy, [2.02, 0.18, 0.13], [x, y + 3.60, z + 3.35], 0.03);
-    for (const h of [2.2, 2.58, 2.96]) {
-      box(emit, m.structure, [2.2, 0.10, 0.12], [x, y + h, z + 3.35]);
-    }
-    for (const dz of [-2.15, 2.15]) {
-      round(emit, m.alloy, [x + mirror * 0.9, y + 5.51, z + dz], 0.43, 1.28, 'y');
-      round(emit, m.enamel, [x + mirror * 0.9, y + 6.27, z + dz], 0.61, 0.23, 'y');
-    }
-    serviceRail([x - mirror * 1.53, y + 4.89, z - 2.75], [x - mirror * 1.53, y + 4.89, z + 2.75]);
+    // The PC-02 baked assembly occupies the original cell's 4.1 × 8.1 m pad.
+    placeBaler(x,y,z);
   }
 
   function transferPortal(z: number, index: string, title: string, detail: string, style: 'intake' | 'bridge' | 'drop') {
@@ -180,7 +173,12 @@ export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials)
     for (const side of SIDES) {
       const x = side < 0 ? left : right;
       box(emit, m.concrete, [2.15, 1.68, 3.48], [x, foot + 0.9, z], 0.14);
-      box(emit, m.enamel, [1.76, clear - foot - 1.4, 2.65], [x, (clear + foot + 1.4) * 0.5, z], 0.16);
+      // Cast fork and hollow shoulder, backed by the second load web.
+      const H=clear-foot, sh=new THREE.Shape();const outline=[[-.82,1.44],[.84,1.44],[1.03,2.09],[.66,H-2.15],[1.92,H-.72],[1.87,H+.59],[.91,H+1.1],[-.91,H+.62],[-.84,H-.66],[-.48,2.4]];
+      for(const [i,[u,v]] of outline.entries())i?sh.lineTo(x-side*u,foot+v):sh.moveTo(x-side*u,foot+v);sh.closePath();
+      const hole=new THREE.Path();hole.absellipse(x-side*.14,clear-2.02,.19,.76,0,Math.PI*2,false,0);sh.holes.push(hole);
+      for(const dz of [-.93,.91])emit(new THREE.ExtrudeGeometry(sh,{depth:.53,bevelEnabled:true,bevelSize:.07,bevelThickness:.055,bevelSegments:2,curveSegments:9}),m.enamel,[0,0,z+dz-.27]);
+      box(emit,m.structure,[1.11,.65,2.42],[x,foot+1.83,z],.12);box(emit,m.enamel,[1.14,1.19,2.14],[x,clear-.53,z],.13);
       box(emit, m.structure, [1.17, 2.45, 0.18], [x, e.low + 1.8, z + 1.35], 0.04);
       box(emit, m.safety, [1.61, 0.26, 2.71], [x, e.low + 0.42, z], 0.05);
       for (const dy of [1.62, 2.21, 2.8]) {
@@ -190,10 +188,14 @@ export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials)
       box(emit, signals, [0.34, 0.30, 0.08], [x - side * 0.75, clear - 0.58, z + 1.42], 0.032);
     }
     box(emit, m.structure, [span + 1.25, thickness, beamDepth], [e.x, clear + thickness * 0.5, z], 0.13);
-    box(emit, m.enamel, [span + 1.65, 0.37, beamDepth + 0.40], [e.x, clear + thickness + 0.14, z], 0.07);
+    const face=Math.min(10.8,span*.7),axis=e.x+(title==='ASCENSION'?-2.15:0);
+    const outer=span*.5+.825;
+    // Rebate the fascia into two wings. The brow no longer passes through
+    // the printed cassette (including on oblique approach at −801 / −960).
+    for(const hand of SIDES){const inside=axis+hand*(face*.5+.18),outside=e.x+hand*outer;box(emit,m.enamel,[Math.abs(outside-inside),.52,beamDepth+.46],[(inside+outside)*.5,clear+thickness+.14,z],.115);}
     box(emit, m.safety, [span + 1.26, 0.17, 0.22], [e.x, clear + thickness - 0.01, z + beamDepth * 0.52], 0.024);
     strip([span * 0.78, 0.09, 0.28], [e.x, clear - 0.035, z + beamDepth * 0.28]);
-    plate([e.x, clear + 0.65, z + beamDepth * 0.51 + 0.15], Math.min(10.8, span * 0.7), index, title, detail);
+    plate([axis, clear + 0.65, z + beamDepth * .5 + .46], Math.min(10.8, span * 0.7), index, title, detail);
     if (style === 'bridge') {
       const y = clear + thickness + 0.35;
       serviceRail([left, y, z - 1.58], [right, y, z - 1.58]);
@@ -374,6 +376,7 @@ export function buildPass10Works(emit: ArchitectureMesh, m: IndustrialMaterials)
   transferPortal(-417, '04', 'DÉCHARGEMENT', 'VERS LE TRI', 'bridge');
 
   for (const deck of DECK_SEGMENTS) {
+    if (deck.id.includes('_crown_') || deck.id.includes('_mail_') || deck.id.includes('_dispatch_')) continue; // Purpose-built carriers.
     if (deck.section !== 4 && deck.section !== 7 && deck.section !== 9) continue;
     const length = deck.zStart - deck.zEnd;
     const count = Math.max(1, Math.floor(length / 14));

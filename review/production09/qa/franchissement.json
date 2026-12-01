@@ -1,0 +1,232 @@
+{
+  "build": {
+    "production": "09",
+    "sourceRevision": "33273953edc73e0a86256ba2f062690a3a9a57e3"
+  },
+  "marks": [
+    {
+      "r": {
+        "phase": "RACING",
+        "x": 6.868424445146516,
+        "vx": -5.133333333333337,
+        "z": -1310.1836985857676,
+        "t": 106.7,
+        "ground": false,
+        "finished": false
+      },
+      "placement": {
+        "tilePixels": [
+          137,
+          52,
+          376,
+          204
+        ],
+        "inkPixels": 17957,
+        "word": [
+          288.7360980824217,
+          123.50872266429576,
+          405.1672567600159,
+          149.92628558095987
+        ],
+        "toast": [
+          14.78125,
+          383.03125,
+          346.296875,
+          435
+        ],
+        "ranks": [
+          14.78125,
+          66.171875,
+          881.21875,
+          86.171875
+        ],
+        "fov": 68.54653621272442
+      }
+    },
+    {
+      "r": {
+        "phase": "RACING",
+        "x": 4.67120222292429,
+        "vx": 0,
+        "z": -1335.4355798539711,
+        "t": 108.1,
+        "ground": true,
+        "finished": true
+      }
+    }
+  ],
+  "rows": [
+    {
+      "t": 107.2999999999952,
+      "arrived": 11,
+      "player": false,
+      "changed": 0
+    },
+    {
+      "t": 107.39999999999519,
+      "arrived": 11,
+      "player": false,
+      "changed": 0
+    },
+    {
+      "t": 107.49999999999518,
+      "arrived": 11,
+      "player": false,
+      "changed": 0
+    },
+    {
+      "t": 107.59999999999518,
+      "arrived": 11,
+      "player": false,
+      "changed": 0
+    },
+    {
+      "t": 107.69999999999517,
+      "arrived": 11,
+      "player": false,
+      "changed": 0
+    },
+    {
+      "t": 107.79999999999517,
+      "arrived": 11,
+      "player": false,
+      "changed": 0
+    },
+    {
+      "t": 107.89999999999516,
+      "arrived": 11,
+      "player": false,
+      "changed": 0
+    },
+    {
+      "t": 107.99999999999515,
+      "arrived": 11,
+      "player": false,
+      "changed": 0
+    },
+    {
+      "t": 108.09999999999515,
+      "arrived": 12,
+      "player": true,
+      "changed": 20
+    },
+    {
+      "t": 108.19999999999514,
+      "arrived": 12,
+      "player": true,
+      "changed": 20
+    },
+    {
+      "t": 108.29999999999514,
+      "arrived": 12,
+      "player": true,
+      "changed": 20
+    },
+    {
+      "t": 108.39999999999513,
+      "arrived": 12,
+      "player": true,
+      "changed": 20
+    },
+    {
+      "t": 108.49999999999513,
+      "arrived": 12,
+      "player": true,
+      "changed": 20
+    },
+    {
+      "t": 108.59999999999512,
+      "arrived": 12,
+      "player": true,
+      "changed": 20
+    },
+    {
+      "t": 108.69999999999511,
+      "arrived": 12,
+      "player": true,
+      "changed": 20
+    },
+    {
+      "t": 108.79999999999511,
+      "arrived": 12,
+      "player": true,
+      "changed": 20
+    },
+    {
+      "t": 108.8999999999951,
+      "arrived": 12,
+      "player": true,
+      "changed": 20
+    },
+    {
+      "t": 108.9999999999951,
+      "arrived": 12,
+      "player": true,
+      "changed": 20
+    },
+    {
+      "t": 109.09999999999509,
+      "arrived": 12,
+      "player": true,
+      "changed": 20
+    },
+    {
+      "t": 109.19999999999509,
+      "arrived": 12,
+      "player": true,
+      "changed": 20
+    },
+    {
+      "t": 109.29999999999508,
+      "arrived": 12,
+      "player": true,
+      "changed": 20
+    },
+    {
+      "t": 109.39999999999507,
+      "arrived": 12,
+      "player": true,
+      "changed": 20
+    },
+    {
+      "t": 109.49999999999507,
+      "arrived": 12,
+      "player": true,
+      "changed": 20
+    },
+    {
+      "t": 109.59999999999506,
+      "arrived": 12,
+      "player": true,
+      "changed": 20
+    },
+    {
+      "t": 109.69999999999506,
+      "arrived": 12,
+      "player": true,
+      "changed": 20
+    },
+    {
+      "t": 109.79999999999505,
+      "arrived": 12,
+      "player": true,
+      "changed": 0
+    },
+    {
+      "t": 109.84999999999505,
+      "arrived": 12,
+      "player": true,
+      "changed": 0
+    }
+  ],
+  "bell": [
+    {
+      "t": 108.08333333332848,
+      "z": -1335.0124838701747,
+      "finished": true,
+      "finish": 108.08333333332848
+    }
+  ],
+  "cells": 20,
+  "errors": []
+}

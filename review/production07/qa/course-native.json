@@ -1,0 +1,60 @@
+{
+  "browser": "131.0.6778.0",
+  "viewport": [
+    960,
+    540
+  ],
+  "title": "PRODUCTION 07 · d924d034",
+  "grid": {
+    "phase": "COUNTDOWN",
+    "quality": "PERFORMANCE",
+    "seed": 19303,
+    "autopilot": false,
+    "x": 0,
+    "y": 0,
+    "z": 10.6,
+    "time": 0,
+    "rank": 4,
+    "camera": [
+      0,
+      1.4735,
+      9.65
+    ],
+    "fov": 33
+  },
+  "enteringPress": {
+    "phase": "RACING",
+    "quality": "PERFORMANCE",
+    "seed": 19303,
+    "autopilot": false,
+    "x": 3.6045317943762503,
+    "y": 0,
+    "z": -63.249428196918295,
+    "time": 6.566666666666649,
+    "rank": 5,
+    "camera": [
+      4.377196200240124,
+      2.4400502759514744,
+      -56.89407357897085
+    ],
+    "fov": 55.25901904437368
+  },
+  "afterPhoto": {
+    "phase": "RACING",
+    "quality": "PERFORMANCE",
+    "seed": 19303,
+    "autopilot": false,
+    "x": 3.0344410817521235,
+    "y": 0,
+    "z": -65.57514656995295,
+    "time": 7.09999999999998,
+    "rank": 8,
+    "camera": [
+      4.303627669828038,
+      2.4400000226289373,
+      -59.46284731787953
+    ],
+    "fov": 55.04211425199392
+  },
+  "errors": []
+}

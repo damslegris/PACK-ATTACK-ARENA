@@ -1,0 +1,91 @@
+{
+  "build": {
+    "production": "12",
+    "sourceRevision": "7681c9bf051edfc6bf887f7830f7653a8c41c3b6"
+  },
+  "clock": "Horloge injectée, contenu du draw remplacé. Ne mesure pas le GPU.",
+  "rows": [
+    {
+      "cap": 60,
+      "callbacks": 1440,
+      "issued": 721,
+      "t": 8.600000000000007
+    },
+    {
+      "cap": 0,
+      "callbacks": 1440,
+      "issued": 1440,
+      "t": 8.600000000000007
+    },
+    {
+      "cap": 30,
+      "callbacks": 1440,
+      "issued": 361,
+      "t": 8.600000000000007
+    }
+  ],
+  "stalls": {
+    "wallSec": 1.2,
+    "simSec": 0.5000000000000249,
+    "bound": 0.05
+  },
+  "still": [
+    1,
+    0
+  ],
+  "panel": "RÉGIE · Équilibré   [F8]\nCible 60 · rAF 120.0/s\nSoumis 60.0/s · pas de mesure écran\nIntervalle P50 / P95 16.7 / 16.7 ms\nCPU soum. 0.0 · GPU n/d ms\n704 × 396 · 1.00× CSS · post directionnel\n0 appels · 0 triangles\nCible modifiée",
+  "official": 79.16666666666346,
+  "total": {
+    "callbacks": {
+      "n": 5851,
+      "mean": 13.83,
+      "p50": 16.666666666666668,
+      "p95": 16.666666666666668,
+      "p99": 16.666666666666668,
+      "max": 16.67
+    },
+    "submissions": 4856,
+    "intervalMs": {
+      "n": 4855,
+      "mean": 16.67,
+      "p50": 16.666666666671517,
+      "p95": 16.666666666671517,
+      "p99": 16.666666666671517,
+      "max": 16.67
+    },
+    "cpuSubmitMs": {
+      "n": 4856,
+      "mean": 0.01,
+      "p50": 0,
+      "p95": 0,
+      "p99": 0.5,
+      "max": 8.4
+    },
+    "gpuMs": {
+      "n": 0,
+      "mean": null,
+      "p50": null,
+      "p95": null,
+      "p99": null,
+      "max": null
+    },
+    "over50": 0,
+    "over1_5Budget": 0,
+    "visibleWallSec": 80.925,
+    "over50msBoundSec": 0
+  },
+  "sectors": [
+    309,
+    400,
+    450,
+    471,
+    553,
+    845,
+    583,
+    603,
+    642
+  ],
+  "download": "PACK-ATTACK-12-course-2026.json",
+  "replay": true,
+  "errors": []
+}

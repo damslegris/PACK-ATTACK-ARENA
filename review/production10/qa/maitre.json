@@ -1,0 +1,122 @@
+{
+  "master": "772a2fcd769e2c1e2861402e95a74f48df9c88f6afb8b98e51cea23f410cd1d8",
+  "images": [
+    "//../../assets/textures/manufacture09/estampe_06_0.webp",
+    "//../../assets/textures/manufacture09/estampe_06_1.webp",
+    "//../../assets/textures/manufacture09/estampe_06_2.webp",
+    "//../../assets/textures/manufacture09/estampe_06_3.webp"
+  ],
+  "shapes": [
+    "Repos",
+    "Pli de rappel",
+    "Repos",
+    "Pli de rappel",
+    "Repos",
+    "Pli de rappel",
+    "Repos",
+    "Pli de rappel",
+    "Repos",
+    "Pli de rappel"
+  ],
+  "primitives": 3,
+  "morphs": 3,
+  "faces": 11644,
+  "portraits": [
+    {
+      "file": "01-0.webp",
+      "sha256": "0c0891d54a0ceaf9cef6394486080f01ee6f2589e60750df3baaf7b4fbb6d4db"
+    },
+    {
+      "file": "01-1.webp",
+      "sha256": "1519db5d2185f40c79cdb77c909f6e2feda9c378fb4cecbef385d3bd73b0da2d"
+    },
+    {
+      "file": "01-2.webp",
+      "sha256": "8e313a14c0cff1d070fa80dc95acfbb38936d74f7416e8bbd21e8df0d8e2b83a"
+    },
+    {
+      "file": "01-3.webp",
+      "sha256": "eed3ccb07507519aeb9c474551ab03ca613aa507674a156a60de67f2f8968b95"
+    },
+    {
+      "file": "02-0.webp",
+      "sha256": "78d0466340dd1fa6a76a8e51eab10c83eba9b1d519a9a20294b1b1f9db75945f"
+    },
+    {
+      "file": "02-1.webp",
+      "sha256": "aac9a9a112de5b0a150aef95493b7ac3eedf06bfc3af4341c9b6048a10a2bcd8"
+    },
+    {
+      "file": "02-2.webp",
+      "sha256": "ed8d67e8eff627919279f76c39b31414da115bdda78376d3f18a08b6ab6cdfd4"
+    },
+    {
+      "file": "02-3.webp",
+      "sha256": "e506d93ac07aa523bd8cb51c0056bdf382ef473a8585f8af58594dc010d19d30"
+    },
+    {
+      "file": "03-0.webp",
+      "sha256": "45e2d5213cc8b7803a57711ce6870d9b861a14b6f4bfaa30212749ade185340e"
+    },
+    {
+      "file": "03-1.webp",
+      "sha256": "867869c36991ce9791cb24d55758663c3a8e0bdb0aee5ff4d183c75d1c2c0190"
+    },
+    {
+      "file": "03-2.webp",
+      "sha256": "78316acb7f5c7f61c64df26c5532972df515f5c29da7d63bed65c153bbbcd94b"
+    },
+    {
+      "file": "03-3.webp",
+      "sha256": "b6374ffa03299524df5f9c8c27c7d613e480343cf21de2993af71718f2b1677c"
+    },
+    {
+      "file": "04-0.webp",
+      "sha256": "dc6b1a6caa6e469a280015784caff92d1211f2433ce62f0892c2da74e5d8bfa7"
+    },
+    {
+      "file": "04-1.webp",
+      "sha256": "b0a54846f2f76ec863f68acd1afff711b85ada00a6ee6ae29d837bfd6e2ecdda"
+    },
+    {
+      "file": "04-2.webp",
+      "sha256": "46239c8395fec70e4329755cdadbd62fcf55a69cff04d2b5fbf73967c8fe3e3a"
+    },
+    {
+      "file": "04-3.webp",
+      "sha256": "71f42a8b1a7b1f4e78d0cebb58495531027d97a93aa1ceadd703bc944f6d843b"
+    },
+    {
+      "file": "05-0.webp",
+      "sha256": "bcd4878ae23ff27051a510dc3c39590058e71e477fb63315582fa175163c54c2"
+    },
+    {
+      "file": "05-1.webp",
+      "sha256": "65415afba572deb26c980f6832b11f6dee5c4ad591cbf484d5fafcfd2c49497a"
+    },
+    {
+      "file": "05-2.webp",
+      "sha256": "9838107f7825d2b290e519a2feb1d3bcccdcd2b68c9613c514e8a8b0f0eba66c"
+    },
+    {
+      "file": "05-3.webp",
+      "sha256": "afccad0832f64b46ecf6e12fe9400201836437270091046b0c79580cf37ea25e"
+    },
+    {
+      "file": "06-0.webp",
+      "sha256": "8fe7adff923cfdf7a5c749e871cdd62f39b51dfce32e997b49998ee42a495e90"
+    },
+    {
+      "file": "06-1.webp",
+      "sha256": "db8eff34980679186c5423dcb181917a88a57b96bc3a14a6839ae860b15839ff"
+    },
+    {
+      "file": "06-2.webp",
+      "sha256": "23b10e09178d2d2bad8774dcbe11a53dbfd3d4ff5469ab20464fb6f18f02331a"
+    },
+    {
+      "file": "06-3.webp",
+      "sha256": "91d619d8c5959a1f164a1b543c47562e6b1b2b112d0a5c66c3272d1af77d327e"
+    }
+  ]
+}

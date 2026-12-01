@@ -1,0 +1,525 @@
+{
+  "format": "pack-attack/cadence-12/v1",
+  "build": {
+    "production": "12",
+    "sourceRevision": "7681c9bf051edfc6bf887f7830f7653a8c41c3b6"
+  },
+  "seed": 2026,
+  "officialFinishSec": 78.44166666666351,
+  "lastSimSec": 80.19999999999673,
+  "scope": "RACING visible, hors pauses/onglet caché. Soumission de scène ≠ présentation écran. GPU asynchrone si disponible. Quantiles histogrammes.",
+  "total": {
+    "callbacks": {
+      "n": 1658,
+      "mean": 593.95,
+      "p50": 1024,
+      "p95": 2048,
+      "p99": 3033.0999999999767,
+      "max": 3033.1
+    },
+    "submissions": 1658,
+    "intervalMs": {
+      "n": 1657,
+      "mean": 593.4,
+      "p50": 1024,
+      "p95": 2048,
+      "p99": 3033.0999999999767,
+      "max": 3033.1
+    },
+    "cpuSubmitMs": {
+      "n": 1658,
+      "mean": 19.51,
+      "p50": 6.5,
+      "p95": 20,
+      "p99": 31.5,
+      "max": 3034
+    },
+    "gpuMs": {
+      "n": 96,
+      "mean": 593.23,
+      "p50": 1024,
+      "p95": 1024,
+      "p99": 1246.836474,
+      "max": 1246.84
+    },
+    "over50": 1486,
+    "over1_5Budget": 1617,
+    "visibleWallSec": 984.777,
+    "over50msBoundSec": 904.628,
+    "submissionsPerSecond": 1.684
+  },
+  "sectors": [
+    {
+      "sector": 1,
+      "callbacks": {
+        "n": 106,
+        "mean": 841.79,
+        "p50": 1024,
+        "p95": 2048,
+        "p99": 2699.899999999994,
+        "max": 2699.9
+      },
+      "submissions": 106,
+      "intervalMs": {
+        "n": 105,
+        "mean": 835.36,
+        "p50": 1024,
+        "p95": 2048,
+        "p99": 2699.899999999994,
+        "max": 2699.9
+      },
+      "cpuSubmitMs": {
+        "n": 106,
+        "mean": 37.23,
+        "p50": 8,
+        "p95": 23.5,
+        "p99": 1024,
+        "max": 2120
+      },
+      "gpuMs": {
+        "n": 6,
+        "mean": 766.67,
+        "p50": 829.74633,
+        "p95": 829.74633,
+        "p99": 829.74633,
+        "max": 829.75
+      },
+      "over50": 95,
+      "over1_5Budget": 100,
+      "visibleWallSec": 89.23,
+      "over50msBoundSec": 84.146,
+      "submissionsPerSecond": 1.188
+    },
+    {
+      "sector": 2,
+      "callbacks": {
+        "n": 139,
+        "mean": 703.09,
+        "p50": 1024,
+        "p95": 2048,
+        "p99": 3033.0999999999767,
+        "max": 3033.1
+      },
+      "submissions": 139,
+      "intervalMs": {
+        "n": 139,
+        "mean": 703.09,
+        "p50": 1024,
+        "p95": 2048,
+        "p99": 3033.0999999999767,
+        "max": 3033.1
+      },
+      "cpuSubmitMs": {
+        "n": 139,
+        "mean": 70.86,
+        "p50": 11,
+        "p95": 29.5,
+        "p99": 3034,
+        "max": 3034
+      },
+      "gpuMs": {
+        "n": 8,
+        "mean": 711.75,
+        "p50": 859.325042,
+        "p95": 859.325042,
+        "p99": 859.325042,
+        "max": 859.33
+      },
+      "over50": 123,
+      "over1_5Budget": 133,
+      "visibleWallSec": 97.729,
+      "over50msBoundSec": 91.063,
+      "submissionsPerSecond": 1.422
+    },
+    {
+      "sector": 3,
+      "callbacks": {
+        "n": 155,
+        "mean": 759.86,
+        "p50": 1024,
+        "p95": 2048,
+        "p99": 2599.899999999965,
+        "max": 2599.9
+      },
+      "submissions": 155,
+      "intervalMs": {
+        "n": 155,
+        "mean": 759.86,
+        "p50": 1024,
+        "p95": 2048,
+        "p99": 2599.899999999965,
+        "max": 2599.9
+      },
+      "cpuSubmitMs": {
+        "n": 155,
+        "mean": 42.31,
+        "p50": 9.5,
+        "p95": 20.5,
+        "p99": 2048,
+        "max": 2305.2
+      },
+      "gpuMs": {
+        "n": 10,
+        "mean": 720.91,
+        "p50": 922.126117,
+        "p95": 922.126117,
+        "p99": 922.126117,
+        "max": 922.13
+      },
+      "over50": 141,
+      "over1_5Budget": 150,
+      "visibleWallSec": 117.779,
+      "over50msBoundSec": 110.279,
+      "submissionsPerSecond": 1.316
+    },
+    {
+      "sector": 4,
+      "callbacks": {
+        "n": 164,
+        "mean": 611.76,
+        "p50": 1024,
+        "p95": 2048,
+        "p99": 2048,
+        "max": 2449.9
+      },
+      "submissions": 164,
+      "intervalMs": {
+        "n": 164,
+        "mean": 611.76,
+        "p50": 1024,
+        "p95": 2048,
+        "p99": 2048,
+        "max": 2449.9
+      },
+      "cpuSubmitMs": {
+        "n": 164,
+        "mean": 24.46,
+        "p50": 8,
+        "p95": 23,
+        "p99": 26.5,
+        "max": 2442
+      },
+      "gpuMs": {
+        "n": 9,
+        "mean": 584.61,
+        "p50": 752.730295,
+        "p95": 752.730295,
+        "p99": 752.730295,
+        "max": 752.73
+      },
+      "over50": 144,
+      "over1_5Budget": 159,
+      "visibleWallSec": 100.329,
+      "over50msBoundSec": 92.463,
+      "submissionsPerSecond": 1.635
+    },
+    {
+      "sector": 5,
+      "callbacks": {
+        "n": 188,
+        "mean": 462.39,
+        "p50": 512,
+        "p95": 1024,
+        "p99": 1766.5999999999767,
+        "max": 1766.6
+      },
+      "submissions": 188,
+      "intervalMs": {
+        "n": 188,
+        "mean": 462.39,
+        "p50": 512,
+        "p95": 1024,
+        "p99": 1766.5999999999767,
+        "max": 1766.6
+      },
+      "cpuSubmitMs": {
+        "n": 188,
+        "mean": 6.77,
+        "p50": 6,
+        "p95": 13.5,
+        "p99": 17.5,
+        "max": 28.1
+      },
+      "gpuMs": {
+        "n": 11,
+        "mean": 442.12,
+        "p50": 512,
+        "p95": 514.025523,
+        "p99": 514.025523,
+        "max": 514.03
+      },
+      "over50": 171,
+      "over1_5Budget": 186,
+      "visibleWallSec": 86.93,
+      "over50msBoundSec": 77.747,
+      "submissionsPerSecond": 2.163
+    },
+    {
+      "sector": 6,
+      "callbacks": {
+        "n": 283,
+        "mean": 445.27,
+        "p50": 512,
+        "p95": 1024,
+        "p99": 1733.2000000000698,
+        "max": 1733.2
+      },
+      "submissions": 283,
+      "intervalMs": {
+        "n": 283,
+        "mean": 445.27,
+        "p50": 512,
+        "p95": 1024,
+        "p99": 1733.2000000000698,
+        "max": 1733.2
+      },
+      "cpuSubmitMs": {
+        "n": 283,
+        "mean": 5.96,
+        "p50": 5,
+        "p95": 12.5,
+        "p99": 14.5,
+        "max": 18.7
+      },
+      "gpuMs": {
+        "n": 16,
+        "mean": 441.19,
+        "p50": 512,
+        "p95": 554.207317,
+        "p99": 554.207317,
+        "max": 554.21
+      },
+      "over50": 253,
+      "over1_5Budget": 277,
+      "visibleWallSec": 126.012,
+      "over50msBoundSec": 112.312,
+      "submissionsPerSecond": 2.246
+    },
+    {
+      "sector": 7,
+      "callbacks": {
+        "n": 203,
+        "mean": 482.08,
+        "p50": 512,
+        "p95": 1024,
+        "p99": 2048,
+        "max": 2066.5
+      },
+      "submissions": 203,
+      "intervalMs": {
+        "n": 203,
+        "mean": 482.08,
+        "p50": 512,
+        "p95": 1024,
+        "p99": 2048,
+        "max": 2066.5
+      },
+      "cpuSubmitMs": {
+        "n": 203,
+        "mean": 7.16,
+        "p50": 6,
+        "p95": 15,
+        "p99": 22.5,
+        "max": 30.4
+      },
+      "gpuMs": {
+        "n": 11,
+        "mean": 495.83,
+        "p50": 512,
+        "p95": 723.666986,
+        "p99": 723.666986,
+        "max": 723.67
+      },
+      "over50": 183,
+      "over1_5Budget": 198,
+      "visibleWallSec": 97.863,
+      "over50msBoundSec": 88.046,
+      "submissionsPerSecond": 2.074
+    },
+    {
+      "sector": 8,
+      "callbacks": {
+        "n": 203,
+        "mean": 702.27,
+        "p50": 1024,
+        "p95": 2033.1999999999532,
+        "p99": 2033.1999999999532,
+        "max": 2033.2
+      },
+      "submissions": 203,
+      "intervalMs": {
+        "n": 203,
+        "mean": 702.27,
+        "p50": 1024,
+        "p95": 2033.1999999999534,
+        "p99": 2033.1999999999534,
+        "max": 2033.2
+      },
+      "cpuSubmitMs": {
+        "n": 203,
+        "mean": 9.49,
+        "p50": 7.5,
+        "p95": 23,
+        "p99": 31.5,
+        "max": 32.7
+      },
+      "gpuMs": {
+        "n": 12,
+        "mean": 786.18,
+        "p50": 1024,
+        "p95": 1246.836474,
+        "p99": 1246.836474,
+        "max": 1246.84
+      },
+      "over50": 181,
+      "over1_5Budget": 201,
+      "visibleWallSec": 142.561,
+      "over50msBoundSec": 132.744,
+      "submissionsPerSecond": 1.424
+    },
+    {
+      "sector": 9,
+      "callbacks": {
+        "n": 217,
+        "mean": 582.23,
+        "p50": 1024,
+        "p95": 2048,
+        "p99": 2048,
+        "max": 2283.3
+      },
+      "submissions": 217,
+      "intervalMs": {
+        "n": 217,
+        "mean": 582.23,
+        "p50": 1024,
+        "p95": 2048,
+        "p99": 2048,
+        "max": 2283.3
+      },
+      "cpuSubmitMs": {
+        "n": 217,
+        "mean": 7.55,
+        "p50": 6,
+        "p95": 18.5,
+        "p99": 22.5,
+        "max": 31.1
+      },
+      "gpuMs": {
+        "n": 13,
+        "mean": 567.25,
+        "p50": 512,
+        "p95": 1039.158387,
+        "p99": 1039.158387,
+        "max": 1039.16
+      },
+      "over50": 195,
+      "over1_5Budget": 213,
+      "visibleWallSec": 126.345,
+      "over50msBoundSec": 115.828,
+      "submissionsPerSecond": 1.718
+    }
+  ],
+  "spikes": [
+    {
+      "ms": 3033.1,
+      "sector": 2,
+      "t": 6.58
+    },
+    {
+      "ms": 3016.5,
+      "sector": 2,
+      "t": 6.22
+    },
+    {
+      "ms": 2699.9,
+      "sector": 1,
+      "t": 1.02
+    },
+    {
+      "ms": 2599.9,
+      "sector": 3,
+      "t": 14.03
+    },
+    {
+      "ms": 2449.9,
+      "sector": 4,
+      "t": 20.48
+    },
+    {
+      "ms": 2333.2,
+      "sector": 3,
+      "t": 16.07
+    },
+    {
+      "ms": 2299.9,
+      "sector": 2,
+      "t": 6.93
+    },
+    {
+      "ms": 2283.3,
+      "sector": 9,
+      "t": 75.1
+    }
+  ],
+  "quality": [
+    {
+      "sec": 0.1,
+      "profile": "PERFORMANCE",
+      "choice": "PERFORMANCE",
+      "hz": 60,
+      "buffer": [
+        320,
+        200
+      ],
+      "reason": "Choix manuel"
+    }
+  ],
+  "benchmarkFormat": "pack-attack/standalone-hardware/v1",
+  "hardwareAtFinish": {
+    "os": "Linux",
+    "browser": "Chromium (headless)",
+    "browserVersionReported": "158.0.8127.0",
+    "gpu": {
+      "model": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) ), SwiftShader driver)",
+      "generic": "WebKit WebGL"
+    },
+    "webgl": {
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "capabilities": {
+        "MAX_TEXTURE_SIZE": 8192,
+        "MAX_3D_TEXTURE_SIZE": 2048,
+        "MAX_RENDERBUFFER_SIZE": 8192,
+        "MAX_SAMPLES": 4,
+        "MAX_TEXTURE_IMAGE_UNITS": 32,
+        "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+        "EXT_color_buffer_float": true,
+        "EXT_disjoint_timer_query_webgl2": true,
+        "KHR_parallel_shader_compile": false
+      }
+    },
+    "logicalProcessorsReported": 2,
+    "approximateMemoryGiB": 4,
+    "displayCssPx": [
+      320,
+      200
+    ],
+    "viewportCssPx": [
+      320,
+      200
+    ],
+    "devicePixelRatio": 1,
+    "internalRenderPx": [
+      320,
+      200
+    ],
+    "choice": "PERFORMANCE",
+    "profile": "PERFORMANCE",
+    "aa": "post directionnel",
+    "target": 60
+  },
+  "timing": {
+    "activeWallSecMinusSimulationSec": 904.577,
+    "lostTo50msCapSec": 904.628
+  },
+  "interpretation": "Résolution écran en pixels CSS. Fréquence = soumissions / secondes murales actives, pas présentations écran. Les quantiles >128 ms utilisent des bacs logarithmiques. Historique qualité borné à 48 états. null = inconnu ; n = 0 : aucun échantillon."
+}

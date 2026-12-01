@@ -1,0 +1,685 @@
+{
+  "meta": {
+    "build": {
+      "production": "10",
+      "sourceRevision": "71b0f82a06524f058926e645d42b30f498d3b8e9"
+    },
+    "device": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+    "timerQuery": true,
+    "dpr": 1,
+    "readyObservedMs": 11324.79999999702,
+    "transfer": 53596018
+  },
+  "browser": "131.0.6778.0",
+  "size": {
+    "width": 704,
+    "height": 396
+  },
+  "rows": [
+    {
+      "k": "E-bocal",
+      "q": "PERFORMANCE",
+      "test": "reference",
+      "ms": [
+        753.2,
+        662.3,
+        714.3,
+        813.8,
+        773
+      ],
+      "submit": [
+        4.5,
+        3.3,
+        3.3,
+        2.3,
+        2
+      ],
+      "p50": 753.2,
+      "p95": 813.8,
+      "p99": 813.8,
+      "calls": 23,
+      "tris": 51898,
+      "targetPasses": 1,
+      "meshDraws": 23,
+      "largest": [
+        [
+          "Origine_de_sertissage_6",
+          13440
+        ],
+        [
+          "Origine_de_sertissage_9",
+          13392
+        ],
+        [
+          "Origine_de_sertissage_7",
+          4680
+        ],
+        [
+          "Origine_de_sertissage_8",
+          4200
+        ],
+        [
+          "Origine_de_sertissage_3",
+          4064
+        ],
+        [
+          "Origine_de_sertissage_1",
+          3040
+        ],
+        [
+          "Origine_de_sertissage",
+          2240
+        ],
+        [
+          "MeshStandardMaterial",
+          1682
+        ]
+      ],
+      "visibleTextureBytes": 16427692,
+      "residentTextures": 7,
+      "heap": 212000000,
+      "eye": [
+        0,
+        1.634573,
+        9.976700000000001
+      ],
+      "rot": [
+        -0.09374312854438446,
+        0,
+        0,
+        0.9955964171544164
+      ],
+      "fov": 33,
+      "phase": "GARAGE",
+      "time": 0.016666666666666666,
+      "actors": [],
+      "buffer": [
+        704,
+        396
+      ],
+      "lens": 0
+    },
+    {
+      "k": "E-bocal",
+      "q": "MEDIUM",
+      "test": "reference",
+      "ms": [
+        682.4,
+        750.5,
+        627.3,
+        757.1,
+        798.5
+      ],
+      "submit": [
+        5.1,
+        4.8,
+        2.4,
+        3.3,
+        2.3
+      ],
+      "p50": 750.5,
+      "p95": 798.5,
+      "p99": 798.5,
+      "calls": 41,
+      "tris": 97474,
+      "targetPasses": 2,
+      "meshDraws": 23,
+      "largest": [
+        [
+          "Origine_de_sertissage_6",
+          13440
+        ],
+        [
+          "Origine_de_sertissage_9",
+          13392
+        ],
+        [
+          "Origine_de_sertissage_7",
+          4680
+        ],
+        [
+          "Origine_de_sertissage_8",
+          4200
+        ],
+        [
+          "Origine_de_sertissage_3",
+          4064
+        ],
+        [
+          "Origine_de_sertissage_1",
+          3040
+        ],
+        [
+          "Origine_de_sertissage",
+          2240
+        ],
+        [
+          "MeshStandardMaterial",
+          1682
+        ]
+      ],
+      "visibleTextureBytes": 16427692,
+      "residentTextures": 8,
+      "heap": 212000000,
+      "eye": [
+        0,
+        1.634573,
+        9.976700000000001
+      ],
+      "rot": [
+        -0.09374312854438446,
+        0,
+        0,
+        0.9955964171544164
+      ],
+      "fov": 33,
+      "phase": "GARAGE",
+      "time": 0.016666666666666666,
+      "actors": [],
+      "buffer": [
+        704,
+        396
+      ],
+      "lens": 0
+    },
+    {
+      "k": "E-bocal",
+      "q": "HIGH",
+      "test": "reference",
+      "ms": [
+        1062.7,
+        1057,
+        1485.2,
+        1272.6,
+        1161.5
+      ],
+      "submit": [
+        2.7,
+        2.7,
+        2.6,
+        2.7,
+        2.8
+      ],
+      "p50": 1161.5,
+      "p95": 1485.2,
+      "p99": 1485.2,
+      "calls": 44,
+      "tris": 97477,
+      "targetPasses": 6,
+      "meshDraws": 23,
+      "largest": [
+        [
+          "Origine_de_sertissage_6",
+          13440
+        ],
+        [
+          "Origine_de_sertissage_9",
+          13392
+        ],
+        [
+          "Origine_de_sertissage_7",
+          4680
+        ],
+        [
+          "Origine_de_sertissage_8",
+          4200
+        ],
+        [
+          "Origine_de_sertissage_3",
+          4064
+        ],
+        [
+          "Origine_de_sertissage_1",
+          3040
+        ],
+        [
+          "Origine_de_sertissage",
+          2240
+        ],
+        [
+          "MeshStandardMaterial",
+          1682
+        ]
+      ],
+      "visibleTextureBytes": 16427692,
+      "residentTextures": 12,
+      "heap": 212000000,
+      "eye": [
+        0,
+        1.634573,
+        9.976700000000001
+      ],
+      "rot": [
+        -0.09374312854438446,
+        0,
+        0,
+        0.9955964171544164
+      ],
+      "fov": 33,
+      "phase": "GARAGE",
+      "time": 0.016666666666666666,
+      "actors": [],
+      "buffer": [
+        704,
+        396
+      ],
+      "lens": 0
+    },
+    {
+      "k": "E-1",
+      "q": "PERFORMANCE",
+      "test": "reference",
+      "ms": [
+        275.2,
+        283.3,
+        304.2,
+        278.1,
+        277.4
+      ],
+      "submit": [
+        1.7,
+        1.6,
+        1.6,
+        1.7,
+        1.7
+      ],
+      "p50": 278.1,
+      "p95": 304.2,
+      "p99": 304.2,
+      "calls": 17,
+      "tris": 20250,
+      "targetPasses": 1,
+      "meshDraws": 17,
+      "largest": [
+        [
+          "Origine_de_sertissage_1",
+          6448
+        ],
+        [
+          "Origine_de_sertissage_2",
+          4960
+        ],
+        [
+          "Origine_de_sertissage",
+          3264
+        ],
+        [
+          "MeshStandardMaterial",
+          1682
+        ],
+        [
+          "Inserts_acier001",
+          1024
+        ],
+        [
+          "ShaderMaterial",
+          960
+        ],
+        [
+          "Couronne_à_pétales",
+          600
+        ],
+        [
+          "Lame_de_maintien",
+          480
+        ]
+      ],
+      "visibleTextureBytes": 16427692,
+      "residentTextures": 13,
+      "heap": 212000000,
+      "eye": [
+        0,
+        1.4735,
+        9.65
+      ],
+      "rot": [
+        -0.09374312854438446,
+        0,
+        0,
+        0.9955964171544164
+      ],
+      "fov": 33,
+      "phase": "GARAGE",
+      "time": 0.03333333333333333,
+      "actors": [],
+      "buffer": [
+        704,
+        396
+      ],
+      "lens": 0
+    },
+    {
+      "k": "E-2",
+      "q": "PERFORMANCE",
+      "test": "reference",
+      "ms": [
+        256.7,
+        251,
+        244.7,
+        243.7,
+        243.9
+      ],
+      "submit": [
+        1.7,
+        1.5,
+        1.5,
+        1.6,
+        1.5
+      ],
+      "p50": 244.7,
+      "p95": 256.7,
+      "p99": 256.7,
+      "calls": 18,
+      "tris": 14250,
+      "targetPasses": 1,
+      "meshDraws": 18,
+      "largest": [
+        [
+          "Origine_de_sertissage_2",
+          4544
+        ],
+        [
+          "Origine_de_sertissage_1",
+          2704
+        ],
+        [
+          "MeshStandardMaterial",
+          1682
+        ],
+        [
+          "Inserts_acier001",
+          1024
+        ],
+        [
+          "ShaderMaterial",
+          960
+        ],
+        [
+          "Origine_de_sertissage_3",
+          688
+        ],
+        [
+          "Origine_de_sertissage",
+          608
+        ],
+        [
+          "Couronne_à_pétales",
+          600
+        ]
+      ],
+      "visibleTextureBytes": 16427692,
+      "residentTextures": 15,
+      "heap": 212000000,
+      "eye": [
+        0,
+        1.61993,
+        9.947
+      ],
+      "rot": [
+        -0.0937431285443845,
+        0,
+        0,
+        0.9955964171544164
+      ],
+      "fov": 33,
+      "phase": "GARAGE",
+      "time": 0.05,
+      "actors": [],
+      "buffer": [
+        704,
+        396
+      ],
+      "lens": 0
+    },
+    {
+      "k": "E-3",
+      "q": "PERFORMANCE",
+      "test": "reference",
+      "ms": [
+        250,
+        239.6,
+        236.3,
+        235,
+        229.1
+      ],
+      "submit": [
+        2.3,
+        1.9,
+        1.9,
+        1.8,
+        1.8
+      ],
+      "p50": 236.3,
+      "p95": 250,
+      "p99": 250,
+      "calls": 19,
+      "tris": 29154,
+      "targetPasses": 1,
+      "meshDraws": 19,
+      "largest": [
+        [
+          "Origine_de_sertissage_5",
+          12928
+        ],
+        [
+          "Origine_de_sertissage_1",
+          5336
+        ],
+        [
+          "Origine_de_sertissage",
+          3344
+        ],
+        [
+          "MeshStandardMaterial",
+          1682
+        ],
+        [
+          "Origine_de_sertissage_4",
+          1152
+        ],
+        [
+          "Inserts_acier001",
+          1024
+        ],
+        [
+          "ShaderMaterial",
+          960
+        ],
+        [
+          "Origine_de_sertissage_3",
+          640
+        ]
+      ],
+      "visibleTextureBytes": 16427692,
+      "residentTextures": 16,
+      "heap": 212000000,
+      "eye": [
+        0,
+        1.9249925,
+        10.56575
+      ],
+      "rot": [
+        -0.09374312854438449,
+        0,
+        0,
+        0.9955964171544164
+      ],
+      "fov": 33,
+      "phase": "GARAGE",
+      "time": 0.06666666666666667,
+      "actors": [],
+      "buffer": [
+        704,
+        396
+      ],
+      "lens": 0
+    },
+    {
+      "k": "E-5",
+      "q": "PERFORMANCE",
+      "test": "reference",
+      "ms": [
+        294.1,
+        304,
+        299.9,
+        291.7,
+        298.2
+      ],
+      "submit": [
+        2,
+        2.8,
+        1.6,
+        1.6,
+        1.5
+      ],
+      "p50": 298.2,
+      "p95": 304,
+      "p99": 304,
+      "calls": 17,
+      "tris": 10818,
+      "targetPasses": 1,
+      "meshDraws": 17,
+      "largest": [
+        [
+          "Origine_de_sertissage_1",
+          2688
+        ],
+        [
+          "MeshStandardMaterial",
+          1682
+        ],
+        [
+          "Origine_de_sertissage_2",
+          1200
+        ],
+        [
+          "Origine_de_sertissage_3",
+          1200
+        ],
+        [
+          "Inserts_acier001",
+          1024
+        ],
+        [
+          "ShaderMaterial",
+          960
+        ],
+        [
+          "Couronne_à_pétales",
+          600
+        ],
+        [
+          "Origine_de_sertissage",
+          504
+        ]
+      ],
+      "visibleTextureBytes": 18350082,
+      "residentTextures": 19,
+      "heap": 212000000,
+      "eye": [
+        0,
+        1.1969100000000001,
+        9.089
+      ],
+      "rot": [
+        -0.09374312854438448,
+        0,
+        0,
+        0.9955964171544164
+      ],
+      "fov": 33,
+      "phase": "GARAGE",
+      "time": 0.08333333333333333,
+      "actors": [],
+      "buffer": [
+        704,
+        396
+      ],
+      "lens": 0
+    },
+    {
+      "k": "E-6",
+      "q": "PERFORMANCE",
+      "test": "reference",
+      "ms": [
+        267.1,
+        238.1,
+        236,
+        235.6,
+        273.3
+      ],
+      "submit": [
+        2,
+        2.1,
+        1.7,
+        1.6,
+        2
+      ],
+      "p50": 238.1,
+      "p95": 273.3,
+      "p99": 273.3,
+      "calls": 16,
+      "tris": 16870,
+      "targetPasses": 1,
+      "meshDraws": 16,
+      "largest": [
+        [
+          "Origine_de_sertissage",
+          8736
+        ],
+        [
+          "Origine_de_sertissage_1",
+          2182
+        ],
+        [
+          "MeshStandardMaterial",
+          1682
+        ],
+        [
+          "Inserts_acier001",
+          1024
+        ],
+        [
+          "ShaderMaterial",
+          960
+        ],
+        [
+          "Origine_de_sertissage_2",
+          726
+        ],
+        [
+          "Couronne_à_pétales",
+          600
+        ],
+        [
+          "Lame_de_maintien",
+          480
+        ]
+      ],
+      "visibleTextureBytes": 16427692,
+      "residentTextures": 23,
+      "heap": 212000000,
+      "eye": [
+        0,
+        2.002275,
+        10.7225
+      ],
+      "rot": [
+        -0.09374312854438446,
+        0,
+        0,
+        0.9955964171544164
+      ],
+      "fov": 33,
+      "phase": "GARAGE",
+      "time": 0.09999999999999999,
+      "actors": [],
+      "buffer": [
+        704,
+        396
+      ],
+      "lens": 0
+    }
+  ],
+  "errors": []
+}

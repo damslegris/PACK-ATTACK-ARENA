@@ -2,7 +2,7 @@ import type { BotProfileKind } from '../config/brand';
 import { FINISH_Z } from '../config/courseData';
 import { PHYSICS_CONFIG as rules } from '../config/physicsConfig';
 import type { ArenaPhysics, RacerInput, RacerPhysicsState } from '../physics/ArenaPhysics';
-import { hasDashRunway, planRaceLine, recoveryLine, shouldHop } from './TrackNavigation';
+import { hasDashRunway, planRaceLine, readLaunch, recoveryLine, shouldHop } from './TrackNavigation';
 import type { RaceLine, RaceLineStyle } from './TrackNavigation';
 
 export class SeededRandom {
@@ -145,8 +145,9 @@ export class BotBrain {
 
     let jumpPressed = false;
     if (raceTime >= this.nextJumpDecision && r.grounded && r.hitStunTimer <= 0 && r.dashTimer <= 0) {
-      const jumpGap = line.jump && r.vz < -6;
-      const hopObstacle = !jumpGap && shouldHop(r, raceTime, targetX);
+      const lip=readLaunch(r);
+      const jumpGap = ((line.jump&&!lip?.hold)||lip?.commit) && r.vz < -6;
+      const hopObstacle = !jumpGap && !lip?.hold && shouldHop(r, raceTime, targetX);
       if (jumpGap || hopObstacle) {
         jumpPressed = jumpGap || this.rng.next() < this.style.jumpAccuracy;
         this.nextJumpDecision = raceTime + (jumpPressed ? 0.30 : 0.072);

@@ -1,5 +1,7 @@
 # Export verification
 
+> Historical verification of the original transfer, not of the current branch. Current clean-checkout and browser evidence: [Production 02](ART_HANDOFF.md).
+
 ## Provenance
 
 - Source branch: `creative/starting-grid-trial`

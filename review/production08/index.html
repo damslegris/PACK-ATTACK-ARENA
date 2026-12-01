@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101d19" />
+    <title>PACK ATTACK — Salle des tirages / 08</title>
+    <link rel="stylesheet" href="salon.css" />
+    <script defer src="salon.js"></script>
+  </head>
+  <body id="top">
+    <a class="skip" href="#projection">Aller à la projection</a>
+    <header class="mast">
+      <div class="manufacturer">
+        <a href="../../" aria-label="Retour au jeu PACK ATTACK"
+          >PA<span>↗</span></a
+        ><b>PACK ATTACK<span class="reg">®</span></b
+        ><em>ATELIER DE PRODUCTION</em>
+      </div>
+      <a href="#recu" class="edition">DOSSIER <strong>08</strong></a>
+    </header>
+    <main>
+      <div class="intro">
+        <div>
+          <p class="slug"><i></i> RÉCEPTION &nbsp; / &nbsp; ARÈNE 01</p>
+          <h1>Matière <span>&amp;</span><br />propulsion.</h1>
+        </div>
+        <div class="lead">
+          <p>
+            Une course, deux éditions. Examiner ce qui change à l’image, puis
+            reprendre le volant.
+          </p>
+          <a class="action" href="../../">Lancer TRI OR DIE <b>↗</b></a>
+        </div>
+      </div>
+      <nav aria-label="Chapitres">
+        <a href="#projection">01 · Projection</a><a href="#regie">02 · Régie</a
+        ><a href="#studio">03 · Studio</a><a href="#atelier">04 · Atelier</a
+        ><a href="#route">05 · Piste</a><a href="#recu">06 · Réception</a>
+      </nav>
+      <section id="projection">
+        <div class="kicker">01 &nbsp; / &nbsp; PELLICULE DE COURSE</div>
+        <div class="head">
+          <h2>Le boost en mouvement</h2>
+          <p>
+            Mêmes touches, même graine, même fenêtre de simulation. 07 à gauche,
+            08 à droite. Les trois extraits courts se lisent en boucle ; les
+            compteurs appartiennent au jeu.
+          </p>
+        </div>
+        <div
+          id="clip-list"
+          class="switches"
+          aria-label="Extrait à projeter"
+        ></div>
+        <video
+          id="cinema"
+          controls
+          playsinline
+          preload="metadata"
+          poster="cinema/tri.jpg"
+          src="cinema/tri.mp4"
+        ></video>
+        <p id="cinema-note" class="note" aria-live="polite"></p>
+        <div class="subhead">
+          <h3>Épreuve d’obturation</h3>
+          <p>
+            Un seul photogramme de tri, quatre gains. Le filtre prélève les
+            pixels de la scène ; il ne traite pas le HUD.
+          </p>
+        </div>
+        <div
+          id="gains"
+          class="switches"
+          aria-label="Intensité de la prise fixe"
+        ></div>
+        <a id="gain-link" class="single" href="route/08/super.jpg"
+          ><img
+            id="gain"
+            loading="lazy"
+            alt="Intensité de l’obturation au même instant de tri"
+        /></a>
+        <p class="note">
+          <a href="planches/obturation.png"
+            >Examiner les mêmes trois découpes à chaque gain ↗</a
+          >
+        </p>
+        <details>
+          <summary>Écouter le bus d’effets du jeu</summary>
+          <p>
+            Maj, tri optimal, préavis et décharge hydraulique, préavis et frappe
+            métallique, puis Maj muet. Prise réelle du mixeur, musique à zéro ;
+            ce n’est pas la bande-son du film cadencé.
+          </p>
+          <audio controls preload="none" src="cinema/timbres.m4a"></audio>
+        </details>
+      </section>
+      <section id="regie">
+        <div class="kicker">02 &nbsp; / &nbsp; VISEUR</div>
+        <div class="head">
+          <h2>Du campus au vérin</h2>
+          <p>
+            Une prise continue de la régie A, sans écriture de pose. La lentille
+            change, le poste reste sous la souris. Le pilote attend au même
+            endroit.
+          </p>
+        </div>
+        <video
+          controls
+          playsinline
+          preload="none"
+          src="regie/navigation.mp4"
+          poster="regie/plan-propre.jpg"
+        ></video>
+        <div class="regieprint">
+          <a href="regie/secteur.jpg"
+            ><img
+              loading="lazy"
+              src="regie/secteur.jpg"
+              alt="Zoom vertical sur le quai"
+            />01 · Le secteur</a
+          ><a href="regie/outil-plan.jpg"
+            ><img
+              loading="lazy"
+              src="regie/outil-plan.jpg"
+              alt="Presse en plan orthographique"
+            />02 · Le vérin en plan</a
+          ><a href="regie/orbite.jpg"
+            ><img
+              loading="lazy"
+              src="regie/orbite.jpg"
+              alt="La même presse pendant l’orbite"
+            />03 · L’orbite</a
+          >
+        </div>
+        <p class="note">
+          G/V perspective · T plan orthographique · O cadrage du site · molette
+          zoom · J/K allure · H masquer · R restituer le pilote.
+          <a href="regie/plan-propre.jpg">Ouvrir le tirage propre ↗</a>
+        </p>
+      </section>
+      <section id="studio">
+        <div class="kicker">
+          03 &nbsp; / &nbsp; SIX FORMES, VINGT-QUATRE LIVRÉES
+        </div>
+        <div class="head">
+          <h2>Les emballages au tour</h2>
+          <p>
+            Même socle, même lumière, quatre azimuts pour chaque sélection.
+            Ouvrir un tirage pour l’examiner dans sa définition d’origine.
+          </p>
+        </div>
+        <div class="filters">
+          <label>Équipe<select id="team"></select></label
+          ><label>Film imprimé<select id="wrap"></select></label
+          ><label>Angle<select id="angle"></select></label>
+        </div>
+        <div id="pair-studio" class="pair"></div>
+        <p id="studio-note" class="note"></p>
+        <div class="paperlinks">
+          <a id="plate07">Planche 07 ↗</a><a id="plate08">Planche 08 ↗</a
+          ><a id="pose08">Impulsion en course ↗</a>
+        </div>
+        <details>
+          <summary>Tournette comparée · six rotations intégrales</summary>
+          <video
+            controls
+            playsinline
+            preload="none"
+            src="cinema/tournette.mp4"
+            poster="studio/08/3-1-1.jpg"
+          ></video>
+          <p>
+            32 angles par tour sur le socle du jeu. Aucun personnage généré en
+            dehors du moteur.
+          </p>
+        </details>
+      </section>
+      <section id="atelier">
+        <div class="kicker">04 &nbsp; / &nbsp; OUTILLAGE</div>
+        <div class="head">
+          <h2>Pièces d’usine</h2>
+          <p>
+            Les photos reprennent exactement l’œil, le point visé et le champ de
+            la version témoin. Elles ne remplacent pas les passages au volant.
+          </p>
+        </div>
+        <div class="filters">
+          <label>Poste de travail<select id="machine"></select></label>
+        </div>
+        <div class="pair" id="pair-atelier"></div>
+        <p class="note" id="machine-note"></p>
+      </section>
+      <section id="route">
+        <div class="kicker">05 &nbsp; / &nbsp; NEUF SECTEURS</div>
+        <div class="head">
+          <h2>Au ras de la piste</h2>
+          <p>
+            Vraie caméra de conduite. Le point physique et les entrées sont
+            appariés ; le cadrage n’est pas recopié, c’est précisément ce qui
+            est comparé.
+          </p>
+        </div>
+        <div class="filters">
+          <label>Photogramme<select id="sector"></select></label>
+        </div>
+        <div class="pair" id="pair-route"></div>
+        <p id="route-note" class="note"></p>
+        <details>
+          <summary>La grille et le damier de la référence 09</summary>
+          <p>
+            Le pilote part en −Z. Sept cases à z = 10,60 m, cinq à 6,50 m ; le
+            portique reste à −6,65 m. En 07 le damier touchait la peinture des
+            cases arrière. Désormais les carrés sont derrière toutes les cases,
+            comme dans 09 ; deux repères latéraux marquent l’aplomb du portique.
+            Ni l’arche ni un concurrent n’ont été déplacés.
+          </p>
+          <a href="../../references/09.png"
+            >Ouvrir la référence 09 du projet ↗</a
+          >
+        </details>
+      </section>
+      <section id="recu">
+        <div class="kicker">06 &nbsp; / &nbsp; CONTRÔLE DE SORTIE</div>
+        <div class="head">
+          <h2>Le lecteur, pas la promesse</h2>
+          <p>
+            Production <b>08 · d0083996</b>. Rendu WebGL sous
+            Chromium/SwiftShader. Les temps de lecture GPU logicielle ne sont
+            pas des FPS Mac.
+          </p>
+        </div>
+        <div class="receipts">
+          <a href="validation.md"><b>01</b> Mesures et limites ↗</a
+          ><a href="qa/recu-lecteur.json"><b>02</b> Programme exécuté ↗</a
+          ><a href="qa/course-08.jsonl"><b>03</b> Six grilles, 72 arrivées ↗</a
+          ><a href="qa/selections-course.json"
+            ><b>04</b> Sélections sur la piste ↗</a
+          ><a href="../../ART_HANDOFF.md"><b>05</b> Sources de fabrication ↗</a
+          ><a href="../../scripts/production08/README.md"
+            ><b>06</b> Refaire le contrôle ↗</a
+          >
+        </div>
+      </section>
+    </main>
+    <footer>
+      <b>PACK ATTACK®</b><span>Atelier 08 &nbsp; / &nbsp; Ligne de tri</span
+      ><a href="#top">En haut ↑</a>
+    </footer>
+  </body>
+</html>

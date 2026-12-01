@@ -1,0 +1,49 @@
+{
+  "method": "Median weighted sRGB values (0..255) inside fixed ground patches, not physical reflectance: lights, joints and new machine shadows contribute. Original 1280 \u00d7 720 matched JPEGs.",
+  "samples": [
+    {
+      "shot": "05-balayeuse",
+      "boxPixels": [
+        25,
+        529,
+        345,
+        622
+      ],
+      "medianEncodedLuma03": 129.7,
+      "medianEncodedLuma04": 66.58
+    },
+    {
+      "shot": "07-transbordeur",
+      "boxPixels": [
+        844,
+        532,
+        1152,
+        619
+      ],
+      "medianEncodedLuma03": 182.3,
+      "medianEncodedLuma04": 108.39
+    },
+    {
+      "shot": "09-contreflux",
+      "boxPixels": [
+        153,
+        522,
+        454,
+        619
+      ],
+      "medianEncodedLuma03": 133.13,
+      "medianEncodedLuma04": 183.1
+    },
+    {
+      "shot": "10-soufflerie",
+      "boxPixels": [
+        832,
+        529,
+        1164,
+        612
+      ],
+      "medianEncodedLuma03": 123.54,
+      "medianEncodedLuma04": 123.54
+    }
+  ]
+}

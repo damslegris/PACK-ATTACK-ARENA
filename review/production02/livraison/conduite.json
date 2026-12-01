@@ -1,0 +1,60 @@
+{
+  "browser": "131.0.6778.0",
+  "viewport": [
+    960,
+    540
+  ],
+  "title": "PRODUCTION 02 · db413ce1",
+  "grid": {
+    "phase": "COUNTDOWN",
+    "quality": "PERFORMANCE",
+    "seed": 55310,
+    "autopilot": false,
+    "x": 0,
+    "y": 0,
+    "z": 10.6,
+    "time": 0,
+    "rank": 4,
+    "camera": [
+      0,
+      1.4735,
+      9.65
+    ],
+    "fov": 33
+  },
+  "enteringPress": {
+    "phase": "RACING",
+    "quality": "PERFORMANCE",
+    "seed": 55310,
+    "autopilot": false,
+    "x": 3.669543497892656,
+    "y": 0,
+    "z": -63.34287964336064,
+    "time": 6.549999999999982,
+    "rank": 7,
+    "camera": [
+      4.463909308514699,
+      2.440036078661186,
+      -57.03420537078911
+    ],
+    "fov": 55.46481998453815
+  },
+  "afterPhoto": {
+    "phase": "RACING",
+    "quality": "PERFORMANCE",
+    "seed": 55310,
+    "autopilot": false,
+    "x": 3.669543497892656,
+    "y": 0,
+    "z": -64.58773647811083,
+    "time": 6.849999999999981,
+    "rank": 8,
+    "camera": [
+      4.727574223006913,
+      2.4400004143926757,
+      -58.58938142269536
+    ],
+    "fov": 55.04095615263008
+  },
+  "errors": []
+}

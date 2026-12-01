@@ -1,0 +1,20 @@
+{
+  "selectedPairs": 8,
+  "slider": true,
+  "thumbs": 16,
+  "stream": {
+    "mime": "video/mp4",
+    "status": 206,
+    "range": "bytes 0-255/36921308",
+    "box": "ftyp",
+    "codecSupport": "probably",
+    "seconds": 85.6,
+    "chapterPlayback": {
+      "time": 68.131228,
+      "width": 896,
+      "height": 504
+    }
+  },
+  "portraitWidth": 390,
+  "errors": []
+}

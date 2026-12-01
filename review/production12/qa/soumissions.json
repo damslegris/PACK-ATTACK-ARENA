@@ -1,0 +1,81 @@
+{
+  "build": {
+    "production": "12",
+    "sourceRevision": "7681c9bf051edfc6bf887f7830f7653a8c41c3b6"
+  },
+  "scope": "Douze callbacks à 120 Hz injectés, vraies passes WebGL, seed et commandes identiques. Pas une mesure de cadence physique.",
+  "rows": [
+    {
+      "target": 0,
+      "draws": 12,
+      "calls": 5542,
+      "tris": 12091142,
+      "poses": 12,
+      "dt": 0.09999999999999999,
+      "initialZ": 10.6,
+      "z": 10.285833333333333,
+      "t": 0.15,
+      "gl": 0,
+      "buffer": [
+        480,
+        270
+      ]
+    },
+    {
+      "target": 60,
+      "draws": 6,
+      "calls": 2773,
+      "tris": 6050598,
+      "poses": 6,
+      "dt": 0.09999999999999999,
+      "initialZ": 10.6,
+      "z": 10.285833333333333,
+      "t": 0.15,
+      "gl": 0,
+      "buffer": [
+        480,
+        270
+      ]
+    },
+    {
+      "target": 30,
+      "draws": 3,
+      "calls": 1387,
+      "tris": 3027967,
+      "poses": 3,
+      "dt": 0.09999999999999999,
+      "initialZ": 10.6,
+      "z": 10.285833333333333,
+      "t": 0.15,
+      "gl": 0,
+      "buffer": [
+        480,
+        270
+      ]
+    }
+  ],
+  "corridor": [
+    {
+      "dz": 60,
+      "speed": 0,
+      "hi": false,
+      "station": -46,
+      "half": 10
+    },
+    {
+      "dz": 60,
+      "speed": 33,
+      "hi": true,
+      "station": -46,
+      "half": 10
+    },
+    {
+      "dz": -1000,
+      "speed": 33,
+      "hi": false,
+      "station": -46,
+      "half": 10
+    }
+  ],
+  "errors": []
+}

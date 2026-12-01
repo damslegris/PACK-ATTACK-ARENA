@@ -1,0 +1,222 @@
+{
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031
+  ],
+  "gridSlots": 12,
+  "nonPlayerPassages": 198,
+  "byLine": {
+    "compacteur": {
+      "s6_transfer_pit": {
+        "completed": 45,
+        "profiles": {
+          "AGGRESSIVE": 14,
+          "RISK_TAKER": 6,
+          "BALANCED": 13,
+          "CAUTIOUS": 7,
+          "INCONSISTENT": 5
+        },
+        "medianSeconds": 1.55,
+        "medianMetres": 23.81,
+        "gainedRank": 4
+      },
+      "s6_return_drum": {
+        "completed": 21,
+        "profiles": {
+          "BALANCED": 5,
+          "CAUTIOUS": 5,
+          "AGGRESSIVE": 4,
+          "RISK_TAKER": 6,
+          "INCONSISTENT": 1
+        },
+        "medianSeconds": 1.183,
+        "medianMetres": 24.16,
+        "gainedRank": 0
+      }
+    },
+    "palonnier": {
+      "s7_crown_lip": {
+        "completed": 49,
+        "profiles": {
+          "AGGRESSIVE": 10,
+          "RISK_TAKER": 10,
+          "CAUTIOUS": 10,
+          "BALANCED": 14,
+          "INCONSISTENT": 5
+        },
+        "medianSeconds": 3.483,
+        "medianMetres": 65.13,
+        "gainedRank": 5
+      },
+      "s7_stairs_left": {
+        "completed": 16,
+        "profiles": {
+          "AGGRESSIVE": 8,
+          "BALANCED": 4,
+          "INCONSISTENT": 1,
+          "RISK_TAKER": 1,
+          "CAUTIOUS": 2
+        },
+        "medianSeconds": 3.75,
+        "medianMetres": 64.17,
+        "gainedRank": 2
+      },
+      "s7_stairs_right": {
+        "completed": 1,
+        "profiles": {
+          "RISK_TAKER": 1
+        },
+        "medianSeconds": 4.017,
+        "medianMetres": 65.7,
+        "gainedRank": 0
+      }
+    },
+    "ciseaux": {
+      "s8_mail_in": {
+        "completed": 33,
+        "profiles": {
+          "AGGRESSIVE": 16,
+          "BALANCED": 8,
+          "CAUTIOUS": 4,
+          "INCONSISTENT": 1,
+          "RISK_TAKER": 4
+        },
+        "medianSeconds": 3.95,
+        "medianMetres": 71.58,
+        "gainedRank": 5
+      },
+      "s8_runoff": {
+        "completed": 32,
+        "profiles": {
+          "RISK_TAKER": 7,
+          "BALANCED": 10,
+          "CAUTIOUS": 8,
+          "INCONSISTENT": 5,
+          "AGGRESSIVE": 2
+        },
+        "medianSeconds": 4.042,
+        "medianMetres": 68.17,
+        "gainedRank": 2
+      },
+      "non_classé": {
+        "completed": 1,
+        "profiles": {
+          "RISK_TAKER": 1
+        },
+        "medianSeconds": 4.65,
+        "medianMetres": 73.82,
+        "gainedRank": 0
+      }
+    }
+  },
+  "simultaneousBotPairs": 7,
+  "tests": [
+    {
+      "scissor": {
+        "opening": -1150,
+        "verticalClearance": 6.808285714285715,
+        "overlaidRacers": [
+          [
+            0,
+            -4.75,
+            -1150.8666666666675,
+            1
+          ],
+          [
+            0,
+            2.053485714285714,
+            -1150.64,
+            2
+          ]
+        ],
+        "checkpoints": 2,
+        "sameLevelSeparates": true,
+        "crossLevelWake": 0,
+        "respawns": [
+          -2.9,
+          -1.45,
+          0,
+          1.45,
+          2.9,
+          -2.9,
+          -1.45,
+          0,
+          1.45,
+          2.9,
+          -2.9,
+          -1.45
+        ]
+      }
+    },
+    {
+      "expressLandings": [
+        {
+          "name": "CV3 / première coupure",
+          "landingZ": -193.03
+        },
+        {
+          "name": "CV3 / retour",
+          "landingZ": -231.83
+        },
+        {
+          "name": "PR4 / navette",
+          "landingZ": -328.2
+        },
+        {
+          "name": "PR4 / vérin",
+          "landingZ": -344.5
+        },
+        {
+          "name": "PR4 / sortie vérin",
+          "landingZ": -357.36
+        },
+        {
+          "name": "PR4 / galerie",
+          "landingZ": -382.2
+        },
+        {
+          "name": "EL7 / palier",
+          "landingZ": -823.4
+        },
+        {
+          "name": "CH8 / vol",
+          "landingZ": -1017.97
+        },
+        {
+          "name": "Q9 / express",
+          "landingZ": -1194.57
+        },
+        {
+          "name": "Q9 / retour",
+          "landingZ": -1251.74
+        }
+      ],
+      "compactorBranches": [
+        {
+          "x": -6.8,
+          "minHeight": 8.96,
+          "seconds": 1.57
+        },
+        {
+          "x": 1.4,
+          "minHeight": 10.213,
+          "seconds": 2
+        }
+      ]
+    },
+    {
+      "originalGateOutcomes": 42,
+      "cardboardJumpAndCollision": true,
+      "sharedDraft": true,
+      "checkpointRespawn": true,
+      "finiteCheckpoints": true,
+      "blockedFinishBypass": true,
+      "continuousStartDeck": true,
+      "forwardOnlyReachedZ": -70.79
+    }
+  ]
+}

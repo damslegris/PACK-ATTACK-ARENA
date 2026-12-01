@@ -1,0 +1,6 @@
+{
+  "notice": "JEU INDISPONIBLE · Activez l’accélération graphique dans votre navigateur, vérifiez WebGL 2 et rechargez. Lancez le jeu via le serveur local, pas depuis le fichier HTML.",
+  "disabled": true,
+  "webgl2": false,
+  "ready": false
+}

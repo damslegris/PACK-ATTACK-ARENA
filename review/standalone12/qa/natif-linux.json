@@ -1,0 +1,39 @@
+{
+  "mode": "native",
+  "browser": "158.0.8127.0",
+  "platform": "linux",
+  "softwareWarning": true,
+  "defaults": {
+    "choice": "AUTO",
+    "profile": "MEDIUM",
+    "target": 60,
+    "scale": 1,
+    "log": true,
+    "revision": "7681c9bf051edfc6bf887f7830f7653a8c41c3b6"
+  },
+  "executed": "23285f52862427e6dff16f240dde5f6f7982271e40f574960730c64500011f53",
+  "offline": true,
+  "panel": "RÉGIE · Fluide   [F8]\nCible 60 · rAF 1.0/s\nSoumis 0/s · pas de mesure écran\nIntervalle P50 / P95 — ms\nCPU soum. 16.6 · GPU n/d ms\n320 × 200 · 1.00× CSS · post directionnel\n176 appels · 286 325 triangles\nChoix manuel",
+  "download": "PACK-ATTACK-12-course-2026.json",
+  "finishSec": 78.44166666666351,
+  "sectors": [
+    106,
+    139,
+    155,
+    164,
+    188,
+    283,
+    203,
+    203,
+    217
+  ],
+  "replay": true,
+  "localFiles": [
+    "Jeu/matieres.js",
+    "Jeu/pack-attack.bundle.js",
+    "index.html"
+  ],
+  "networkRequests": 0,
+  "errors": [],
+  "failures": []
+}

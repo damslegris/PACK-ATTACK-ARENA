@@ -1,0 +1,189 @@
+{
+  "job": "https://github.com/damslegris/PACK-ATTACK-ARENA/actions/runs/46676105753/job/142744266751",
+  "functional": {
+    "mode": "content",
+    "browser": "158.0.4370.33",
+    "os": "win32",
+    "hw": {
+      "os": "Windows",
+      "browser": "Edge",
+      "browserVersionReported": "158.0.0.0",
+      "gpu": {
+        "model": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) ), SwiftShader driver)",
+        "generic": "WebKit WebGL"
+      },
+      "webgl": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "capabilities": {
+          "MAX_TEXTURE_SIZE": 8192,
+          "MAX_3D_TEXTURE_SIZE": 2048,
+          "MAX_RENDERBUFFER_SIZE": 8192,
+          "MAX_SAMPLES": 4,
+          "MAX_TEXTURE_IMAGE_UNITS": 32,
+          "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+          "EXT_color_buffer_float": true,
+          "EXT_disjoint_timer_query_webgl2": false,
+          "KHR_parallel_shader_compile": false
+        }
+      },
+      "logicalProcessorsReported": 2,
+      "approximateMemoryGiB": 8,
+      "displayCssPx": [
+        800,
+        520
+      ],
+      "viewportCssPx": [
+        800,
+        520
+      ],
+      "devicePixelRatio": 1,
+      "internalRenderPx": [
+        800,
+        520
+      ],
+      "choice": "AUTO",
+      "profile": "PERFORMANCE",
+      "aa": "post directionnel",
+      "target": 60
+    },
+    "finishSec": 77.48333333333022,
+    "sectors": [
+      308,
+      400,
+      450,
+      474,
+      553,
+      743,
+      576,
+      565,
+      685
+    ],
+    "p95": 16.666666666671517,
+    "submissions": 4754,
+    "wallSec": 79.233,
+    "download": "PACK-ATTACK-12-course-2026.json",
+    "replay": true,
+    "assets": 129
+  },
+  "timingIsSynthetic": true,
+  "firstNativeRun": "11 minute CI timeout; no complete native JSON in this job",
+  "secondary": {
+    "browser": "Firefox",
+    "version": "160.0.1",
+    "os": "Windows",
+    "documentOpened": true,
+    "ready": false,
+    "notice": "WebGL 2 est indisponible"
+  },
+  "native": {
+    "mode": "native",
+    "browser": "158.0.4370.33",
+    "os": "win32",
+    "hw": {
+      "os": "Windows",
+      "browser": "Edge",
+      "browserVersionReported": "158.0.0.0",
+      "gpu": {
+        "model": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) ), SwiftShader driver)",
+        "generic": "WebKit WebGL"
+      },
+      "webgl": {
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "capabilities": {
+          "MAX_TEXTURE_SIZE": 8192,
+          "MAX_3D_TEXTURE_SIZE": 2048,
+          "MAX_RENDERBUFFER_SIZE": 8192,
+          "MAX_SAMPLES": 4,
+          "MAX_TEXTURE_IMAGE_UNITS": 32,
+          "MAX_VERTEX_TEXTURE_IMAGE_UNITS": 32,
+          "EXT_color_buffer_float": true,
+          "EXT_disjoint_timer_query_webgl2": false,
+          "KHR_parallel_shader_compile": false
+        }
+      },
+      "logicalProcessorsReported": 2,
+      "approximateMemoryGiB": 8,
+      "displayCssPx": [
+        320,
+        200
+      ],
+      "viewportCssPx": [
+        320,
+        200
+      ],
+      "devicePixelRatio": 1,
+      "internalRenderPx": [
+        320,
+        200
+      ],
+      "choice": "PERFORMANCE",
+      "profile": "PERFORMANCE",
+      "aa": "post directionnel",
+      "target": 60
+    },
+    "finishSec": 78.44166666666351,
+    "sectors": [
+      102,
+      133,
+      150,
+      157,
+      184,
+      274,
+      197,
+      196,
+      210
+    ],
+    "p95": 1781.2999999999884,
+    "submissions": 1603,
+    "wallSec": 1372.891,
+    "download": "PACK-ATTACK-12-course-2026.json",
+    "replay": true
+  },
+  "nativeTimings": {
+    "total": {
+      "callbacks": {
+        "n": 1603,
+        "mean": 856.45,
+        "p50": 1024,
+        "p95": 1781.2999999999884,
+        "p99": 1781.2999999999884,
+        "max": 1781.3
+      },
+      "submissions": 1603,
+      "intervalMs": {
+        "n": 1602,
+        "mean": 856.11,
+        "p50": 1024,
+        "p95": 1781.2999999999884,
+        "p99": 1781.2999999999884,
+        "max": 1781.3
+      },
+      "cpuSubmitMs": {
+        "n": 1603,
+        "mean": 7.57,
+        "p50": 7.5,
+        "p95": 10.5,
+        "p99": 12.5,
+        "max": 58.9
+      },
+      "gpuMs": {
+        "n": 0,
+        "mean": null,
+        "p50": null,
+        "p95": null,
+        "p99": null,
+        "max": null
+      },
+      "over50": 1602,
+      "over1_5Budget": 1602,
+      "visibleWallSec": 1372.891,
+      "over50msBoundSec": 1292.741,
+      "submissionsPerSecond": 1.168
+    },
+    "timing": {
+      "activeWallSecMinusSimulationSec": 1292.691,
+      "lostTo50msCapSec": 1292.741
+    }
+  },
+  "nativeJob": "https://github.com/damslegris/PACK-ATTACK-ARENA/actions/runs/46679620307/job/142757033424"
+}

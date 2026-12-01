@@ -1,0 +1,3 @@
+# Pass 11 evidence
+
+`browser-qa.json` is the fixed-step control/flow test on the self-contained disk player, including real WebGL grid readbacks and a separate, unforced native-RAF timing sample. The renderer is SwiftShader on two virtual CPUs, not a hardware performance benchmark. `simulation.json` runs each of the six factions until all twelve racers finish; the browser instead shows results after the player finishes. `camera-poses.json` records the matched baseline/candidate race positions and candidate renderer counters. Full original images, the film, mesh survey, comparison viewer and compiled game are in the verified review ZIP.

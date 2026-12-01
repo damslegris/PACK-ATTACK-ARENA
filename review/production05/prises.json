@@ -1,0 +1,92 @@
+[
+  [
+    "01-magasin",
+    "03",
+    "Magasin alterné",
+    "Le carton brun prend le travers de la bande droite. À gauche, le premier paquet précède un ressaut ; au milieu, il faut tenir le pont."
+  ],
+  [
+    "02-double-effet",
+    "03",
+    "Le choix du transfert",
+    "L’indexeur de gauche et le rotor de droite opèrent sur deux allures opposées. La table transversale ne tire pas à vitesse constante."
+  ],
+  [
+    "03-distribution",
+    "03",
+    "Distribuer avant le tri",
+    "Le palettiseur balaie la réunion des trois voies. Préparer son portique de faction en sortant du coup, pas pendant le saut précédent."
+  ],
+  [
+    "04-galerie",
+    "04",
+    "Entrée des palans",
+    "La matrice mord la galerie droite ; le poussoir garde la gauche. Le milieu offre un trajet plus direct, sur de vrais appuis mobiles."
+  ],
+  [
+    "05-retour",
+    "04",
+    "Sortie du verrou",
+    "À la sortie du battant, la galerie et le petit pont se rapprochent. Le colis court de la rive jusqu’à la ligne de retour."
+  ],
+  [
+    "06-ponts-post-tri",
+    "05",
+    "Libération des trois files",
+    "Même instant derrière le portique : les cloisons masquent encore une partie du champ. Les trois files ne débouchent plus sur un seul plan incliné."
+  ],
+  [
+    "07-etiqueteuse",
+    "05",
+    "Saut de table ou pesée",
+    "À gauche, quitter le nez du tapis et viser la réception à mandrins. À droite, tenir sa ligne dans le travers de la bascule."
+  ],
+  [
+    "08-batterie",
+    "06",
+    "Ébaucher puis emboutir",
+    "La première matrice prend la gauche, la suivante le milieu droit. Les voyants annoncés et la longueur de la tige donnent deux lectures du coup."
+  ],
+  [
+    "09-tandem",
+    "06",
+    "La reprise en biais",
+    "Sur les rouleaux de travers, longue course à gauche et courte course à droite. Il reste un départ latéral pour contourner le rotor suivant."
+  ],
+  [
+    "10-echappement",
+    "06",
+    "Échappement à trois temps",
+    "Le galet de droite peut sortir le concurrent de la table haute ; la recette basse le rend à la course. Le balancier gauche arrive avant le grand tambour."
+  ],
+  [
+    "11-ascension",
+    "06",
+    "Le dernier tambour",
+    "Reprendre la montée à la sortie de l’arc long. Le checkpoint se trouve après le coup ; il ne sert pas à sauter la séquence."
+  ],
+  [
+    "12-delta",
+    "08",
+    "Détente avant les ciseaux",
+    "Saut bas, dérivation et passage sous presse. La dépêche du dessous n’a pas le même danger ni la même cote que le quai du dessus."
+  ],
+  [
+    "13-ciseaux",
+    "09",
+    "Trois voies express",
+    "À la réunion des deux étages, le galet suspendu, le pont du milieu et la charge roulée demandent trois mises en ligne différentes."
+  ],
+  [
+    "14-bascule",
+    "09",
+    "Le timbre avant la porte",
+    "La matrice d’affranchissement précède le tri de faction. Ne pas confondre cette fermeture de rive avec une fermeture des portiques."
+  ],
+  [
+    "15-photo-finish",
+    "09",
+    "La photo se joue sur la bande",
+    "La pointe centrale rend le boost à la réception. Sacoche à gauche, dernière levée à droite ; les deux bandes de courrier restent déphasées jusqu’à la ligne."
+  ]
+]

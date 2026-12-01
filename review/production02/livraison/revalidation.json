@@ -1,0 +1,26 @@
+[
+  {
+    "path": "",
+    "status": 200,
+    "cache": "no-store",
+    "sha256": "38c9a50fda8af47bde82c728f680ec028ed664edd8973635875fc5e16f88d91b"
+  },
+  {
+    "path": "runtime/pack-attack.bundle.js?v=458e3c5fb01aa5a5",
+    "status": 200,
+    "cache": "no-store",
+    "sha256": "458e3c5fb01aa5a52d12cd710b304e75a3a34f1a8190148e9ff5466f1f06634f"
+  },
+  {
+    "path": "assets/models/toolroom_02.glb",
+    "status": 200,
+    "cache": "no-cache",
+    "sha256": "5c7e0d79e89da68f6e8e1d7440737d8ba5c07fd1451d5c2a3fcf27b142d73cac"
+  },
+  {
+    "path": "styles/paddock.css",
+    "status": 200,
+    "cache": "no-cache",
+    "sha256": "a9e9f08d7b585257b7042787b37f11139a71a80deb3d19feb5830ccda00ac131"
+  }
+]

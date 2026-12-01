@@ -1,0 +1,50 @@
+{
+  "selectedPairs": 14,
+  "originals": 28,
+  "details": 14,
+  "wrap": true,
+  "keyboardDivider": true,
+  "chapters": [
+    "Galeries · 23 s",
+    "Robots · 30 s",
+    "Compacteur · 40 s",
+    "Palier 07 · 57 s",
+    "Quai · 73 s",
+    "Sprint · 81 s"
+  ],
+  "media": [
+    {
+      "file": "course-integrale.mp4",
+      "status": 206,
+      "range": "bytes 0-255/37255346",
+      "bytes": 256,
+      "box": "ftyp",
+      "codec": "probably",
+      "playback": {
+        "seconds": 86.2,
+        "time": 81.568089,
+        "width": 896,
+        "height": 504
+      }
+    },
+    {
+      "file": "reprises.mp4",
+      "status": 206,
+      "range": "bytes 0-255/7413040",
+      "bytes": 256,
+      "box": "ftyp",
+      "codec": "probably",
+      "playback": {
+        "seconds": 13.333333,
+        "time": 6.074986,
+        "width": 896,
+        "height": 504
+      }
+    }
+  ],
+  "rangeOutside": 416,
+  "linksChecked": 16,
+  "portraitWidth": 390,
+  "errors": [],
+  "checkout": "dbe0f32c71d608d9f91e507e5e1842be3d4ccf43"
+}

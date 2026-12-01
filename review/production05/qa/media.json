@@ -1,0 +1,13 @@
+{
+  "sha256": "b09dc26f53b6fee85bcb6799cfdf96309fe0c752a6d062bd5dbe8f8d85ab489a",
+  "bytes": 42446243,
+  "decodedFrames": 986,
+  "distinctDecodedPictures": 986,
+  "seconds": 98.6,
+  "viewport": [
+    896,
+    504
+  ],
+  "frameRate": 10,
+  "silent": true
+}

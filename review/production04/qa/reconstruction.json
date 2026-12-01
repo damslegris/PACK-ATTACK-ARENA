@@ -1,0 +1,21 @@
+{
+  "readerCheckout": "2e37b2d6dd0dd057763379e071a06b166daa2bcc",
+  "isolatedBuildCheckout": "e1df37d810692ebb03b92cde6d499bff39cad090",
+  "basis03": "ba8da29a09b9b6fe9687cf379cdf4cfc2b7eea66",
+  "node": "v22.22.3",
+  "method": "Separate clean GitHub checkout, locked npm ci then compile; regenerated field indices and 04 enamel sheet, no tracked runtime/asset difference against publication. Same test_race observer on both editions, no transplanted game code. Earlier race recordings agree except for additive table dwell counts and, on 03, last and lastGround coordinates on reset.",
+  "files": {
+    "index.html": "35ff34065e589d3c29828eb7cab2098672711b9ec2a98fadeae5eb689b90802e",
+    "runtime/build.json": "010fa73d2fa996d9c91ab47c7eec619f50931b182790987d78798c64f7832a41",
+    "runtime/pack-attack.bundle.js": "98f2fa3c05305073a24e73d09e5ee64ab41be5cb95ef7f2bc95aaf06638b1168",
+    "assets/art/plant/organes-04.webp": "deb661a7feb4b4d05eb9ee34c2f58e1401aedb956396da19f325fdd48dd3cdbe",
+    "assets/art/plant/field-indices.bin": "81f6fc9f2a264712dde2cea2aaec4a7b4102e2647478caa007e18690685b9d0b"
+  },
+  "manifestEntries": 132,
+  "measurements": {
+    "temoin-03.jsonl": "f7dbd5e010824680d49c19e7013cf83eb0f594fdfd2f82c48a8f1a36e833484f",
+    "course-04.jsonl": "33fe4bf4776e99f9709f60faddc3886767aa3355495c22e4c1e996e1e6d2d2e5",
+    "orbites.json": "39f16cf5ddcd4c4bd5152806cee992bf6f1cd76555fea0645f2e39b493ce0009",
+    "banc.json": "4cdbdeba2441e173ce1a3fc16b28078b815bea12153e7c02e56152577857136b"
+  }
+}
